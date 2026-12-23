@@ -12,7 +12,7 @@ import styles from "./Household.module.css";
 import { BackLink } from "../../ui/components/BackLink.jsx";
 
 // Allergies: the 14 to declare in the European Union, and others in words.
-function Allergies({ person, set }) {
+function Allergies({ person, set, setFrom }) {
   const { t } = useTranslation();
   return (
     <>
@@ -29,7 +29,7 @@ function Allergies({ person, set }) {
           codes={EU_ALLERGENS}
           chosen={person.allergens}
           label={(code) => t(`ingredients.allergen.${code}`)}
-          onChange={(allergens) => set({ allergens })}
+          onChange={(change) => setFrom("allergens", change)}
         />
       </Fold>
       <TextCriterion
@@ -42,7 +42,7 @@ function Allergies({ person, set }) {
   );
 }
 
-function Diets({ person, set }) {
+function Diets({ person, set, setFrom }) {
   const { t } = useTranslation();
   return (
     <>
@@ -51,7 +51,7 @@ function Diets({ person, set }) {
         codes={PERSON_DIETS}
         chosen={person.diets}
         label={(code) => t(`household.criteria.diet.${code}`)}
-        onChange={(diets) => set({ diets })}
+        onChange={(change) => setFrom("diets", change)}
       />
       <TextCriterion
         label={t("household.criteria.dietOther")}
@@ -81,6 +81,9 @@ export function PersonScreen({ people, ingredients, personId }) {
   const load = useCallback(() => people.get(personId), [people, personId]);
   const { value: person, loaded, error, run } = useResource(load);
   const set = (changes) => run(() => people.setCriteria(personId, changes));
+  // From what is saved: the screen may not show the change before yet.
+  const setFrom = (field, change) =>
+    set((saved) => ({ [field]: change(saved[field]) }));
   const { entries } = useIngredients(ingredients);
   return (
     <>
@@ -93,19 +96,19 @@ export function PersonScreen({ people, ingredients, personId }) {
           <p className={styles.note}>{t("household.criteria.privacy")}</p>
           <FodmapCriteria
             fodmap={person.fodmap}
-            onChange={(fodmap) => set({ fodmap })}
+            onChange={(change) => setFrom("fodmap", change)}
           />
           <TriggerCriteria
             triggers={person.triggers}
             entries={entries}
-            onChange={(triggers) => set({ triggers })}
+            onChange={(change) => setFrom("triggers", change)}
           />
-          <Allergies person={person} set={set} />
-          <Diets person={person} set={set} />
+          <Allergies {...{ person, set, setFrom }} />
+          <Diets {...{ person, set, setFrom }} />
           <DislikeCriteria
             dislikes={person.dislikes}
             entries={entries}
-            onChange={(dislikes) => set({ dislikes })}
+            onChange={(change) => setFrom("dislikes", change)}
           />
         </>
       )}

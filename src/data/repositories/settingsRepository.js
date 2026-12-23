@@ -5,13 +5,14 @@ import { DEFAULT_TOLERANCE } from "../../domain/prices/checkout.js";
 import { changeRecord, currentTime, newRecord } from "../records.js";
 import { foldSettings } from "./foldSettings.js";
 import { SETTINGS_ID, householdSettings } from "./householdSettings.js";
+import { changesFrom } from "./recordTable.js";
 
 // Writes nothing when the value is already the saved one. A change made from
 // the saved settings is a function of them, read in the same transaction.
 const save = (database, table, now) => (change) =>
   database.transaction("rw", table, async () => {
     const record = await table.get(SETTINGS_ID);
-    const changes = typeof change === "function" ? change(record) : change;
+    const changes = changesFrom(change, record);
     const [[field, value]] = Object.entries(changes);
     if (record?.[field] === value) {
       return;
@@ -51,17 +52,18 @@ function recipeBackupSettings(table, write) {
 
 // The recipes of the project the user suspended: they are read only (SUS-01).
 function projectRecipeSettings(table, write) {
-  const suspended = async () =>
-    (await table.get(SETTINGS_ID))?.suspendedProjectRecipes ?? [];
+  const suspendedIn = (record) => record?.suspendedProjectRecipes ?? [];
   return {
     /** @returns {Promise<string[]>} The suspended recipes of the project. */
-    getSuspendedProjectRecipes: suspended,
+    getSuspendedProjectRecipes: async () =>
+      suspendedIn(await table.get(SETTINGS_ID)),
 
     /** Suspends or reactivates a recipe of the project. */
-    async setProjectRecipeSuspended(id, on) {
-      const others = (await suspended()).filter((other) => other !== id);
-      await write({ suspendedProjectRecipes: on ? [...others, id] : others });
-    },
+    setProjectRecipeSuspended: (id, on) =>
+      write((record) => {
+        const others = suspendedIn(record).filter((other) => other !== id);
+        return { suspendedProjectRecipes: on ? [...others, id] : others };
+      }),
   };
 }
 

@@ -31,22 +31,22 @@ export function SlotExtras({ slot, byId, set }) {
   if (extras.length === 0 || slot.state === "noMeal" || slot.freeText) {
     return null;
   }
-  const toggle = (place) =>
-    set({
-      extras: extras.map((extra, index) =>
-        index === place ? { ...extra, off: !extra.off } : extra,
+  const toggle = ({ kind, off }) =>
+    set((saved) => ({
+      extras: saved.extras.map((extra) =>
+        extra.kind === kind ? { ...extra, off: !off } : extra,
       ),
-    });
+    }));
   return (
     <fieldset className={styles.group}>
       <legend>{t("menus.extrasLegend")}</legend>
       <p>{t("menus.extrasHelp")}</p>
-      {extras.map((extra, index) => (
+      {extras.map((extra) => (
         <label key={extra.kind} className={styles.tick}>
           <input
             type="checkbox"
             checked={!extra.off}
-            onChange={() => toggle(index)}
+            onChange={() => toggle(extra)}
           />
           {t("menus.extra", {
             name: name(extra),

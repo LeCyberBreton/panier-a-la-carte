@@ -15,11 +15,14 @@ function useNameOf(entries) {
   };
 }
 
+const without = (ids, id) => ids.filter((item) => item !== id);
+
 /**
  * The ingredients a person cannot take at all, whatever the quantity
  * (FOY-12): a recipe holding one is left out, unless a substitution fits.
  * @param {{triggers: string[], entries: object[],
- *   onChange: (triggers: string[]) => void}} props The triggers.
+ *   onChange: (change: (saved: string[]) => string[]) => void}} props The
+ *   triggers, and how to change them from those saved.
  */
 export function TriggerCriteria({ triggers, entries, onChange }) {
   const { t } = useIngredientTexts();
@@ -37,7 +40,7 @@ export function TriggerCriteria({ triggers, entries, onChange }) {
               label={t("household.criteria.removeNamed", {
                 name: nameOf(id),
               })}
-              onClick={() => onChange(triggers.filter((item) => item !== id))}
+              onClick={() => onChange((saved) => without(saved, id))}
             />
           </li>
         ))}
@@ -46,7 +49,7 @@ export function TriggerCriteria({ triggers, entries, onChange }) {
         entries={entries}
         used={new Set(triggers)}
         label={t("household.criteria.addTrigger")}
-        onAdd={(entry) => onChange([...triggers, entry.id])}
+        onAdd={({ id }) => onChange((saved) => [...without(saved, id), id])}
       />
     </fieldset>
   );
@@ -79,19 +82,22 @@ function Dislike({ dislike, name, onLevel, onRemove }) {
   );
 }
 
+const others = (dislikes, id) =>
+  dislikes.filter((item) => item.ingredientId !== id);
+
 /**
  * The foods a person does not like (FOY-15): "to avoid" ranks a recipe
  * lower, "never" leaves it out.
  * @param {{dislikes: object[], entries: object[],
- *   onChange: (dislikes: object[]) => void}} props The dislikes.
+ *   onChange: (change: (saved: object[]) => object[]) => void}} props The
+ *   dislikes, and how to change them from those saved.
  */
 export function DislikeCriteria({ dislikes, entries, onChange }) {
   const { t } = useIngredientTexts();
   const nameOf = useNameOf(entries);
-  const others = (id) => dislikes.filter((item) => item.ingredientId !== id);
   const level = (id, value) =>
-    onChange(
-      dislikes.map((item) =>
+    onChange((saved) =>
+      saved.map((item) =>
         item.ingredientId === id ? { ...item, level: value } : item,
       ),
     );
@@ -106,7 +112,9 @@ export function DislikeCriteria({ dislikes, entries, onChange }) {
             dislike={dislike}
             name={nameOf(dislike.ingredientId)}
             onLevel={(value) => level(dislike.ingredientId, value)}
-            onRemove={() => onChange(others(dislike.ingredientId))}
+            onRemove={() =>
+              onChange((saved) => others(saved, dislike.ingredientId))
+            }
           />
         ))}
       </ul>
@@ -114,8 +122,11 @@ export function DislikeCriteria({ dislikes, entries, onChange }) {
         entries={entries}
         used={new Set(dislikes.map((item) => item.ingredientId))}
         label={t("household.criteria.addDislike")}
-        onAdd={(entry) =>
-          onChange([...dislikes, { ingredientId: entry.id, level: "avoid" }])
+        onAdd={({ id }) =>
+          onChange((saved) => [
+            ...others(saved, id),
+            { ingredientId: id, level: "avoid" },
+          ])
         }
       />
     </fieldset>

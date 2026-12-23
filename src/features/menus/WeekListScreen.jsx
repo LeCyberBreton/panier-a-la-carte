@@ -28,7 +28,8 @@ function Making({ props, planning, shopping }) {
   const kept = new Set(pantry);
   const toBuy = shopping.items.filter((i) => !kept.has(i.ingredientId));
   const inStock = shopping.items.filter((i) => kept.has(i.ingredientId));
-  const setPantry = (ids) => shopping.run(() => props.settings.setPantry(ids));
+  const setInPantry = (id, on) =>
+    shopping.run(() => props.settings.setInPantry(id, on));
   const { week } = planning.value;
   const name = t("menus.listName", { date: short(week.startDate) });
   const chosen = [
@@ -47,12 +48,12 @@ function Making({ props, planning, shopping }) {
       >
         {t("menus.createList")}
       </button>
-      <ToBuy items={toBuy} onPantry={(id) => setPantry([...pantry, id])} />
+      <ToBuy items={toBuy} onPantry={(id) => setInPantry(id, true)} />
       <Pantry
         items={inStock}
         restock={restock}
         onRestock={toggle}
-        onOut={(id) => setPantry(pantry.filter((x) => x !== id))}
+        onOut={(id) => setInPantry(id, false)}
       />
     </>
   );

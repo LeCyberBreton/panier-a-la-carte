@@ -3,11 +3,7 @@ import { copyWeek } from "../../domain/menus/copyWeek.js";
 import { newSeed } from "../../domain/menus/random.js";
 import { newSlots } from "../../domain/menus/week.js";
 import { currentTime, newRecord } from "../records.js";
-import { recordChanges, visibleRecords } from "./recordTable.js";
-
-// Changes made from what is saved are a function of it.
-const from = (changes, saved) =>
-  typeof changes === "function" ? changes(saved) : changes;
+import { changesFrom, recordChanges, visibleRecords } from "./recordTable.js";
 
 // The changes to a date or a slot of a week.
 function weekChanges(change) {
@@ -19,7 +15,7 @@ function weekChanges(change) {
     setDate: (weekId, date, changes) =>
       change(weekId, (week) => {
         const saved = dateSettings(week, date);
-        const changed = { ...saved, ...from(changes, saved) };
+        const changed = { ...saved, ...changesFrom(changes, saved) };
         return { days: { ...week.days, [date]: changed } };
       }),
 
@@ -42,7 +38,7 @@ function weekChanges(change) {
     setSlot: (weekId, index, changes) =>
       change(weekId, (week) => ({
         slots: week.slots.map((slot, place) =>
-          place === index ? { ...slot, ...from(changes, slot) } : slot,
+          place === index ? { ...slot, ...changesFrom(changes, slot) } : slot,
         ),
       })),
   };
