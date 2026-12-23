@@ -132,7 +132,7 @@
       "name": "the shopping list",
       "step1": {
         "title": "Add an item",
-        "body": "Tap a picture under “Often bought”, or type the name and tap “Add”. On the list, tap an item to see its meals, change it or delete it.",
+        "body": "Tap “Add an item”, then pictures, or write or dictate your items. On the list, tap an item to see its meals, change it or delete it.",
         "example": "Carrots · 500 g"
       },
       "step2": {
@@ -452,10 +452,8 @@
     "newList": "Name of the new list",
     "newListButton": "New list",
     "addTitle": "Add an item",
-    "howMany": "How many do you need?",
     "lessOf": "Less {{name}}",
     "moreOf": "More {{name}}",
-    "addToList": "Add to the list",
     "create": "Create the list",
     "listName": "Name of the list",
     "rename": "Rename the list",
@@ -518,7 +516,10 @@
       "egg": "Eggs",
       "banana": "Bananas",
       "tomato": "Tomatoes",
-      "apple": "Apples"
+      "apple": "Apples",
+      "butter": "Butter",
+      "cheese": "Cheese",
+      "pasta": "Pasta"
     },
     "recurringShort": "Often bought",
     "count_one": "{{count}} item",
@@ -526,7 +527,24 @@
     "atHome": "Already at home?",
     "atHomeHelp": "These foods are not on the list. Add those you are out of.",
     "alwaysHome": "Always at home",
-    "alwaysHomeNamed": "Always at home: {{name}}"
+    "alwaysHomeNamed": "Always at home: {{name}}",
+    "addScreen": "Add",
+    "writeOrSay": "Write or dictate",
+    "writeExample": "Milk, bread, 6 eggs",
+    "checkPhrase": "Is this right?",
+    "takeOff": "Remove",
+    "takeOffNamed": "Remove {{name}}",
+    "addAll_one": "Add {{count}} item",
+    "addAll_other": "Add the {{count}} items",
+    "seeList": "See my list ({{total}})",
+    "dictation": {
+      "title": "How to dictate?",
+      "field": "Tap “Write or dictate”",
+      "mic": "Tap the microphone of the keyboard",
+      "speak": "Speak: “two kilos of apples, some milk”",
+      "ok": "Tap “OK”",
+      "note": "The keyboard of your phone does the listening. The application does not use the microphone."
+    }
   },
   "units": {
     "g": "g",

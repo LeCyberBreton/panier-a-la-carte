@@ -41,31 +41,6 @@
   box-shadow: none;
 }
 
-/* Items to add by touching their drawing: three in a row on a phone. */
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
-  gap: var(--space-3);
-  margin: var(--space-2) 0 var(--space-4);
-  padding: 0;
-  list-style: none;
-}
-
-.tile {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 6rem;
-  padding: var(--space-2);
-  border-color: var(--color-line);
-  border-radius: var(--radius-control);
-  box-shadow: var(--shadow-card);
-}
-
 /* One aisle in its card (LIS-02), its name on a band of its colour (C3). */
 .group {
   margin: var(--space-3) 0;

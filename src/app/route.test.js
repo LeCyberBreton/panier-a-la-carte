@@ -6,6 +6,7 @@ const screen = (page, listId = null, inStore = false, storeId = null) => ({
   page,
   listId,
   inStore,
+  adding: false,
   drive: false,
   receive: false,
   storeId,
@@ -68,6 +69,14 @@ describe("parseRoute", () => {
       editing: true,
     });
     expect(recipes("#/household")).toBeNull();
+  });
+
+  it("reads the screen that adds items, with or without a store", () => {
+    expect(parseRoute("#/shopping/l1/add")).toEqual({
+      ...screen("shopping", "l1"),
+      adding: true,
+    });
+    expect(parseRoute("#/shopping/l1/add/s1").storeId).toBe("s1");
   });
 
   it("reads the screens of the application", () => {

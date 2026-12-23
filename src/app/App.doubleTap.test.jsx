@@ -123,9 +123,9 @@ describe("two taps on a button of the shopping", () => {
 
   it("add one item to a list (CRS-06)", async () => {
     const list = await listWith();
-    mount(`#/shopping/${list.id}`);
-    await type("Item", "Leeks");
-    await tapTwice("Add");
+    mount(`#/shopping/${list.id}/add`);
+    await type("Write or dictate", "Leeks");
+    await tapTwice("OK");
     await expectOne(() => shopping.items.ofList(list.id));
     expect(screen.queryByRole("alert")).toBeNull();
   });

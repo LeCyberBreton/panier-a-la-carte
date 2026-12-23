@@ -23,6 +23,7 @@ export {
   House,
   Info,
   Minus,
+  Mic,
   Moon,
   NotebookPen,
   Pencil,

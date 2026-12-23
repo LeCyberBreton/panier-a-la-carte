@@ -133,9 +133,15 @@ describe("aisles of a list", () => {
     type("Aisle", "chilled");
     click("OK");
     await screen.findByRole("list", { name: "Chilled" });
-    type("Item", "milk");
-    click("Add");
-    const chilled = screen.getByRole("list", { name: "Chilled" });
+    fireEvent.click(screen.getByRole("link", { name: "Add an item" }));
+    // The field comes after the title, once the list is read.
+    await screen.findByLabelText("Write or dictate");
+    type("Write or dictate", "milk");
+    click("OK");
+    // Kept before leaving: the list reads its items once, when it opens.
+    await screen.findByRole("button", { name: "Undo" });
+    fireEvent.click(await screen.findByRole("link", { name: /^See my list/ }));
+    const chilled = await screen.findByRole("list", { name: "Chilled" });
     await waitFor(() =>
       expect(within(chilled).getAllByRole("listitem")).toHaveLength(2),
     );

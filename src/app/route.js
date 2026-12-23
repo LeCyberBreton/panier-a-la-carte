@@ -5,7 +5,7 @@
  *   "#/prices/all/abc".
  * @returns {{page: "shopping"|"household"|"recipes"|"menus"|"journal",
  *   listId: string|null,
- *   inStore: boolean, drive: boolean, receive: boolean, storeId: string|null,
+ *   inStore: boolean, adding: boolean, drive: boolean, receive: boolean, storeId: string|null,
  *   receiptId: string|null, prices: {storeId: string|null,
  *   productId: string|null}|null, ingredients: {ingredientId: string|null}|null,
  *   trial: {ingredientId: string|null}|null, recipes: {creating: boolean,
@@ -15,13 +15,14 @@
  *   pick: string|null, date: string|null, list: boolean}|null,
  *   journal: {creating: boolean, landmarks: boolean,
  *     entryId: string|null}|null}}
- *   The screen, whether the list is used in a store, and in which one. The
+ *   The screen, whether the list is added to or used in a store, and in which one. The
  *   prices and the ingredient catalogue are parts of the shopping page.
  */
 export function parseRoute(hash) {
   const [page, id, mode, store] = hash.replace(/^#\/?/, "").split("/");
   const listId = (page === "shopping" && id) || null;
   const inStore = Boolean(listId) && mode === "store";
+  const adding = Boolean(listId) && mode === "add";
   const receiptId = (listId && mode === "receipt" && store) || null;
   const drive = Boolean(listId) && mode === "drive";
   return {
@@ -29,9 +30,10 @@ export function parseRoute(hash) {
     page: PAGES.includes(page) ? page : "shopping",
     listId,
     inStore,
+    adding,
     drive,
     receive: page === "receive",
-    storeId: (inStore && store) || null,
+    storeId: ((inStore || adding) && store) || null,
     receiptId,
     prices: page === "prices" ? pricesRoute(id, mode) : null,
     ingredients: page === "ingredients" ? { ingredientId: id || null } : null,

@@ -46,7 +46,7 @@ export function createItemActions(shopping, listId) {
         (await aisles.find(storeId, content.label)) ??
         usualAisle(entries, content.label);
       const ingredientId = ingredientOf(entries, content.label);
-      await items.add(listId, { ...content, storeId, aisle, ingredientId });
+      return items.add(listId, { ...content, storeId, aisle, ingredientId });
     },
 
     /** Keeps an item as recurring, or stops keeping it (CRS-07). */
