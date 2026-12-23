@@ -8,7 +8,7 @@
  */
 export const MENUS_TOUR = {
   id: "menus",
-  version: 3,
+  version: 4,
   textKey: "tours.menus",
   steps: [
     { target: "menus-times" },

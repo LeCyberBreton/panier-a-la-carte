@@ -4,6 +4,7 @@ import { I18nextProvider } from "react-i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { randomId } from "../data/records.js";
+import { MENUS_TOUR } from "../features/menus/menusTour.js";
 import { createI18n } from "../i18n/createI18n.js";
 import { App } from "./App.jsx";
 import { startStorage } from "./startStorage.js";
@@ -52,7 +53,7 @@ describe("the tour of the menus (VIS)", () => {
     await waitFor(async () =>
       expect(await storage.tours.get("menus")).toMatchObject({
         state: "seen",
-        version: 3,
+        version: MENUS_TOUR.version,
       }),
     );
     unmount();
@@ -77,7 +78,7 @@ describe("the tour of the menus (VIS)", () => {
     await storage.weeks.create("2026-12-07", [alex.id]);
     const before = await storage.weeks.forMonday("2026-12-07");
     mount();
-    await screen.findByRole("link", { name: "Make the shopping list" });
+    await screen.findByRole("button", { name: "Pick the missing meals" });
     fireEvent.click(
       await screen.findByRole("button", { name: /^Help, guided tour/ }),
     );

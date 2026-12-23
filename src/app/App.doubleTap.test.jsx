@@ -15,6 +15,9 @@ import { createI18n } from "../i18n/createI18n.js";
 import { App } from "./App.jsx";
 import { startStorage } from "./startStorage.js";
 
+// The days of the week tested are still to come (MEN-30).
+vi.mock("../domain/menus/today.js", () => ({ today: () => "2026-12-07" }));
+
 // Offline support needs a real browser.
 vi.mock("virtual:pwa-register/react", () => ({
   useRegisterSW: () => ({ needRefresh: [false] }),
@@ -93,8 +96,8 @@ describe("two taps on a button of the menus", () => {
   it("make one list, then add its new items once (MEN-30, MEN-31)", async () => {
     const week = await storage.weeks.create(MONDAY, [alex.id]);
     await storage.weeks.setSlot(week.id, 1, { recipeId: "herb-omelette" });
-    const { unmount } = mount(`#/menus/${MONDAY}/list`);
-    await tapTwice("Create the list");
+    const { unmount } = mount(`#/menus/${MONDAY}`);
+    await tapTwice("Make the shopping list");
     await expectOne(() => shopping.lists.all());
     unmount();
 

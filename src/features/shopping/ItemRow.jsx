@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { BottomSheet } from "../../ui/BottomSheet.jsx";
 import { IconAction } from "../../ui/components/IconAction.jsx";
 import { CheapestNote } from "./CheapestNote.jsx";
+import { HomeToggle } from "./HomeToggle.jsx";
 import { ItemForm } from "./ItemForm.jsx";
 import { ItemImage } from "./ItemImage.jsx";
 import { MealsNote } from "./MealsNote.jsx";
@@ -39,6 +40,11 @@ function ItemSheet(props) {
           recurring={recurring}
           onToggle={onRecurring}
         />
+        <HomeToggle
+          item={item}
+          pantry={known.pantry}
+          onToggle={props.onAtHome}
+        />
         <IconAction
           kind="remove"
           label={t("shopping.removeNamed", { name: item.label })}
@@ -57,6 +63,7 @@ function ItemSheet(props) {
  * @param {{item: object, stores: object[],
  *   known: {products: object[], records: object[]},
  *   recurring: boolean, onRecurring: () => void,
+ *   onAtHome: (on: boolean) => void,
  *   onChange: (content: object) => void, onRemove: () => void}} props The
  *   item, the stores, the prices noted and what can be done.
  */

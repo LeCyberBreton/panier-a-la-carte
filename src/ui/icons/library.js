@@ -20,6 +20,7 @@ export {
   Equal,
   EqualApproximately,
   Euro,
+  House,
   Info,
   Minus,
   Moon,

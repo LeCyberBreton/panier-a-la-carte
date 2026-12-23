@@ -57,6 +57,11 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ### Changed
 
+- In the menus, "Make the shopping list" is always in sight once a dish is chosen, even with
+  meals still to pick, and makes the list in one tap, without a screen in between. The days
+  already past are left out (MEN-30, SIM-12).
+- The foods always at home are named in one line on the list, "Already at home?", to add
+  those that ran out. "Always at home" is set on an item of the list (CRS-03).
 - A shopping list is shorter to read: one line per item, with its drawing, its name and its
   quantity, under the name of its aisle on a band of colour. Touching the line opens its
   meals, its cheapest store known and what can be changed (LIS-01, CRS-05, CRS-25).

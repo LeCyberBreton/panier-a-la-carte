@@ -38,11 +38,34 @@ const isMealRefs = (value) =>
       MEALS.includes(ref.meal),
   );
 
-/** A shopping list in a backup (CRS-09), and the week it comes from. */
+// A food the week needs, left out of the list as always at home (CRS-03).
+const isAtHome = (value) =>
+  value !== null &&
+  typeof value === "object" &&
+  isText(value.ingredientId) &&
+  isText(value.label) &&
+  orNull(isAmount)(value.quantity) &&
+  orNull(isOneOf(BASE_UNITS))(value.unit) &&
+  orNull(isAisle)(value.aisle) &&
+  isMealRefs(value.meals);
+
+/**
+ * A shopping list in a backup (CRS-09), the week it comes from, the first day
+ * whose meals it counts and the foods left out as always at home.
+ */
 export const SHOPPING_LIST_RULES = {
   name: isText,
   state: isOneOf(LIST_STATES),
   weekId: orNull(isText),
+  mealsFrom: orNull(isMealDate),
+  atHome: (value) => Array.isArray(value) && value.every(isAtHome),
+};
+
+/** Fields added to the lists after their first release (DAT-10). */
+export const SHOPPING_LIST_DEFAULTS = {
+  weekId: null,
+  mealsFrom: null,
+  atHome: [],
 };
 
 /** An item of a shopping list in a backup. */

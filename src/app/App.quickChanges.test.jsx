@@ -14,6 +14,9 @@ import { createI18n } from "../i18n/createI18n.js";
 import { App } from "./App.jsx";
 import { startStorage } from "./startStorage.js";
 
+// The days of the week tested are still to come (MEN-30).
+vi.mock("../domain/menus/today.js", () => ({ today: () => "2026-12-07" }));
+
 // Offline support needs a real browser.
 vi.mock("virtual:pwa-register/react", () => ({
   useRegisterSW: () => ({ needRefresh: [false] }),
@@ -140,14 +143,16 @@ describe("changes made one right after the other", () => {
   it("are all kept in the foods always in stock (CRS-03)", async () => {
     const { id } = await week();
     await storage.weeks.setSlot(id, 1, { recipeId: "herb-omelette" });
-    mount("#/menus/2026-12-07/list");
-    const toBuy = await screen.findByRole("region", { name: "To buy" });
+    mount("#/menus/2026-12-07");
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Make the shopping list" }),
+    );
     for (const name of ["butter", "egg"]) {
       fireEvent.click(
-        within(toBuy).getByRole("button", {
-          name: `${name}: always in stock`,
-          hidden: true,
-        }),
+        await screen.findByRole("button", { name: `Edit ${name}` }),
+      );
+      fireEvent.click(
+        screen.getByRole("button", { name: `Always at home: ${name}` }),
       );
     }
     await waitFor(async () =>

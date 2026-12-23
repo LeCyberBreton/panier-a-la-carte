@@ -9,10 +9,16 @@ import Dexie from "dexie";
 import { I18nextProvider } from "react-i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { today } from "../domain/menus/today.js";
 import { randomId } from "../data/records.js";
 import { createI18n } from "../i18n/createI18n.js";
 import { App } from "./App.jsx";
 import { startStorage } from "./startStorage.js";
+
+// The days of the week tested are still to come (MEN-30).
+vi.mock("../domain/menus/today.js", () => ({
+  today: vi.fn(() => "2026-12-07"),
+}));
 
 // Offline support needs a real browser.
 vi.mock("virtual:pwa-register/react", () => ({
@@ -30,7 +36,10 @@ beforeEach(async () => {
   await storage.weeks.create("2026-12-07", [alex.id]);
 });
 
-afterEach(() => Dexie.delete(`pac-${mode}`));
+afterEach(() => {
+  today.mockReturnValue("2026-12-07");
+  return Dexie.delete(`pac-${mode}`);
+});
 
 const mount = (hash) => {
   window.location.hash = hash;
@@ -50,39 +59,17 @@ describe("the shopping list of a week (MEN-30, MEN-31, CRS-01 to CRS-13)", () =>
       guests: [alex.id, sam.id],
     });
     await storage.weeks.setSlot(week.id, 3, { recipeId: "herb-omelette" });
-    mount("#/menus/2026-12-07/list");
-    const toBuy = await screen.findByRole("region", { name: "To buy" });
-    // 4 eggs for 2 servings, for 2 then 1 guests.
-    expect(within(toBuy).getByText(/^egg/).textContent).toMatch(/6/);
-    // What is rarer about an item is under a line (LIS-01): the meals first.
-    expect(
-      within(toBuy).getAllByText(/Mon lunch, Mon dinner/)[0],
-    ).not.toBeVisible();
-    for (const summary of toBuy.querySelectorAll("summary")) {
-      fireEvent.click(summary);
-    }
-    expect(
-      within(toBuy).getAllByText(/Mon lunch, Mon dinner/)[0],
-    ).toBeVisible();
-    const stock = screen.getByRole("region", { name: "Always in stock" });
-    expect(within(stock).getByText(/^salt/)).toBeVisible();
+    mount("#/menus/2026-12-07");
     fireEvent.click(
-      within(toBuy).getByRole("button", { name: "butter: always in stock" }),
+      await screen.findByRole("button", { name: "Make the shopping list" }),
     );
-    expect(
-      await screen.findByRole("button", {
-        name: "Take butter out of the stock",
-      }),
-    ).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("checkbox", { name: "Buy again: salt" }));
-    fireEvent.click(screen.getByRole("button", { name: "Create the list" }));
     await waitFor(() => expect(window.location.hash).toMatch(/^#\/shopping\//));
     const list = await storage.shopping.lists.ofWeek(week.id);
     expect(list.name).toBe("Shopping, week of December 7");
     const items = await storage.shopping.items.ofList(list.id);
     const labels = items.map((item) => item.label);
-    expect(labels).toContain("salt");
-    expect(labels).not.toContain("butter");
+    expect(labels).toContain("butter");
+    expect(labels).not.toContain("salt");
     expect(items.find((i) => i.label === "egg")).toMatchObject({
       quantity: 6,
       unit: "piece",
@@ -90,7 +77,7 @@ describe("the shopping list of a week (MEN-30, MEN-31, CRS-01 to CRS-13)", () =>
       fromWeek: true,
     });
     fireEvent.click(await screen.findByRole("button", { name: "Edit egg" }));
-    expect(screen.getByText(/^For: Mon/)).toBeVisible();
+    expect(screen.getByText("For: Mon lunch, Mon dinner")).toBeVisible();
     window.location.hash = "#/menus/2026-12-07/list";
     expect(
       await screen.findByText("The list of this week is up to date."),
@@ -102,7 +89,7 @@ describe("the shopping list of a week (MEN-30, MEN-31, CRS-01 to CRS-13)", () =>
     await storage.weeks.setSlot(week.id, 1, { recipeId: "herb-omelette" });
     mount("#/menus/2026-12-07/list");
     fireEvent.click(
-      await screen.findByRole("button", { name: "Create the list" }),
+      await screen.findByRole("button", { name: "Make the shopping list" }),
     );
     await waitFor(() => expect(window.location.hash).toMatch(/^#\/shopping\//));
     const list = await storage.shopping.lists.ofWeek(week.id);
@@ -139,24 +126,79 @@ describe("the shopping list of a week (MEN-30, MEN-31, CRS-01 to CRS-13)", () =>
   });
 });
 
-describe("the list of a week in two levels (LIS-01, LIS-03)", () => {
-  it("puts the main action first, and the rarer things under a line", async () => {
+describe("what is always at home (CRS-03)", () => {
+  const openList = async () => {
     const week = await storage.weeks.forMonday("2026-12-07");
     await storage.weeks.setSlot(week.id, 1, { recipeId: "herb-omelette" });
-    mount("#/menus/2026-12-07/list");
-    const create = await screen.findByRole("button", {
-      name: "Create the list",
-    });
-    const toBuy = screen.getByRole("region", { name: "To buy" });
+    mount("#/menus/2026-12-07");
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Make the shopping list" }),
+    );
+    await screen.findByRole("button", { name: "Edit butter" });
+    return storage.shopping.lists.ofWeek(week.id);
+  };
+  const labels = async (list) =>
+    (await storage.shopping.items.ofList(list.id)).map((item) => item.label);
+
+  it("is named on the list, and added in one tap when it ran out", async () => {
+    const list = await openList();
+    fireEvent.click(screen.getByRole("button", { name: /^Already at home/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Add salt" }));
+    await waitFor(async () => expect(await labels(list)).toContain("salt"));
+    await waitFor(() =>
+      expect(screen.queryByRole("button", { name: "Add salt" })).toBeNull(),
+    );
+    // The menus did not change: there is nothing to update.
+    window.location.hash = "#/menus/2026-12-07";
     expect(
-      create.compareDocumentPosition(toBuy) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    const summaries = within(toBuy).getAllByText(/^For \d+ meals?$/);
-    expect(summaries.length).toBeGreaterThan(0);
+      await screen.findByRole("link", { name: "See the shopping list" }),
+    ).toHaveAttribute("href", `#/shopping/${list.id}`);
+  });
+
+  it("takes an item off the list, now and for the next ones", async () => {
+    const list = await openList();
+    fireEvent.click(screen.getByRole("button", { name: "Edit butter" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Always at home: butter" }),
+    );
+    expect(await screen.findByText("“butter” deleted.")).toBeVisible();
+    expect(await labels(list)).not.toContain("butter");
+    expect(await storage.settings.getPantry()).toContain("butter");
+    fireEvent.click(screen.getByRole("button", { name: /^Already at home/ }));
+    expect(screen.getByRole("button", { name: "Add butter" })).toBeVisible();
+  });
+});
+
+describe("the main action of a week (SIM-12)", () => {
+  const button = (name) => screen.findByRole("button", { name });
+
+  it("is the list as soon as one dish is chosen", async () => {
+    const week = await storage.weeks.forMonday("2026-12-07");
+    const { unmount } = mount("#/menus/2026-12-07");
+    expect(await button("Pick the missing meals")).toBeVisible();
     expect(
-      within(toBuy).getByRole("button", { name: "egg: always in stock" }),
-    ).not.toBeVisible();
-    fireEvent.click(summaries[0]);
-    expect(within(toBuy).getAllByText(/^For: Mon/)[0]).toBeVisible();
+      screen.queryByRole("button", { name: "Make the shopping list" }),
+    ).toBeNull();
+    unmount();
+    await storage.weeks.setSlot(week.id, 1, { recipeId: "herb-omelette" });
+    mount("#/menus/2026-12-07");
+    expect(await button("Make the shopping list")).toBeVisible();
+    expect(await button("Pick the missing meals")).toBeVisible();
+  });
+
+  it("leaves out the days past, then and once the list is made", async () => {
+    const week = await storage.weeks.forMonday("2026-12-07");
+    await storage.weeks.setSlot(week.id, 1, { recipeId: "herb-omelette" });
+    await storage.weeks.setSlot(week.id, 9, { recipeId: "herb-omelette" });
+    today.mockReturnValue("2026-12-09");
+    mount("#/menus/2026-12-07");
+    fireEvent.click(await button("Make the shopping list"));
+    fireEvent.click(await button("Edit egg"));
+    expect(screen.getByText("For: Wed lunch")).toBeVisible();
+    today.mockReturnValue("2026-12-11");
+    window.location.hash = "#/menus/2026-12-07";
+    expect(
+      await screen.findByRole("link", { name: "See the shopping list" }),
+    ).toBeVisible();
   });
 });

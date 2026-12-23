@@ -41,6 +41,8 @@ function shoppingRepositories(database, { settings, backup, people }) {
     checkoutTolerance: () => settings.getCheckoutTolerance(),
     priceEntry: () => settings.getPriceEntry(),
     setPriceEntry: (on) => settings.setPriceEntry(on),
+    pantry: () => settings.getPantry(),
+    setInPantry: (id, on) => settings.setInPantry(id, on),
     watched: () => watchedFoods(settings, people),
     ownIngredients: () => createCustomIngredientRepository(database).all(),
   };

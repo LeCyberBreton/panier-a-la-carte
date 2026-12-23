@@ -246,7 +246,7 @@
       },
       "step5": {
         "title": "The shopping list",
-        "body": "Once the week is ready, make the list: quantities for the guests, foods always in stock aside. If the menus change, the list is updated, showing the differences first."
+        "body": "“Make the shopping list”, at the bottom, makes it in one tap: quantities for the guests, without the days past. If the menus change, the list is updated, showing the differences first."
       },
       "step6": {
         "title": "A help, not a medical opinion",
@@ -522,7 +522,11 @@
     },
     "recurringShort": "Often bought",
     "count_one": "{{count}} item",
-    "count_other": "{{count}} items"
+    "count_other": "{{count}} items",
+    "atHome": "Already at home?",
+    "atHomeHelp": "These foods are not on the list. Add those you are out of.",
+    "alwaysHome": "Always at home",
+    "alwaysHomeNamed": "Always at home: {{name}}"
   },
   "units": {
     "g": "g",
@@ -1363,16 +1367,6 @@
     "makeList": "Make the shopping list",
     "listTitle": "Shopping list for the week of {{date}}",
     "listName": "Shopping, week of {{date}}",
-    "listToBuy": "To buy",
-    "listPantry": "Always in stock",
-    "listPantryHelp": "These foods should already be at home. Tick those to buy again.",
-    "restock": "Buy again: {{name}}",
-    "toPantry": "Always in stock",
-    "toPantryNamed": "{{name}}: always in stock",
-    "fromPantry": "Take out of the stock",
-    "fromPantryNamed": "Take {{name}} out of the stock",
-    "createList": "Create the list",
-    "listExists": "The list of this week already exists.",
     "openList": "Open the list",
     "listEmpty": "No recipe in the week: nothing to buy.",
     "listUpToDate": "The list of this week is up to date.",
@@ -1522,9 +1516,6 @@
     },
     "watch": "to watch: {{foods}}",
     "pastDays": "Past days ({{count}})",
-    "itemMeals_one": "For {{count}} meal",
-    "itemMeals_other": "For {{count}} meals",
-    "itemMore": "Options",
     "generated_one": "{{count}} meal proposed",
     "generated_other": "{{count}} meals proposed",
     "generatedNone": "No meal changed.",

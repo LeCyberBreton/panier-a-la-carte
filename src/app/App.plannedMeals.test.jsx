@@ -14,6 +14,9 @@ import { createI18n } from "../i18n/createI18n.js";
 import { App } from "./App.jsx";
 import { startStorage } from "./startStorage.js";
 
+// The days of the week tested are still to come (MEN-30).
+vi.mock("../domain/menus/today.js", () => ({ today: () => "2026-12-07" }));
+
 // Offline support needs a real browser.
 vi.mock("virtual:pwa-register/react", () => ({
   useRegisterSW: () => ({ needRefresh: [false] }),
@@ -100,7 +103,7 @@ describe("the meals to plan (MEN-32)", () => {
     await storage.weeks.setSlot(id, 2, { recipeId: "herb-omelette" });
     mount("#/menus/2026-12-07/list");
     fireEvent.click(
-      await screen.findByRole("button", { name: "Create the list" }),
+      await screen.findByRole("button", { name: "Make the shopping list" }),
     );
     await waitFor(() => expect(window.location.hash).toMatch(/^#\/shopping\//));
     await storage.settings.setMealPlanned("snack", false);
