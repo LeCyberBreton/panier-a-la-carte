@@ -2,6 +2,7 @@ import Dexie from "dexie";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { createDatabase } from "../db/createDatabase.js";
+import { tickingClock } from "../fixtures.js";
 import { randomId } from "../records.js";
 import { createCustomSubstitutionRepository } from "./customSubstitutionRepository.js";
 
@@ -13,7 +14,9 @@ beforeEach(async () => {
   name = `pac-test-${randomId()}`;
   database = createDatabase(name);
   await database.open();
-  repository = createCustomSubstitutionRepository(database);
+  repository = createCustomSubstitutionRepository(database, {
+    now: tickingClock(),
+  });
 });
 
 afterEach(async () => {
