@@ -33,3 +33,7 @@ Ce profil suppose aussi le [profil Node.js](node.md).
 - **CFW-022** L'adresse `*.workers.dev` utilise le pseudonyme
   `LeCyberBreton` comme sous-domaine de compte (CONF-032).
 - **CFW-023** L'option `upload_source_maps` reste désactivée (DEP-030).
+- **CFW-024** L'adresse de contact des pages « Mentions légales » et « Vie
+  privée » est fournie à la construction par la variable GitHub
+  `CONTACT_EMAIL`, jamais écrite dans le dépôt (CONF-041). La mise en
+  production échoue si elle manque.

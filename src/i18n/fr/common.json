@@ -432,6 +432,16 @@
         "title": "À propos",
         "summary": "Version, licences et sources",
         "lead": "Ce qu’est l’application, et d’où viennent ses données."
+      },
+      "legal": {
+        "title": "Mentions légales",
+        "summary": "Éditeur, hébergeur et contact",
+        "lead": "Qui publie ce site, et qui l’héberge."
+      },
+      "privacy": {
+        "title": "Vie privée",
+        "summary": "Vos données et vos droits",
+        "lead": "Ce que vous enregistrez reste sur votre appareil. L’éditeur n’y a pas accès."
       }
     }
   },
@@ -1735,5 +1745,105 @@
     "l": "litres",
     "piece": "pièces",
     "bunch": "bottes"
+  },
+  "legal": {
+    "label": "Informations légales",
+    "contactMissing": "L’adresse de contact n’est pas renseignée dans cette version.",
+    "legal": {
+      "editor": {
+        "title": "Éditeur",
+        "text": [
+          "Panier à la carte est édité à titre non professionnel par une personne physique qui a choisi de rester anonyme, comme le permet l’article 1-1, II, de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique. Ses éléments d’identification ont été communiqués à l’hébergeur."
+        ]
+      },
+      "host": {
+        "title": "Hébergeur",
+        "text": [
+          "Cloudflare, Inc.",
+          "101 Townsend St., San Francisco, CA 94107, États-Unis"
+        ],
+        "link": "Site de Cloudflare"
+      },
+      "contact": {
+        "title": "Contact",
+        "text": [
+          "Pour toute question ou tout signalement, écrivez à l’éditeur :"
+        ]
+      },
+      "data": {
+        "title": "Vie privée",
+        "text": ["Le traitement des données est décrit dans une page à part."],
+        "link": "Lire la page « Vie privée »"
+      }
+    },
+    "privacy": {
+      "device": {
+        "title": "Données enregistrées sur votre appareil",
+        "text": [
+          "Le site enregistre dans votre navigateur ce que vous y notez : les personnes du foyer et les invités (nom ou surnom, tranche d’âge, portion, régimes, allergies, aliments à éviter), les menus, les recettes, les listes de courses, les magasins, les prix et les montants payés, le journal de symptômes et vos réglages.",
+          "Ces données servent uniquement à faire fonctionner le site. Il ne les envoie à aucun serveur et ne les synchronise pas entre vos appareils."
+        ]
+      },
+      "health": {
+        "title": "Régimes et journal",
+        "text": [
+          "Les régimes, les allergies et le journal peuvent révéler des informations sur la santé ou les convictions d’une personne. Ils restent sur votre appareil, comme le reste, et l’éditeur ne peut pas les consulter. Une personne qui utilise votre appareil peut en revanche les voir."
+        ]
+      },
+      "sharing": {
+        "title": "Ce que vous choisissez de partager",
+        "text": [
+          "Des données ne quittent l’appareil que si vous le décidez. Une fois sorties, elles dépendent de la personne ou du service à qui vous les confiez.",
+          "Une liste de courses partagée contient ses articles, même supprimés, avec les magasins et les prix liés. Elle ne contient ni les personnes du foyer, ni le journal.",
+          "Une sauvegarde complète contient toutes vos données, dont les régimes et les allergies. Vous pouvez en exclure le journal. Une sauvegarde des recettes ne contient que les recettes et vos ingrédients ajoutés.",
+          "La demande de recette à copier pour un assistant d’IA contient seulement vos choix pour cette recette, dont les ingrédients à exclure. Le site ne l’envoie pas lui-même."
+        ]
+      },
+      "deletion": {
+        "title": "Durée et suppression",
+        "text": [
+          "Vos données restent sur l’appareil jusqu’à ce que vous les supprimiez. Un élément supprimé dans l’application n’est plus affiché, mais il reste enregistré sur l’appareil et dans les sauvegardes complètes, pour que la suppression soit reconnue lors d’une fusion. Le journal fait exception : le supprimer en entier efface son contenu.",
+          "Pour tout effacer, supprimez les données du site dans les réglages de votre navigateur. C’est définitif : l’éditeur n’en possède aucune copie. Votre navigateur peut aussi les effacer de lui-même, par exemple en navigation privée."
+        ]
+      },
+      "cookies": {
+        "title": "Cookies et mesure d’audience",
+        "text": [
+          "Le site n’utilise ni cookie publicitaire, ni mesure d’audience, ni service tiers intégré à ses pages. L’enregistrement sur votre appareil est strictement nécessaire au service que vous demandez : aucun consentement n’est donc demandé."
+        ]
+      },
+      "host": {
+        "title": "Données techniques traitées par l’hébergeur",
+        "text": [
+          "Pour afficher le site et chercher ses mises à jour, votre navigateur se connecte aux serveurs de Cloudflare, Inc. Cloudflare traite alors des données techniques, comme votre adresse IP et des informations sur la connexion, afin de livrer les pages et de protéger son réseau. Ce traitement repose sur l’intérêt légitime à fournir un site disponible et sûr.",
+          "Cloudflare fixe la durée de conservation de ces données selon leur finalité et ses obligations légales. Elles peuvent être transférées aux États-Unis. Cloudflare s’appuie pour cela sur le cadre de protection des données UE–États-Unis et, à défaut, sur les clauses contractuelles types."
+        ],
+        "link": "Politique de confidentialité de Cloudflare (en anglais)"
+      },
+      "messages": {
+        "title": "Si vous écrivez à l’éditeur",
+        "text": [
+          "Votre adresse et votre message servent uniquement à vous répondre, sur la base de l’intérêt légitime à traiter votre demande. Ils sont supprimés au plus tard 6 mois après le dernier échange. Ils sont reçus et hébergés par Proton AG (Proton Pass et Proton Mail), société établie en Suisse, pays dont la Commission européenne reconnaît la protection des données comme adéquate."
+        ]
+      },
+      "rights": {
+        "title": "Vos droits",
+        "text": [
+          "L’éditeur du site est responsable des traitements décrits ici. Vous pouvez demander l’accès à vos données, leur rectification, leur effacement ou la limitation de leur traitement, et vous opposer à celui-ci. Une réponse vous est donnée sous un mois. L’éditeur ne peut ni consulter ni restituer les données enregistrées sur votre appareil : elles ne lui parviennent jamais.",
+          "Pour exercer ces droits, écrivez à l’éditeur :"
+        ]
+      },
+      "complaint": {
+        "title": "Réclamation",
+        "text": [
+          "Vous pouvez aussi adresser une réclamation à la CNIL, l’autorité française de protection des données."
+        ],
+        "link": "Adresser une réclamation à la CNIL"
+      },
+      "updated": {
+        "title": "Mise à jour",
+        "text": ["Page mise à jour le 23 décembre 2026."]
+      }
+    }
   }
 }

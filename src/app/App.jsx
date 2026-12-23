@@ -11,6 +11,7 @@ import { journalScreen, mealScreen } from "./mealScreen.jsx";
 import { HouseholdPage } from "./HouseholdPage.jsx";
 import { InstallButton } from "./InstallButton.jsx";
 import { NO_INSTALL } from "./installStore.js";
+import { LegalLinks } from "./LegalLinks.jsx";
 import { NavBar } from "./NavBar.jsx";
 import { useSwipeTabs } from "./useSwipeTabs.js";
 import { ShoppingPage } from "./ShoppingPage.jsx";
@@ -140,6 +141,7 @@ export function App({ storage = NO_STORAGE, install = NO_INSTALL }) {
             tours={tour}
           />
         </div>
+        {!inStore && <LegalLinks />}
       </main>
       {!inStore && <NavBar page={page} inert={tour.open} />}
       <TourCard {...tour.cardProps} />

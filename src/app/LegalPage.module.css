@@ -1,0 +1,15 @@
+/* The links to the legal pages, quiet, at the end of a screen. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  justify-content: center;
+  margin-top: var(--space-6);
+  font-size: var(--font-size-s);
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+}

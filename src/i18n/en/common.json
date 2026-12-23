@@ -432,6 +432,16 @@
         "title": "About",
         "summary": "Version, licences and sources",
         "lead": "What the app is, and where its data comes from."
+      },
+      "legal": {
+        "title": "Legal notice",
+        "summary": "Publisher, host and contact",
+        "lead": "Who publishes this site, and who hosts it."
+      },
+      "privacy": {
+        "title": "Privacy",
+        "summary": "Your data and your rights",
+        "lead": "What you save stays on your device. The publisher has no access to it."
       }
     }
   },
@@ -1735,5 +1745,103 @@
     "l": "litres",
     "piece": "pieces",
     "bunch": "bunches"
+  },
+  "legal": {
+    "label": "Legal information",
+    "contactMissing": "The contact address is not set in this version.",
+    "legal": {
+      "editor": {
+        "title": "Publisher",
+        "text": [
+          "Panier à la carte is published on a non-professional basis by an individual who has chosen to remain anonymous, as allowed by article 1-1, II, of French law no. 2004-575 of 21 June 2004 on confidence in the digital economy. Their identification details have been given to the host."
+        ]
+      },
+      "host": {
+        "title": "Host",
+        "text": [
+          "Cloudflare, Inc.",
+          "101 Townsend St., San Francisco, CA 94107, United States"
+        ],
+        "link": "Cloudflare website"
+      },
+      "contact": {
+        "title": "Contact",
+        "text": ["For any question or report, write to the publisher:"]
+      },
+      "data": {
+        "title": "Privacy",
+        "text": ["How data is handled is described on a separate page."],
+        "link": "Read the “Privacy” page"
+      }
+    },
+    "privacy": {
+      "device": {
+        "title": "Data saved on your device",
+        "text": [
+          "The site saves in your browser what you note in it: the people of the household and the guests (name or nickname, age band, portion, diets, allergies, foods to avoid), the menus, the recipes, the shopping lists, the stores, the prices and the amounts paid, the journal of symptoms and your settings.",
+          "This data is only used to make the site work. The site sends it to no server and does not synchronise it between your devices."
+        ]
+      },
+      "health": {
+        "title": "Diets and journal",
+        "text": [
+          "Diets, allergies and the journal can reveal information about a person’s health or beliefs. They stay on your device, like the rest, and the publisher cannot see them. Someone who uses your device can, however, see them."
+        ]
+      },
+      "sharing": {
+        "title": "What you choose to share",
+        "text": [
+          "Data only leaves the device if you decide so. Once out, it depends on the person or the service you entrust it to.",
+          "A shared shopping list holds its items, even deleted ones, with the stores and prices linked to them. It holds neither the people of the household nor the journal.",
+          "A full backup holds all your data, including diets and allergies. You can leave the journal out of it. A backup of the recipes only holds the recipes and the ingredients you added.",
+          "The recipe request to copy for an AI assistant only holds your choices for that recipe, including the ingredients to leave out. The site does not send it itself."
+        ]
+      },
+      "deletion": {
+        "title": "Retention and deletion",
+        "text": [
+          "Your data stays on the device until you delete it. An item deleted in the app is no longer shown, but it stays saved on the device and in full backups, so that the deletion is recognised during a merge. The journal is an exception: deleting it as a whole erases its content.",
+          "To erase everything, delete the site’s data in the settings of your browser. This is permanent: the publisher has no copy. Your browser may also erase it by itself, for example in private browsing."
+        ]
+      },
+      "cookies": {
+        "title": "Cookies and audience measurement",
+        "text": [
+          "The site uses no advertising cookie, no audience measurement and no third-party service built into its pages. Saving on your device is strictly necessary for the service you ask for, so no consent is requested."
+        ]
+      },
+      "host": {
+        "title": "Technical data processed by the host",
+        "text": [
+          "To show the site and look for its updates, your browser connects to the servers of Cloudflare, Inc. Cloudflare then processes technical data, such as your IP address and information about the connection, to deliver the pages and protect its network. This processing is based on the legitimate interest in providing an available and secure site.",
+          "Cloudflare sets how long this data is kept according to its purpose and its legal obligations. The data may be transferred to the United States. For this, Cloudflare relies on the EU–US Data Privacy Framework and, failing that, on the standard contractual clauses."
+        ],
+        "link": "Cloudflare privacy policy"
+      },
+      "messages": {
+        "title": "If you write to the publisher",
+        "text": [
+          "Your address and your message are only used to answer you, based on the legitimate interest in handling your request. They are deleted at the latest 6 months after the last exchange. They are received and hosted by Proton AG (Proton Pass and Proton Mail), a company established in Switzerland, a country whose data protection the European Commission recognises as adequate."
+        ]
+      },
+      "rights": {
+        "title": "Your rights",
+        "text": [
+          "The publisher of the site is the controller of the processing described here. You can ask for access to your data, its rectification, its erasure or the restriction of its processing, and object to it. You receive an answer within one month. The publisher can neither see nor return the data saved on your device: it never reaches them.",
+          "To exercise these rights, write to the publisher:"
+        ]
+      },
+      "complaint": {
+        "title": "Complaint",
+        "text": [
+          "You can also lodge a complaint with the CNIL, the French data protection authority."
+        ],
+        "link": "Lodge a complaint with the CNIL (in French)"
+      },
+      "updated": {
+        "title": "Last update",
+        "text": ["Page updated on 23 December 2026."]
+      }
+    }
   }
 }

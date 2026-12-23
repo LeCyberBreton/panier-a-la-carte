@@ -5,6 +5,7 @@ import { LinkCard } from "../ui/components/Card.jsx";
 import { Lead } from "../ui/components/Lead.jsx";
 import { Info, Save, Settings, Store } from "../ui/icons/index.js";
 
+// The legal pages have no line here: every screen links to them (LegalLinks).
 const ICONS = { settings: Settings, stores: Store, backup: Save, about: Info };
 
 /**
@@ -16,16 +17,18 @@ export function SectionLinks({ sections }) {
   const { t } = useTranslation();
   return (
     <nav aria-label={t("household.sectionsLabel")}>
-      {sections.map((name) => (
-        <LinkCard
-          key={name}
-          href={`#/household/${name}`}
-          icon={ICONS[name]}
-          detail={t(`household.sections.${name}.summary`)}
-        >
-          {t(`household.sections.${name}.title`)}
-        </LinkCard>
-      ))}
+      {sections
+        .filter((name) => ICONS[name])
+        .map((name) => (
+          <LinkCard
+            key={name}
+            href={`#/household/${name}`}
+            icon={ICONS[name]}
+            detail={t(`household.sections.${name}.summary`)}
+          >
+            {t(`household.sections.${name}.title`)}
+          </LinkCard>
+        ))}
     </nav>
   );
 }

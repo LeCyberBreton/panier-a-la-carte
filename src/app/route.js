@@ -44,7 +44,14 @@ export function parseRoute(hash) {
 }
 
 /** The screens of the household beside its people (P13). */
-export const HOUSEHOLD_SECTIONS = ["settings", "stores", "backup", "about"];
+export const HOUSEHOLD_SECTIONS = [
+  "settings",
+  "stores",
+  "backup",
+  "about",
+  "legal",
+  "privacy",
+];
 
 // A person, one of the sections, or the household itself.
 const householdRoute = (id) => {
