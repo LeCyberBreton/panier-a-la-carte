@@ -5,6 +5,7 @@ import { IconAction } from "../../../ui/components/IconAction.jsx";
 import { Icon } from "../../../ui/Icon.jsx";
 import { Plus } from "../../../ui/icons/index.js";
 import { UndoNotice } from "../../../ui/UndoNotice.jsx";
+import { useOnce } from "../../../ui/useOnce.js";
 import { NameInput } from "../NameInput.jsx";
 import styles from "./Controls.module.css";
 
@@ -18,9 +19,10 @@ function QuickAdd({ entries, onAdd, onDone }) {
   const id = useId();
   const [label, setLabel] = useState("");
   const inputRef = useRef(null);
+  const add = useOnce(onAdd);
   const submit = async (event) => {
     event.preventDefault();
-    if (label.trim() && (await onAdd(label.trim()))) {
+    if (label.trim() && (await add(label.trim()))) {
       setLabel("");
       onDone();
     }

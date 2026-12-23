@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+import { useOnce } from "../../ui/useOnce.js";
+
 /**
  * What the list of replacements of an ingredient can do: add one, delete one
  * and undo the deletion (UX-02).
@@ -9,13 +11,14 @@ import { useState } from "react";
 export function useListActions(repository, run) {
   const [adding, setAdding] = useState(false);
   const [removed, setRemoved] = useState(null);
+  const create = useOnce((fields) => run(() => repository.create(fields)));
   return {
     adding,
     removed,
     startAdding: () => setAdding(true),
     stopAdding: () => setAdding(false),
     save: async (fields) => {
-      if (await run(() => repository.create(fields))) {
+      if (await create(fields)) {
         setAdding(false);
       }
     },

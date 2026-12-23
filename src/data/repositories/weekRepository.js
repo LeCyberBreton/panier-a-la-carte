@@ -50,6 +50,21 @@ async function forMonday(table, monday) {
   return visibleRecords(found)[0] ?? null;
 }
 
+// The week of a Monday: the one already there, or the one made for it. All at
+// once, so that two taps make one week.
+const weekOf = (database, monday, now, make) =>
+  database.transaction("rw", "week", async () => {
+    const table = database.table("week");
+    const found = await forMonday(table, monday);
+    const fields = found ? null : await make(table);
+    if (!fields) {
+      return found;
+    }
+    const record = newRecord({ ...fields, seed: newSeed() }, { now });
+    await table.add(record);
+    return record;
+  });
+
 // Every week, the earliest first (J6).
 const weekReads = (table) => ({
   async all() {
@@ -60,7 +75,7 @@ const weekReads = (table) => ({
 });
 
 // The weeks before a Monday, and the copy of one of them (MEN-26).
-function weekCopies(table, now) {
+function weekCopies(database, table, now) {
   return {
     /**
      * The weeks before a Monday, the latest first (MEN-26).
@@ -81,19 +96,11 @@ function weekCopies(table, now) {
      * @param {string} monday The Monday of the copy.
      * @returns {Promise<object>} The new week, or the one already there.
      */
-    async copy(sourceId, monday) {
-      const found = await forMonday(table, monday);
-      const source = await table.get(sourceId);
-      if (found || !source) {
-        return found;
-      }
-      const record = newRecord(
-        { ...copyWeek(source, monday), seed: newSeed() },
-        { now },
-      );
-      await table.add(record);
-      return record;
-    },
+    copy: (sourceId, monday) =>
+      weekOf(database, monday, now, async (weeks) => {
+        const source = await weeks.get(sourceId);
+        return source && copyWeek(source, monday);
+      }),
   };
 }
 
@@ -118,28 +125,17 @@ export function createWeekRepository(database, { now = currentTime } = {}) {
      * @param {string[]} memberIds The members of the household.
      * @returns {Promise<object>} The new week.
      */
-    async create(monday, memberIds) {
-      const found = await this.forMonday(monday);
-      if (found) {
-        return found;
-      }
-      const record = newRecord(
-        {
-          startDate: monday,
-          days: {},
-          seed: newSeed(),
-          leftoversWanted: 0,
-          copiedFrom: null,
-          slots: newSlots(monday, memberIds),
-        },
-        { now },
-      );
-      await table.add(record);
-      return record;
-    },
+    create: (monday, memberIds) =>
+      weekOf(database, monday, now, () => ({
+        startDate: monday,
+        days: {},
+        leftoversWanted: 0,
+        copiedFrom: null,
+        slots: newSlots(monday, memberIds),
+      })),
 
     ...weekReads(table),
-    ...weekCopies(table, now),
+    ...weekCopies(database, table, now),
     ...weekChanges(change),
   };
 }

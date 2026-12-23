@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 
+import { useOnce } from "../../ui/useOnce.js";
 import controls from "../shopping/inStore/Controls.module.css";
 import { AlertList } from "./AlertList.jsx";
 import { PriceFields } from "./PriceFields.jsx";
@@ -20,7 +21,8 @@ import { StoreChoice } from "./StoreChoice.jsx";
 export function PriceForm(props) {
   const { form, data, askStore, onStore } = props;
   const { t } = useTranslation();
-  const { save, same } = createPriceSaving(props);
+  const run = useOnce(props.run);
+  const { save, same } = createPriceSaving({ ...props, run });
 
   return (
     <form className={controls.sheet} onSubmit={save} noValidate>

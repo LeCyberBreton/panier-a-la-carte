@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { receiptFindings } from "../../domain/prices/receipt.js";
+import { DOUBLE_TAP_MS, useOnce } from "../../ui/useOnce.js";
 import { draftOf, readMarks } from "./receiptDraft.js";
 
 /** Keeps the check, then the prices read on the receipt (PRX-25, C6). */
@@ -46,7 +47,7 @@ export function useReceiptCheck({ checkout, lines, shopping, run, field }) {
       [id]: { kind: "match", times: "2", ticket: "", ...now[id], ...patch },
     }));
   };
-  const save = async () => {
+  const save = useOnce(async () => {
     setTried(true);
     if (Object.keys(read.wrong).length === 0) {
       setKept(
@@ -55,7 +56,7 @@ export function useReceiptCheck({ checkout, lines, shopping, run, field }) {
         ),
       );
     }
-  };
+  }, DOUBLE_TAP_MS);
   return {
     ...{ draft, setLine, extras, findings, difference, kept, save },
     setExtras: (next) => {

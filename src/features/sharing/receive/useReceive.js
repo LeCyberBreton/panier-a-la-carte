@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import { useOnce } from "../../../ui/useOnce.js";
 import { mergePreview, readFile, readReceived } from "./receiveActions.js";
 import { withTarget } from "./receiveFlow.js";
 
@@ -29,11 +30,11 @@ export function useReceive(backup) {
   const [canUndo, setCanUndo] = useCanUndo(backup);
 
   const run = (job) => async (input) => setState(await job(backup, input));
-  const merge = async () => {
+  const merge = useOnce(async () => {
     const next = await mergePreview(backup, state);
     setState(next);
     setCanUndo(next.step === "done" || canUndo);
-  };
+  });
   const undo = async () => {
     try {
       await backup.undoLast();
