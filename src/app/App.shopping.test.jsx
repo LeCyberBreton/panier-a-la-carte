@@ -66,6 +66,8 @@ async function addItem(label, quantity = "") {
   await screen.findByLabelText("Write or dictate");
   type("Write or dictate", `${quantity} ${label}`);
   click("OK");
+  // Kept before leaving: the list reads its items once, when it opens.
+  await screen.findByRole("button", { name: "Undo" });
   fireEvent.click(await screen.findByRole("link", { name: /^See my list/ }));
   await screen.findByRole("heading", { name: "Week" });
   await within(items()).findByText(label, { exact: false });

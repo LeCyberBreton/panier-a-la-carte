@@ -134,9 +134,12 @@ describe("aisles of a list", () => {
     click("OK");
     await screen.findByRole("list", { name: "Chilled" });
     fireEvent.click(screen.getByRole("link", { name: "Add an item" }));
-    await screen.findByRole("heading", { name: "Add" });
+    // The field comes after the title, once the list is read.
+    await screen.findByLabelText("Write or dictate");
     type("Write or dictate", "milk");
     click("OK");
+    // Kept before leaving: the list reads its items once, when it opens.
+    await screen.findByRole("button", { name: "Undo" });
     fireEvent.click(await screen.findByRole("link", { name: /^See my list/ }));
     const chilled = await screen.findByRole("list", { name: "Chilled" });
     await waitFor(() =>
