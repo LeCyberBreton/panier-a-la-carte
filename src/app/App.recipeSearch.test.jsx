@@ -152,7 +152,8 @@ describe("the other actions of the recipes (I4)", () => {
     expect(
       within(fold).getByRole("link", { name: "Save or restore the recipes" }),
     ).toHaveAttribute("href", "#/recipes/backup");
-    const search = screen.getByLabelText("Search the titles");
+    // The search only shows once the recipes are read, after the fold.
+    const search = await screen.findByLabelText("Search the titles");
     expect(
       search.compareDocumentPosition(fold) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
