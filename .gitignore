@@ -12,14 +12,13 @@
 id_rsa*
 id_ed25519*
 
-# Cloudflare Workers profile
+# Cloudflare Wrangler local state (Workers profile)
 .wrangler/
 
 # Dependencies and build output (common stacks)
 node_modules/
 .venv/
 __pycache__/
-target/
 dist/
 build/
 coverage/
@@ -41,3 +40,18 @@ desktop.ini
 *.local.*
 *.swp
 *~
+
+# Application specifications: not published
+/Specs/
+
+# Application exports and backups
+*.json.txt
+
+# Private folders (anchored to the root so source folders are not ignored)
+/private/
+/exports/
+/backups/
+
+# Test output
+playwright-report/
+test-results/

@@ -1,0 +1,46 @@
+/* A bar that floats above the bottom of the screen, within reach of the
+   thumb (UX-01); the current page sits on a chip. */
+.bar {
+  text-shadow: none;
+  position: fixed;
+  right: var(--bar-gap);
+  bottom: calc(var(--bar-gap) + env(safe-area-inset-bottom));
+  left: var(--bar-gap);
+  z-index: 2;
+  display: flex;
+  gap: 0;
+  box-sizing: border-box;
+  max-width: calc(40rem - 2 * var(--bar-gap));
+  margin: 0 auto;
+  padding: var(--space-1);
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-bar);
+  box-shadow: var(--shadow-card);
+}
+
+.link {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: center;
+  justify-content: center;
+  min-height: var(--action-height);
+  padding: var(--space-1);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-card);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  line-height: var(--line-height-tight);
+  text-decoration: none;
+}
+
+/* The current page: its chip, its colour and its weight, never the colour
+   alone (ACC-03); the colour is that of the page (C6). */
+.link[aria-current="page"] {
+  color: var(--tab-ink, var(--color-accent));
+  background: var(--tab, var(--color-chip));
+  font-weight: 700;
+}

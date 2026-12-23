@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  pull_request:
+    # "edited" checks the title and description again after a change.
+    types: [opened, synchronize, reopened, edited]
+  # The deployment calls these checks, so that nothing is deployed without them.
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  # The prefix keeps this group apart from the one of a calling workflow.
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # Cancel superseded runs of a pull request, never a run on main.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    # Name required by the ruleset (GH-044).
+    name: checks
+    # A merged pull request has lost its branch: editing its description later,
+    # for example to tick a box, must not start checks that cannot find it.
+    if: github.event_name != 'pull_request' || github.event.pull_request.state == 'open'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      # The commits to check: the branch itself, not GitHub's trial merge.
+      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      # Actions are pinned to a commit: a tag can be moved.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # These logs are public: these checks come first and print no data.
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.13.10"
+
+      - name: Install the Python tools
+        run: uv sync --locked
+
+      - name: Personal data in the tracked files
+        run: uv run python -B scripts/check_privacy.py --all
+
+      - name: Identities, messages and past versions
+        run: uv run python -B scripts/check_history.py "$HEAD_SHA"
+
+      - name: Secrets in the history
+        run: >-
+          uv run pre-commit run gitleaks-history
+          --hook-stage manual --all-files
+
+      - name: Pull request title and description
+        if: github.event_name == 'pull_request'
+        # Passed as variables so that their content is never run as a script.
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n\n%s\n' "$PR_TITLE" "$PR_BODY" > "$RUNNER_TEMP/pr.txt"
+          uv run python -B scripts/check_commit_message.py --raw "$RUNNER_TEMP/pr.txt"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          cache: npm
+
+      - name: Clean install of the npm packages
+        run: npm ci
+
+      - name: Code analysis and format
+        env:
+          # The first two only make sense before a commit. Secrets: see above.
+          SKIP: check-privacy,no-commit-to-branch,gitleaks
+        run: uv run pre-commit run --all-files
+
+      - name: Application tests, translations included
+        run: npm test
+
+      - name: Script tests
+        run: uv run python -B -m unittest discover -s scripts
+
+      - name: Catalogue sources and embedded data
+        run: uv run python -B scripts/check_catalogue.py
+
+      - name: Build
+        run: npm run build
+
+      - name: Weight of the first download
+        run: uv run python -B scripts/check_weight.py dist
+
+      - name: Licences
+        run: uv run python -B scripts/check_licences.py
+
+      - name: File lengths
+        run: uv run python -B scripts/check_file_length.py

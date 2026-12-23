@@ -1,0 +1,74 @@
+{
+  "id": "oat-seed-machine-bread",
+  "title": {
+    "fr": "Pain aux flocons d’avoine et graines de tournesol, à la machine",
+    "en": "Oat and sunflower seed bread in the bread machine"
+  },
+  "servings": 10,
+  "meals": ["breakfast", "snack"],
+  "prepMinutes": 5,
+  "cookMinutes": 120,
+  "restMinutes": 30,
+  "lines": [
+    {
+      "ingredient": "gluten-free-bread-mix",
+      "quantity": 450,
+      "optional": false
+    },
+    {
+      "ingredient": "rolled-oats",
+      "quantity": 50,
+      "optional": false
+    },
+    {
+      "ingredient": "sunflower-seeds",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "lactose-free-milk",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "dried-yeast",
+      "quantity": 7,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "maple-syrup",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 8,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Choisissez une préparation pour pain sans gluten sans inuline, chicorée, farine de soja ni lactosérum dans sa liste d’ingrédients.",
+      "Versez dans la cuve le lait, 20 cl d’eau tiède, l’huile, le sirop d’érable et le sel, puis la préparation et les flocons d’avoine, et la levure en dernier.",
+      "Lancez le programme « sans gluten » ; ajoutez les graines de tournesol au signal sonore, ou au début si la machine n’en a pas.",
+      "Démoulez et laissez refroidir 30 minutes sur une grille avant de trancher."
+    ],
+    "en": [
+      "Choose a gluten-free bread mix with no inulin, chicory, soy flour or whey in its ingredient list.",
+      "Pour the milk, 200 ml of lukewarm water, the oil, the maple syrup and the salt into the pan, then the mix and the oats, and the yeast last.",
+      "Start the “gluten-free” programme; add the sunflower seeds at the beep, or at the start if the machine has none.",
+      "Turn out and leave to cool on a rack for 30 minutes before slicing."
+    ]
+  },
+  "portable": true,
+  "equipment": ["breadMachine"],
+  "main": "gluten-free-bread-mix",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

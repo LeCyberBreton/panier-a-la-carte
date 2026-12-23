@@ -1,8 +1,8 @@
 # Contrôles automatisés
 
 Ce fichier décrit les contrôles qui font respecter les specs sans compter
-sur la vigilance humaine. Ils sont rangés dans `test/privacy` et
-`test/docs`, et s'exécutent à deux moments : sur le poste, avant chaque
+sur la vigilance humaine. Ils sont rangés dans `test/` et `scripts/`, et
+s'exécutent à deux moments : sur le poste, avant chaque
 commit, et dans GitHub Actions, avant chaque fusion.
 
 ## Outils
@@ -22,11 +22,12 @@ commit, et dans GitHub Actions, avant chaque fusion.
 | `test/github/settings.mjs` | Réglages GitHub attendus ; listes lues dans [la spec](3_reglages_github.md) |
 | `test/github/check-settings.mjs` | Compare un dépôt réel à ces réglages, en lecture seule |
 | `test/github/settings.test.mjs` | Teste ces règles avec un dépôt fictif |
-| `examples/*/*.test.mjs` | Teste les exemples de code que les projets peuvent reprendre ([JOU-014](17_journalisation.md#journaux-de-sécurité)) |
+| `scripts/` | Contrôles propres à l'application, en Python : historique, catalogue, longueur des fichiers, thème, licences, poids, versions |
+| `.pre-commit-config.yaml` | Contrôles de l'application lancés avant chaque commit et chaque envoi, dont `gitleaks` (recherche de secrets) |
 
-Les contrôles n'utilisent que Node.js (version 22 ou plus), sans
-dépendance externe. Node.js sert uniquement d'outil de vérification : le
-projet lui-même peut être écrit dans n'importe quel langage.
+Les contrôles de `test/` n'utilisent que Node.js, sans dépendance externe.
+Ceux de l'application demandent aussi Python et les paquets du projet,
+installés par `uv sync --locked` et `npm ci`.
 
 ## Correspondance avec les exigences
 
@@ -70,7 +71,11 @@ pas lui-même les mots qu'il interdit.
 
   Un *hook* est un script que Git lance automatiquement : `pre-commit`
   vérifie l'identité Git, la configuration de la signature et les fichiers
-  ajoutés, `commit-msg` vérifie le format et le contenu du message.
+  ajoutés, `commit-msg` vérifie le format et le contenu du message,
+  `pre-push` vérifie l'identité des commits et des étiquettes. Chacun lance
+  ensuite l'outil pre-commit, qui exécute les contrôles de l'application.
+  La commande `pre-commit install` n'est pas utilisée : elle refuse un dépôt
+  qui définit `core.hooksPath`.
 - **CTL-002** Les contrôles CI ci-dessous DOIVENT être obligatoires avant
   fusion ([GH-044](3_reglages_github.md#dépôt--rules--rulesets)).
 - **CTL-003** Toute nouvelle règle DOIT être ajoutée à `rules.mjs` avec au
@@ -83,14 +88,19 @@ pas lui-même les mots qu'il interdit.
 - **CTL-006** Chaque refus DOIT indiquer, en plus de l'exigence en cause,
   comment le corriger (champ `fix` des règles, avec un test qui l'impose) :
   le message s'adresse autant à un humain qu'à un agent.
-- **CTL-007** `npm run check` DOIT lancer l'ensemble des contrôles locaux.
-  Tout nouveau contrôle y est ajouté.
+- **CTL-007** `npm run check` DOIT lancer l'ensemble des contrôles de
+  `test/`. Tout nouveau contrôle de ce dossier y est ajouté. Les contrôles et
+  les tests de l'application ont leurs propres commandes
+  ([AGENTS.md](../../AGENTS.md)) et tournent tous dans le contrôle `checks`.
 - **CTL-008** Les contrôles écrits dans un autre langage que Node.js
   (`actionlint` en Go, `zizmor` en Rust) ne tournent qu'en CI, pour ne pas
   imposer leur installation. Leurs versions sont épinglées dans
   `.github/tools` : `go.mod` et `go.sum` pour `actionlint`, un
   `Dockerfile` avec l'empreinte de l'image pour `zizmor`. Dependabot les
-  met à jour par PR ([CHA-010](9_dependances.md#mises-à-jour)).
+  met à jour par PR ([CHA-010](9_dependances.md#mises-à-jour)). `zizmor`
+  demande la syntaxe `$/` pour les workflows du dépôt, qu'`actionlint` 1.7.12
+  ne connaît pas : `.github/actionlint.yaml` ignore ce seul message, jusqu'à
+  ce qu'`actionlint` l'accepte.
 - **CTL-009** Un workflow dont le contrôle est obligatoire
   (CTL-002) NE DOIT PAS avoir de filtre
   `paths` ni `branches-ignore` sur `pull_request` : un contrôle qui ne
@@ -107,9 +117,10 @@ pas lui-même les mots qu'il interdit.
 | `privacy / files` | PR et `main` | Tests des règles et analyse de tous les fichiers |
 | `privacy / commits` | PR | Chaque commit de la PR |
 | `privacy / pull request text` | PR ouverte ou modifiée | Titre et description de la PR ([PR-013](7_pull_requests.md#contenu-dune-pr)) |
-| `docs / check` | PR et `main` | Tests des règles de documentation, de réglages et des exemples, analyse de la documentation |
+| `docs / check` | PR et `main` | Tests des règles de documentation et de réglages, analyse de la documentation |
 | `workflows / lint` | PR et `main` | Syntaxe (`actionlint`) et sécurité (`zizmor`) des workflows ([CHA-023](9_dependances.md#actions-github)) |
 | `dependency review` | PR | Dépendances vulnérables ajoutées ([CHA-011](9_dependances.md#mises-à-jour)) |
+| `checks` | PR, et avant chaque déploiement | Contrôles et tests de l'application, historique Git, construction |
 | `scorecard analysis` (facultatif) | Chaque semaine, `main`, changement de règle de branche | Note OpenSSF Scorecard des pratiques de sécurité ([CHA-030](9_dependances.md#évaluation)) |
 
 Les contrôles marqués facultatifs ne sont pas dans la liste de
@@ -128,7 +139,6 @@ npm run privacy:scan   # analyse tous les fichiers suivis
 npm run test:docs      # teste les règles de la documentation
 npm run docs:check     # vérifie liens, ancres et identifiants
 npm run test:github    # teste les règles de réglages GitHub
-npm run test:examples  # teste les exemples de code (examples/)
 npm run github:check   # compare les réglages du dépôt réel (réseau, `gh`)
 ```
 

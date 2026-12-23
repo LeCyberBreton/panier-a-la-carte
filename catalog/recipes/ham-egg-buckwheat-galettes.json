@@ -1,0 +1,66 @@
+{
+  "id": "ham-egg-buckwheat-galettes",
+  "title": {
+    "fr": "Galettes de sarrasin jambon, œuf et fromage",
+    "en": "Buckwheat galettes with ham, egg and cheese"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 10,
+  "cookMinutes": 30,
+  "restMinutes": 60,
+  "lines": [
+    {
+      "ingredient": "buckwheat-flour",
+      "quantity": 250,
+      "optional": false
+    },
+    {
+      "ingredient": "egg",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "cooked-ham",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "hard-cheese",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 3,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Choisissez un jambon sans oignon, ail ni arômes dans sa liste d’ingrédients.",
+      "Mélangez la farine de sarrasin, le sel et 60 cl d’eau froide jusqu’à obtenir une pâte lisse ; laissez reposer 1 heure.",
+      "Faites chauffer une grande poêle beurrée et versez une louche de pâte ; étalez-la finement.",
+      "Quand le dessus est sec, parsemez de fromage râpé, ajoutez une tranche de jambon et cassez un œuf au centre.",
+      "Laissez cuire jusqu’à ce que le blanc soit pris, repliez les bords et servez aussitôt. Faites de même avec le reste."
+    ],
+    "en": [
+      "Choose a ham with no onion, garlic or flavourings in its ingredient list.",
+      "Mix the buckwheat flour, the salt and 600 ml of cold water into a smooth batter; leave it to rest for 1 hour.",
+      "Heat a large buttered frying pan and pour in a ladle of batter; spread it thinly.",
+      "When the top is dry, scatter grated cheese, add a slice of ham and break an egg in the middle.",
+      "Cook until the white is set, fold in the edges and serve at once. Do the same with the rest."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "buckwheat-flour",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

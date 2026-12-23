@@ -1,0 +1,81 @@
+{
+  "id": "cod-potatoes-green-beans",
+  "title": {
+    "fr": "Cabillaud au four, pommes de terre et haricots verts",
+    "en": "Baked cod with potatoes and green beans"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 35,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "cod-fillet",
+      "quantity": 520,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 800,
+      "optional": false
+    },
+    {
+      "ingredient": "green-beans",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 340,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "parsley",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Préchauffez le four à 200 °C. Coupez les pommes de terre en quartiers et les carottes en bâtonnets.",
+      "Étalez-les dans un plat avec le beurre en morceaux, salez et enfournez 20 minutes.",
+      "Faites cuire les haricots verts 8 minutes à l’eau bouillante salée.",
+      "Posez le cabillaud sur les légumes, arrosez de jus de citron et enfournez 12 à 15 minutes.",
+      "Ajoutez les haricots verts et le persil ciselé, poivrez."
+    ],
+    "en": [
+      "Heat the oven to 200 °C. Cut the potatoes into wedges and the carrots into sticks.",
+      "Spread them in a dish with the butter in pieces, salt, and bake for 20 minutes.",
+      "Boil the green beans in salted water for 8 minutes.",
+      "Lay the cod on the vegetables, sprinkle with lemon juice and bake for 12 to 15 minutes.",
+      "Add the green beans and the chopped parsley, and season with pepper."
+    ]
+  },
+  "portable": false,
+  "equipment": ["oven"],
+  "main": "cod-fillet",
+  "seasons": ["spring", "summer", "autumn"],
+  "cost": 3,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

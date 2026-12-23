@@ -1,0 +1,91 @@
+{
+  "id": "chicken-plantain-peppers",
+  "title": {
+    "fr": "Poulet aux poivrons et bananes plantain, riz complet",
+    "en": "Chicken with peppers and plantain, brown rice"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 20,
+  "cookMinutes": 35,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "chicken-breast",
+      "quantity": 480,
+      "optional": false
+    },
+    {
+      "ingredient": "plantain",
+      "quantity": 480,
+      "optional": false
+    },
+    {
+      "ingredient": "bell-pepper",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 320,
+      "optional": false
+    },
+    {
+      "ingredient": "zucchini",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "brown-rice",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites cuire le riz complet à l’eau environ 30 minutes.",
+      "Coupez le poulet en morceaux, le poivron et la courgette en dés, les carottes en rondelles ; épluchez les bananes plantain et coupez-les en tranches épaisses.",
+      "Dans une sauteuse, faites dorer les bananes plantain 3 minutes de chaque côté dans la moitié de l’huile, puis réservez-les.",
+      "Faites dorer le poulet dans le reste d’huile, ajoutez les légumes, le thym et un fond d’eau ; laissez cuire 15 minutes.",
+      "Remettez les bananes plantain, arrosez de jus de citron, salez, poivrez et servez avec le riz."
+    ],
+    "en": [
+      "Boil the brown rice for about 30 minutes.",
+      "Cut the chicken into pieces, dice the pepper and the courgette, slice the carrots; peel the plantains and cut them into thick slices.",
+      "In a sauté pan, fry the plantain in half the oil for 3 minutes a side until golden, then set it aside.",
+      "Brown the chicken in the rest of the oil, add the vegetables, the thyme and a little water, and cook for 15 minutes.",
+      "Put the plantain back, add the lemon juice, season, and serve with the rice."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "chicken-breast",
+  "seasons": ["summer", "autumn"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

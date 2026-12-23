@@ -1,0 +1,89 @@
+{
+  "id": "courgette-tomato-comte-gratin",
+  "title": {
+    "fr": "Gratin de courgettes, tomates et pommes de terre au comté",
+    "en": "Courgette, tomato and potato gratin with comté"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 20,
+  "cookMinutes": 45,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "potato",
+      "quantity": 800,
+      "optional": false
+    },
+    {
+      "ingredient": "zucchini",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "tomato",
+      "quantity": 180,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "spinach",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "comte",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "lactose-free-milk",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Préchauffez le four à 190 °C. Coupez les pommes de terre, les courgettes, les tomates et les carottes en fines rondelles.",
+      "Faites tomber les épinards 2 minutes dans une poêle avec un peu d’huile.",
+      "Dans un plat huilé, alternez les légumes et les épinards, salez, poivrez, parsemez de thym.",
+      "Versez le lait, couvrez de comté râpé et enfournez 45 minutes, jusqu’à ce que les pommes de terre soient tendres."
+    ],
+    "en": [
+      "Heat the oven to 190 °C. Slice the potatoes, the courgettes, the tomatoes and the carrots thinly.",
+      "Wilt the spinach in a frying pan with a little oil for 2 minutes.",
+      "In an oiled dish, layer the vegetables and the spinach, season and scatter the thyme.",
+      "Pour in the milk, cover with the grated comté and bake for 45 minutes, until the potatoes are tender."
+    ]
+  },
+  "portable": false,
+  "equipment": ["oven"],
+  "main": "potato",
+  "seasons": ["summer", "autumn"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

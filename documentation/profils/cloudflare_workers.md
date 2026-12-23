@@ -26,8 +26,8 @@ Ce profil suppose aussi le [profil Node.js](node.md).
 ## Déploiement
 
 - **CFW-020** La CI reçoit `CLOUDFLARE_API_TOKEN` et
-  `CLOUDFLARE_ACCOUNT_ID` comme secrets de l'environnement `production`
-  (GH-051).
+  `CLOUDFLARE_ACCOUNT_ID` comme secrets des environnements
+  `preproduction` et `production` (GH-051).
 - **CFW-021** Le jeton d'API est créé à partir du modèle
   *Edit Cloudflare Workers*, limité au seul compte concerné (DEP-021).
 - **CFW-022** L'adresse `*.workers.dev` utilise le pseudonyme

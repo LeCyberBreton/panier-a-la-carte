@@ -2,7 +2,7 @@
 // Checks the identity and message of every commit in a range.
 // Usage: node test/privacy/check-commits.mjs <base>..<head>
 import { execFileSync } from 'node:child_process';
-import { DEPENDABOT, GITHUB_COMMITTER, MAINTAINER, MAINTAINER_EMAIL_RE, checkSubject, fixFor, report, scanText } from './rules.mjs';
+import { DEPENDABOT, GITHUB_COMMITTER, MAINTAINER, MAINTAINER_EMAIL_RE, checkSubject, fixFor, report, scanCommitMessage } from './rules.mjs';
 
 const range = process.argv[2];
 if (!range) {
@@ -37,7 +37,7 @@ for (const c of commits) {
   // Dependabot titles are generated and often exceed the length limit (COM-024).
   const subject = body.split('\n')[0];
   const options = { allowGenerated: true, ...(isDependabot ? { maxLength: Infinity } : {}) };
-  for (const f of [...checkSubject(subject, options), ...scanText(body)]) errors.push({ path: id, ...f });
+  for (const f of [...checkSubject(subject, options), ...scanCommitMessage(body, isDependabot)]) errors.push({ path: id, ...f });
 }
 
 for (const w of warnings) console.warn(`warning: ${w}`);

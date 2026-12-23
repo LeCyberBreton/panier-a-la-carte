@@ -1,0 +1,95 @@
+.footer {
+  position: sticky;
+  bottom: 0;
+  padding: 0 var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom));
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-top: 2px solid var(--color-accent);
+}
+
+.add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+}
+
+/* The way to the till takes the room left by the "+" (P7). */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+}
+
+.till {
+  display: grid;
+  flex: 1;
+}
+
+.plus {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--box-size);
+  height: var(--box-size);
+  margin-left: auto;
+  color: var(--color-accent);
+  background: var(--color-surface);
+  border: var(--border) solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.input,
+.primary,
+.secondary,
+.plain {
+  box-sizing: border-box;
+  min-width: var(--target-min);
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  font: inherit;
+  border-radius: var(--radius-small);
+}
+
+.input {
+  flex: 1;
+  width: 100%;
+  border: 1px solid var(--color-line-strong);
+}
+
+.primary {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border: none;
+}
+
+.secondary {
+  color: inherit;
+  background: transparent;
+  border: var(--border) solid var(--color-line-strong);
+}
+
+.plain {
+  color: inherit;
+  text-decoration: underline;
+  background: transparent;
+  border: none;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

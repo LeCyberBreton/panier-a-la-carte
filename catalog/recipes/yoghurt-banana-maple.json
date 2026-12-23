@@ -1,0 +1,54 @@
+{
+  "id": "yoghurt-banana-maple",
+  "title": {
+    "fr": "Yaourt de coco, banane et sirop d’érable",
+    "en": "Coconut yoghurt with banana and maple syrup"
+  },
+  "servings": 1,
+  "meals": ["breakfast", "snack"],
+  "prepMinutes": 5,
+  "cookMinutes": 0,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "coconut-yoghurt",
+      "quantity": 125,
+      "optional": false
+    },
+    {
+      "ingredient": "banana",
+      "quantity": 100,
+      "optional": false
+    },
+    {
+      "ingredient": "maple-syrup",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "cinnamon",
+      "quantity": 0.5,
+      "optional": true
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Choisissez un yaourt de coco sans inuline ni chicorée dans sa liste d’ingrédients.",
+      "Coupez la banane en rondelles, de préférence bien ferme.",
+      "Versez le yaourt dans un bol ou une boîte, ajoutez la banane et le sirop d’érable.",
+      "Saupoudrez de cannelle si vous le souhaitez. À emporter au frais."
+    ],
+    "en": [
+      "Choose a coconut yoghurt with no inulin or chicory in its ingredient list.",
+      "Slice the banana, preferably a firm one.",
+      "Pour the yoghurt into a bowl or a box, and add the banana and the maple syrup.",
+      "Sprinkle with cinnamon if you wish. Keep it cool if you take it with you."
+    ]
+  },
+  "portable": true,
+  "equipment": [],
+  "main": "coconut-yoghurt",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

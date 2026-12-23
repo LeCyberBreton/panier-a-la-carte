@@ -1,0 +1,125 @@
+/*
+ * What every screen starts from, written with the tokens only. Elements get
+ * the look of the theme here; the common components of src/ui build on it.
+ * :where() keeps these rules weaker than any class of a screen.
+ */
+html {
+  font-size: var(--font-scale);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: var(--line-height);
+}
+
+:where(h1, h2) {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-tight);
+}
+
+:where(h1) {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: var(--font-size-2xl);
+}
+
+:where(h2) {
+  font-size: var(--font-size-h2);
+}
+
+:where(a) {
+  color: var(--color-accent);
+  text-underline-offset: 0.2em;
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+  /* Controls stand on their own surface: no readability veil. */
+  text-shadow: none;
+}
+
+:where(button) {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: var(--border) solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+:where(button:disabled) {
+  color: var(--color-text-muted);
+  border-color: var(--color-line);
+  cursor: not-allowed;
+}
+
+:where(
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  select,
+  textarea
+) {
+  box-sizing: border-box;
+  min-height: var(--field-height);
+  padding: 0 var(--space-4);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: var(--border) solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+}
+
+:where(textarea) {
+  padding: var(--space-3) var(--space-4);
+}
+
+/* A group of fields stands in a card, as the other blocks (LIS-02). */
+:where(fieldset) {
+  min-inline-size: 0;
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  text-shadow: none;
+}
+
+:where(legend) {
+  float: left;
+  width: 100%;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--font-size-l);
+  font-weight: var(--font-weight-display);
+}
+
+:where(legend + *) {
+  clear: both;
+}
+
+:where(input[type="checkbox"], input[type="radio"]) {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  accent-color: var(--color-accent);
+}
+
+::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+:where(hr) {
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}

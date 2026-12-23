@@ -1,0 +1,76 @@
+{
+  "id": "ginger-beef-green-beans",
+  "title": {
+    "fr": "Bœuf sauté au gingembre, haricots verts et riz complet",
+    "en": "Ginger beef with green beans and brown rice"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 35,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "minced-beef",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "green-beans",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 360,
+      "optional": false
+    },
+    {
+      "ingredient": "brown-rice",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "ginger",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "soy-sauce",
+      "quantity": 45,
+      "optional": false
+    },
+    {
+      "ingredient": "spring-onion-greens",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 20,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites cuire le riz complet à l’eau environ 30 minutes.",
+      "Coupez les haricots verts en tronçons et les carottes en fins bâtonnets ; râpez le gingembre.",
+      "Dans un wok, faites dorer la viande 5 minutes dans l’huile en l’émiettant.",
+      "Ajoutez les légumes et le gingembre, avec un peu d’eau, et faites sauter 6 minutes.",
+      "Ajoutez la sauce soja, parsemez de vert de cébette et servez avec le riz."
+    ],
+    "en": [
+      "Boil the brown rice for about 30 minutes.",
+      "Cut the green beans into short lengths and the carrots into thin sticks; grate the ginger.",
+      "In a wok, brown the meat in the oil for 5 minutes, breaking it up.",
+      "Add the vegetables and the ginger with a little water, and stir-fry for 6 minutes.",
+      "Add the soy sauce, scatter the spring onion greens and serve with the rice."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "minced-beef",
+  "seasons": ["spring", "summer", "autumn"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

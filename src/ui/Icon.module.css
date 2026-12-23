@@ -1,0 +1,12 @@
+/* Size and stroke come from the theme; the colour is that of the text. */
+.icon {
+  flex: none;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  vertical-align: middle;
+  stroke-width: var(--icon-stroke);
+}
+
+.filled {
+  fill: currentColor;
+}

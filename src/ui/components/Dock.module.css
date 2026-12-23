@@ -1,0 +1,17 @@
+/* Only the action catches the touch: the content stays usable around it.
+   No veil behind it, so that the illustrated background is left as drawn. */
+.dock {
+  position: sticky;
+  bottom: calc(var(--bottom-bar-room) + var(--bar-gap));
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  pointer-events: none;
+}
+
+.dock > * {
+  margin: 0;
+  pointer-events: auto;
+}

@@ -12,8 +12,8 @@ Ce fichier reste court : les règles détaillées sont dans les specs.
 ## Règles non négociables
 
 - Aucun secret, jeton, identifiant de compte cloud ni donnée personnelle réelle.
-- Données de test : prénoms `Martin` et `Jean`, domaines `example.com`,
-  `example.org`, `example.net` ou `.test`.
+- Données de test : uniquement les prénoms et domaines fictifs de
+  [CONF-040 et CONF-041](documentation/specs/2_confidentialite.md#données-de-test-et-exemples).
 - Aucun chemin absolu du poste, nom de machine ni adresse IP réelle.
 - Commits : auteur `LeCyberBreton` avec l'adresse masquée GitHub, aucun
   trailer de co-auteur, aucune mention « generated with » ni nom d'outil d'IA.
@@ -29,8 +29,17 @@ Ce fichier reste court : les règles détaillées sont dans les specs.
 ## Commandes
 
 ```sh
-npm run hooks:install  # once per clone
-npm run check          # all checks: must pass before a task is done
+uv sync --locked && npm ci   # install the tools and the dependencies
+npm run hooks:install        # once per clone
+npm run check                # privacy, documentation and settings checks
+npm run lint                 # code analysis
+npm test                     # application tests
+npm run build                # production build
+uv run python -B -m unittest discover -s scripts   # tests of the scripts
+uv run python -B scripts/check_privacy.py --all    # second privacy check
+uv run python -B scripts/check_history.py          # Git history
+uv run python -B scripts/check_catalogue.py        # catalogue data
+uv run pre-commit run --all-files                  # format, lengths, theme
 ```
 
 Une tâche est terminée quand ces contrôles passent

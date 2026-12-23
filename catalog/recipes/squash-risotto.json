@@ -1,0 +1,74 @@
+{
+  "id": "squash-risotto",
+  "title": {
+    "fr": "Risotto au potimarron, épinards et parmesan",
+    "en": "Red kuri squash, spinach and parmesan risotto"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 30,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "risotto-rice",
+      "quantity": 320,
+      "optional": false
+    },
+    {
+      "ingredient": "red-kuri-squash",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "spinach",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "parmesan",
+      "quantity": 60,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites chauffer 1,2 litre d’eau salée. Coupez le potimarron en petits dés.",
+      "Faites revenir le potimarron 5 minutes dans l’huile, ajoutez le riz et faites-le nacrer 2 minutes ; pas de bouillon du commerce, qui contient souvent oignon et ail.",
+      "Versez l’eau chaude louche par louche, en remuant, pendant 18 minutes.",
+      "Ajoutez les épinards 2 minutes puis, hors du feu, le beurre et le parmesan râpé ; poivrez et servez aussitôt."
+    ],
+    "en": [
+      "Heat 1.2 litres of salted water. Dice the squash.",
+      "Fry the squash in the oil for 5 minutes, add the rice and toast it for 2 minutes; use no ready-made stock, which often holds onion and garlic.",
+      "Add the hot water ladle by ladle, stirring, for 18 minutes.",
+      "Add the spinach for 2 minutes then, off the heat, the butter and the grated parmesan; season with pepper and serve at once."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "red-kuri-squash",
+  "seasons": ["autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

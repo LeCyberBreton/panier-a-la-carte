@@ -33,7 +33,8 @@ template** : ils DOIVENT être appliqués à la main sur chaque nouveau dépôt.
 
 ## Dépôt : `General`
 
-- **GH-010** **Template repository** coché pour ce modèle uniquement.
+- **GH-010** **Template repository** décoché : ce dépôt est une application,
+  pas un modèle.
 - **GH-011** *Features* : **Wiki** et **Projects** désactivés, la
   documentation vit dans `documentation/specs`. **Issues** activé.
 - **GH-012** *Pull Requests* : seul **Allow squash merging** est coché.
@@ -68,6 +69,7 @@ lancées par GitHub.
 
   ```text
   ossf/scorecard-action@*
+  astral-sh/setup-uv@*
   ```
 - **GH-031** Cocher **Require actions to be pinned to a full-length commit
   SHA** : chaque action est figée sur une version précise, qui ne peut pas
@@ -109,7 +111,7 @@ fois : ouvrir d'abord une première PR.
 2. Dans *Rules*, cocher **Require status checks to pass**.
 3. Cliquer sur **+ Add checks**, rechercher puis sélectionner :
    `privacy / files`, `privacy / commits`, `privacy / pull request text`,
-   `docs / check`, `workflows / lint` et `dependency review`. Source : **GitHub Actions**.
+   `docs / check`, `workflows / lint`, `dependency review` et `checks`. Source : **GitHub Actions**.
 4. Laisser décochée **Require branches to be up to date before merging** :
    inutile pour un mainteneur seul.
 5. Cliquer sur **Save changes**.
@@ -119,11 +121,15 @@ liste et à [11_controles.md](11_controles.md#ci).
 
 ## Dépôt : `Environments` et secrets
 
-- **GH-050** Créer un environnement `production`, limité à la branche
-  `main`.
+- **GH-050** Créer deux environnements. Leur champ *Deployment branches and
+  tags* est réglé sur **Selected branches and tags**, avec une seule règle :
+  - `preproduction` : type **Branch**, motif `main` ;
+  - `production` : type **Tag**, motif `v*`. Une version ne part en
+    production que par une étiquette posée sur un commit de `main`
+    ([DEP-020](8_deploiement.md#déploiement-automatique)).
 - **GH-051** Les secrets de déploiement (jeton d'API et identifiant de
-  compte de l'hébergeur) DOIVENT être enregistrés comme secrets de cet
-  environnement, jamais dans le code
+  compte de l'hébergeur) DOIVENT être enregistrés comme secrets de chacun
+  de ces environnements, jamais dans le code
   (voir [CONF-012](2_confidentialite.md#secrets-et-identifiants-techniques)).
 - **GH-052** Le jeton d'API de l'hébergeur DOIT avoir les permissions minimales
   nécessaires au déploiement.

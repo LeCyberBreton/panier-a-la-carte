@@ -1,0 +1,24 @@
+.stepper {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  margin: var(--space-3) 0 var(--space-2);
+}
+
+/* 60 px, larger than the usual target (SIM-03, SIM-05). */
+.step {
+  flex: none;
+  width: var(--stepper-size);
+  height: var(--stepper-size);
+  padding: 0;
+  background: var(--color-surface);
+  border-radius: var(--radius-action);
+}
+
+.value {
+  flex: 1;
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-display);
+  text-align: center;
+}

@@ -1,0 +1,79 @@
+{
+  "id": "sweet-potato-chickpeas",
+  "title": {
+    "fr": "Patate douce rôtie, pois chiches et quinoa au cumin",
+    "en": "Roast sweet potato, chickpeas and quinoa with cumin"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 35,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "sweet-potato",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "canned-chickpeas",
+      "quantity": 168,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "spinach",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "quinoa",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "ground-cumin",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Préchauffez le four à 200 °C. Coupez la patate douce et les carottes en dés ; égouttez et rincez bien les pois chiches.",
+      "Mélangez-les avec l’huile, le cumin et le sel et enfournez 30 minutes.",
+      "Pendant ce temps, rincez le quinoa et faites-le cuire 15 minutes dans deux fois son volume d’eau salée.",
+      "Mélangez le tout avec les épinards, qui tombent à la chaleur, et le jus de citron."
+    ],
+    "en": [
+      "Heat the oven to 200 °C. Dice the sweet potato and the carrots; drain and rinse the chickpeas well.",
+      "Toss them with the oil, the cumin and the salt and roast for 30 minutes.",
+      "Meanwhile, rinse the quinoa and cook it for 15 minutes in twice its volume of salted water.",
+      "Mix everything with the spinach, which wilts in the heat, and the lemon juice."
+    ]
+  },
+  "portable": false,
+  "equipment": ["oven"],
+  "main": "sweet-potato",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

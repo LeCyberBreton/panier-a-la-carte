@@ -29,7 +29,16 @@ if (!repo?.permissions?.admin) {
 const rulesets = get('/rulesets');
 const main = rulesets?.find((r) => r.name === 'Main');
 const environments = get('/environments');
-const production = environments?.environments?.find((e) => e.name === 'production');
+
+// Branches and tags that may deploy to an environment, as "branch main" or
+// "tag v*". Empty without the environment, undefined if the API did not answer.
+function deploymentPolicies(name) {
+  if (!environments?.environments?.some((e) => e.name === name)) return [];
+  const answer = get(`/environments/${name}/deployment-branch-policies`, { branch_policies: [] });
+  return answer?.branch_policies.map((p) => `${p.type} ${p.name}`);
+}
+const preproduction = deploymentPolicies('preproduction');
+const production = deploymentPolicies('production');
 
 const data = {
   repo,
@@ -42,11 +51,7 @@ const data = {
   forkApproval: get('/actions/permissions/fork-pr-contributor-approval'),
   // No ruleset named "Main" is a failure, not an unverified setting.
   ruleset: rulesets === undefined ? undefined : main ? get(`/rulesets/${main.id}`) : null,
-  productionBranches: environments === undefined
-    ? undefined
-    : production
-      ? get('/environments/production/deployment-branch-policies', { branch_policies: [] })?.branch_policies.map((p) => p.name)
-      : [],
+  deploymentPolicies: environments && preproduction && production ? { preproduction, production } : undefined,
   hooks: get('/hooks'),
   deployKeys: get('/keys'),
   collaborators: get('/collaborators'),

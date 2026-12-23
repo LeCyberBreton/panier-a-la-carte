@@ -1,0 +1,128 @@
+/* The control a step is about. System colours follow the light or dark theme. */
+:global([data-tour-active="true"]) {
+  outline: 4px solid LinkText;
+  outline-offset: 4px;
+  scroll-margin-top: 1rem;
+}
+
+.card {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-height: 70vh;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-top: 3px solid LinkText;
+}
+
+/* Only the text scrolls: the buttons stay in view with enlarged text (ACC-04). */
+.content {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.title {
+  margin: var(--space-1) 0;
+  font-size: var(--font-size-l);
+}
+
+.counter {
+  margin: 0;
+  font-size: var(--font-size-s);
+}
+
+.example {
+  padding: var(--space-2) var(--space-3);
+  overflow-wrap: anywhere;
+  border: var(--border) dashed var(--color-line-strong);
+  border-radius: var(--radius-small);
+}
+
+.exampleLabel {
+  font-weight: bold;
+}
+
+/* A made-up screen in the card: compact, so that most of it shows at once. */
+.preview {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-s);
+}
+
+.preview h3 {
+  margin: var(--space-1) 0;
+  font-size: var(--font-size-m);
+}
+
+.preview p {
+  margin: var(--space-1) 0;
+}
+
+.actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+/* Smallest comfortable touch target. */
+.button {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  font: inherit;
+}
+
+/* The "Help" button floats at the right of the title (SIM-11); its message
+   takes the whole width under it. */
+.entry {
+  display: contents;
+}
+
+.help {
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 0 var(--space-3);
+  background: var(--color-surface);
+  border-color: var(--color-line);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+}
+
+.help svg {
+  color: var(--color-accent);
+}
+
+/* A tour not seen yet: a dot on the button (VIS-10). */
+.dot {
+  width: var(--space-2);
+  height: var(--space-2);
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+}
+
+/* Once for the whole application: where the tours are (ALG-02). */
+.hint {
+  clear: both;
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  margin: var(--space-2) 0 var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  background: var(--color-chip);
+  border-radius: var(--radius-card);
+  text-shadow: none;
+}
+
+.hint p {
+  flex: 1;
+  margin: 0;
+}

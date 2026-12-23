@@ -1,0 +1,59 @@
+{
+  "id": "gluten-free-machine-bread",
+  "title": {
+    "fr": "Pain sans gluten à la machine à pain",
+    "en": "Gluten-free bread in the bread machine"
+  },
+  "servings": 10,
+  "meals": ["breakfast", "snack"],
+  "prepMinutes": 5,
+  "cookMinutes": 120,
+  "restMinutes": 30,
+  "lines": [
+    {
+      "ingredient": "gluten-free-bread-mix",
+      "quantity": 500,
+      "optional": false
+    },
+    {
+      "ingredient": "dried-yeast",
+      "quantity": 7,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "maple-syrup",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 8,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Choisissez une préparation pour pain sans gluten sans inuline, chicorée, farine de soja ni lactosérum dans sa liste d’ingrédients.",
+      "Versez dans la cuve 40 cl d’eau tiède, l’huile, le sirop d’érable et le sel, puis la préparation, et la levure en dernier, sans qu’elle touche l’eau. Si la préparation contient déjà de la levure, n’en ajoutez pas.",
+      "Lancez le programme « sans gluten » de la machine (environ 2 heures).",
+      "Démoulez et laissez refroidir 30 minutes sur une grille avant de trancher. Se congèle bien en tranches."
+    ],
+    "en": [
+      "Choose a gluten-free bread mix with no inulin, chicory, soy flour or whey in its ingredient list.",
+      "Pour 400 ml of lukewarm water, the oil, the maple syrup and the salt into the pan, then the mix, and the yeast last, away from the water. If the mix already holds yeast, add none.",
+      "Start the “gluten-free” programme of the machine (about 2 hours).",
+      "Turn out and leave to cool on a rack for 30 minutes before slicing. It freezes well in slices."
+    ]
+  },
+  "portable": true,
+  "equipment": ["breadMachine"],
+  "main": "gluten-free-bread-mix",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

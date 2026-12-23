@@ -1,0 +1,98 @@
+{
+  "id": "lentil-spinach-curry",
+  "title": {
+    "fr": "Curry doux de lentilles, tofu et épinards, riz complet",
+    "en": "Mild lentil, tofu and spinach curry with brown rice"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 35,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "canned-lentils",
+      "quantity": 180,
+      "optional": false
+    },
+    {
+      "ingredient": "firm-tofu",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "spinach",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 360,
+      "optional": false
+    },
+    {
+      "ingredient": "coconut-milk",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "brown-rice",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "ginger",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "ground-cumin",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "turmeric",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "spring-onion-greens",
+      "quantity": 20,
+      "optional": true
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites cuire le riz complet à l’eau environ 30 minutes.",
+      "Égouttez et rincez bien les lentilles : le rinçage retire une partie des FODMAP. Coupez le tofu en dés et les carottes en rondelles fines.",
+      "Dans une sauteuse, faites revenir le gingembre râpé, le cumin et le curcuma 1 minute dans l’huile.",
+      "Ajoutez les carottes, le lait de coco et 10 cl d’eau ; laissez mijoter 15 minutes.",
+      "Ajoutez le tofu, les lentilles et les épinards ; laissez cuire 5 minutes, salez.",
+      "Servez avec le riz, parsemé de vert de cébette si vous le souhaitez."
+    ],
+    "en": [
+      "Boil the brown rice for about 30 minutes.",
+      "Drain and rinse the lentils well: rinsing removes part of the FODMAPs. Dice the tofu and slice the carrots thinly.",
+      "In a sauté pan, fry the grated ginger, the cumin and the turmeric in the oil for 1 minute.",
+      "Add the carrots, the coconut milk and 100 ml of water; simmer for 15 minutes.",
+      "Add the tofu, the lentils and the spinach; cook for 5 minutes and salt.",
+      "Serve with the rice, with spring onion greens if you wish."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "canned-lentils",
+  "seasons": ["autumn", "winter", "spring"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

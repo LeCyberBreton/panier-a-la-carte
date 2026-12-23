@@ -1,0 +1,41 @@
+/* A tile of the colour of its aisle, else of the chip colour, the drawing
+   inside it (SIM-01, C3). */
+.tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--picture-size);
+  height: var(--picture-size);
+  color: var(--color-text);
+  background: var(--aisle, var(--color-chip));
+  border-radius: var(--radius-small);
+}
+
+.tile > svg {
+  width: 78%;
+  height: 78%;
+  stroke-width: var(--picture-stroke);
+}
+
+/* The drawing of an aisle stands for an unknown item: smaller, in the ink
+   of the aisle. */
+.tile[data-drawn="aisle"] {
+  color: var(--aisle-ink, var(--color-accent));
+}
+
+.tile[data-drawn="aisle"] > svg {
+  width: 55%;
+  height: 55%;
+  stroke-width: var(--icon-stroke);
+}
+
+.large {
+  width: var(--picture-size-l);
+  height: var(--picture-size-l);
+}
+
+.small {
+  width: var(--icon-box);
+  height: var(--icon-box);
+}

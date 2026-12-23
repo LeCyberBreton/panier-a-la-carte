@@ -1,0 +1,79 @@
+{
+  "id": "plantain-pepper-eggs",
+  "title": {
+    "fr": "Poêlée de bananes plantain, poivrons et œufs",
+    "en": "Pan-fried plantain with peppers and eggs"
+  },
+  "servings": 2,
+  "meals": ["breakfast", "lunch", "dinner"],
+  "prepMinutes": 10,
+  "cookMinutes": 20,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "plantain",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "egg",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "bell-pepper",
+      "quantity": 80,
+      "optional": false
+    },
+    {
+      "ingredient": "spinach",
+      "quantity": 150,
+      "optional": false
+    },
+    {
+      "ingredient": "zucchini",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "chives",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 2,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Épluchez les bananes plantain et coupez-les en rondelles ; coupez le poivron et la courgette en dés.",
+      "Faites dorer les bananes plantain 6 minutes dans l’huile, ajoutez le poivron et la courgette 6 minutes, puis les épinards 2 minutes.",
+      "Creusez quatre puits, cassez-y les œufs, couvrez et laissez cuire 4 à 5 minutes.",
+      "Salez, poivrez et parsemez de ciboulette."
+    ],
+    "en": [
+      "Peel the plantains and slice them; dice the pepper and the courgette.",
+      "Fry the plantain in the oil for 6 minutes until golden, add the pepper and the courgette for 6 minutes, then the spinach for 2 minutes.",
+      "Make four hollows, break the eggs into them, cover and cook for 4 to 5 minutes.",
+      "Season with salt and pepper and scatter the chives."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "plantain",
+  "seasons": ["summer", "autumn"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

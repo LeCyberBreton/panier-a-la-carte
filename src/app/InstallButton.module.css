@@ -1,0 +1,8 @@
+.button {
+  /* Smallest comfortable touch target. */
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  margin: var(--space-4) 0;
+  padding: 0 var(--space-4);
+  font: inherit;
+}

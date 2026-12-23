@@ -1,0 +1,81 @@
+/* A folded section in its card, like the other blocks (LIS-02). */
+.fold {
+  text-shadow: none;
+  margin: var(--space-3) 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* The whole line is the touch target. */
+.summary {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: var(--target-min);
+  padding: var(--space-3) var(--space-4);
+  list-style: none;
+  cursor: pointer;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.head {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-l);
+  font-weight: var(--font-weight-display);
+}
+
+.line {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-s);
+}
+
+.word {
+  display: inline-flex;
+  flex: none;
+  gap: var(--space-1);
+  align-items: center;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.word svg {
+  transition: transform var(--duration-base);
+}
+
+.fold[open] .word svg {
+  transform: rotate(180deg);
+}
+
+/* Inside a card or a group of fields, a fold is a plain line. */
+:is([data-card], fieldset) .fold {
+  margin: var(--space-2) 0 0;
+  background: transparent;
+  border-width: 1px 0 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+:is([data-card], fieldset) .summary {
+  padding: var(--space-2) 0;
+}
+
+:is([data-card], fieldset) .body {
+  padding: 0 0 var(--space-2);
+}
+
+.body {
+  padding: 0 var(--space-4) var(--space-4);
+}

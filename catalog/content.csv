@@ -1,0 +1,173 @@
+ingredient,subgroup,g_per_100g,state,source,date,note
+apple,fructans,0.09,unspecified,ferjancic-2024-apple,2026-12-06,
+apple,fructose,3.95,raw,ciqual-2020-13039,2026-12-06,"fructose 5.96, glucose 2.01"
+apple,lactose,0,raw,ciqual-2020-13039,2026-12-06,
+apple,sorbitol,0.5,raw,afcd-r3-f000086,2026-12-06,
+apple,sorbitol,0.2,raw,afcd-r3-f000098,2026-12-06,
+apple,sorbitol,0.5,raw,afcd-r3-f000105,2026-12-06,
+apple,sorbitol,0.4,raw,afcd-r3-f000110,2026-12-06,
+apricot,fructose,0,raw,ciqual-2020-13000,2026-12-11,"fructose 1.3, glucose 2"
+avocado,fructose,0,raw,ciqual-2020-13004,2026-12-11,"fructose 0.16, glucose 0.16"
+banana,fructans,0.11,unspecified,ferjancic-2024-banana,2026-12-06,
+banana,fructose,0,raw,ciqual-2020-13005,2026-12-06,"fructose 3.8, glucose 3.9"
+basil,fructose,0,raw,ciqual-2020-11033,2026-12-08,"fructose 0.02, glucose 0.02"
+basil,lactose,0,raw,ciqual-2020-11033,2026-12-08,
+beef-steak,fructose,0,raw,ciqual-2020-6201,2026-12-11,"fructose 0, glucose 0"
+beef-steak,lactose,0,raw,ciqual-2020-6201,2026-12-11,
+beetroot,fructose,0,raw,ciqual-2020-20091,2026-12-11,"fructose 0.29, glucose 0.35"
+beetroot,lactose,0,raw,ciqual-2020-20091,2026-12-11,
+belgian-endive,fructose,0,raw,ciqual-2020-20026,2026-12-08,"fructose 0.9, glucose 1.5"
+bell-pepper,fructans,0.02,unspecified,ferjancic-2024-bell-pepper,2026-12-06,
+black-pepper,fructose,0,as-sold,ciqual-2020-11015,2026-12-08,"fructose 0.23, glucose 0.24"
+black-pepper,lactose,0,as-sold,ciqual-2020-11015,2026-12-08,
+blackcurrants,fructose,0.71,raw,ciqual-2020-13007,2026-12-11,"fructose 4.95, glucose 4.24"
+blackcurrants,lactose,0,raw,ciqual-2020-13007,2026-12-11,
+blueberries,fructose,0.09,raw,ciqual-2020-13028,2026-12-08,"fructose 4.97, glucose 4.88"
+blueberries,lactose,0,raw,ciqual-2020-13028,2026-12-08,
+broccoli,fructose,0.25,raw,ciqual-2020-20057,2026-12-11,"fructose 0.73, glucose 0.48"
+broccoli,lactose,0.15,raw,ciqual-2020-20057,2026-12-11,
+brussels-sprouts,fructose,0.15,raw,ciqual-2020-20058,2026-12-11,"fructose 0.67, glucose 0.52"
+brussels-sprouts,lactose,0,raw,ciqual-2020-20058,2026-12-11,
+butter,lactose,0.83,as-sold,ciqual-2020-16400,2026-12-06,
+butternut,fructose,0,raw,ciqual-2020-20138,2026-12-11,"fructose 0.99, glucose 0.99"
+butternut,lactose,0,raw,ciqual-2020-20138,2026-12-11,
+button-mushrooms,fructose,0,raw,ciqual-2020-20056,2026-12-11,"fructose 0.49, glucose 2.01"
+button-mushrooms,lactose,0,raw,ciqual-2020-20056,2026-12-11,
+canned-sardines,fructose,0,canned,ciqual-2020-26040,2026-12-08,"fructose 0, glucose 0"
+canned-sardines,lactose,0,canned,ciqual-2020-26040,2026-12-08,
+carrot,fructans,0.11,unspecified,ferjancic-2024-carrot,2026-12-06,
+carrot,fructose,0,raw,ciqual-2020-20009,2026-12-06,"fructose 0.9, glucose 1.1"
+cauliflower,fructose,0,raw,ciqual-2020-20016,2026-12-11,"fructose 0.8, glucose 0.9"
+celery,fructose,0,raw,ciqual-2020-20023,2026-12-11,"fructose 0.44, glucose 0.51"
+cherries,fructose,0,raw,ciqual-2020-13008,2026-12-11,"fructose 4.6, glucose 5.4"
+chicken-liver,fructose,0,raw,ciqual-2020-40111,2026-12-11,"fructose 0, glucose 0"
+cinnamon,fructose,0.07,as-sold,ciqual-2020-11025,2026-12-08,"fructose 1.11, glucose 1.04"
+cinnamon,lactose,0,as-sold,ciqual-2020-11025,2026-12-08,
+clementine,fructose,0.1,raw,ciqual-2020-13024,2026-12-11,"fructose 1.5, glucose 1.4"
+cod-fillet,lactose,0,raw,ciqual-2020-26043,2026-12-08,
+cornstarch,fructose,0,as-sold,ciqual-2020-9510,2026-12-08,"fructose 0, glucose 0"
+cornstarch,lactose,0,as-sold,ciqual-2020-9510,2026-12-08,
+cow-milk,lactose,4.2,as-sold,ciqual-2020-19023,2026-12-06,
+cream,lactose,2.66,as-sold,ciqual-2020-19410,2026-12-08,
+cucumber,fructose,0.25,raw,ciqual-2020-20019,2026-12-08,"fructose 0.79, glucose 0.54"
+cucumber,lactose,0,raw,ciqual-2020-20019,2026-12-08,
+dried-yeast,fructose,0,as-sold,ciqual-2020-11045,2026-12-08,"fructose 0, glucose 0"
+dried-yeast,lactose,0,as-sold,ciqual-2020-11045,2026-12-08,
+dry-chickpeas,fructans,1.7,dry,afcd-r3-f002881,2026-12-07,
+dry-green-lentils,fructans,2.8,dry,afcd-r3-f005181,2026-12-07,
+eggplant,fructose,0,raw,ciqual-2020-20053,2026-12-11,"fructose 1.12, glucose 1.13"
+fennel,fructose,0,raw,ciqual-2020-20028,2026-12-11,"fructose 1, glucose 1.2"
+firm-tofu,fructose,0,as-sold,ciqual-2020-20904,2026-12-08,"fructose < 0.1, glucose 0.18"
+fresh-sardines,fructose,0,raw,ciqual-2020-26065,2026-12-08,"fructose 0, glucose 0"
+fresh-sardines,lactose,0,raw,ciqual-2020-26065,2026-12-08,
+garlic,fructose,0.1,raw,ciqual-2020-11000,2026-12-06,"fructose 0.3, glucose 0.2"
+ginger,fructose,0.28,raw,ciqual-2020-11074,2026-12-08,"fructose 0.64, glucose 0.36"
+goat-milk,lactose,4.35,as-sold,ciqual-2020-19200,2026-12-11,
+grapefruit,fructose,0,raw,ciqual-2020-13040,2026-12-11,"fructose 1.9, glucose 1.9"
+grapes,fructose,0.93,raw,ciqual-2020-13112,2026-12-11,"fructose 8.13, glucose 7.2"
+grapes,lactose,0,raw,ciqual-2020-13112,2026-12-11,
+green-beans,fructose,0.05,raw,ciqual-2020-20061,2026-12-08,"fructose 1.04, glucose 0.99"
+green-beans,lactose,0,raw,ciqual-2020-20061,2026-12-08,
+green-cabbage,fructose,0,raw,ciqual-2020-20069,2026-12-08,"fructose 0.87, glucose 1"
+green-cabbage,lactose,0,raw,ciqual-2020-20069,2026-12-08,
+green-peas,fructose,0.13,raw,ciqual-2020-20072,2026-12-11,"fructose 0.28, glucose 0.15"
+green-peas,lactose,0,raw,ciqual-2020-20072,2026-12-11,
+hake,lactose,0,raw,ciqual-2020-26044,2026-12-11,
+herring,fructose,0,raw,ciqual-2020-26011,2026-12-11,"fructose 0, glucose 0"
+herring,lactose,0,raw,ciqual-2020-26011,2026-12-11,
+honey,fructose,6.4,as-sold,ciqual-2020-31008,2026-12-06,"fructose 39.9, glucose 33.5"
+kiwi,fructose,0.5,raw,ciqual-2020-13021,2026-12-11,"fructose 4.3, glucose 3.8"
+lactose-free-milk,fructose,0,as-sold,ciqual-2020-19060,2026-12-08,"fructose < 0.1, glucose 2.4"
+lamb-leg,fructose,0,raw,ciqual-2020-21502,2026-12-11,"fructose 0, glucose 0"
+lamb-leg,lactose,0,raw,ciqual-2020-21502,2026-12-11,
+leek,fructans,2.6,raw,afcd-r3-f005164,2026-12-06,
+leek,fructans,0.24,unspecified,ferjancic-2024-leek,2026-12-06,
+leek,fructose,0.02,raw,ciqual-2020-20039,2026-12-06,"fructose 0.67, glucose 0.65"
+leek,lactose,0,raw,ciqual-2020-20039,2026-12-06,
+lemon,fructose,0,raw,ciqual-2020-13009,2026-12-08,"fructose 0.4, glucose 0.4"
+lettuce,fructose,0.07,raw,ciqual-2020-20031,2026-12-11,"fructose 0.4, glucose 0.33"
+lettuce,lactose,0,raw,ciqual-2020-20031,2026-12-11,
+lime,fructose,0,raw,ciqual-2020-13067,2026-12-11,"fructose 0.8, glucose 0.8"
+mackerel-fillet,fructose,0,raw,ciqual-2020-26051,2026-12-08,"fructose 0, glucose 0"
+mackerel-fillet,lactose,0,raw,ciqual-2020-26051,2026-12-08,
+mango,fructose,2.4,raw,ciqual-2020-13025,2026-12-11,"fructose 3.4, glucose 1"
+maple-syrup,fructose,0,as-sold,ciqual-2020-31034,2026-12-08,"fructose 0.43, glucose 0.71"
+maple-syrup,lactose,0,as-sold,ciqual-2020-31034,2026-12-08,
+melon,fructose,1,raw,ciqual-2020-13026,2026-12-11,"fructose 2.49, glucose 1.49"
+minced-beef,fructose,0,raw,ciqual-2020-6254,2026-12-06,"fructose 0, glucose 0"
+minced-beef,lactose,0,raw,ciqual-2020-6254,2026-12-06,
+mozzarella,lactose,0.7,as-sold,ciqual-2020-19590,2026-12-08,
+mussels,fructose,0,raw,ciqual-2020-10014,2026-12-11,"fructose 0, glucose 0"
+mussels,lactose,0,raw,ciqual-2020-10014,2026-12-11,
+nectarine,fructose,0,raw,ciqual-2020-13030,2026-12-11,"fructose 1.37, glucose 1.57"
+nectarine,lactose,0,raw,ciqual-2020-13030,2026-12-11,
+nutmeg,lactose,0,as-sold,ciqual-2020-11048,2026-12-08,
+olive-oil,fructose,0,as-sold,ciqual-2020-17270,2026-12-06,"fructose 0, glucose 0"
+olive-oil,lactose,0,as-sold,ciqual-2020-17270,2026-12-06,
+onion,fructans,1.1,raw,afcd-r3-f006225,2026-12-06,
+onion,fructans,1.7,raw,afcd-r3-f006243,2026-12-06,
+onion,fructans,1.97,unspecified,ferjancic-2024-onion,2026-12-06,
+onion,fructose,0.1,raw,ciqual-2020-20034,2026-12-06,"fructose 1.7, glucose 1.6"
+orange,fructans,0.21,unspecified,ferjancic-2024-orange,2026-12-06,
+orange,fructose,0.1,raw,ciqual-2020-13034,2026-12-06,"fructose 2.1, glucose 2"
+parsley,fructose,0,raw,ciqual-2020-11014,2026-12-08,"fructose 0.3, glucose 0.5"
+parsley,lactose,0,raw,ciqual-2020-11014,2026-12-08,
+peach,fructose,0,raw,ciqual-2020-13043,2026-12-11,"fructose 1.29, glucose 1.39"
+peach,lactose,0,raw,ciqual-2020-13043,2026-12-11,
+pear,fructose,4.06,raw,ciqual-2020-13037,2026-12-11,"fructose 6.06, glucose 2"
+pear,lactose,0,raw,ciqual-2020-13037,2026-12-11,
+persimmon,fructose,0,raw,ciqual-2020-13066,2026-12-11,"fructose 6.4, glucose 7.5"
+pineapple,fructose,0.5,raw,ciqual-2020-13002,2026-12-11,"fructose 2.3, glucose 1.8"
+plain-yoghurt,lactose,2.11,as-sold,ciqual-2020-19593,2026-12-06,
+plum,fructose,0,raw,ciqual-2020-13100,2026-12-11,"fructose 2.94, glucose 4.7"
+plum,lactose,0,raw,ciqual-2020-13100,2026-12-11,
+pork-chop,fructose,0,raw,ciqual-2020-28100,2026-12-11,"fructose 0, glucose 0"
+pork-chop,lactose,0,raw,ciqual-2020-28100,2026-12-11,
+pork-loin,fructose,0,raw,ciqual-2020-28003,2026-12-06,"fructose 0, glucose 0"
+pork-loin,lactose,0,raw,ciqual-2020-28003,2026-12-06,
+pork-shoulder,fructose,0,raw,ciqual-2020-28001,2026-12-11,"fructose 0, glucose 0"
+pork-shoulder,lactose,0,raw,ciqual-2020-28001,2026-12-11,
+potato,fructose,0,raw,ciqual-2020-4008,2026-12-06,"fructose 0.15, glucose 0.22"
+potato,lactose,0,raw,ciqual-2020-4008,2026-12-06,
+radish,fructose,0,raw,ciqual-2020-20045,2026-12-08,"fructose 0.4, glucose 0.7"
+rapeseed-oil,fructose,0,as-sold,ciqual-2020-17130,2026-12-08,"fructose 0, glucose 0"
+rapeseed-oil,lactose,0,as-sold,ciqual-2020-17130,2026-12-08,
+raspberries,fructose,0.7,raw,ciqual-2020-13015,2026-12-11,"fructose 2.8, glucose 2.1"
+red-cabbage,fructose,0,raw,ciqual-2020-20014,2026-12-11,"fructose 1.4, glucose 2.2"
+red-kuri-squash,fructose,0,raw,ciqual-2020-20132,2026-12-08,"fructose 0.9, glucose 1.1"
+redcurrants,fructose,1.09,raw,ciqual-2020-13019,2026-12-11,"fructose 3.86, glucose 2.77"
+rolled-oats,fructans,0.4,dry,afcd-r3-f006143,2026-12-06,
+rolled-oats,fructans,0.32,unspecified,ferjancic-2024-rolled-oats,2026-12-06,
+rolled-oats,fructose,0,dry,ciqual-2020-9311,2026-12-06,"fructose 0, glucose 0"
+rolled-oats,lactose,0,dry,ciqual-2020-9311,2026-12-06,
+shallot,fructose,0.3,raw,ciqual-2020-20097,2026-12-11,"fructose 0.8, glucose 0.5"
+sheep-milk,lactose,4.5,as-sold,ciqual-2020-19250,2026-12-11,
+soy-sauce,fructose,0,as-sold,ciqual-2020-11104,2026-12-08,"fructose < 0.3, glucose 0.75"
+spinach,fructose,0.008,raw,ciqual-2020-20059,2026-12-06,"fructose 0.086, glucose 0.078"
+spinach,lactose,0,raw,ciqual-2020-20059,2026-12-06,
+squid,fructose,0,raw,ciqual-2020-10001,2026-12-11,"fructose 0, glucose 0"
+squid,lactose,0,raw,ciqual-2020-10001,2026-12-11,
+strawberries,fructose,1,raw,ciqual-2020-13014,2026-12-11,"fructose 3.3, glucose 2.3"
+sweet-potato,fructose,0,raw,ciqual-2020-4101,2026-12-08,"fructose 0.75, glucose 0.93"
+sweet-potato,lactose,0,raw,ciqual-2020-4101,2026-12-08,
+tomato,fructans,0.01,unspecified,ferjancic-2024-tomato,2026-12-06,
+tomato,fructose,0.32,raw,ciqual-2020-20047,2026-12-06,"fructose 1.4, glucose 1.08"
+tomato,lactose,0,raw,ciqual-2020-20047,2026-12-06,
+trout,fructose,0,raw,ciqual-2020-27009,2026-12-11,"fructose 0, glucose 0"
+trout,lactose,0,raw,ciqual-2020-27009,2026-12-11,
+tuna,fructose,0,raw,ciqual-2020-26053,2026-12-11,"fructose 0, glucose 0"
+tuna,lactose,0,raw,ciqual-2020-26053,2026-12-11,
+turkey-escalope,fructose,0,raw,ciqual-2020-36304,2026-12-11,"fructose 0, glucose 0"
+turkey-escalope,lactose,0,raw,ciqual-2020-36304,2026-12-11,
+turmeric,fructose,0.07,as-sold,ciqual-2020-11089,2026-12-08,"fructose 0.45, glucose 0.38"
+turmeric,lactose,0,as-sold,ciqual-2020-11089,2026-12-08,
+walnuts,fructose,0,as-sold,ciqual-2020-15005,2026-12-08,"fructose < 0.2, glucose 0.2"
+watermelon,fructose,1.8,raw,ciqual-2020-13036,2026-12-11,"fructose 3.6, glucose 1.8"
+wheat-bread,fructose,0,as-sold,ciqual-2020-7000,2026-12-06,"fructose 0.26, glucose 0.32"
+wheat-bread,lactose,0.11,as-sold,ciqual-2020-7000,2026-12-06,
+wheat-pasta,fructose,0,dry,ciqual-2020-9810,2026-12-06,"fructose 0.08, glucose 0.085"
+white-cabbage,fructose,0,raw,ciqual-2020-20116,2026-12-11,"fructose 1.8, glucose 2.4"
+white-rice,fructans,0.2,dry,afcd-r3-f007682,2026-12-06,
+zucchini,fructans,0.01,unspecified,ferjancic-2024-zucchini,2026-12-06,
+zucchini,fructose,0.23,raw,ciqual-2020-20020,2026-12-06,"fructose 0.99, glucose 0.76"
+zucchini,lactose,0,raw,ciqual-2020-20020,2026-12-06,

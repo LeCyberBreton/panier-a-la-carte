@@ -1,0 +1,100 @@
+.back,
+.link {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: inherit;
+}
+
+.notice {
+  text-shadow: none;
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  font-size: var(--font-size-s);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.name {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+.hint {
+  display: block;
+}
+
+.add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+/* Smallest comfortable touch target (ACC-01). */
+.button,
+.field {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  font: inherit;
+}
+
+.button {
+  padding: 0 var(--space-3);
+}
+
+.field {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.quantity {
+  width: 6rem;
+}
+
+.verdict {
+  margin: var(--space-4) 0;
+  padding: var(--space-3);
+  border: var(--border) solid var(--color-line-strong);
+  border-radius: var(--radius-small);
+}
+
+.word {
+  font-size: var(--font-size-l);
+  font-weight: bold;
+}
+
+.detail {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.detail {
+  display: block;
+  font-size: var(--font-size-s);
+}

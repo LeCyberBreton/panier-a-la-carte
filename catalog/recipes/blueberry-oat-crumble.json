@@ -1,0 +1,64 @@
+{
+  "id": "blueberry-oat-crumble",
+  "title": {
+    "fr": "Crumble aux myrtilles, avoine et noix",
+    "en": "Blueberry, oat and walnut crumble"
+  },
+  "servings": 4,
+  "meals": ["snack"],
+  "prepMinutes": 15,
+  "cookMinutes": 25,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "blueberries",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "rolled-oats",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "walnuts",
+      "quantity": 60,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 60,
+      "optional": false
+    },
+    {
+      "ingredient": "maple-syrup",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "cinnamon",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Préchauffez le four à 180 °C. Étalez les myrtilles (fraîches ou surgelées) dans un plat.",
+      "Mélangez du bout des doigts les flocons d’avoine, les noix concassées, le beurre mou, le sirop d’érable et la cannelle.",
+      "Répartissez ce mélange sur les fruits.",
+      "Enfournez 25 minutes, jusqu’à ce que le dessus soit doré. Se mange tiède ou froid."
+    ],
+    "en": [
+      "Heat the oven to 180 °C. Spread the blueberries (fresh or frozen) in a dish.",
+      "Rub together the oats, the roughly chopped walnuts, the soft butter, the maple syrup and the cinnamon.",
+      "Scatter this over the fruit.",
+      "Bake for 25 minutes, until the top is golden. Eat it warm or cold."
+    ]
+  },
+  "portable": true,
+  "equipment": ["oven"],
+  "main": "blueberries",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

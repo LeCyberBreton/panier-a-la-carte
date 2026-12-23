@@ -1,0 +1,34 @@
+import { useEffect, useMemo, useReducer } from "react";
+
+import { INITIAL_IMPORT, importReducer } from "./importFlow.js";
+import { createImportActions } from "./importActions.js";
+
+/**
+ * Holds the state of the import and the actions that move it forward.
+ * @param {object} backup The backup repository.
+ * @param {() => Promise<void>} onDataChanged Called after data was changed.
+ * @param {(text: string) => object} [parse] Reads a file (a full backup by
+ *   default). Must be stable.
+ */
+export function useImport(backup, onDataChanged, parse) {
+  const [state, dispatch] = useReducer(importReducer, INITIAL_IMPORT);
+  const actions = useMemo(
+    () => createImportActions(backup, onDataChanged, dispatch, parse),
+    [backup, onDataChanged, parse],
+  );
+
+  useEffect(() => {
+    // An undo that cannot be read is simply not offered.
+    backup.canUndo().then(
+      (value) => dispatch({ type: "canUndo", value }),
+      () => dispatch({ type: "canUndo", value: false }),
+    );
+  }, [backup]);
+
+  return {
+    state,
+    ...actions,
+    setMode: (mode) => dispatch({ type: "mode", mode }),
+    cancel: () => dispatch({ type: "reset" }),
+  };
+}

@@ -1,0 +1,147 @@
+.back,
+.row {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  color: inherit;
+}
+
+/* An ingredient: its name, how far to trust it, and the way to its sheet. */
+.row {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-height: var(--action-height);
+  padding: var(--space-1) 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.row > span:first-child {
+  flex: 1 1 4rem;
+}
+
+.end {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin-left: auto;
+}
+
+.end > svg {
+  color: var(--color-text-muted);
+}
+
+/* The ingredients in one card, a line between each (LIS-02). */
+.list {
+  text-shadow: none;
+  margin: var(--space-3) 0;
+  padding: var(--space-1) var(--space-4);
+  list-style: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.list > li + li:not(.letter + li) {
+  border-top: 1px solid var(--color-line);
+}
+
+/* The letter of the names under it, A to Z. */
+.letter {
+  padding-top: var(--space-3);
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.detail {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-s);
+  font-weight: 400;
+}
+
+/* The caution about health, in its own quiet card (R10). */
+.notice {
+  text-shadow: none;
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  font-size: var(--font-size-s);
+}
+
+.facts {
+  margin: var(--space-4) 0;
+}
+
+.fact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-1) 0;
+}
+
+.fact dt {
+  min-width: 8rem;
+  font-weight: bold;
+}
+
+.fact dd {
+  margin: 0;
+}
+
+.limit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Smallest comfortable touch target (ACC-01). */
+.button,
+.field {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  font: inherit;
+}
+
+.button {
+  padding: 0 var(--space-3);
+}
+
+.field {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+}
+
+.error {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border) solid var(--color-line-strong);
+  border-radius: var(--radius-small);
+}

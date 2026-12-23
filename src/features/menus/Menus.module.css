@@ -1,0 +1,142 @@
+/* The days of the week on one line, between its two arrows (P10). */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 var(--space-3);
+}
+
+.range {
+  flex: 1;
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* The other actions of a week, one under the other in their fold. */
+.more {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.day {
+  margin: var(--space-3) 0;
+  padding-bottom: var(--space-2);
+}
+
+.day h2,
+.day h3 {
+  margin: 0;
+  font-size: var(--font-size-l);
+}
+
+.slots {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot + .slot {
+  border-top: 1px solid var(--color-line);
+}
+
+/* The whole line leads to the meal (ACC-01). */
+.meal {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: var(--action-height);
+  padding: var(--space-2) 0;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.meal > svg {
+  flex: none;
+  color: var(--color-text-muted);
+}
+
+.mealIcon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-box);
+  height: var(--icon-box);
+  padding: var(--space-1);
+  color: var(--color-accent);
+  background: var(--color-chip);
+  border-radius: var(--radius-small);
+}
+
+.mealText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.mealName {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-s);
+  font-weight: 400;
+}
+
+.button,
+.field {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  font: inherit;
+}
+
+.button {
+  padding: 0 var(--space-3);
+}
+
+.field {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+}
+
+/* What is rarer about an item, under one line (LIS-01). */
+.more {
+  flex-basis: 100%;
+}
+
+.moreTitle {
+  min-height: var(--target-min);
+  font-size: var(--font-size-s);
+  cursor: pointer;
+}
+
+/* The two limits of a day side by side (LIS-02). */
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: var(--space-3);
+}
+
+.actions,
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+}
+
+.choices {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  list-style: none;
+}

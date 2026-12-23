@@ -1,0 +1,150 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* Plain ground, no drawing behind (FND-06): what is left, in big words. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--space-3) var(--space-4) var(--space-1);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.aisle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* Where one is, between the way out and the menu, on one line (P1). */
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--font-size-m);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Close and the menu: universal icons, named for screen readers (SIM-13). */
+.quit {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--target-min);
+  height: var(--target-min);
+  padding: 0;
+  color: inherit;
+  text-decoration: none;
+  background: var(--color-surface);
+  border: var(--border) solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+}
+
+.total {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-s);
+}
+
+.content {
+  flex: 1;
+}
+
+.message {
+  padding: 0 var(--space-4);
+}
+
+/* The heading of an aisle on its pale ground, the name written (C3). */
+.aisle {
+  padding: var(--space-2) var(--space-4);
+  background: var(--aisle, var(--color-chip));
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--font-size-m);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.box,
+.done {
+  flex: none;
+  width: var(--box-size);
+  height: var(--box-size);
+  font-size: var(--font-size-xl);
+  color: inherit;
+  background: transparent;
+  border: var(--border) solid var(--color-line-strong);
+  border-radius: var(--radius-small);
+}
+
+.box {
+  background: var(--color-surface);
+  border-width: calc(2 * var(--border));
+}
+
+/* One tap anywhere on the row ticks (I7); its other buttons stay above. */
+.box::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+/* A taken item: a green box with a tick, and the words of its section. */
+.done {
+  color: var(--color-on-accent);
+  background: var(--color-ok);
+  border-color: var(--color-ok);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  line-height: var(--line-height-tight);
+}
+
+.detail {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-m);
+  font-weight: 400;
+}
+
+.struck {
+  text-decoration: line-through;
+}

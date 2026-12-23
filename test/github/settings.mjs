@@ -1,7 +1,6 @@
 // Expected GitHub settings (documentation/specs/3_reglages_github.md), used by
 // test/github/check-settings.mjs and its tests. No network access here.
 export const SPEC = 'documentation/specs/3_reglages_github.md';
-export const TEMPLATE_REPO = 'LeCyberBreton/project-template';
 export const MAINTAINER = 'LeCyberBreton';
 const GITHUB_ACTIONS_APP = 15368;
 
@@ -38,8 +37,8 @@ const UI = {
 
 // needs: data keys the check reads. A missing key means "not verified", never "ok".
 export const CHECKS = [
-  { id: 'GH-010', needs: ['repo'], fix: `${UI.general}: tick "Template repository" on the template only.`,
-    ok: (d) => d.repo.is_template === (d.repo.full_name === TEMPLATE_REPO) },
+  { id: 'GH-010', needs: ['repo'], fix: `${UI.general}: untick "Template repository".`,
+    ok: (d) => d.repo.is_template === false },
   { id: 'GH-011', needs: ['repo'], fix: `${UI.general} > Features: untick Wiki and Projects, tick Issues.`,
     ok: (d) => !d.repo.has_wiki && !d.repo.has_projects && d.repo.has_issues },
   { id: 'GH-012', needs: ['repo'], fix: `${UI.general} > Pull Requests: allow squash merging only, default message "Pull request title".`,
@@ -83,8 +82,9 @@ export const CHECKS = [
     } },
   { id: 'GH-045', needs: ['ruleset'], fix: `${UI.ruleset}: empty the bypass list.`,
     ok: (d) => Array.isArray(d.ruleset?.bypass_actors) && d.ruleset.bypass_actors.length === 0 },
-  { id: 'GH-050', needs: ['productionBranches'], fix: 'Settings > Environments: create "production", deployment branches limited to "main".',
-    ok: (d) => sameSet(d.productionBranches, ['main']) },
+  { id: 'GH-050', needs: ['deploymentPolicies'], fix: 'Settings > Environments: limit "preproduction" to the branch "main" and "production" to the tag "v*", with no other rule.',
+    ok: (d) => sameSet(d.deploymentPolicies.preproduction ?? [], ['branch main'])
+      && sameSet(d.deploymentPolicies.production ?? [], ['tag v*']) },
   { id: 'GH-060', needs: ['repo'], fix: 'Settings > Pages: disable it, unless a spec records the need.',
     ok: (d) => d.repo.has_pages === false },
   { id: 'GH-061', level: 'warning', needs: ['hooks', 'deployKeys'], fix: 'Remove webhooks and deploy keys, or record the need in a spec.',

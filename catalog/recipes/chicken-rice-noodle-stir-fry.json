@@ -1,0 +1,76 @@
+{
+  "id": "chicken-rice-noodle-stir-fry",
+  "title": {
+    "fr": "Poulet sauté au gingembre et nouilles de riz",
+    "en": "Ginger chicken stir-fry with rice noodles"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 20,
+  "cookMinutes": 15,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "chicken-breast",
+      "quantity": 480,
+      "optional": false
+    },
+    {
+      "ingredient": "rice-vermicelli",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "bok-choy",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 340,
+      "optional": false
+    },
+    {
+      "ingredient": "ginger",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "spring-onion-greens",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "soy-sauce",
+      "quantity": 45,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 30,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites tremper ou cuire les nouilles de riz comme indiqué sur le paquet, puis égouttez-les.",
+      "Coupez le poulet en lamelles, les carottes en fins bâtonnets et le pak-choï en morceaux ; râpez le gingembre.",
+      "Dans un wok, faites sauter le poulet 5 minutes dans l’huile très chaude.",
+      "Ajoutez les carottes et le gingembre 4 minutes, puis le pak-choï 2 minutes.",
+      "Ajoutez les nouilles et la sauce soja, mélangez 2 minutes, parsemez de vert de cébette."
+    ],
+    "en": [
+      "Soak or boil the rice noodles as the packet says, then drain them.",
+      "Cut the chicken into strips, the carrots into thin sticks and the bok choy into pieces; grate the ginger.",
+      "In a wok, stir-fry the chicken in very hot oil for 5 minutes.",
+      "Add the carrots and the ginger for 4 minutes, then the bok choy for 2 minutes.",
+      "Add the noodles and the soy sauce, toss for 2 minutes and scatter the spring onion greens."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "chicken-breast",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "salmon-parsnip-mash",
+  "title": {
+    "fr": "Saumon, purée de panais et épinards",
+    "en": "Salmon with parsnip mash and spinach"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 25,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "salmon-fillet",
+      "quantity": 480,
+      "optional": false
+    },
+    {
+      "ingredient": "parsnip",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 500,
+      "optional": false
+    },
+    {
+      "ingredient": "spinach",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "lactose-free-milk",
+      "quantity": 100,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites cuire les panais et les pommes de terre en morceaux 20 minutes à l’eau salée, puis écrasez-les avec le beurre et le lait chaud.",
+      "Faites cuire le saumon 4 minutes de chaque côté dans une poêle chaude.",
+      "Faites tomber les épinards 2 minutes dans la même poêle.",
+      "Servez avec un filet de jus de citron ; poivrez."
+    ],
+    "en": [
+      "Boil the parsnips and the potatoes in pieces in salted water for 20 minutes, then mash them with the butter and the hot milk.",
+      "Cook the salmon in a hot frying pan for 4 minutes a side.",
+      "Wilt the spinach in the same pan for 2 minutes.",
+      "Serve with a squeeze of lemon; season with pepper."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "salmon-fillet",
+  "seasons": ["autumn", "winter", "spring"],
+  "cost": 3,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

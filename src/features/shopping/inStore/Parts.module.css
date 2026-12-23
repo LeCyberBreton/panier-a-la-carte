@@ -1,0 +1,35 @@
+/* The parts of the in-store mode drawn for simplicity (SIM-05). */
+
+/* The one sentence that says what to do, until the first tick (P3). */
+.hint {
+  margin: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-chip);
+  border-radius: var(--radius-small);
+}
+
+/* The quantity, then "Not found" on the same line (P6). */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* "Not found", written: an icon alone would not be understood (SIM-13);
+   the word alone, so that it fits beside the quantity (P6). */
+.more {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0 var(--space-3);
+  color: var(--color-text);
+  font-size: var(--font-size-s);
+  background: var(--color-surface);
+  border: var(--border) solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+}

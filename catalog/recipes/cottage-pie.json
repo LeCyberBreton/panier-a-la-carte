@@ -1,0 +1,96 @@
+{
+  "id": "cottage-pie",
+  "title": {
+    "fr": "Hachis parmentier aux carottes et courgettes",
+    "en": "Cottage pie with carrots and courgettes"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 25,
+  "cookMinutes": 45,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "minced-beef",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 1000,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "zucchini",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "lactose-free-milk",
+      "quantity": 150,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "hard-cheese",
+      "quantity": 60,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "nutmeg",
+      "quantity": 0.5,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites cuire les pommes de terre épluchées 20 minutes à l’eau salée, puis écrasez-les avec le lait chaud, le beurre et la muscade.",
+      "Râpez les carottes et coupez les courgettes en petits dés.",
+      "Dans une poêle, faites dorer la viande dans l’huile, ajoutez les légumes et le thym, laissez cuire 10 minutes ; salez et poivrez.",
+      "Préchauffez le four à 200 °C. Étalez la viande dans un plat, couvrez de purée et de fromage râpé.",
+      "Enfournez 20 minutes, jusqu’à ce que le dessus soit doré."
+    ],
+    "en": [
+      "Boil the peeled potatoes in salted water for 20 minutes, then mash them with the hot milk, the butter and the nutmeg.",
+      "Grate the carrots and dice the courgettes.",
+      "In a frying pan, brown the meat in the oil, add the vegetables and the thyme and cook for 10 minutes; season with salt and pepper.",
+      "Heat the oven to 200 °C. Spread the meat in a dish, cover with the mash and the grated cheese.",
+      "Bake for 20 minutes, until the top is golden."
+    ]
+  },
+  "portable": false,
+  "equipment": ["oven"],
+  "main": "minced-beef",
+  "seasons": ["autumn", "winter", "spring"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

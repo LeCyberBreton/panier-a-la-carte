@@ -1,0 +1,86 @@
+{
+  "id": "polenta-sardines-tomatoes",
+  "title": {
+    "fr": "Polenta crémeuse au parmesan, sardines et légumes poêlés",
+    "en": "Creamy parmesan polenta with sardines and pan-fried vegetables"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 20,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "polenta",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "parmesan",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "canned-sardines",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "tomato",
+      "quantity": 180,
+      "optional": false
+    },
+    {
+      "ingredient": "bell-pepper",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "zucchini",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "basil",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Coupez la courgette et le poivron en dés, les tomates en quartiers.",
+      "Faites revenir le poivron et la courgette 8 minutes dans l’huile, ajoutez les tomates 3 minutes ; salez.",
+      "Portez 1 litre d’eau salée à ébullition, versez la polenta en pluie et remuez 5 minutes, jusqu’à ce qu’elle épaississe.",
+      "Hors du feu, ajoutez le beurre et le parmesan râpé.",
+      "Servez la polenta avec les légumes, les sardines égouttées et le basilic."
+    ],
+    "en": [
+      "Dice the courgette and the pepper, and cut the tomatoes into wedges.",
+      "Fry the pepper and the courgette in the oil for 8 minutes, add the tomatoes for 3 minutes, and salt.",
+      "Bring 1 litre of salted water to the boil, rain in the polenta and stir for 5 minutes, until thick.",
+      "Off the heat, stir in the butter and the grated parmesan.",
+      "Serve the polenta with the vegetables, the drained sardines and the basil."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "polenta",
+  "seasons": ["summer", "autumn"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

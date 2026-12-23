@@ -1,0 +1,87 @@
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.status {
+  font-size: var(--font-size-l);
+}
+
+.detail {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-s);
+  font-weight: 600;
+}
+
+.track {
+  overflow: hidden;
+  height: var(--space-3);
+  background: var(--color-chip);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+}
+
+.bar {
+  height: 100%;
+  background: var(--color-ok);
+  border-radius: var(--radius-pill);
+}
+
+.large .status {
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+}
+
+.large .track {
+  height: var(--space-4);
+}
+
+/* All done (C5): the words on a pale green chip that pops once, the bar in
+   the colours of the market. No motion if the system asks (ACC-07). */
+[data-complete] .status {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-ok);
+  background: var(--color-aisle-vegetables);
+  border-radius: var(--radius-pill);
+  animation: pop var(--duration-celebrate) ease-out;
+}
+
+[data-complete] .status svg {
+  color: var(--color-aisle-savoury-ink);
+}
+
+[data-complete] .bar {
+  background: linear-gradient(
+    90deg,
+    var(--color-ok),
+    var(--color-food-yellow),
+    var(--color-accent)
+  );
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+  }
+
+  60% {
+    transform: scale(1.12) rotate(-2deg);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}

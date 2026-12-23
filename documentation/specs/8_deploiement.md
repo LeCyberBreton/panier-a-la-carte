@@ -24,8 +24,10 @@ Les détails propres à une technologie sont dans les
 
 ## Déploiement automatique
 
-- **DEP-020** Le déploiement DEVRAIT se faire depuis GitHub Actions, sur la
-  branche `main` uniquement, dans l'environnement `production`
+- **DEP-020** Le déploiement DEVRAIT se faire depuis GitHub Actions, et
+  uniquement depuis `main` : chaque fusion part dans l'environnement
+  `preproduction`, et une étiquette de version `v*` posée sur un commit de
+  `main` part dans l'environnement `production`
   ([GH-050 à GH-052](3_reglages_github.md#dépôt--environments-et-secrets)).
 - **DEP-021** Le jeton d'API de l'hébergeur DOIT être limité aux seules
   permissions nécessaires au déploiement, sur le seul compte concerné.

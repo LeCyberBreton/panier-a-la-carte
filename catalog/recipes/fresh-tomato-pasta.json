@@ -1,0 +1,68 @@
+{
+  "id": "fresh-tomato-pasta",
+  "title": {
+    "fr": "Pâtes de riz et maïs à la sauce tomate fraîche",
+    "en": "Rice and corn pasta with fresh tomato sauce"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 10,
+  "cookMinutes": 25,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "gluten-free-pasta",
+      "quantity": 320,
+      "optional": false
+    },
+    {
+      "ingredient": "tomato",
+      "quantity": 500,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "basil",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "hard-cheese",
+      "quantity": 40,
+      "optional": true
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Coupez les tomates en morceaux.",
+      "Dans une sauteuse, chauffez l’huile, ajoutez les tomates et la moitié du sel.",
+      "Laissez mijoter 20 minutes à découvert, en écrasant les tomates de temps en temps.",
+      "Pendant ce temps, faites cuire les pâtes dans une grande quantité d’eau salée, en suivant le temps du paquet.",
+      "Égouttez les pâtes, mélangez-les à la sauce et ajoutez le basilic déchiré.",
+      "Servez avec le fromage râpé, si vous le souhaitez."
+    ],
+    "en": [
+      "Cut the tomatoes into pieces.",
+      "In a sauté pan, heat the oil, then add the tomatoes and half of the salt.",
+      "Simmer for 20 minutes uncovered, crushing the tomatoes from time to time.",
+      "Meanwhile, cook the pasta in plenty of salted water, for the time given on the packet.",
+      "Drain the pasta, toss it with the sauce and add the torn basil.",
+      "Serve with the grated cheese, if you wish."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "gluten-free-pasta",
+  "seasons": ["summer", "autumn"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "sorbitol", "mannitol"]
+}

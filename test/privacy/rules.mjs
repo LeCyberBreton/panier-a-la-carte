@@ -17,12 +17,18 @@ export const TOOL_NAMES = TOOL_NAMES_B64.map((w) =>
   Buffer.from(w, 'base64').toString('utf8'),
 );
 
+// Plum variety whose name contains a tool name: only this exact word is accepted,
+// and only in file contents and messages, never in a file name (CONF-002).
+const PLUM_RE = new RegExp(`(?<![\\p{L}\\p{N}_-])reine-${TOOL_NAMES[0]}(?![\\p{L}\\p{N}_-])`, 'giu');
+
 const TOOL_NAMES_RE = new RegExp(`\\b(${TOOL_NAMES.join('|')})\\b`, 'i');
 
 export const MAINTAINER = 'LeCyberBreton';
 export const MAINTAINER_EMAIL_RE = /^\d+\+LeCyberBreton@users\.noreply\.github\.com$/;
 // Dependency update robot, accepted as author by CONF-005.
 export const DEPENDABOT = { name: 'dependabot[bot]', email: '49699333+dependabot[bot]' + '@users.noreply.github.com' };
+// Line that this robot adds to its own commit messages: its address is public.
+const DEPENDABOT_SIGN_OFF = `Signed-off-by: ${DEPENDABOT.name} <support` + '@github.com>';
 export const GITHUB_COMMITTER = { name: 'GitHub', email: 'noreply' + '@github.com' };
 
 const ALLOWED_EMAIL_DOMAINS_RE =
@@ -82,7 +88,7 @@ export const CONTENT_RULES = [
     description: 'AI tool or vendor name',
     fix: 'Remove the tool or vendor name; describe what the change does instead.',
     find: (text) => {
-      const m = text.match(new RegExp(TOOL_NAMES_RE.source, 'gi'));
+      const m = text.replace(PLUM_RE, '').match(new RegExp(TOOL_NAMES_RE.source, 'gi'));
       return m ?? [];
     },
   },
@@ -274,6 +280,12 @@ export function scanText(text) {
     for (const match of rule.find(text)) findings.push({ rule: rule.id, match });
   }
   return findings;
+}
+
+// Scans a commit message. The sign-off line is only accepted from Dependabot (CONF-005).
+export function scanCommitMessage(body, isDependabot) {
+  const lines = body.split('\n');
+  return scanText((isDependabot ? lines.filter((l) => l !== DEPENDABOT_SIGN_OFF) : lines).join('\n'));
 }
 
 export function scanPath(path) {

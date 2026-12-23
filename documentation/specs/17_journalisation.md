@@ -46,13 +46,10 @@ personnelles.
 - **JOU-013** Une limitation de débit des requêtes PEUT lire l'adresse
   complète pour décider, en mémoire éphémère, sans l'écrire dans un journal.
 - **JOU-014** Un projet qui garde une adresse IP dans ses journaux de
-  sécurité DEVRAIT reprendre l'exemple
-  [`examples/journalisation/ip.mjs`](../../examples/journalisation/ip.mjs) et
-  son test : la fonction transforme l'adresse avant l'écriture
-  (troncature, ou HMAC avec identifiant de clé), et le test vérifie qu'aucune
-  adresse en clair ne sort. Le projet fixe dans sa spec le mode choisi et le
-  rythme de renouvellement de la clé. Un projet sans adresse IP dans ses
-  journaux supprime le dossier `examples`.
+  sécurité DEVRAIT le faire par une seule fonction, qui transforme l'adresse
+  avant l'écriture (troncature, ou HMAC avec identifiant de clé), et par un
+  test qui vérifie qu'aucune adresse en clair ne sort. Le projet fixe dans sa
+  spec le mode choisi et le rythme de renouvellement de la clé.
 
 ## Conservation, accès et intégrité
 
@@ -89,8 +86,7 @@ personnelles.
 
 Ces exigences se vérifient par des tests de l'application : un événement de
 sécurité produit une ligne conforme à JOU-011, et aucune donnée interdite
-n'apparaît dans les journaux techniques. L'exemple de JOU-014 est testé par
-`npm run test:examples`. Les contrôles du modèle ne lisent pas les journaux
+n'apparaît dans les journaux techniques. Les contrôles du modèle ne lisent pas les journaux
 d'un projet ([limites](11_controles.md#limites)).
 
 ## Références

@@ -1,0 +1,74 @@
+{
+  "id": "steamed-cod-ginger",
+  "title": {
+    "fr": "Cabillaud vapeur au gingembre, pak-choï et riz complet",
+    "en": "Steamed cod with ginger, bok choy and brown rice"
+  },
+  "servings": 2,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 35,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "cod-fillet",
+      "quantity": 260,
+      "optional": false
+    },
+    {
+      "ingredient": "bok-choy",
+      "quantity": 150,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 170,
+      "optional": false
+    },
+    {
+      "ingredient": "brown-rice",
+      "quantity": 140,
+      "optional": false
+    },
+    {
+      "ingredient": "ginger",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "spring-onion-greens",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "soy-sauce",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 10,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites cuire le riz complet à l’eau environ 30 minutes.",
+      "Coupez les carottes en fins bâtonnets et le pak-choï en quatre ; râpez le gingembre.",
+      "Posez le cabillaud et les légumes dans un panier vapeur, parsemez de gingembre et faites cuire 10 à 12 minutes.",
+      "Arrosez de sauce soja et d’huile, parsemez de vert de cébette émincé et servez avec le riz."
+    ],
+    "en": [
+      "Boil the brown rice for about 30 minutes.",
+      "Cut the carrots into thin sticks and the bok choy into quarters; grate the ginger.",
+      "Put the cod and the vegetables in a steamer basket, scatter the ginger and steam for 10 to 12 minutes.",
+      "Drizzle with the soy sauce and the oil, scatter the sliced spring onion greens and serve with the rice."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "cod-fillet",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 3,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

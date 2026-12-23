@@ -1,0 +1,59 @@
+{
+  "id": "banana-cinnamon-porridge",
+  "title": {
+    "fr": "Porridge à la banane et à la cannelle",
+    "en": "Banana and cinnamon porridge"
+  },
+  "servings": 2,
+  "meals": ["breakfast"],
+  "prepMinutes": 5,
+  "cookMinutes": 10,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "rolled-oats",
+      "quantity": 80,
+      "optional": false
+    },
+    {
+      "ingredient": "lactose-free-milk",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "banana",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "cinnamon",
+      "quantity": 1,
+      "optional": false
+    },
+    {
+      "ingredient": "maple-syrup",
+      "quantity": 15,
+      "optional": true
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Coupez la banane en rondelles, de préférence bien ferme.",
+      "Dans une casserole, versez le lait, les flocons d’avoine et la cannelle.",
+      "Faites cuire à feu doux 8 à 10 minutes en remuant souvent, jusqu’à ce que le mélange épaississe.",
+      "Répartissez dans deux bols, ajoutez la banane et, si vous le souhaitez, le sirop d’érable."
+    ],
+    "en": [
+      "Slice the banana, preferably a firm one.",
+      "In a saucepan, pour the milk, the rolled oats and the cinnamon.",
+      "Cook over a low heat for 8 to 10 minutes, stirring often, until the mixture thickens.",
+      "Share between two bowls, and add the banana and, if you wish, the maple syrup."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "rolled-oats",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

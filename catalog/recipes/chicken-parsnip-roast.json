@@ -1,0 +1,79 @@
+{
+  "id": "chicken-parsnip-roast",
+  "title": {
+    "fr": "Poulet rôti aux panais, carottes et pommes de terre",
+    "en": "Roast chicken with parsnips, carrots and potatoes"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 45,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "chicken-breast",
+      "quantity": 520,
+      "optional": false
+    },
+    {
+      "ingredient": "parsnip",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 600,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Préchauffez le four à 200 °C. Coupez les panais, les carottes et les pommes de terre en bâtonnets.",
+      "Mélangez-les dans un plat avec l’huile, le thym et le sel ; enfournez 20 minutes.",
+      "Ajoutez le poulet coupé en gros morceaux, arrosé de jus de citron, et enfournez encore 25 minutes.",
+      "Poivrez et servez."
+    ],
+    "en": [
+      "Heat the oven to 200 °C. Cut the parsnips, the carrots and the potatoes into sticks.",
+      "Toss them in a dish with the oil, the thyme and the salt; roast for 20 minutes.",
+      "Add the chicken in large pieces, sprinkled with lemon juice, and roast for 25 more minutes.",
+      "Season with pepper and serve."
+    ]
+  },
+  "portable": false,
+  "equipment": ["oven"],
+  "main": "chicken-breast",
+  "seasons": ["autumn", "winter", "spring"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

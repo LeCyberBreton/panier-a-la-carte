@@ -1,0 +1,149 @@
+/*
+ * Design tokens: the only place where colours, type, spacing, radii, shadows
+ * and durations are written (DSG-01). Screens use these names and nothing else.
+ * Style A, soft and organic, lit up with the "lively market" colours:
+ * tomato, herbs and lemon, light and dark (decision C1).
+ * scripts/check_theme.py checks that the colour pairs stay readable (DSG-02).
+ */
+:root {
+  /* Colours, light theme. Hexadecimal only: the contrast check reads them. */
+  --color-bg: #fff7ec;
+  --color-surface: #ffffff;
+  --color-text: #3a2418;
+  --color-text-muted: #6b4e3d;
+  --color-accent: #c83a1e;
+  --color-on-accent: #ffffff;
+  --color-chip: #ffe9b0;
+  --color-line: #f3dfc2;
+  /* Borders of fields and outlined buttons: 3:1 at least (WCAG 1.4.11). */
+  --color-line-strong: #8a6d52;
+  --color-ok: #1e7a3c;
+  --color-warn: #a15c00;
+  --color-danger: #b3261e;
+  /* Pale ground of the delete button (COL-02). */
+  --color-danger-soft: #fde4df;
+  --color-scrim: rgb(0 0 0 / 50%);
+  /* Fills of the item drawings (SIM-02) and of the illustrated backgrounds
+     (C4): decoration, the outline carries the shape, so no contrast is
+     needed. */
+  --color-food-orange: #f28c38;
+  --color-food-green: #5daa3c;
+  --color-food-red: #e5483a;
+  --color-food-yellow: #f7cf2e;
+  --color-food-blue: #8ec1ea;
+  --color-food-cream: #fbebd0;
+  --color-food-brown: #d99a4e;
+  --color-food-white: #ffffff;
+
+  /* Type: the fonts of the system, nothing is downloaded (ARC-24). The
+     scale makes running text 17 px at the usual size of the system, and
+     follows it when the person enlarges it (SIM-14, ACC-04). */
+  --font-scale: 106.25%;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: Georgia, "Noto Serif", serif;
+  --font-weight-display: 600;
+  /* The labels of the bottom bar: the smallest text, 13.6 px (SIM-14). */
+  --font-size-xs: 0.8rem;
+  --font-size-s: 0.875rem;
+  --font-size-m: 1rem;
+  --font-size-l: 1.125rem;
+  --font-size-h2: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --line-height: 1.5;
+  --line-height-tight: 1.2;
+
+  /* Spacing, in rem so that it follows the text size (ACC-04). */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  /* Side margin of a screen. */
+  --space-page: 1.25rem;
+  /* Room kept under a screen for the bottom bar. */
+  --bottom-bar-room: 5rem;
+  /* Room at the end of a screen: the bottom bar floats above it. */
+  --screen-end-room: 7rem;
+  /* The bottom bar floats this far from the edges of the screen. */
+  --bar-gap: 0.75rem;
+
+  /* Shapes. */
+  --radius-card: 1.375rem;
+  --radius-control: 1rem;
+  --radius-small: 0.75rem;
+  --radius-action: 1.125rem;
+  --radius-bar: 1.75rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 12px rgb(59 42 32 / 10%);
+  /* The main action floats over the content: a deeper shadow. */
+  --shadow-action: 0 6px 18px rgb(200 58 30 / 25%);
+  /* Readability veil: a halo of the page colour around the letters, so that
+     text keeps its contrast where it crosses a line of the background. */
+  --shadow-veil:
+    0 0 0.1rem var(--color-bg), 0 0 0.25rem var(--color-bg),
+    0 0 0.4rem var(--color-bg);
+  /* Strength of the illustrated background: normal and subtle. */
+  --backdrop-normal: 0.6;
+  --backdrop-subtle: 0.35;
+  --border: 1.5px;
+  --target-min: 2.75rem;
+  /* Fields and the main action of a screen (SIM-12: 56 px). */
+  --field-height: 3.25rem;
+  --action-height: 3.4rem;
+  /* The "−" and "+" of a quantity: 60 px (SIM-03, SIM-05). */
+  --stepper-size: 3.55rem;
+  --icon-size: 1.375rem;
+  --icon-stroke: 1.9;
+  /* Drawings of the shopping items, in their tile (SIM-01, SIM-05). */
+  --picture-size: 3rem;
+  --icon-box: 2rem;
+  --picture-size-l: 3.75rem;
+  --picture-stroke: 1.3;
+  /* Large tick boxes of the in-store mode (SIM-05). */
+  --box-size: 3.5rem;
+
+  /* Motion. */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  /* The burst when all is taken (C5). */
+  --duration-celebrate: 600ms;
+}
+
+/* The dark theme, chosen in the settings or by the phone (THM-01). */
+:root[data-theme="dark"] {
+  --color-bg: #1c1410;
+  --color-surface: #2a1e17;
+  --color-text: #fff1e3;
+  --color-text-muted: #d9c0a8;
+  --color-accent: #ff8a5c;
+  --color-on-accent: #2a0e04;
+  --color-chip: #3d2a1c;
+  --color-line: #45321f;
+  --color-line-strong: #9c8068;
+  --color-ok: #7fdb8a;
+  --color-warn: #ffc94d;
+  --color-danger: #ffb4a9;
+  --color-danger-soft: #4a1d18;
+  --color-food-orange: #d9782e;
+  --color-food-green: #5a9a3a;
+  --color-food-red: #c9473b;
+  --color-food-yellow: #dbb52c;
+  --color-food-blue: #7aa6cc;
+  --color-food-cream: #d6c09a;
+  --color-food-brown: #c08440;
+  --color-food-white: #e8dfd3;
+  --shadow-card: 0 2px 12px rgb(0 0 0 / 30%);
+  --shadow-action: 0 6px 18px rgb(0 0 0 / 45%);
+}
+
+/* Reduced motion asked in the system (ACC-07). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-celebrate: 0ms;
+  }
+}

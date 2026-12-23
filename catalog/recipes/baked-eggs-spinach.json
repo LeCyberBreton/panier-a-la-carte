@@ -1,0 +1,74 @@
+{
+  "id": "baked-eggs-spinach",
+  "title": {
+    "fr": "Œufs cocotte aux épinards et comté",
+    "en": "Baked eggs with spinach and comté"
+  },
+  "servings": 2,
+  "meals": ["breakfast", "lunch", "dinner"],
+  "prepMinutes": 10,
+  "cookMinutes": 15,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "egg",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "spinach",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "comte",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "lactose-free-milk",
+      "quantity": 60,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "chives",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 2,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Préchauffez le four à 180 °C. Faites tomber les épinards 2 minutes dans une poêle avec le beurre.",
+      "Répartissez-les dans quatre ramequins, cassez un œuf dans chacun, ajoutez un peu de lait et de comté râpé.",
+      "Enfournez 12 à 15 minutes, au bain-marie, jusqu’à ce que le blanc soit pris.",
+      "Salez, poivrez et parsemez de ciboulette."
+    ],
+    "en": [
+      "Heat the oven to 180 °C. Wilt the spinach in a frying pan with the butter for 2 minutes.",
+      "Share it between four ramekins, break an egg into each, add a little milk and grated comté.",
+      "Bake in a water bath for 12 to 15 minutes, until the white is set.",
+      "Season with salt and pepper and scatter the chives."
+    ]
+  },
+  "portable": false,
+  "equipment": ["oven"],
+  "main": "egg",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

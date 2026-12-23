@@ -1,0 +1,21 @@
+[project]
+name = "panier-a-la-carte"
+version = "0.0.0"
+requires-python = ">=3.15.2,<3.16"
+# The scripts use the standard library only.
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pre-commit==4.7.0",
+    # Makes pre-commit build the Python hook environments with uv.
+    "pre-commit-uv==4.4.3",
+]
+
+[tool.black]
+line-length = 79
+target-version = ["py315"]
+
+[tool.isort]
+profile = "black"
+line_length = 79

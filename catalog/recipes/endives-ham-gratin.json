@@ -1,0 +1,86 @@
+{
+  "id": "endives-ham-gratin",
+  "title": {
+    "fr": "Endives au jambon, sauce au comté",
+    "en": "Endives wrapped in ham with a comté sauce"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 20,
+  "cookMinutes": 40,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "belgian-endive",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "cooked-ham",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "comte",
+      "quantity": 100,
+      "optional": false
+    },
+    {
+      "ingredient": "lactose-free-milk",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "cornstarch",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 600,
+      "optional": false
+    },
+    {
+      "ingredient": "nutmeg",
+      "quantity": 0.5,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Choisissez un jambon sans oignon, ail ni arômes dans sa liste d’ingrédients.",
+      "Faites cuire les endives entières et les carottes en rondelles 15 minutes à la vapeur ; faites cuire les pommes de terre à l’eau salée.",
+      "Délayez la fécule dans le lait froid, faites épaissir sur feu doux en remuant, puis ajoutez la moitié du comté râpé, la muscade et le sel.",
+      "Préchauffez le four à 200 °C. Roulez chaque endive égouttée dans une tranche de jambon, rangez-les dans un plat beurré avec les carottes.",
+      "Nappez de sauce, parsemez du reste de comté et enfournez 20 minutes. Servez avec les pommes de terre."
+    ],
+    "en": [
+      "Choose a ham with no onion, garlic or flavourings in its ingredient list.",
+      "Steam the whole endives and the sliced carrots for 15 minutes; boil the potatoes in salted water.",
+      "Mix the cornflour into the cold milk, thicken it over low heat while stirring, then add half the grated comté, the nutmeg and the salt.",
+      "Heat the oven to 200 °C. Roll each drained endive in a slice of ham and lay them in a buttered dish with the carrots.",
+      "Cover with the sauce, scatter the rest of the comté and bake for 20 minutes. Serve with the potatoes."
+    ]
+  },
+  "portable": false,
+  "equipment": ["oven"],
+  "main": "belgian-endive",
+  "seasons": ["autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

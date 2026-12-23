@@ -1,0 +1,89 @@
+{
+  "id": "goat-cheese-radish-quinoa-salad",
+  "title": {
+    "fr": "Salade de quinoa, radis et chèvre affiné",
+    "en": "Quinoa, radish and aged goat's cheese salad"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 20,
+  "cookMinutes": 15,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "quinoa",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "aged-goat-cheese",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "radish",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "cucumber",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "spinach",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "walnuts",
+      "quantity": 60,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "chives",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 3,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Rincez le quinoa, faites-le cuire 15 minutes dans deux fois son volume d’eau salée et laissez-le refroidir.",
+      "Coupez les radis en rondelles, le concombre en dés, râpez les carottes.",
+      "Mélangez l’huile, le jus de citron et le sel.",
+      "Réunissez le quinoa, les légumes, les jeunes pousses d’épinard, le chèvre en morceaux, les noix concassées et la ciboulette. Se garde au frais jusqu’au lendemain."
+    ],
+    "en": [
+      "Rinse the quinoa, cook it for 15 minutes in twice its volume of salted water and let it cool.",
+      "Slice the radishes, dice the cucumber and grate the carrots.",
+      "Mix the oil, the lemon juice and the salt.",
+      "Toss the quinoa, the vegetables, the baby spinach, the goat's cheese in pieces, the roughly chopped walnuts and the chives. It keeps in the fridge until the next day."
+    ]
+  },
+  "portable": true,
+  "equipment": [],
+  "main": "quinoa",
+  "seasons": ["spring", "summer", "autumn"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

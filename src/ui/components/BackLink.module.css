@@ -1,0 +1,8 @@
+.back {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  min-height: var(--target-min);
+  font-weight: 700;
+  text-decoration: none;
+}
