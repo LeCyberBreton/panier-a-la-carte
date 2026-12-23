@@ -44,6 +44,12 @@ describe("leftovers (MEN-24)", () => {
       { target: { value: "2" } },
     );
     await waitFor(async () => expect((await week()).leftoversWanted).toBe(2));
+    // The screen must have read the change before it proposes meals.
+    await waitFor(() =>
+      expect(
+        screen.getByLabelText("Meals of leftovers proposed a week"),
+      ).toHaveValue("2"),
+    );
     const button = screen.getByRole("button", {
       name: "Pick the missing meals",
     });
@@ -75,9 +81,11 @@ describe("leftovers (MEN-24)", () => {
       }),
     );
     expect(
-      screen.getByText("Leftovers: Dinner on Monday, December 7"),
+      await screen.findByText("Leftovers: Dinner on Monday, December 7"),
     ).toBeVisible();
-    expect(screen.getByRole("link", { name: /omelette/i })).toBeVisible();
+    expect(
+      await screen.findByRole("link", { name: /omelette/i }),
+    ).toBeVisible();
     fireEvent.click(
       screen.getByRole("button", { name: "No more leftovers here" }),
     );

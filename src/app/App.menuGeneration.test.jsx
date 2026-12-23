@@ -78,11 +78,15 @@ describe("the generation of the menus (MEN-20 to MEN-25)", () => {
     await waitFor(async () =>
       expect((await week()).slots[5].state).toBe("locked"),
     );
-    expect(screen.getByRole("list", { name: "Other choices" })).toBeVisible();
+    expect(
+      await screen.findByRole("list", { name: "Other choices" }),
+    ).toBeVisible();
     fireEvent.click(screen.getByRole("link", { name: "Back to the week" }));
-    fireEvent.click(
-      await screen.findByRole("button", { name: "Propose another week" }),
-    );
+    const another = await screen.findByRole("button", {
+      name: "Propose another week",
+    });
+    await waitFor(() => expect(another).toBeEnabled());
+    fireEvent.click(another);
     await waitFor(async () => expect((await week()).seed).toBe(seed + 1));
     expect((await week()).slots[5]).toMatchObject({
       recipeId: before,

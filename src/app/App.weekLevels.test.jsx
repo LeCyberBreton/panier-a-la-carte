@@ -96,7 +96,10 @@ describe("the week of menus in two levels (LIS-01)", () => {
     // The screen is inert while the tour runs: its headings are hidden from
     // the accessibility tree, but they must be shown.
     expect(
-      screen.getByRole("heading", { name: /Monday, December 7/, hidden: true }),
+      await screen.findByRole("heading", {
+        name: /Monday, December 7/,
+        hidden: true,
+      }),
     ).toBeVisible();
     expect(
       screen.getByLabelText("Meals of leftovers proposed a week"),

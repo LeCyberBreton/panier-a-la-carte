@@ -128,6 +128,10 @@ describe("the time limits of each day (MEN-01 to MEN-03)", () => {
     await waitFor(async () =>
       expect((await storage.settings.getDayLimits()).tuesday.cook).toBeNull(),
     );
+    // The screen must have read the change before it copies it.
+    await waitFor(() =>
+      expect(within(tuesday).getByLabelText("Cooking")).toHaveValue("none"),
+    );
     const copy = screen.getByRole("group", { name: "Copy the times of a day" });
     fireEvent.change(within(copy).getByLabelText("Day to copy"), {
       target: { value: "tuesday" },
