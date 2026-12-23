@@ -126,14 +126,15 @@ describe("changes made one right after the other", () => {
   });
 
   it("are all kept in the guests of a meal (MEN-10)", async () => {
-    const sam = await storage.people.create({ name: "Sam" });
-    const lou = await storage.people.create({ name: "Lou" });
+    await storage.people.create({ name: "Sam" });
+    await storage.people.create({ name: "Lou" });
+    // In the order of the household, which is not the one they were made in
+    // when it happened in the same millisecond.
+    const everyone = (await storage.people.all()).map(({ id }) => id);
     mount("#/menus/2026-12-07/5");
     fireEvent.click(await screen.findByRole("checkbox", { name: "Sam" }));
     fireEvent.click(screen.getByRole("checkbox", { name: "Lou" }));
-    await settled((w) =>
-      expect(w.slots[5].guests).toEqual([alex.id, sam.id, lou.id]),
-    );
+    await settled((w) => expect(w.slots[5].guests).toEqual(everyone));
   });
 
   it("are all kept in the foods always in stock (CRS-03)", async () => {
