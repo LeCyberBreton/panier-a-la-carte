@@ -12,17 +12,6 @@ export function recurringOf(label, recurring) {
 }
 
 /**
- * The recurring items that are not on a list yet, to be added in one tap.
- * @param {object[]} recurring The recurring items kept.
- * @param {object[]} items The items of the list.
- * @returns {object[]} The ones to propose, in the order they were kept.
- */
-export function proposals(recurring, items) {
-  const present = new Set(items.map(({ label }) => itemKey(label)));
-  return recurring.filter((one) => !present.has(itemKey(one.label)));
-}
-
-/**
  * The labels that a list does not hold yet, to offer them in one tap (SIM-03).
  * @param {string[]} labels The everyday items to offer.
  * @param {object[]} items The items of the list, and others already offered.

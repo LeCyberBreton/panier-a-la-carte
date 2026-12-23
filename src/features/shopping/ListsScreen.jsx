@@ -93,14 +93,14 @@ function ClosedLists({ lists, onRemove }) {
   );
 }
 
-// A new list opens at once, ready for its first items (P12).
+// A new list opens at once where items are added, ready for its first items (P12).
 const openNew = (lists, run) => async (name) => {
   let created = null;
   const kept = await run(async () => {
     created = await lists.create(name);
   });
   if (kept && created) {
-    window.location.hash = `#/shopping/${created.id}`;
+    window.location.hash = `#/shopping/${created.id}/add`;
   }
 };
 

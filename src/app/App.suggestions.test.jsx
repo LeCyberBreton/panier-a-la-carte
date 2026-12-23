@@ -41,8 +41,12 @@ async function openNewList(name) {
   click("New list");
   type("Name of the new list", name);
   click("Create the list");
-  await screen.findByRole("heading", { name });
+  await screen.findByLabelText("Write or dictate");
 }
+
+// Back from the screen that adds items to the list.
+const seeList = async () =>
+  fireEvent.click(await screen.findByRole("link", { name: /^See my list/ }));
 
 const suggestion = (name) => screen.queryByRole("button", { name });
 const value = (label) => screen.getByLabelText(label).value;
@@ -51,29 +55,32 @@ describe("suggestions while typing (CRS-15)", () => {
   it("fills the name with the food that is touched", async () => {
     mount();
     await openNewList("Week");
-    type("Item", "bell");
+    type("Write or dictate", "bell");
     click("bell pepper");
-    expect(value("Item")).toBe("bell pepper");
+    expect(value("Write or dictate")).toBe("bell pepper");
     expect(suggestion("bell pepper")).toBeNull();
-    click("Add");
-    await screen.findByRole("button", { name: "Edit bell pepper" });
+    click("OK");
+    await seeList();
+    await screen.findByRole("button", { name: "Edit Bell pepper" });
     expect(screen.getByRole("heading", { name: /vegetables/i })).toBeTruthy();
   });
 
   it("adds a name that the catalogue does not know", async () => {
     mount();
     await openNewList("Week");
-    type("Item", "Lamp");
+    type("Write or dictate", "Lamp");
     expect(screen.queryByRole("list", { name: "Suggested foods" })).toBeNull();
-    click("Add");
+    click("OK");
+    await seeList();
     await screen.findByRole("button", { name: "Edit Lamp" });
   });
 
   it("offers them in the store too", async () => {
     mount();
     await openNewList("Week");
-    type("Item", "Lamp");
-    click("Add");
+    type("Write or dictate", "Lamp");
+    click("OK");
+    await seeList();
     fireEvent.click(
       await screen.findByRole("link", { name: "Start shopping" }),
     );

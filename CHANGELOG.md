@@ -23,8 +23,12 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
   page of the bottom bar, towards the right the one before (UX-08). A swipe from the very edge
   stays the phone's "back" gesture; lists, recipes and fields keep their own gestures; the
   bottom bar still works as before.
-- Touching a drawing of "Often bought" asks how many, with "−" and "+" buttons of 60 px and
-  the quantity said in words, then "Add to the list" (SIM-03).
+- Items are added on a screen of their own, with no need for the keyboard (SIM-03, CRS-16).
+  Touching a drawing adds the item, another touch one more, and the number shows on the
+  drawing. In the only field, a whole phrase can be typed or dictated to the keyboard of the
+  phone, "two kilos of apples, some milk and six eggs": it is cut into items on the device,
+  in French or English, shown to be corrected, then added at once. The application itself
+  never uses the microphone. What was just added can be undone.
 - Each meal of the week says whether its recipe suits everyone, or who to check for:
   "Check for: Lou" (SIM-19).
 - The sheet of a recipe asks for how many people, with "−" and "+", and every quantity
@@ -34,8 +38,7 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 - Each shopping item shows a drawing (carrot, bread, milk, eggs…) found from its name, in
   French or English; an unknown item shows the drawing of its aisle (SIM-01, SIM-02). An
   everyday item added by hand also goes to its usual aisle.
-- Everyday items are added in one tap by touching their drawing under "Often bought", after
-  the recurring items (SIM-03).
+- Nine everyday items, or the recurring ones first, are offered as drawings (SIM-03).
 - Each list says in words what is left to buy, with a bar: "7 items left to get", "All done"
   (SIM-04), on the lists and on the list itself.
 - A sentence under the title of each main page says what the page is for (SIM-10).

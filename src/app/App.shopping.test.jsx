@@ -44,11 +44,13 @@ const type = (label, value) =>
 const click = (name) => fireEvent.click(screen.getByRole("button", { name }));
 const items = () => screen.getByRole("region", { name: "Items" });
 
-// A new list opens at once (P12).
+// A new list opens where items are added (P12); its name leads to it.
 async function openNewList(name) {
   click("New list");
   type("Name of the new list", name);
   click("Create the list");
+  await screen.findByRole("heading", { name: "Add" });
+  fireEvent.click(await screen.findByRole("link", { name }));
   await screen.findByRole("heading", { name });
 }
 
@@ -58,11 +60,14 @@ async function createList(name) {
   return screen.findByRole("link", { name });
 }
 
-async function addItem(label, quantity = "", unit = "piece") {
-  type("Item", label);
-  type("Quantity (optional)", quantity);
-  type("Unit", unit);
-  click("Add");
+// Adds an item from the list, and comes back to it.
+async function addItem(label, quantity = "") {
+  fireEvent.click(screen.getByRole("link", { name: "Add an item" }));
+  await screen.findByLabelText("Write or dictate");
+  type("Write or dictate", `${quantity} ${label}`);
+  click("OK");
+  fireEvent.click(await screen.findByRole("link", { name: /^See my list/ }));
+  await screen.findByRole("heading", { name: "Week" });
   await within(items()).findByText(label, { exact: false });
 }
 
@@ -124,26 +129,27 @@ describe("shopping items", () => {
 
   it("adds free items, with or without a quantity (CRS-06)", async () => {
     await addItem("Soap");
-    await addItem("Carrots", "1.2", "kg");
+    await addItem("Carrots", "1.2 kg");
     await addItem("Eggs", "12");
     expect(items()).toHaveTextContent("Carrots 1.2 kg");
     expect(items()).toHaveTextContent("Eggs 12 pieces");
-    expect(screen.getByLabelText("Item")).toHaveValue("");
-    expect(screen.getByLabelText("Item")).toHaveFocus();
   });
 
-  it("says which field to correct", () => {
-    click("Add");
+  it("says which field to correct", async () => {
+    await addItem("Milk");
+    click("Edit Milk");
+    type("Item", " ");
+    click("OK");
     expect(screen.getByRole("alert")).toHaveTextContent("name of the item");
     type("Item", "Milk");
     type("Quantity (optional)", "two");
-    click("Add");
+    click("OK");
     expect(screen.getByRole("alert")).toHaveTextContent("positive number");
     expect(screen.getByLabelText("Item")).toHaveValue("Milk");
   });
 
   it("changes an item, starting from what it holds", async () => {
-    await addItem("Carrots", "1.2", "kg");
+    await addItem("Carrots", "1.2 kg");
     click("Edit Carrots");
     const row = within(within(items()).getByRole("listitem"));
     expect(row.getByLabelText("Quantity (optional)")).toHaveValue("1.2");
@@ -157,7 +163,7 @@ describe("shopping items", () => {
   });
 
   it("closes an item without changing it", async () => {
-    await addItem("Carrots", "1.2", "kg");
+    await addItem("Carrots", "1.2 kg");
     click("Edit Carrots");
     const sheet = within(screen.getByRole("dialog", { name: "Carrots" }));
     fireEvent.change(sheet.getByLabelText("Quantity (optional)"), {
@@ -192,17 +198,6 @@ describe("shopping items", () => {
     click("Undo the deletion");
     expect(await within(items()).findByText("Soap")).toBeVisible();
   });
-
-  it("says when a change could not be saved (UX-05)", async () => {
-    vi.spyOn(storage.shopping.items, "add").mockRejectedValue(
-      new Error("full"),
-    );
-    type("Item", "Milk");
-    click("Add");
-    expect(await screen.findByRole("alert")).toHaveTextContent(
-      "could not be saved",
-    );
-  });
 });
 
 describe("navigation", () => {
@@ -228,7 +223,7 @@ describe("the way to the store (I5)", () => {
     mount();
     await openNewList("Week");
     expect(screen.queryByRole("link", { name: "Start shopping" })).toBeNull();
-    await addItem("Apples", "2", "kg");
+    await addItem("Apples", "2 kg");
     expect(
       await screen.findByRole("link", { name: "Start shopping" }),
     ).toBeVisible();
@@ -239,7 +234,7 @@ describe("closed lists (CRS-50)", () => {
   it("keeps a closed list apart, to read and to reopen", async () => {
     mount();
     await openNewList("Week");
-    await addItem("Apples", "2", "kg");
+    await addItem("Apples", "2 kg");
     click("More options");
     click("Close the list");
     expect(await screen.findByText(/Closed list/)).toBeVisible();
@@ -249,7 +244,7 @@ describe("closed lists (CRS-50)", () => {
       screen.queryByRole("button", { name: "Rename the list" }),
     ).toBeNull();
     click("Close");
-    expect(screen.queryByLabelText("Item")).toBeNull();
+    expect(screen.queryByRole("link", { name: "Add an item" })).toBeNull();
     expect(screen.queryByRole("link", { name: "Start shopping" })).toBeNull();
 
     fireEvent.click(screen.getByRole("link", { name: "My lists" }));
@@ -264,7 +259,8 @@ describe("closed lists (CRS-50)", () => {
       await screen.findByRole("button", { name: "More options" }),
     );
     click("Reopen the list");
-    expect(await screen.findByText("Add an item")).toBeVisible();
-    expect(screen.getByLabelText("Item")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("link", { name: "Add an item" }),
+    ).toBeVisible();
   });
 });

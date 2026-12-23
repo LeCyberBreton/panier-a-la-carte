@@ -52,6 +52,7 @@ const onShoppingList = (route) =>
   route.page === "shopping" &&
   Boolean(route.listId) &&
   !route.inStore &&
+  !route.adding &&
   !route.drive &&
   !route.receive &&
   !route.prices;

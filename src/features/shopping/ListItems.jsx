@@ -2,15 +2,13 @@ import { useTranslation } from "react-i18next";
 
 import { recurringOf } from "../../domain/shopping/recurring.js";
 import { itemsForStore } from "../../domain/shopping/storeFilter.js";
-import { AddPanel } from "../../ui/components/AddPanel.jsx";
 import { UndoNotice } from "../../ui/UndoNotice.jsx";
+import { AddLink } from "./add/AddLink.jsx";
 import { AisleGroups } from "./AisleGroups.jsx";
 import { AtHome } from "./AtHome.jsx";
 import { createHomeActions, leftOut } from "./homeActions.js";
 import { createItemActions } from "./itemActions.js";
-import { ItemForm } from "./ItemForm.jsx";
 import { ItemRow } from "./ItemRow.jsx";
-import { RecurringItems } from "./RecurringItems.jsx";
 import { useRemoval } from "./useRemoval.js";
 
 function Line({ item, stores, known, actions, home, run, remove }) {
@@ -35,30 +33,8 @@ function Line({ item, stores, known, actions, home, run, remove }) {
   );
 }
 
-function AddItem({ known, items, onAdd }) {
-  const { t } = useTranslation();
-  return (
-    <div data-tour="shopping-add">
-      <AddPanel title={t("shopping.addTitle")} open={items.length === 0}>
-        <ItemForm
-          action={t("shopping.add")}
-          entries={known.ingredients}
-          onSubmit={onAdd}
-        />
-        <RecurringItems
-          recurring={known.recurring}
-          items={items}
-          onAdd={({ label, quantity, unit, storeId }) =>
-            onAdd({ label, quantity, unit }, storeId)
-          }
-        />
-      </AddPanel>
-    </div>
-  );
-}
-
 /**
- * The items of a list, aisle by aisle: add, change, remove and undo.
+ * The items of a list, aisle by aisle: change, remove and undo.
  * @param {{listId: string, items: object[], stores: object[],
  *   store: object|null, known: {list: object, products: object[], records: object[]},
  *   shopping: object,
@@ -82,17 +58,14 @@ export function ListItems(props) {
 
   return (
     <>
-      <AddItem
-        {...{ known, items }}
-        onAdd={(content, storeId) =>
-          run(() => actions.add(content, storeId ?? store?.id ?? null))
-        }
-      />
+      <AddLink listId={listId} store={store} empty={items.length === 0} />
       <AtHome
         foods={leftOut(known.list, items)}
         onAdd={(food) => run(() => home.add(food))}
       />
-      {shown.length === 0 && <p>{t("shopping.itemsEmpty")}</p>}
+      {shown.length === 0 && items.length > 0 && (
+        <p>{t("shopping.itemsEmpty")}</p>
+      )}
       <AisleGroups items={shown} order={store?.aisleOrder} row={row} />
       <UndoNotice
         message={removed && t("shopping.itemRemoved", { name: removed.label })}

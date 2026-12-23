@@ -132,7 +132,7 @@
       "name": "la liste de courses",
       "step1": {
         "title": "Ajouter un article",
-        "body": "Touchez une image de « Souvent achetés », ou écrivez le nom et touchez « Ajouter ». Sur la liste, touchez un article pour voir ses repas, le modifier ou le supprimer.",
+        "body": "Touchez « Ajouter un article », puis des images, ou écrivez ou dictez vos articles. Sur la liste, touchez un article pour voir ses repas, le modifier ou le supprimer.",
         "example": "Carottes · 500 g"
       },
       "step2": {
@@ -452,10 +452,8 @@
     "newList": "Nom de la nouvelle liste",
     "newListButton": "Nouvelle liste",
     "addTitle": "Ajouter un article",
-    "howMany": "Combien en faut-il ?",
     "lessOf": "Moins de {{name}}",
     "moreOf": "Plus de {{name}}",
-    "addToList": "Ajouter à la liste",
     "create": "Créer la liste",
     "listName": "Nom de la liste",
     "rename": "Renommer la liste",
@@ -518,7 +516,10 @@
       "egg": "Œufs",
       "banana": "Bananes",
       "tomato": "Tomates",
-      "apple": "Pommes"
+      "apple": "Pommes",
+      "butter": "Beurre",
+      "cheese": "Fromage",
+      "pasta": "Pâtes"
     },
     "recurringShort": "Souvent acheté",
     "count_one": "{{count}} article",
@@ -526,7 +527,24 @@
     "atHome": "Déjà chez vous ?",
     "atHomeHelp": "Ces aliments ne sont pas sur la liste. Ajoutez ceux qui manquent.",
     "alwaysHome": "Toujours chez moi",
-    "alwaysHomeNamed": "Toujours chez moi : {{name}}"
+    "alwaysHomeNamed": "Toujours chez moi : {{name}}",
+    "addScreen": "Ajouter",
+    "writeOrSay": "Écrire ou dicter",
+    "writeExample": "Lait, pain, 6 œufs",
+    "checkPhrase": "C’est bien ça ?",
+    "takeOff": "Retirer",
+    "takeOffNamed": "Retirer {{name}}",
+    "addAll_one": "Ajouter {{count}} article",
+    "addAll_other": "Ajouter les {{count}} articles",
+    "seeList": "Voir ma liste ({{total}})",
+    "dictation": {
+      "title": "Comment dicter ?",
+      "field": "Touchez « Écrire ou dicter »",
+      "mic": "Touchez le micro du clavier",
+      "speak": "Parlez : « deux kilos de pommes, du lait »",
+      "ok": "Touchez « OK »",
+      "note": "C’est le clavier de votre téléphone qui écoute. L’application n’utilise pas le micro."
+    }
   },
   "units": {
     "g": "g",

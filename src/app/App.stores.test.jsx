@@ -133,9 +133,12 @@ describe("aisles of a list", () => {
     type("Aisle", "chilled");
     click("OK");
     await screen.findByRole("list", { name: "Chilled" });
-    type("Item", "milk");
-    click("Add");
-    const chilled = screen.getByRole("list", { name: "Chilled" });
+    fireEvent.click(screen.getByRole("link", { name: "Add an item" }));
+    await screen.findByRole("heading", { name: "Add" });
+    type("Write or dictate", "milk");
+    click("OK");
+    fireEvent.click(await screen.findByRole("link", { name: /^See my list/ }));
+    const chilled = await screen.findByRole("list", { name: "Chilled" });
     await waitFor(() =>
       expect(within(chilled).getAllByRole("listitem")).toHaveLength(2),
     );
