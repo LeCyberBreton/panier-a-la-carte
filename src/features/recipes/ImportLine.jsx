@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { useOnce } from "../../ui/useOnce.js";
 import { useIngredientTexts } from "../ingredients/ingredientTexts.js";
 import { IngredientPicker } from "./IngredientPicker.jsx";
 import styles from "./Recipes.module.css";
@@ -70,6 +71,7 @@ function Said({ line }) {
 export function ImportLine({ line, entries, onChoose, onCreate, onSkip }) {
   const { t } = useIngredientTexts();
   const [picking, setPicking] = useState(false);
+  const create = useOnce(onCreate);
   if (line.skipped) {
     return <Skipped line={line} onSkip={onSkip} />;
   }
@@ -93,7 +95,7 @@ export function ImportLine({ line, entries, onChoose, onCreate, onSkip }) {
       {unknown && line.read.name && (
         <Button
           label={t("recipes.import.create", { name: line.read.name })}
-          onClick={onCreate}
+          onClick={create}
         />
       )}
       <Button label={t("recipes.import.skip")} onClick={() => onSkip(true)} />

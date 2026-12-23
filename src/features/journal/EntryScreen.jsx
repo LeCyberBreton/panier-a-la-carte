@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "../../ui/components/Button.jsx";
 import { UndoNotice } from "../../ui/UndoNotice.jsx";
 import { IconAction } from "../../ui/components/IconAction.jsx";
+import { useOnce } from "../../ui/useOnce.js";
 import { useRemoval } from "../shopping/useRemoval.js";
 import { EntryFields } from "./EntryFields.jsx";
 import {
@@ -97,7 +98,7 @@ export function EntryScreen({
   const { removed, remove, undo } = useRemoval(journal, run);
   const [fresh] = useState(() => freshEntry(data));
   const entry = entryId ? data.entries.find(({ id }) => id === entryId) : fresh;
-  const save = saver({ journal, entryId, run, onSaved });
+  const save = saver({ journal, entryId, run: useOnce(run), onSaved });
   return (
     <>
       <h1>{t(entryId ? "journal.editTitle" : "journal.newTitle")}</h1>

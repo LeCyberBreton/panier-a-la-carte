@@ -5,6 +5,7 @@ import {
   readRecipeForm,
   recipeToForm,
 } from "../../domain/recipes/recipeForm.js";
+import { useOnce } from "../../ui/useOnce.js";
 
 // A draft that cannot be kept is not worth stopping the typing for.
 const ignore = () => null;
@@ -64,7 +65,7 @@ export function useRecipeForm({ recipes, recipeId, language }) {
     recipes.saveDraft(key, form).catch(ignore);
   };
 
-  const save = async () => {
+  const save = useOnce(async () => {
     const result = readRecipeForm(state.form);
     setError(result.error ?? null);
     if (!result.error) {
@@ -72,7 +73,7 @@ export function useRecipeForm({ recipes, recipeId, language }) {
         setError("save"),
       );
     }
-  };
+  });
 
   const cancel = async () => {
     await recipes.clearDraft(key).catch(ignore);

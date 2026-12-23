@@ -92,6 +92,21 @@ describe("BackupScreen, restoring", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("applies once for two taps, so that it can still be undone", async () => {
+    await open([setting("a", early)]);
+    paste(backupText(setting("b", late)));
+    await screen.findByText("1 item added");
+    const apply = screen.getByRole("button", { name: text.apply });
+    fireEvent.click(apply);
+    fireEvent.click(apply);
+    await screen.findByText(text.done);
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(onDataChanged).toHaveBeenCalledOnce();
+    click(text.undo);
+    await screen.findByText(text.undone);
+    expect(await stored()).toEqual(["a"]);
+  });
+
   it("changes nothing until the user confirms", async () => {
     await open();
     paste(backupText(setting("b", late)));

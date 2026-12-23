@@ -14,6 +14,8 @@ import styles from "./Shopping.module.css";
 import suggestions from "./Suggestions.module.css";
 
 const EMPTY = { label: "", quantity: "", unit: "piece" };
+// Empty since an item was sent: a second tap has nothing to send.
+const SENT = { ...EMPTY };
 
 function draftOf(item, stores, language) {
   if (!item) {
@@ -115,10 +117,10 @@ export function ItemForm(props) {
   const submit = (event) => {
     event.preventDefault();
     const read = readItemDraft(draft);
-    setError(read.ok ? null : read.error);
+    setError(read.ok || draft === SENT ? null : read.error);
     if (read.ok) {
       // Ready for the next item: adding several in a row takes no extra tap.
-      setDraft(EMPTY);
+      setDraft(SENT);
       labelRef.current.focus();
       const place = item && {
         aisle: draft.aisle || null,

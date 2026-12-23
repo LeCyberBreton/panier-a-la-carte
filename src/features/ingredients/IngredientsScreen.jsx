@@ -11,6 +11,7 @@ import { BackLink } from "../../ui/components/BackLink.jsx";
 import { Button } from "../../ui/components/Button.jsx";
 import { LinkCard } from "../../ui/components/Card.jsx";
 import { Plus, UtensilsCrossed } from "../../ui/icons/index.js";
+import { useOnce } from "../../ui/useOnce.js";
 
 // The way to try a portion, as a card that says what it is for.
 function TrialCard() {
@@ -30,8 +31,9 @@ function TrialCard() {
 function AddIngredient({ repository, run }) {
   const { t } = useIngredientTexts();
   const [adding, setAdding] = useState(false);
+  const create = useOnce((fields) => run(() => repository.createOwn(fields)));
   const save = async (fields) => {
-    if (await run(() => repository.createOwn(fields))) {
+    if (await create(fields)) {
       setAdding(false);
     }
   };

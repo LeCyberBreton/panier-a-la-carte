@@ -8,6 +8,7 @@ import { makeList } from "./weekListActions.js";
 import { Pantry, ToBuy } from "./WeekListItems.jsx";
 import { WeekListUpdate } from "./WeekListUpdate.jsx";
 import { BackLink } from "../../ui/components/BackLink.jsx";
+import { useOnce } from "../../ui/useOnce.js";
 
 // The items always in stock ticked to buy again.
 function useRestock() {
@@ -36,16 +37,15 @@ function Making({ props, planning, shopping }) {
     ...toBuy,
     ...inStock.filter((i) => restock.has(i.ingredientId)),
   ];
+  const make = useOnce(() =>
+    shopping.run(() => makeList(props, week, name, chosen)),
+  );
   if (shopping.items.length === 0) {
     return <p>{t("menus.listEmpty")}</p>;
   }
   return (
     <>
-      <button
-        type="button"
-        className={styles.button}
-        onClick={() => shopping.run(() => makeList(props, week, name, chosen))}
-      >
+      <button type="button" className={styles.button} onClick={make}>
         {t("menus.createList")}
       </button>
       <ToBuy items={toBuy} onPantry={(id) => setInPantry(id, true)} />

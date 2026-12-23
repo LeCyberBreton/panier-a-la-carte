@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { missingContents } from "../../../domain/shopping/drive.js";
+import { useOnce } from "../../../ui/useOnce.js";
 
 /**
  * Ending the reception: the list of what is missing, and undoing it (CRS-43).
@@ -14,7 +15,7 @@ export function useReception({ shopping, list, items, run }) {
   const { t } = useTranslation();
   const [finished, setFinished] = useState(null);
 
-  const finish = async () => {
+  const finish = useOnce(async () => {
     let created = null;
     const name = t("drive.missingName", { name: list.name });
     const kept = await run(async () => {
@@ -27,7 +28,7 @@ export function useReception({ shopping, list, items, run }) {
     if (kept) {
       setFinished({ created });
     }
-  };
+  });
   const undo = async () => {
     const createdId = finished.created?.id ?? null;
     if (await run(() => shopping.reception.undoFinish(list.id, createdId))) {

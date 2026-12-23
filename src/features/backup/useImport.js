@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useReducer } from "react";
 
+import { useOnce } from "../../ui/useOnce.js";
 import { INITIAL_IMPORT, importReducer } from "./importFlow.js";
 import { createImportActions } from "./importActions.js";
 
@@ -16,6 +17,8 @@ export function useImport(backup, onDataChanged, parse) {
     () => createImportActions(backup, onDataChanged, dispatch, parse),
     [backup, onDataChanged, parse],
   );
+  // Applied twice, an import would only be undone back to itself.
+  const apply = useOnce(actions.apply);
 
   useEffect(() => {
     let current = true;
@@ -30,6 +33,7 @@ export function useImport(backup, onDataChanged, parse) {
   return {
     state,
     ...actions,
+    apply,
     setMode: (mode) => dispatch({ type: "mode", mode }),
     cancel: () => dispatch({ type: "reset" }),
   };

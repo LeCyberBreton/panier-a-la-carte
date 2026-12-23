@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { recipeFieldsOf } from "../../domain/recipes/projectRecipes.js";
+import { DOUBLE_TAP_MS, useOnce } from "../../ui/useOnce.js";
 
 /**
  * What can be done with a recipe: duplicate it, suspend or reactivate it,
@@ -21,7 +22,7 @@ export function useRecipeActions({
   const [copy, setCopy] = useState(null);
   const project = recipe.origin === "project";
   const suspended = recipe.state === "suspended";
-  const duplicate = async () => {
+  const duplicate = useOnce(async () => {
     let made = null;
     const kept = await run(async () => {
       made = project
@@ -35,7 +36,7 @@ export function useRecipeActions({
     if (kept) {
       setCopy(made);
     }
-  };
+  }, DOUBLE_TAP_MS);
   const toggle = () =>
     run(() =>
       project

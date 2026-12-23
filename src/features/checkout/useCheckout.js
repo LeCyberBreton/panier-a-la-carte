@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { localDate } from "../../domain/menus/dates.js";
+import { useOnce } from "../../ui/useOnce.js";
 
 const LEFT = ["todo", "inCart"];
 
@@ -16,7 +17,7 @@ const LEFT = ["todo", "inCart"];
 export function useCheckout({ shopping, listId, storeId, run }) {
   const [saved, setSaved] = useState(null);
 
-  const save = async (content) => {
+  const save = useOnce(async (content) => {
     let done = null;
     const kept = await run(async () => {
       const record = await shopping.checkouts.add({
@@ -34,7 +35,7 @@ export function useCheckout({ shopping, listId, storeId, run }) {
     });
     setSaved(kept ? done : null);
     return kept ? done : null;
-  };
+  });
 
   const undo = async () => {
     const kept = await run(async () => {

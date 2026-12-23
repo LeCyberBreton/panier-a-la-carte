@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { hasChanges } from "../../domain/menus/listUpdate.js";
+import { useOnce } from "../../ui/useOnce.js";
 import { Quantity } from "../shopping/Quantity.jsx";
 import styles from "./Menus.module.css";
 import { useMenuTexts } from "./useMenuTexts.js";
@@ -93,11 +94,12 @@ export function WeekListUpdate({ shopping, items }) {
       (old) =>
         new Set(old.has(id) ? [...old].filter((x) => x !== id) : [...old, id]),
     );
-  const update = () =>
+  const update = useOnce(() =>
     shopping.run(async () => {
       await applyUpdate(items, list.id, plan, confirmed);
       window.location.hash = `#/shopping/${list.id}`;
-    });
+    }),
+  );
   const changed = plan && hasChanges(plan);
   return (
     <>

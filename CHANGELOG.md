@@ -106,6 +106,10 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ### Fixed
 
+- Two quick taps on a button create one thing, not two: a week, its list and the update of that
+  list, a list, an item added in store, a price, a checkout, a recipe or its copy, an
+  ingredient, a replacement, an entry of the journal. A backup or a list received is applied
+  once, so that it can still be undone, and a person renamed keeps the new name.
 - An article typed by hand goes to the aisle of the catalogue ingredient of the same name,
   such as "poivron" under fruit and vegetables, instead of "Unsorted" (CRS-22).
 - The portion of a person of the household is written in the language of the app, such as "0,6"

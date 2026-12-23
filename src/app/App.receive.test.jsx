@@ -86,6 +86,19 @@ describe("receiving a list", () => {
     expect(await labels(list.id)).toEqual(["Apples"]);
   });
 
+  it("merges once for two taps, so that it can still be undone (FUS-06)", async () => {
+    mount();
+    await paste(await received());
+    const merge = await screen.findByRole("button", { name: "Merge" });
+    fireEvent.click(merge);
+    fireEvent.click(merge);
+    await screen.findByText("List merged.");
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    await click("Undo the last merge");
+    await screen.findByText("Last merge undone.");
+    expect(await labels(list.id)).toEqual(["Apples"]);
+  });
+
   it("writes nothing for a line that is unchecked (FUS-01)", async () => {
     mount();
     await paste(await received());

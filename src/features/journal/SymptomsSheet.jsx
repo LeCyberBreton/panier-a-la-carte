@@ -9,6 +9,7 @@ import {
 import { BottomSheet } from "../../ui/BottomSheet.jsx";
 import { Button } from "../../ui/components/Button.jsx";
 import { Field } from "../../ui/components/Field.jsx";
+import { useOnce } from "../../ui/useOnce.js";
 import styles from "./Linked.module.css";
 
 // Enter commits the name instead of sending the entry behind the sheet.
@@ -49,8 +50,9 @@ function SymptomRow({ symptom, onRename, onHide }) {
 function NewSymptom({ count, onAdd }) {
   const { t } = useTranslation();
   const [label, setLabel] = useState("");
+  const addOnce = useOnce(onAdd);
   const add = async () => {
-    if (label.trim() !== "" && (await onAdd(label))) {
+    if (label.trim() !== "" && (await addOnce(label))) {
       setLabel("");
     }
   };
