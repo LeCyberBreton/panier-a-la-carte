@@ -110,6 +110,11 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
   such as "poivron" under fruit and vegetables, instead of "Unsorted" (CRS-22).
 - The portion of a person of the household is written in the language of the app, such as "0,6"
   in French and "0.6" in English, whatever the language of the phone or the computer.
+- A screen no longer goes back to older data when a slow read ends after a more recent one: the
+  list already made from a week, for example, is no longer missed.
+- Changes made one right after the other are all kept: the times of a day, a date or a meal, the
+  copy of the times of a day, and the leftovers wanted when the meals are picked (MEN-01, MEN-03,
+  MEN-05, MEN-24).
 
 ## [0.9.0] - 2026-12-11
 

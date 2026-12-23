@@ -41,8 +41,10 @@ export function Minutes({ label, value, onChange }) {
 /**
  * Limits forced on a date or a meal (MEN-05): when ticked, they start from
  * those that apply, and can be changed; when not, those that apply are shown.
+ * A change is a function of the saved limits: another may just have been made.
  * @param {{legend: string, forced: object|null, applied: object,
- *   onChange: (limits: object|null) => void}} props The limits.
+ *   onChange: (change: (saved: object|null) => object|null) => void}} props
+ *   The limits.
  */
 export function ForcedLimits({ legend, forced, applied, onChange }) {
   const { t, limits } = useMenuTexts();
@@ -54,7 +56,7 @@ export function ForcedLimits({ legend, forced, applied, onChange }) {
         <input
           type="checkbox"
           checked={forced !== null}
-          onChange={() => onChange(forced ? null : { ...applied })}
+          onChange={() => onChange(() => (forced ? null : { ...applied }))}
         />
         {t("menus.force")}
       </label>
@@ -63,12 +65,16 @@ export function ForcedLimits({ legend, forced, applied, onChange }) {
           <Minutes
             label={t("menus.prep")}
             value={forced.prep}
-            onChange={(prep) => onChange({ ...forced, prep })}
+            onChange={(prep) =>
+              onChange((saved) => ({ ...(saved ?? forced), prep }))
+            }
           />
           <Minutes
             label={t("menus.cook")}
             value={forced.cook}
-            onChange={(cook) => onChange({ ...forced, cook })}
+            onChange={(cook) =>
+              onChange((saved) => ({ ...(saved ?? forced), cook }))
+            }
           />
         </>
       )}

@@ -15,7 +15,8 @@ function useMountedRef() {
 /**
  * Reads from the database, and reads again after a change. A failed read or
  * change is reported, never ignored. A result that arrives after the screen
- * is gone is dropped: there is nothing left to show it in.
+ * is gone is dropped: there is nothing left to show it in. So is the result of
+ * a read older than the last one, which would bring back past data.
  * @param {() => Promise<unknown>} load Reads the data. Must be stable.
  * @returns {{value: unknown, loaded: boolean, error: "load"|"save"|null,
  *   run: (change: () => Promise<unknown>) => Promise<boolean>}} The data, and
@@ -25,19 +26,24 @@ export function useResource(load) {
   const [state, setState] = useState({ value: null, loaded: false });
   const [error, setError] = useState(null);
   const mountedRef = useMountedRef();
+  const loadRef = useRef(load);
+  const lastReadRef = useRef(0);
 
-  const reload = useCallback(
-    () =>
-      load().then(
-        (value) => mountedRef.current && setState({ value, loaded: true }),
-        () => mountedRef.current && setError("load"),
-      ),
-    [load, mountedRef],
-  );
+  // Always what the screen shows now, even after a change begun before.
+  const reload = useCallback(() => {
+    lastReadRef.current += 1;
+    const read = lastReadRef.current;
+    const wanted = () => mountedRef.current && read === lastReadRef.current;
+    return loadRef.current().then(
+      (value) => wanted() && setState({ value, loaded: true }),
+      () => wanted() && setError("load"),
+    );
+  }, [mountedRef]);
 
   useEffect(() => {
+    loadRef.current = load;
     reload();
-  }, [reload]);
+  }, [load, reload]);
 
   const run = useCallback(
     async (change) => {

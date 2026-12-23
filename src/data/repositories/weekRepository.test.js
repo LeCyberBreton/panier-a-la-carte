@@ -74,6 +74,18 @@ describe("the time limits of each day (MEN-01 to MEN-03)", () => {
     expect(limits.friday).toEqual({ prep: 30, cook: null });
     expect(limits.tuesday).toEqual({ prep: 20, cook: 60 });
   });
+
+  it("keep changes made at the same time, and copy the last ones", async () => {
+    const settings = createSettingsRepository(database);
+    await Promise.all([
+      settings.setDayLimits(["tuesday"], { prep: 45 }),
+      settings.setDayLimits(["tuesday"], { cook: null }),
+      settings.copyDayLimits("tuesday", ["friday"]),
+    ]);
+    const limits = await settings.getDayLimits();
+    expect(limits.tuesday).toEqual({ prep: 45, cook: null });
+    expect(limits.friday).toEqual({ prep: 45, cook: null });
+  });
 });
 
 describe("a past week copied (MEN-26)", () => {

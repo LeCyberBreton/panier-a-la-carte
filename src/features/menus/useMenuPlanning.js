@@ -26,19 +26,24 @@ function useLabelledRecipes(recipes, settings, entries) {
 }
 
 // Fills the week (MEN-20); another seed gives another week (2.2). It says what
-// it did, so that it can be told and undone (ERG-03).
-async function generation({ value, context, weeks, run, onlyEmpty, another }) {
-  const previous = { slots: value.week.slots, seed: value.week.seed ?? 0 };
-  const seed = previous.seed + (another ? 1 : 0);
-  const slots = generateWeek({
-    week: { ...value.week, seed },
-    onlyEmpty,
-    ...context,
-  });
-  const kept = await run(() => weeks.setSlots(value.week.id, slots, seed));
-  return kept
-    ? { previous, slots, changed: countChanged(previous.slots, slots) }
-    : null;
+// it did, so that it can be told and undone (ERG-03). It starts from the
+// saved week: a change just made, as to the leftovers, may not show yet.
+async function generation({ weekId, context, weeks, run, onlyEmpty, another }) {
+  let done = null;
+  const fill = (week) => {
+    const previous = { slots: week.slots, seed: week.seed ?? 0 };
+    const seed = previous.seed + (another ? 1 : 0);
+    const slots = generateWeek({
+      week: { ...week, seed },
+      onlyEmpty,
+      ...context,
+    });
+    const changed = countChanged(previous.slots, slots);
+    done = { previous, slots, changed };
+    return { slots, seed };
+  };
+  const kept = await run(() => weeks.fillSlots(weekId, fill));
+  return kept ? done : null;
 }
 
 /**
@@ -77,6 +82,9 @@ export function useMenuPlanning(props) {
   const recipeOf = (id) => labelled.recipes.find((recipe) => recipe.id === id);
   // Fills the week (MEN-20); another seed gives another week (2.2).
   const generate = (options) =>
-    generation({ value, context, weeks: props.weeks, run, ...options });
+    generation({
+      ...{ weekId: value.week.id, context, weeks: props.weeks, run },
+      ...options,
+    });
   return { ...week, context, recipeOf, generate };
 }
