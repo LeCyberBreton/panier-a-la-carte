@@ -37,7 +37,7 @@
     "workbox-window": "7.4.1"
   },
   "devDependencies": {
-    "@eslint-react/eslint-plugin": "5.30.7",
+    "@eslint-react/eslint-plugin": "5.30.9",
     "@eslint/js": "10.0.1",
     "@testing-library/dom": "10.4.2",
     "@testing-library/jest-dom": "8.0.0",
