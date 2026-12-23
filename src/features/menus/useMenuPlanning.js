@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { catalogue } from "../../data/catalogue/catalogue.js";
 import { generateWeek } from "../../domain/menus/generate.js";
 import { countChanged } from "../../domain/menus/generated.js";
+import { mergeSlots, plannedSlots } from "../../domain/menus/plannedMeals.js";
 import { recipeLabels } from "../../domain/recipes/recipeLabels.js";
 import { useIngredients } from "../ingredients/useIngredients.js";
 import { useRecipes } from "../recipes/useRecipes.js";
@@ -27,18 +28,29 @@ function useLabelledRecipes(recipes, settings, entries) {
 
 // Fills the week (MEN-20); another seed gives another week (2.2). It says what
 // it did, so that it can be told and undone (ERG-03). It starts from the
-// saved week: a change just made, as to the leftovers, may not show yet.
-async function generation({ weekId, context, weeks, run, onlyEmpty, another }) {
+// saved week: a change just made, as to the leftovers, may not show yet. The
+// meals not planned stay as saved (MEN-32).
+async function generation({
+  weekId,
+  planned,
+  context,
+  weeks,
+  run,
+  ...options
+}) {
+  const { onlyEmpty, another } = options;
   let done = null;
   const fill = (week) => {
     const previous = { slots: week.slots, seed: week.seed ?? 0 };
     const seed = previous.seed + (another ? 1 : 0);
-    const slots = generateWeek({
-      week: { ...week, seed },
+    const shown = plannedSlots(week.slots, planned);
+    const filled = generateWeek({
+      week: { ...week, slots: shown, seed },
       onlyEmpty,
       ...context,
     });
-    const changed = countChanged(previous.slots, slots);
+    const slots = mergeSlots(week.slots, shown, filled);
+    const changed = countChanged(shown, filled);
     done = { previous, slots, changed };
     return { slots, seed };
   };
@@ -83,7 +95,8 @@ export function useMenuPlanning(props) {
   // Fills the week (MEN-20); another seed gives another week (2.2).
   const generate = (options) =>
     generation({
-      ...{ weekId: value.week.id, context, weeks: props.weeks, run },
+      ...{ weekId: value.week.id, planned: value.planned },
+      ...{ context, weeks: props.weeks, run },
       ...options,
     });
   return { ...week, context, recipeOf, generate };

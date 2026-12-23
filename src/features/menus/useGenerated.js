@@ -14,8 +14,8 @@ import { sameSlots } from "../../domain/menus/generated.js";
 export function useGenerated(planning, weeks) {
   const [last, setLast] = useState(null);
   const week = planning.value?.week;
-  const current =
-    last && week && sameSlots(week.slots, last.slots) ? last : null;
+  const saved = planning.value?.savedSlots;
+  const current = last && saved && sameSlots(saved, last.slots) ? last : null;
   const undo = async () => {
     const { slots, seed } = current.previous;
     if (await planning.run(() => weeks.setSlots(week.id, slots, seed))) {

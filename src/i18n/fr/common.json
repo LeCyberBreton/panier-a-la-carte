@@ -232,7 +232,7 @@
       },
       "step2": {
         "title": "Les repas et qui mange",
-        "body": "Chaque jour a quatre repas. Touchez-en un pour choisir qui mange, le passer en pique-nique, en repas libre ou sans repas, ou y servir les restes d’un repas d’avant. Les jours passés se replient sous « Jours passés ».",
+        "body": "« Plus d’actions » choisit les repas à prévoir. Touchez-en un pour choisir qui mange, le passer en pique-nique, en repas libre ou sans repas, ou y servir les restes d’un repas d’avant. Les jours passés se replient sous « Jours passés ».",
         "example": "Mardi · Dîner : Alex, Sam · Pique-nique"
       },
       "step3": {
@@ -1348,6 +1348,10 @@
     "next": "Semaine d’après",
     "weekOf": "Semaine du {{date}}",
     "times": "Temps par jour",
+    "planned": "Repas à prévoir",
+    "plannedHelp": "Un repas décoché est masqué, pas effacé.",
+    "notPlanned": "Ce repas est masqué.",
+    "planMeal": "Prévoir ce repas",
     "noWeek": "Cette semaine n’est pas encore préparée.",
     "prepare": "Préparer cette semaine",
     "copyWeek": "Ou copier une semaine passée",
@@ -1525,7 +1529,7 @@
     "undo": "Annuler",
     "lead": "Touchez un repas pour le voir ou le changer.",
     "more": "Plus d’actions",
-    "moreSummary": "Temps par jour, restes, autre semaine"
+    "moreSummary": "Repas, temps, restes, autre semaine"
   },
   "checkout": {
     "open": "Passer en caisse",

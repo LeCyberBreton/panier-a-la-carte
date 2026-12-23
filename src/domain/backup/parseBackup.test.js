@@ -21,6 +21,7 @@ const setting = (extra = {}) => ({
   backdrop: "subtle",
   checkoutTolerance: 100,
   landmarks: true,
+  skippedMeals: [],
   priceEntry: true,
   openFolds: [],
   createdAt: time,
@@ -97,6 +98,7 @@ describe("parseBackup", () => {
       recipeReminder,
       suspendedProjectRecipes,
       backdrop,
+      skippedMeals,
       ...older
     } = setting();
     const result = parse(file({ tables: { settings: [older] } }));
@@ -106,7 +108,17 @@ describe("parseBackup", () => {
       recipeReminder,
       suspendedProjectRecipes,
       backdrop,
-    ]).toEqual([null, true, [], "subtle"]);
+      skippedMeals,
+    ]).toEqual([null, true, [], "subtle", []]);
+  });
+
+  it("reads the meals skipped, and refuses unknown ones (MEN-32)", () => {
+    const read = (skippedMeals) =>
+      parse(file({ tables: { settings: [setting({ skippedMeals })] } }));
+    expect(read(["snack"]).backup.tables.settings[0].skippedMeals).toEqual([
+      "snack",
+    ]);
+    expect(read(["brunch"]).ok).toBe(false);
   });
 
   it("accepts a deleted record", () => {
