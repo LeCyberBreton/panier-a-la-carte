@@ -9,7 +9,7 @@ import { useMenuTexts } from "./useMenuTexts.js";
 import { BackLink } from "../../ui/components/BackLink.jsx";
 
 // Gives other days the limits of one day (MEN-03).
-function CopyDay({ limits, onCopy }) {
+function CopyDay({ onCopy }) {
   const { t } = useMenuTexts();
   const [from, setFrom] = useState("monday");
   const [to, setTo] = useState([]);
@@ -41,7 +41,7 @@ function CopyDay({ limits, onCopy }) {
         type="button"
         className={styles.button}
         disabled={to.length === 0}
-        onClick={() => onCopy(to, limits[from]).then(() => setTo([]))}
+        onClick={() => onCopy(from, to).then(() => setTo([]))}
       >
         {t("menus.copyAction")}
       </button>
@@ -58,8 +58,9 @@ export function TimesScreen({ settings }) {
   const { t } = useMenuTexts();
   const load = useCallback(() => settings.getDayLimits(), [settings]);
   const { value: limits, error, run } = useResource(load);
-  const set = (days, changes) =>
-    run(() => settings.setDayLimits(days, changes));
+  const set = (day, changes) =>
+    run(() => settings.setDayLimits([day], changes));
+  const copy = (from, days) => run(() => settings.copyDayLimits(from, days));
   return (
     <>
       <BackLink href="#/menus">{t("menus.backToWeek")}</BackLink>
@@ -74,17 +75,17 @@ export function TimesScreen({ settings }) {
               <Minutes
                 label={t("menus.prep")}
                 value={limits[day].prep}
-                onChange={(prep) => set([day], { ...limits[day], prep })}
+                onChange={(prep) => set(day, { prep })}
               />
               <Minutes
                 label={t("menus.cook")}
                 value={limits[day].cook}
-                onChange={(cook) => set([day], { ...limits[day], cook })}
+                onChange={(cook) => set(day, { cook })}
               />
             </div>
           </fieldset>
         ))}
-      {limits && <CopyDay limits={limits} onCopy={set} />}
+      {limits && <CopyDay onCopy={copy} />}
     </>
   );
 }

@@ -91,7 +91,9 @@ export function SlotScreen(props) {
             legend={t("menus.slotLimits")}
             forced={slot.limits ?? null}
             applied={slotLimits(value.limits, value.week, slot)}
-            onChange={(limits) => set({ limits })}
+            onChange={(change) =>
+              set((saved) => ({ limits: change(saved.limits ?? null) }))
+            }
           />
         </>
       )}

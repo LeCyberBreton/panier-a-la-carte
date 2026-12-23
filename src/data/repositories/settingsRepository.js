@@ -6,10 +6,12 @@ import { changeRecord, currentTime, newRecord } from "../records.js";
 import { foldSettings } from "./foldSettings.js";
 import { SETTINGS_ID, householdSettings } from "./householdSettings.js";
 
-// Writes nothing when the value is already the saved one.
-const save = (database, table, now) => (changes) =>
+// Writes nothing when the value is already the saved one. A change made from
+// the saved settings is a function of them, read in the same transaction.
+const save = (database, table, now) => (change) =>
   database.transaction("rw", table, async () => {
     const record = await table.get(SETTINGS_ID);
+    const changes = typeof change === "function" ? change(record) : change;
     const [[field, value]] = Object.entries(changes);
     if (record?.[field] === value) {
       return;

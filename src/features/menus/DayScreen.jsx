@@ -39,7 +39,9 @@ export function DayScreen({ weeks, people, settings, monday, date }) {
             legend={t("menus.dateLimits")}
             forced={own.limits}
             applied={dateLimits(value.limits, week, date)}
-            onChange={(limits) => set({ limits })}
+            onChange={(change) =>
+              set((saved) => ({ limits: change(saved.limits ?? null) }))
+            }
           />
         </>
       )}

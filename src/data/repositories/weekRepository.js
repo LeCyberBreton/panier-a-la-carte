@@ -5,6 +5,10 @@ import { newSlots } from "../../domain/menus/week.js";
 import { currentTime, newRecord } from "../records.js";
 import { recordChanges, visibleRecords } from "./recordTable.js";
 
+// Changes made from what is saved are a function of it.
+const from = (changes, saved) =>
+  typeof changes === "function" ? changes(saved) : changes;
+
 // The changes to a date or a slot of a week.
 function weekChanges(change) {
   return {
@@ -13,12 +17,11 @@ function weekChanges(change) {
      * (MEN-04, MEN-05).
      */
     setDate: (weekId, date, changes) =>
-      change(weekId, (week) => ({
-        days: {
-          ...week.days,
-          [date]: { ...dateSettings(week, date), ...changes },
-        },
-      })),
+      change(weekId, (week) => {
+        const saved = dateSettings(week, date);
+        const changed = { ...saved, ...from(changes, saved) };
+        return { days: { ...week.days, [date]: changed } };
+      }),
 
     /**
      * Keeps the slots of a generated week, and the seed that gave them.
@@ -28,6 +31,9 @@ function weekChanges(change) {
      */
     setSlots: (weekId, slots, seed) => change(weekId, () => ({ slots, seed })),
 
+    /** Keeps the slots and the seed made from the week as it is saved. */
+    fillSlots: (weekId, fill) => change(weekId, fill),
+
     /** Sets how many meals of leftovers the generation proposes (MEN-24). */
     setLeftoversWanted: (weekId, leftoversWanted) =>
       change(weekId, () => ({ leftoversWanted })),
@@ -36,7 +42,7 @@ function weekChanges(change) {
     setSlot: (weekId, index, changes) =>
       change(weekId, (week) => ({
         slots: week.slots.map((slot, place) =>
-          place === index ? { ...slot, ...changes } : slot,
+          place === index ? { ...slot, ...from(changes, slot) } : slot,
         ),
       })),
   };
