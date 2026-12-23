@@ -1,11 +1,37 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { changeRecord, deleteRecord, newRecord, randomId } from "./records.js";
+import {
+  changeRecord,
+  currentTime,
+  deleteRecord,
+  newRecord,
+  randomId,
+} from "./records.js";
 
 const clock = (...times) => {
   const remaining = [...times];
   return () => remaining.shift();
 };
+
+describe("the current time", () => {
+  afterEach(() => vi.useRealTimers());
+
+  it("is later at each reading, even in the same millisecond", () => {
+    vi.useFakeTimers({ now: Date.parse("2036-01-01T10:00:00.000Z") });
+    expect([currentTime(), currentTime(), currentTime()]).toEqual([
+      "2036-01-01T10:00:00.000Z",
+      "2036-01-01T10:00:00.001Z",
+      "2036-01-01T10:00:00.002Z",
+    ]);
+  });
+
+  it("follows the clock of the device when it is set back", () => {
+    vi.useFakeTimers({ now: Date.parse("2036-01-02T10:00:00.000Z") });
+    currentTime();
+    vi.setSystemTime(Date.parse("2036-01-02T09:00:00.000Z"));
+    expect(currentTime()).toBe("2036-01-02T09:00:00.000Z");
+  });
+});
 
 describe("records", () => {
   it("never reuses an identifier", () => {

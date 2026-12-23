@@ -1,6 +1,19 @@
-/** @returns {string} The current time, ISO 8601, with its time zone (UTC). */
+// How far the time given may be ahead of the clock. Beyond, the clock of the
+// device was set back, and is followed.
+const MAX_AHEAD_MS = 60_000;
+
+let lastTime = 0;
+
+/**
+ * The current time, always later than the one given before: the records made
+ * in the same millisecond keep the order they were made in.
+ * @returns {string} The time, ISO 8601, with its time zone (UTC).
+ */
 export function currentTime() {
-  return new Date().toISOString();
+  const clock = Date.now();
+  const ahead = lastTime - clock;
+  lastTime = ahead >= 0 && ahead < MAX_AHEAD_MS ? lastTime + 1 : clock;
+  return new Date(lastTime).toISOString();
 }
 
 /** @returns {string} A new universally unique identifier. */
