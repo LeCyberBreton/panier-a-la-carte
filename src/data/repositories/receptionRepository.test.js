@@ -2,6 +2,7 @@ import Dexie from "dexie";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { createDatabase } from "../db/createDatabase.js";
+import { tickingClock } from "../fixtures.js";
 import { randomId } from "../records.js";
 import { createReceptionRepository } from "./receptionRepository.js";
 import { createShoppingItemRepository } from "./shoppingItemRepository.js";
@@ -16,9 +17,10 @@ let list;
 beforeEach(async () => {
   database = createDatabase(`pac-test-${randomId()}`);
   await database.open();
-  lists = createShoppingListRepository(database);
-  items = createShoppingItemRepository(database);
-  reception = createReceptionRepository(database);
+  const now = tickingClock();
+  lists = createShoppingListRepository(database, { now });
+  items = createShoppingItemRepository(database, { now });
+  reception = createReceptionRepository(database, { now });
   list = await lists.create("Week");
 });
 
