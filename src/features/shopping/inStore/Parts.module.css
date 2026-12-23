@@ -1,5 +1,19 @@
 /* The parts of the in-store mode drawn for simplicity (SIM-05). */
 
+/* Where one is, between the way out and the menu, on one line (P1). */
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--font-size-m);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* The one sentence that says what to do, until the first tick (P3). */
 .hint {
   margin: var(--space-2) 0;

@@ -8,8 +8,8 @@ import { SavedPrices } from "./SavedPrices.jsx";
 import { usePriceForm } from "./usePriceForm.js";
 
 /**
- * Notes the price of an item just ticked. It can be closed without typing
- * anything (REF-14, REF-16).
+ * Notes the price of a taken item, opened on purpose. It can be closed
+ * without typing anything (REF-14, REF-16).
  * @param {{item: object, data: {products: object[], records: object[],
  *   stores: object[], threshold: number, storeId: string|null},
  *   productId?: string, askStore: boolean, onStore: (id: string) => void,
@@ -41,7 +41,7 @@ export function PriceSheet(props) {
         />
         <PriceForm form={form} noted={saved.length > 0} {...props} />
         <button type="button" className={controls.plain} onClick={onClose}>
-          {t(saved.length > 0 ? "prices.close" : "prices.skip")}
+          {t("prices.close")}
         </button>
       </div>
     </BottomSheet>

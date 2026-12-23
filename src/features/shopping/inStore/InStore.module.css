@@ -15,6 +15,14 @@
   border-bottom: 1px solid var(--color-line);
 }
 
+/* With the text at 200% on a phone, the header and the footer would fill the
+   screen and overlap: the header scrolls away (ACC-04). */
+@media (max-width: 15em) {
+  .header {
+    position: static;
+  }
+}
+
 .line {
   display: flex;
   align-items: center;
@@ -27,20 +35,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-}
-
-/* Where one is, between the way out and the menu, on one line (P1). */
-.title {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  overflow: hidden;
-  color: var(--color-text-muted);
-  font-family: var(--font-body);
-  font-size: var(--font-size-m);
-  text-align: center;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 /* Close and the menu: universal icons, named for screen readers (SIM-13). */
@@ -89,8 +83,11 @@
   list-style: none;
 }
 
+/* A row keeps to itself the order of its layers: its buttons sit above its
+   box, yet never over the header nor the footer when they slide under. */
 .item {
   position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: var(--space-3);

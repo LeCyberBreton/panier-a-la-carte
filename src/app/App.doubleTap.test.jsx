@@ -159,6 +159,7 @@ describe("two taps on a button of the prices", () => {
   // Ticks the item, and types its price.
   async function price() {
     await click("Tick Eggs");
+    await click("Price of Eggs");
     await type("Price shown (€)", "2,30");
     await type("Quantity bought", "1");
   }

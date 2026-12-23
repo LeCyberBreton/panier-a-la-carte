@@ -1,9 +1,9 @@
 import { useTranslation } from "react-i18next";
 
 /**
- * Whether ticking an item asks for its price (ALG-03). Turned off, the box
- * ticks without opening anything, and the price can still be added on the
- * item taken (ALG-04).
+ * Whether a "Price" button is offered after a tick (ALG-03). Turned off, the
+ * box ticks and nothing else shows; the price can still be added on the item
+ * taken (ALG-04).
  * @param {{on: boolean, onChange: (on: boolean) => void,
  *   failed?: boolean}} props The choice shown, and how to change it.
  */

@@ -61,6 +61,11 @@ const records = () => storage.shopping.prices.records();
 
 const tick = async (name) => {
   fireEvent.click(await find(`Tick ${name}`));
+  return find(`Price of ${name}`);
+};
+// Ticking opens nothing: the price is asked for by its button (REF-16).
+const tickAndPrice = async (name) => {
+  fireEvent.click(await tick(name));
   await screen.findByRole("dialog");
 };
 
@@ -91,7 +96,7 @@ async function known(cents, extra = {}) {
 describe("noting a price", () => {
   it("asks for the price of a ticked item and shows it (CRS-37)", async () => {
     mount();
-    await tick("Eggs");
+    await tickAndPrice("Eggs");
     type("Price shown (€)", "2,30");
     type("Quantity bought", "12");
     type("Brand (optional)", "Meadow");
@@ -107,18 +112,37 @@ describe("noting a price", () => {
     });
   });
 
+  it("opens nothing after a tick, and offers the price of the last one only (REF-16)", async () => {
+    mount();
+    await tick("Eggs");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await tick("Pears");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Price of Eggs" })).toBeNull();
+    expect(await records()).toHaveLength(0);
+  });
+
+  it("no longer offers a price once it is noted", async () => {
+    mount();
+    await tickAndPrice("Eggs");
+    type("Price shown (€)", "2,30");
+    click("Save this price");
+    await closed();
+    await find("Price of Eggs: €2.30");
+    expect(screen.queryByRole("button", { name: "Price of Eggs" })).toBeNull();
+    expect(button("Undo")).toBeVisible();
+  });
+
   it("offers to add the price of a taken item left without one (CRS-38, P5)", async () => {
     mount();
     await tick("Eggs");
-    click("Tick without a price");
-    await closed();
     fireEvent.click(await find("Add the price of Eggs"));
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
   });
 
   it("puts the price first, and the brand under More details (ALG-05, ALG-06)", async () => {
     mount();
-    await tick("Eggs");
+    await tickAndPrice("Eggs");
     const fields = screen
       .getAllByRole("textbox")
       .map((field) => field.labels[0].textContent);
@@ -141,6 +165,8 @@ describe("noting a price", () => {
     fireEvent.click(await find("Tick Eggs"));
     expect(await find("Untick Eggs")).toBeVisible();
     expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Price of Eggs" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
     fireEvent.click(await find("Add the price of Eggs"));
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
   });
@@ -157,7 +183,7 @@ describe("noting a price", () => {
   it("confirms the same price in one touch (REF-11)", async () => {
     await known(220);
     mount();
-    await tick("Eggs");
+    await tickAndPrice("Eggs");
     // Offered first, it holds the focus: no keyboard opens (ALG-07).
     expect(button("Same price: €2.20")).toHaveAttribute("autofocus");
     expect(screen.getByLabelText("Price shown (€)")).not.toHaveAttribute(
@@ -175,7 +201,7 @@ describe("noting a price", () => {
   it("says how the price moved, and what it was (REF-21, REF-22)", async () => {
     await known(220);
     mount();
-    await tick("Eggs");
+    await tickAndPrice("Eggs");
     type("Price shown (€)", "2,30");
     expect(screen.getByText("Up 4.5%")).toBeVisible();
     click("Before?");
@@ -186,7 +212,7 @@ describe("noting a price", () => {
 
   it("names the field to correct", async () => {
     mount();
-    await tick("Eggs");
+    await tickAndPrice("Eggs");
     click("Save this price");
     expect(screen.getByRole("alert")).toHaveTextContent("Type the price");
     expect(await records()).toHaveLength(0);
@@ -194,7 +220,7 @@ describe("noting a price", () => {
 
   it("corrects then deletes a price, with undo (REF-15)", async () => {
     mount();
-    await tick("Eggs");
+    await tickAndPrice("Eggs");
     type("Price shown (€)", "23");
     click("Save this price");
     fireEvent.click(await find("Price of Eggs: €23.00"));
@@ -212,7 +238,7 @@ describe("noting a price", () => {
   it("keeps the price per kilo of loose goods (S41, REF-11)", async () => {
     await known(278, { quantity: 2043, unit: "g", byWeight: true });
     mount();
-    await tick("Eggs");
+    await tickAndPrice("Eggs");
     expect(screen.queryByRole("button", { name: /Same price/ })).toBeNull();
     expect(screen.getByLabelText("Price per kilo (€)")).toHaveValue("1.36");
     type("Quantity bought", "1");
@@ -227,11 +253,11 @@ describe("noting a price", () => {
 
   it("proposes the store when the trip has none (REF-17)", async () => {
     mount(`#/shopping/${list.id}/store`);
-    await tick("Eggs");
+    await tickAndPrice("Eggs");
     type("Store (optional)", store.id);
-    click("Tick without a price");
+    click("Close");
     await closed();
-    await tick("Pears");
+    await tickAndPrice("Pears");
     expect(screen.getByLabelText("Store (optional)")).toHaveValue(store.id);
     type("Price shown (€)", "1");
     click("Save this price");
@@ -250,6 +276,9 @@ describe("noting a price", () => {
     expect(
       await screen.findByText("Replaced by Meadow · 12 pieces"),
     ).toBeVisible();
+    // Nothing else opens: the price of the replacement waits for its button.
+    expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.click(await find("Price of Eggs"));
     expect(await find("Same price: €2.20")).toBeVisible();
   });
 });

@@ -4,6 +4,7 @@ import { I18nextProvider } from "react-i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { randomId } from "../data/records.js";
+import { SHOPPING_TOUR } from "../features/shopping/shoppingTour.js";
 import { createI18n } from "../i18n/createI18n.js";
 import { App } from "./App.jsx";
 import { startStorage } from "./startStorage.js";
@@ -63,7 +64,7 @@ describe("the shopping tour (VIS-01 to VIS-09)", () => {
   });
 
   it("is no longer marked once seen, and can be launched again (VIS-03)", async () => {
-    await storage.tours.remember("shopping", "seen", 3);
+    await storage.tours.remember("shopping", "seen", SHOPPING_TOUR.version);
     mount();
     await click("Help, guided tour: the shopping list");
     expect(

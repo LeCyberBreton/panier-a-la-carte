@@ -52,6 +52,9 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ### Changed
 
+- In store, ticking an item no longer opens a window for its price: a quiet line at the
+  bottom names the item, with "Price" and "Undo", and can be left alone. The next tick takes
+  its place; with "Note prices while shopping" turned off, it does not show (REF-16).
 - The code is now under the GNU AGPL v3.0 licence, instead of PolyForm Noncommercial 1.0.0, so
   that the source code can be published. The project's texts and recipes stay under CC BY-NC-SA 4.0.
 - A person is deleted from the panel that changes it, away from everyday taps.
@@ -106,6 +109,8 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ### Fixed
 
+- In store, the "Not found" buttons no longer show over the top of the screen nor over
+  "Go to the till" at the bottom.
 - Two quick taps on a button create one thing, not two: a week, its list and the update of that
   list, a list, an item added in store, a price, a checkout, a recipe or its copy, an
   ingredient, a replacement, an entry of the journal. A backup or a list received is applied

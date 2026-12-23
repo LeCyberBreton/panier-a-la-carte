@@ -14,11 +14,8 @@ export function TripSheets({ sheets, data, mark, prices, run, askStore }) {
   const { price, asked } = sheets;
   const choose = async (status, replacement, productId) => {
     sheets.closeAsked();
-    const kept = await mark(asked, status, replacement);
-    // A replacement is bought: its price is asked too.
-    if (kept && status === "replaced") {
-      sheets.openPrice(asked, productId);
-    }
+    // The product is kept, for the price of what was bought instead.
+    await mark(asked, status, replacement, productId);
   };
   return (
     <>

@@ -4,14 +4,9 @@ import { useTranslation } from "react-i18next";
 import { IconAction } from "../../../ui/components/IconAction.jsx";
 import { Icon } from "../../../ui/Icon.jsx";
 import { Plus } from "../../../ui/icons/index.js";
-import { UndoNotice } from "../../../ui/UndoNotice.jsx";
 import { useOnce } from "../../../ui/useOnce.js";
 import { NameInput } from "../NameInput.jsx";
 import styles from "./Controls.module.css";
-
-// Ticking and unticking say nothing: the box shows it (ERG-04, P4). What
-// the sheet of a missing item did is said, with a way back.
-const UNDO_TEXTS = { notFound: "undoNotFound", replaced: "undoReplaced" };
 
 /** Adds an article without leaving the aisle (CRS-33). */
 function QuickAdd({ entries, onAdd, onDone }) {
@@ -55,25 +50,19 @@ function QuickAdd({ entries, onAdd, onDone }) {
 }
 
 /**
- * Within reach of the thumb (UX-01): undo what a missing item became, go to
- * the till, and a "+" that opens the quick add (P7), so that the till stays
- * the one main action.
- * @param {{last: {item: object, status: string}|null, onUndo: () => void,
- *   entries?: object[],
+ * Within reach of the thumb (UX-01): what the last item became, go to the
+ * till, and a "+" that opens the quick add (P7), so that the till stays the
+ * one main action.
+ * @param {{children: import("react").ReactNode, entries?: object[],
  *   onAdd: (label: string) => Promise<boolean>,
  *   till?: import("react").ReactNode}} props
  */
-export function StoreFooter({ last, onUndo, onAdd, entries, till }) {
+export function StoreFooter({ children, onAdd, entries, till }) {
   const { t } = useTranslation();
   const [adding, setAdding] = useState(false);
-  const said = last && UNDO_TEXTS[last.status];
   return (
     <div className={styles.footer}>
-      <UndoNotice
-        message={said && t(`inStore.${said}`, { name: last.item.label })}
-        action={t("inStore.undo")}
-        onUndo={onUndo}
-      />
+      {children}
       {adding ? (
         <QuickAdd
           entries={entries}

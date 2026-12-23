@@ -54,6 +54,9 @@ const type = (label, value) =>
 // Ticks an item and notes its price.
 async function take(name, price) {
   fireEvent.click(await screen.findByRole("button", { name: `Tick ${name}` }));
+  fireEvent.click(
+    await screen.findByRole("button", { name: `Price of ${name}` }),
+  );
   await screen.findByRole("dialog");
   type("Price shown (€)", price);
   type("Quantity bought", "1");

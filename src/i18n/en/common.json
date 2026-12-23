@@ -145,7 +145,7 @@
       },
       "step4": {
         "title": "Note the price",
-        "body": "After the tick, a sheet offers to enter the price, or to repeat the last one. It can be closed without entering anything.",
+        "body": "After the tick, a “Price” button shows at the bottom. Tap it to enter the price, or to repeat the last one. Otherwise, carry on shopping.",
         "example": "Carrots €1.20: up 5%"
       },
       "step5": {
@@ -590,6 +590,9 @@
     "allDone": "All done!",
     "empty": "The list is empty. Tap “+” at the bottom to add an item.",
     "add": "Add an item",
+    "price": "Price",
+    "priceFor": "Price of {{name}}",
+    "inBasket": "In the basket",
     "undo": "Undo",
     "undoNotFound": "{{name}}: not found",
     "undoReplaced": "{{name}}: replaced",
@@ -635,7 +638,6 @@
     "same": "Same price: {{price}}",
     "save": "Save this price",
     "correctSave": "Save the correction",
-    "skip": "Tick without a price",
     "close": "Close",
     "saved": "Prices noted",
     "correct": "Correct",
@@ -672,7 +674,7 @@
     "more": "More details: brand, discount",
     "entry": {
       "label": "Note prices while shopping",
-      "note": "When you tick an item, the app asks for its price. You can also add it later."
+      "note": "When you tick an item, a “Price” button shows at the bottom. You can also add the price later."
     },
     "add": "Add a price",
     "addFor": "Add the price of {{name}}"
