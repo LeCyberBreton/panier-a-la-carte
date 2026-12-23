@@ -9,7 +9,7 @@ dependencies = []
 dev = [
     "pre-commit==4.7.0",
     # Makes pre-commit build the Python hook environments with uv.
-    "pre-commit-uv==4.4.3",
+    "pre-commit-uv==4.4.7",
 ]
 
 [tool.black]
