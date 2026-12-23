@@ -7,7 +7,7 @@
  */
 export const SHOPPING_TOUR = {
   id: "shopping",
-  version: 6,
+  version: 7,
   textKey: "tours.shopping",
   steps: [
     { target: "shopping-add", example: true },

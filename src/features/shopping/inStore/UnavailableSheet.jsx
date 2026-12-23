@@ -51,23 +51,27 @@ function ReplacementForm({ onMark }) {
 }
 
 /**
- * Says that an item was not found, or what replaces it (CRS-36).
- * @param {{item: object, choices: {product: object}[], onClose: () => void,
+ * Says what replaces an item or, where that is still to be said, that it was
+ * not found (CRS-36).
+ * @param {{item: object, choices: {product: object}[],
+ *   canMiss?: boolean, onClose: () => void,
  *   onMark: (status: "notFound"|"replaced", replacement?: string,
  *   productId?: string) => void}} props
  */
-export function UnavailableSheet({ item, choices, onClose, onMark }) {
+export function UnavailableSheet({ item, choices, canMiss, onClose, onMark }) {
   const { t } = useTranslation();
   return (
     <BottomSheet title={item.label} onClose={onClose}>
       <div className={styles.sheet}>
-        <button
-          type="button"
-          className={styles.secondary}
-          onClick={() => onMark("notFound")}
-        >
-          {t("inStore.markNotFound")}
-        </button>
+        {canMiss && (
+          <button
+            type="button"
+            className={styles.secondary}
+            onClick={() => onMark("notFound")}
+          >
+            {t("inStore.markNotFound")}
+          </button>
+        )}
         <KnownProducts choices={choices} onMark={onMark} />
         <ReplacementForm onMark={onMark} />
         <button type="button" className={styles.plain} onClick={onClose}>

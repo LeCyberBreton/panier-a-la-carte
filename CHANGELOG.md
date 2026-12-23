@@ -60,6 +60,11 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ### Changed
 
+- The end of the shopping is plain (CRS-52). After the last tick, "All done!" fills the
+  screen, with "I have paid" and "I forgot something". When items are left, "Finish" lists
+  them once: keep them for next time, in a list of their own, forget them, or say what
+  replaces them; "Not found" is no longer on every row. The total paid is optional, there or
+  later from "Shopping done!" and from the closed list, and "Undo" brings the whole trip back.
 - In the menus, "Make the shopping list" is always in sight once a dish is chosen, even with
   meals still to pick, and makes the list in one tap, without a screen in between. The days
   already past are left out (MEN-30, SIM-12).

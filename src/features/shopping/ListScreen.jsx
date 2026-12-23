@@ -6,6 +6,7 @@ import { BackLink } from "../../ui/components/BackLink.jsx";
 import { Dock } from "../../ui/components/Dock.jsx";
 import { Lead } from "../../ui/components/Lead.jsx";
 import { ShoppingCart } from "../../ui/icons/index.js";
+import { NoteTotal } from "../checkout/NoteTotal.jsx";
 import { ClosedItems } from "./ClosedItems.jsx";
 import { ListBar } from "./ListBar.jsx";
 import { ListItems } from "./ListItems.jsx";
@@ -100,7 +101,10 @@ function OneList(props) {
         <Standing closed={closed} items={items} />
       </ListBar>
       {closed ? (
-        <ClosedItems items={items} stores={stores} />
+        <>
+          <NoteTotal shopping={shopping} listId={listId} storeId={null} />
+          <ClosedItems items={items} stores={stores} />
+        </>
       ) : (
         <OpenList
           {...{ shopping, listId, value, run, store }}

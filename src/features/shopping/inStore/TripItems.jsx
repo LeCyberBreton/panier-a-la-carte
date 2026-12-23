@@ -8,11 +8,11 @@ import { TodoGroups } from "./TodoGroups.jsx";
  * What is left to take, then what was taken or not found.
  * @param {{split: {toTake: object[], taken: object[], notFound: object[]},
  *   order?: string[], onTake: (item: object) => void,
- *   onOptions: (item: object) => void, onPutBack: (item: object) => void,
+ *   onPutBack: (item: object) => void,
  *   detail: (item: object) => import("react").ReactNode}} props
  */
 export function TripItems(props) {
-  const { split, order, onTake, onOptions, onPutBack, detail } = props;
+  const { split, order, onTake, onPutBack, detail } = props;
   const { t } = useTranslation();
   const { toTake, taken, notFound } = split;
   const none = toTake.length + taken.length + notFound.length === 0;
@@ -20,12 +20,7 @@ export function TripItems(props) {
     <div className={styles.content}>
       {/* When all is taken, the header says so in big words. */}
       {none && <p className={styles.message}>{t("inStore.empty")}</p>}
-      <TodoGroups
-        items={toTake}
-        order={order}
-        onTake={onTake}
-        onOptions={onOptions}
-      />
+      <TodoGroups items={toTake} order={order} onTake={onTake} />
       <DoneSection
         name="taken"
         items={taken}

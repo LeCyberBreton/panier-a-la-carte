@@ -4,7 +4,8 @@ import { useTranslation } from "react-i18next";
 import { parseCents } from "../../domain/prices/priceDraft.js";
 import { Button } from "../../ui/components/Button.jsx";
 import { Field } from "../../ui/components/Field.jsx";
-import { TripTotal } from "../shopping/inStore/TripTotal.jsx";
+import { showsTotal, TripTotal } from "../shopping/inStore/TripTotal.jsx";
+import styles from "./Checkout.module.css";
 
 // Reads the two amounts; the discount may stay empty (PRX-06, PRX-07).
 function readAmounts(draft) {
@@ -62,11 +63,11 @@ export function CheckoutForm({ total, onDone }) {
     }
   };
   return (
-    <form onSubmit={submit}>
-      <TripTotal total={total} />
+    <form className={styles.form} onSubmit={submit}>
+      {showsTotal(total, true) && <TripTotal total={total} />}
       {amount("paid", "checkout.paid", "errorPaid")}
       {amount("discount", "checkout.discount", "errorDiscount")}
-      <Button type="submit" variant="primary">
+      <Button type="submit" variant="primary" wide>
         {t("checkout.validate")}
       </Button>
     </form>

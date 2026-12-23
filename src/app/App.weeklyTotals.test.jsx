@@ -127,7 +127,7 @@ describe("the weekly totals (2.4, PRX-30 to PRX-33)", () => {
     mount("#/prices");
     expect(
       await screen.findByText(
-        "No purchase yet. Go to the till, or note prices in the store mode.",
+        "No purchase yet. Note the total paid at the end of the shopping, or prices in the store mode.",
       ),
     ).toBeVisible();
   });

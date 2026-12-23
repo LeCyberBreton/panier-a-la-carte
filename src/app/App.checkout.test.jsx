@@ -67,53 +67,65 @@ async function take(name, price) {
   await closed();
 }
 
+const click = async (name) =>
+  fireEvent.click(await screen.findByRole("button", { name }));
+
+// Ends the trip, then notes the total from the lists.
 async function pay(amount) {
-  fireEvent.click(
-    await screen.findByRole("button", { name: "Go to the till" }),
-  );
+  await click("I have paid");
+  await click("Note the total paid");
   await screen.findByRole("dialog");
   type("Amount paid (€)", amount);
-  fireEvent.click(button("Check"));
+  await click("Check");
 }
 
-describe("the till (2.4)", () => {
-  it("opens once an item is taken, and keeps a checkout within the tolerance", async () => {
+describe("the total paid (2.4)", () => {
+  it("keeps a checkout within the tolerance", async () => {
     mount();
-    await screen.findByRole("button", { name: "Tick Eggs" });
-    expect(screen.queryByRole("button", { name: "Go to the till" })).toBeNull();
     await take("Eggs", "2,30");
-    await pay("2,90");
-    expect(await screen.findByText("Checkout saved.")).toBeVisible();
+    await take("Pears", "1,20");
+    await pay("4,10");
+    expect(await screen.findByText("Total noted.")).toBeVisible();
     const [kept] = await storage.shopping.checkouts.ofList(list.id);
     expect(kept).toMatchObject({
       storeId: store.id,
-      expectedCents: 230,
-      paidCents: 290,
+      expectedCents: 350,
+      paidCents: 410,
       missing: 0,
     });
-    expect(kept.itemIds).toHaveLength(1);
-    fireEvent.click(button("Done"));
+    expect(kept.itemIds).toHaveLength(2);
+    await click("Done");
     await closed();
-    // Everything taken is paid: nothing more to pay for now (C1).
-    expect(screen.queryByRole("button", { name: "Go to the till" })).toBeNull();
+    // Everything taken is paid: nothing more to note (C1).
+    expect(
+      screen.queryByRole("button", { name: "Note the total paid" }),
+    ).toBeNull();
   });
 
   it("asks to check the receipt beyond the tolerance, and saves on demand", async () => {
     mount();
     await take("Eggs", "2,30");
-    await pay("5");
+    await take("Pears", "1,20");
+    await pay("6,20");
     expect(
       await screen.findByText(
         "Paid €2.70 more than expected, beyond €1.00: check the receipt.",
       ),
     ).toBeVisible();
-    fireEvent.click(button("Save the checkout"));
-    expect(await screen.findByText("Checkout saved.")).toBeVisible();
+    await click("Save the checkout");
+    expect(await screen.findByText("Total noted.")).toBeVisible();
+    const sheet = within(screen.getByRole("dialog"));
+    fireEvent.click(sheet.getByRole("button", { name: "Undo" }));
+    await waitFor(async () =>
+      expect(await storage.shopping.checkouts.ofList(list.id)).toEqual([]),
+    );
+    expect((await storage.shopping.lists.get(list.id)).state).toBe("closed");
   });
 
   it("cannot conclude on a partial total", async () => {
     mount();
-    await take("Eggs", null);
+    await take("Eggs", "2,30");
+    await take("Pears", null);
     await pay("2");
     expect(
       await screen.findByText(
@@ -122,30 +134,34 @@ describe("the till (2.4)", () => {
     ).toBeVisible();
   });
 
+  it("asks nothing more when no price is known", async () => {
+    mount();
+    await take("Eggs", null);
+    await take("Pears", null);
+    await pay("4");
+    expect(await screen.findByText("Total noted.")).toBeVisible();
+  });
+
   it("says what is wrong with the amount", async () => {
     mount();
-    await take("Eggs", "2,30");
+    await take("Eggs", null);
+    await take("Pears", null);
     await pay("");
     expect(
       await screen.findByText("Give the amount paid, for example 23.40."),
     ).toBeVisible();
   });
 
-  it("closes the list when nothing is left, and undoes it (C7)", async () => {
-    mount();
-    await take("Eggs", "2,30");
-    await take("Pears", "1,20");
-    await pay("3,50");
-    expect(
-      await screen.findByText("Checkout saved, list closed."),
-    ).toBeVisible();
-    expect((await storage.shopping.lists.get(list.id)).state).toBe("closed");
-    const sheet = screen.getByRole("dialog");
-    fireEvent.click(within(sheet).getByRole("button", { name: "Undo" }));
-    await waitFor(async () =>
-      expect((await storage.shopping.lists.get(list.id)).state).toBe("open"),
+  it("can still be noted on the closed list", async () => {
+    await storage.shopping.items.setPurchase(
+      (await storage.shopping.items.ofList(list.id))[0].id,
+      { status: "taken" },
     );
-    expect(await storage.shopping.checkouts.ofList(list.id)).toEqual([]);
+    await storage.shopping.lists.close(list.id);
+    window.location.hash = `#/shopping/${list.id}`;
+    mount();
+    await click("Note the total paid");
+    expect(screen.getByRole("dialog", { name: "Total paid" })).toBeVisible();
   });
 });
 

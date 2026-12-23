@@ -268,14 +268,20 @@ describe("noting a price", () => {
   it("offers the known products as replacements", async () => {
     await known(220);
     mount();
-    fireEvent.click(await find("Not found or replaced: Eggs"));
+    fireEvent.click(await find("Tick Pears"));
+    fireEvent.click(await find("Finish"));
+    fireEvent.click(await find("Replaced: Eggs"));
     const dialog = screen.getByRole("dialog");
     fireEvent.click(
       within(dialog).getByRole("button", { name: "Meadow · 12 pieces" }),
     );
     expect(
-      await screen.findByText("Replaced by Meadow · 12 pieces"),
+      await screen.findByRole("heading", { name: "All done!" }),
     ).toBeVisible();
+    const items = await storage.shopping.items.ofList(list.id);
+    expect(items.map((item) => item.replacement)).toContain(
+      "Meadow · 12 pieces",
+    );
     // Nothing else opens: the price of the replacement waits for its button.
     expect(screen.queryByRole("dialog")).toBeNull();
     fireEvent.click(await find("Price of Eggs"));

@@ -69,6 +69,8 @@ function Reception({ value, mark, reception }) {
       <Finish pending={pendingCount(items)} onFinish={reception.finish} />
       {asked && (
         <UnavailableSheet
+          canMiss
+          canMiss
           item={asked}
           choices={productsFor(asked.label, products, records)}
           onClose={() => setAsked(null)}
