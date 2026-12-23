@@ -117,7 +117,9 @@ describe("the replacements in the portion trial (SUB-03, SUB-05)", () => {
   it("offers a replacement that makes the portion compatible", async () => {
     await overLimit(0.5);
     expect(screen.getByText("To check")).toBeVisible();
-    expect(screen.getByText("Replace carrot with onion (40 g)")).toBeVisible();
+    expect(
+      await screen.findByText("Replace carrot with onion (40 g)"),
+    ).toBeVisible();
     expect(screen.getByText(/^Aromatic · Chopped$/)).toBeVisible();
   });
 
@@ -129,6 +131,7 @@ describe("the replacements in the portion trial (SUB-03, SUB-05)", () => {
 
   it("applies it to a variant and goes back to the original", async () => {
     await overLimit(0.5);
+    await screen.findByRole("button", { name: "Replace carrot with onion" });
     click("Replace carrot with onion");
     expect(await screen.findByLabelText(/^Quantity of onion/)).toHaveValue(
       "40",
@@ -151,7 +154,7 @@ describe("the replacements in the portion trial (SUB-03, SUB-05)", () => {
     await screen.findByLabelText(/^Quantité de carotte/);
     type(/^Quantité de carotte/, "80");
     expect(
-      screen.getByText("Remplacer carotte par oignon (40 g)"),
+      await screen.findByText("Remplacer carotte par oignon (40 g)"),
     ).toBeVisible();
   });
 });

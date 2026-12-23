@@ -102,6 +102,11 @@ describe("a recipe from an AI assistant (REC-20 to REC-25)", () => {
   it("turns an answer into a recipe to try, then validated", async () => {
     mount();
     await screen.findByLabelText("Answer of the assistant");
+    // The answer is matched with the ingredients: they must be read first.
+    fireEvent.change(screen.getByLabelText("Add an ingredient"), {
+      target: { value: "carrot" },
+    });
+    await screen.findByRole("button", { name: "Add carrot" });
     answer(`\`\`\`json\n${JSON.stringify(ANSWER)}\n\`\`\``);
     expect(await screen.findByText("carrot · 600 g")).toBeVisible();
     fireEvent.click(

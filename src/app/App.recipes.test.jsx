@@ -91,7 +91,7 @@ describe("the recipes (2.7)", () => {
       await screen.findByRole("heading", { name: "Carrot soup" }),
     ).toBeVisible();
     const lines = screen.getByRole("list", { name: "Ingredients" });
-    expect(within(lines).getByText("carrot")).toBeVisible();
+    expect(await within(lines).findByText("carrot")).toBeVisible();
     expect(within(lines).getByText("300 g")).toBeVisible();
     expect(screen.getByText("All year")).toBeVisible();
     const [recipe] = await storage.recipes.all();
