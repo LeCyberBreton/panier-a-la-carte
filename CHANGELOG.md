@@ -110,6 +110,8 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
   list, a list, an item added in store, a price, a checkout, a recipe or its copy, an
   ingredient, a replacement, an entry of the journal. A backup or a list received is applied
   once, so that it can still be undone, and a person renamed keeps the new name.
+- The items of a list made at once keep their order within an aisle: the list of a week as it
+  was shown before being made, and what a drive did not deliver as in its list (MEN-30, CRS-43).
 - An article typed by hand goes to the aisle of the catalogue ingredient of the same name,
   such as "poivron" under fruit and vegetables, instead of "Unsorted" (CRS-22).
 - The portion of a person of the household is written in the language of the app, such as "0,6"
