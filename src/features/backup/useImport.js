@@ -18,11 +18,13 @@ export function useImport(backup, onDataChanged, parse) {
   );
 
   useEffect(() => {
+    let current = true;
+    const offer = (value) => current && dispatch({ type: "canUndo", value });
     // An undo that cannot be read is simply not offered.
-    backup.canUndo().then(
-      (value) => dispatch({ type: "canUndo", value }),
-      () => dispatch({ type: "canUndo", value: false }),
-    );
+    backup.canUndo().then(offer, () => offer(false));
+    return () => {
+      current = false;
+    };
   }, [backup]);
 
   return {

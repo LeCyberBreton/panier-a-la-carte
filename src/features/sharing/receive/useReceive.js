@@ -3,6 +3,22 @@ import { useEffect, useState } from "react";
 import { mergePreview, readFile, readReceived } from "./receiveActions.js";
 import { withTarget } from "./receiveFlow.js";
 
+// Whether the last merge can be undone, and the way to say it changed.
+function useCanUndo(backup) {
+  const [canUndo, setCanUndo] = useState(false);
+
+  useEffect(() => {
+    let current = true;
+    const offer = (value) => current && setCanUndo(value);
+    backup.canUndo().then(offer, () => offer(false));
+    return () => {
+      current = false;
+    };
+  }, [backup]);
+
+  return [canUndo, setCanUndo];
+}
+
 /**
  * The steps of receiving a list: read, preview, merge, undo (3.5).
  * @param {{readAll: Function, apply: Function, undoLast: Function,
@@ -10,11 +26,7 @@ import { withTarget } from "./receiveFlow.js";
  */
 export function useReceive(backup) {
   const [state, setState] = useState({ step: "idle" });
-  const [canUndo, setCanUndo] = useState(false);
-
-  useEffect(() => {
-    backup.canUndo().then(setCanUndo, () => setCanUndo(false));
-  }, [backup]);
+  const [canUndo, setCanUndo] = useCanUndo(backup);
 
   const run = (job) => async (input) => setState(await job(backup, input));
   const merge = async () => {
