@@ -25,7 +25,7 @@ function OpenListOptions({ listId, onRename }) {
 }
 
 /**
- * The less used actions of a list, behind "⋯" at the top (LIS-03): renaming,
+ * The less used actions of a list, behind "⋯" (LIS-03): renaming,
  * closing, the drive mode and the stores.
  * @param {{closed: boolean, listId: string, onRename: () => void,
  *   onSwitch: () => void}} props The state of the list and its actions.

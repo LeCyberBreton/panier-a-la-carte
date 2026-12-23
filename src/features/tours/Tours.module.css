@@ -112,10 +112,6 @@
 /* Once for the whole application: where the tours are (ALG-02). */
 .hint {
   clear: both;
-  /* Under the buttons when the top of the page is one row of them. */
-  flex: 1 1 100%;
-  order: 1;
-  box-sizing: border-box;
   display: flex;
   gap: var(--space-3);
   align-items: center;

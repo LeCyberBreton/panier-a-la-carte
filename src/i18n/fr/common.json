@@ -150,7 +150,7 @@
       },
       "step5": {
         "title": "Partager la liste",
-        "body": "Le bouton de partage, en haut, envoie la liste par fichier ou par texte. L’autre personne la reçoit depuis « Recevoir une liste » et choisit les lignes à fusionner."
+        "body": "Le bouton de partage, sous le titre, envoie la liste par fichier ou par texte. L’autre personne la reçoit depuis « Recevoir une liste » et choisit les lignes à fusionner."
       }
     },
     "ingredients": {

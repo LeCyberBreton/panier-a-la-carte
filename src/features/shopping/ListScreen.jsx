@@ -2,14 +2,15 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ButtonLink } from "../../ui/components/Button.jsx";
+import { BackLink } from "../../ui/components/BackLink.jsx";
 import { Dock } from "../../ui/components/Dock.jsx";
 import { Lead } from "../../ui/components/Lead.jsx";
 import { ShoppingCart } from "../../ui/icons/index.js";
 import { ClosedItems } from "./ClosedItems.jsx";
+import { ListBar } from "./ListBar.jsx";
 import { ListItems } from "./ListItems.jsx";
 import { ListProgress } from "./ListProgress.jsx";
 import { ListTitle } from "./ListTitle.jsx";
-import { ListTop } from "./ListTop.jsx";
 import styles from "./Shopping.module.css";
 import { StoreFilter } from "./StoreFilter.jsx";
 import { useList } from "./useList.js";
@@ -35,7 +36,19 @@ function StoreModeLink({ listId, store, items, closed }) {
   );
 }
 
-// What an open list shows: its progress, the store choice and the items; the
+// Where the list stands: closed, empty, or what is left to get.
+function Standing({ closed, items }) {
+  const { t } = useTranslation();
+  if (closed) {
+    return <p className={styles.error}>{t("shopping.closedNotice")}</p>;
+  }
+  if (items.length === 0) {
+    return <Lead>{t("shopping.listLead")}</Lead>;
+  }
+  return <ListProgress quiet items={items} />;
+}
+
+// What an open list shows: the store choice and the items; the
 // way to the store waits at the bottom (SIM-12).
 function OpenList({
   shopping,
@@ -46,12 +59,9 @@ function OpenList({
   setStoreId,
   storeId,
 }) {
-  const { t } = useTranslation();
   const { items, stores } = value;
   return (
     <>
-      {items.length === 0 && <Lead>{t("shopping.listLead")}</Lead>}
-      <ListProgress quiet items={items} />
       <StoreFilter stores={stores} storeId={storeId} onChange={setStoreId} />
       <ListItems
         listId={listId}
@@ -69,9 +79,8 @@ function OpenList({
 // An open list can be changed and used in a store; a closed one is read.
 function OneList(props) {
   const { shopping, listId, value, run, store, setStoreId, storeId } = props;
-  const { renaming, setRenaming } = props;
-  const { t } = useTranslation();
   const { list, items, stores } = value;
+  const [renaming, setRenaming] = useState(false);
   const closed = list.state === "closed";
   return (
     <>
@@ -84,7 +93,12 @@ function OneList(props) {
           run(() => shopping.lists.rename(listId, name));
         }}
       />
-      {closed && <p className={styles.error}>{t("shopping.closedNotice")}</p>}
+      <ListBar
+        {...{ shopping, listId, closed, run }}
+        onRename={() => setRenaming(true)}
+      >
+        <Standing closed={closed} items={items} />
+      </ListBar>
       {closed ? (
         <ClosedItems items={items} stores={stores} />
       ) : (
@@ -109,22 +123,17 @@ export function ListScreen({ shopping, listId, tourEntry }) {
   const { t } = useTranslation();
   const { value, loaded, error, run } = useList(shopping, listId);
   const [storeId, setStoreId] = useState("");
-  const [renaming, setRenaming] = useState(false);
   const store = value?.stores.find(({ id }) => id === storeId) ?? null;
 
   return (
     <>
-      <ListTop
-        {...{ shopping, listId, run, tourEntry }}
-        list={value?.list}
-        onRename={() => setRenaming(true)}
-      />
+      <BackLink href="#/shopping">{t("shopping.back")}</BackLink>
+      {value?.list && tourEntry}
       {error && <p role="alert">{t(`shopping.error.${error}`)}</p>}
       {loaded && !value.list && <p>{t("shopping.notFound")}</p>}
       {value?.list && (
         <OneList
           {...{ shopping, listId, value, run, store, setStoreId, storeId }}
-          {...{ renaming, setRenaming }}
         />
       )}
     </>
