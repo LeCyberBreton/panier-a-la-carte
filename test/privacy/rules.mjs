@@ -27,8 +27,12 @@ export const MAINTAINER = 'LeCyberBreton';
 export const MAINTAINER_EMAIL_RE = /^\d+\+LeCyberBreton@users\.noreply\.github\.com$/;
 // Dependency update robot, accepted as author by CONF-005.
 export const DEPENDABOT = { name: 'dependabot[bot]', email: '49699333+dependabot[bot]' + '@users.noreply.github.com' };
-// Line that this robot adds to its own commit messages: its address is public.
-const DEPENDABOT_SIGN_OFF = `Signed-off-by: ${DEPENDABOT.name} <support` + '@github.com>';
+// Lines found at the end of its commit messages, with its public addresses:
+// it writes the first one, and GitHub adds the second one during the merge.
+const DEPENDABOT_TRAILERS = [
+  `Signed-off-by: ${DEPENDABOT.name} <support` + '@github.com>',
+  `Co-authored-by: ${DEPENDABOT.name} <${DEPENDABOT.email}>`,
+];
 export const GITHUB_COMMITTER = { name: 'GitHub', email: 'noreply' + '@github.com' };
 
 const ALLOWED_EMAIL_DOMAINS_RE =
@@ -282,10 +286,10 @@ export function scanText(text) {
   return findings;
 }
 
-// Scans a commit message. The sign-off line is only accepted from Dependabot (CONF-005).
+// Scans a commit message. These two exact lines are only accepted from Dependabot (CONF-005).
 export function scanCommitMessage(body, isDependabot) {
   const lines = body.split('\n');
-  return scanText((isDependabot ? lines.filter((l) => l !== DEPENDABOT_SIGN_OFF) : lines).join('\n'));
+  return scanText((isDependabot ? lines.filter((l) => !DEPENDABOT_TRAILERS.includes(l)) : lines).join('\n'));
 }
 
 export function scanPath(path) {

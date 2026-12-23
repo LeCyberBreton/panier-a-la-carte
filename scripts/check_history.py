@@ -10,7 +10,7 @@ import sys
 from check_commit_message import check_message
 from check_privacy import git, load_private_terms
 from check_push import check_commits
-from identity_rules import DEPENDABOT, DEPENDABOT_SIGN_OFF
+from identity_rules import DEPENDABOT, DEPENDABOT_TRAILERS
 from privacy_rules import scan_file, scan_line
 
 SUBMODULE_MODE = "160000"
@@ -41,7 +41,11 @@ def check_messages(revisions, terms):
         header, _, message = entry.partition("\n")
         commit, *author = header.split("\t")
         if tuple(author) == DEPENDABOT:
-            message = message.replace(DEPENDABOT_SIGN_OFF, "")
+            # Emptied, not removed, to keep the numbers of the other lines.
+            message = "\n".join(
+                "" if line in DEPENDABOT_TRAILERS else line
+                for line in message.split("\n")
+            )
         # Git has already removed its comments from a recorded message.
         for line, rule in check_message(message, terms, raw=True):
             problems.append(f"commit {commit} message line {line}: {rule}")

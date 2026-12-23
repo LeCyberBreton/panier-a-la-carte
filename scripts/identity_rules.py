@@ -13,9 +13,11 @@ DEPENDABOT = (
     "dependabot[bot]",
     "49699333+dependabot[bot]" + "@" + "users.noreply.github.com",
 )
-# The line it adds to its own messages, with its public address.
-DEPENDABOT_SIGN_OFF = (
-    f"Signed-off-by: {DEPENDABOT[0]} <support" + "@" + "github.com>"
+# The lines found at the end of its messages, with its public addresses: it
+# writes the first one, and GitHub adds the second one during the merge.
+DEPENDABOT_TRAILERS = (
+    f"Signed-off-by: {DEPENDABOT[0]} <support" + "@" + "github.com>",
+    f"Co-authored-by: {DEPENDABOT[0]} <{DEPENDABOT[1]}>",
 )
 
 
