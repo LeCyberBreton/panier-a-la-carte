@@ -15,10 +15,15 @@ if (isPullRequest) {
   const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8'));
   const pr = event.pull_request;
   label = `pull request #${pr.number}`;
-  text = `${pr.title}\n${pr.body ?? ''}`;
+  const isDependabot = pr.user?.login === DEPENDABOT.name;
+  let body = pr.body ?? '';
+  // Dependabot writes U+200B after "@" so that release notes notify nobody.
+  // Only that pair is accepted, and the rest is scanned as usual (CONF-025).
+  if (isDependabot) body = body.replaceAll('@\u200B', '@');
+  text = `${pr.title}\n${body}`;
   subject = pr.title;
   // Dependabot titles are generated and often exceed the limit (COM-024).
-  options = pr.user?.login === DEPENDABOT.name ? { maxLength: Infinity } : {};
+  options = isDependabot ? { maxLength: Infinity } : {};
 } else {
   label = process.argv[2];
   // Drop the comment lines git adds to the message template.
