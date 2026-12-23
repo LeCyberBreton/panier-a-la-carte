@@ -35,6 +35,42 @@ describe("useResource", () => {
     expect(result.current.error).toBe("save");
   });
 
+  it("keeps the last read when an older one ends after it", async () => {
+    const [first, second] = [deferred(), deferred()];
+    const reads = { first: () => first.promise, second: () => second.promise };
+    const { result, rerender } = renderHook(
+      ({ of }) => useResource(reads[of]),
+      {
+        initialProps: { of: "first" },
+      },
+    );
+    rerender({ of: "second" });
+    await act(async () => second.resolve("new"));
+    expect(result.current.value).toBe("new");
+    await act(async () => first.resolve("old"));
+    expect(result.current.value).toBe("new");
+  });
+
+  it("reads what the screen shows now after a change begun before", async () => {
+    const reads = { a: async () => "a", b: async () => "b" };
+    const { result, rerender } = renderHook(
+      ({ of }) => useResource(reads[of]),
+      {
+        initialProps: { of: "a" },
+      },
+    );
+    await waitFor(() => expect(result.current.value).toBe("a"));
+    const change = deferred();
+    const running = result.current.run(() => change.promise);
+    rerender({ of: "b" });
+    await waitFor(() => expect(result.current.value).toBe("b"));
+    await act(async () => {
+      change.resolve();
+      await running;
+    });
+    expect(result.current.value).toBe("b");
+  });
+
   it("drops what arrives after the screen is gone", async () => {
     // As at the end of a test file: React can no longer reach the window.
     const load = vi.fn().mockResolvedValue("data");
