@@ -34,7 +34,9 @@ function Status({ code, value, onChange }) {
  * How much of each FODMAP sub-group a person takes (FOY-10), and the
  * elimination preset that limits the six at once (FOY-11).
  * @param {{fodmap: Record<string, string>,
- *   onChange: (fodmap: Record<string, string>) => void}} props The statuses.
+ *   onChange: (change: (saved: Record<string, string>) =>
+ *   Record<string, string>) => void}} props The statuses, and how to change
+ *   them from those saved.
  */
 export function FodmapCriteria({ fodmap, onChange }) {
   const { t } = useTranslation();
@@ -47,13 +49,15 @@ export function FodmapCriteria({ fodmap, onChange }) {
           key={code}
           code={code}
           value={fodmap[code]}
-          onChange={(status) => onChange({ ...fodmap, [code]: status })}
+          onChange={(status) =>
+            onChange((saved) => ({ ...saved, [code]: status }))
+          }
         />
       ))}
       <button
         type="button"
         className={styles.button}
-        onClick={() => onChange(eliminationFodmap())}
+        onClick={() => onChange(eliminationFodmap)}
       >
         {t("household.criteria.elimination")}
       </button>

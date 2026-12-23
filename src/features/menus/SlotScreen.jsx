@@ -29,7 +29,9 @@ function SlotFields({ slot, everyone, set }) {
         codes={everyone.map((person) => person.id)}
         chosen={slot.guests}
         label={name}
-        onChange={(guests) => set({ guests })}
+        onChange={(change) =>
+          set((saved) => ({ guests: change(saved.guests) }))
+        }
       />
       {everyone.length === 0 && <p>{t("menus.nobody")}</p>}
       <Tick

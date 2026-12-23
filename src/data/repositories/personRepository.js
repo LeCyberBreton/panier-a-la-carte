@@ -6,7 +6,7 @@ import {
 import { currentTime, newRecord } from "../records.js";
 import { landmarkChanges } from "./personLandmarks.js";
 import { symptomChanges } from "./personSymptoms.js";
-import { recordChanges, visibleRecords } from "./recordTable.js";
+import { changesFrom, recordChanges, visibleRecords } from "./recordTable.js";
 
 /**
  * Reads and writes the people of the household and their guests (FOY-01 to
@@ -42,7 +42,8 @@ export function createPersonRepository(database, { now = currentTime } = {}) {
       })),
     setCoefficient: (id, coefficient) => change(id, () => ({ coefficient })),
     /** Changes what a person takes or avoids (FOY-10 to FOY-17). */
-    setCriteria: (id, changes) => change(id, () => criteriaOf(changes)),
+    setCriteria: (id, changes) =>
+      change(id, (person) => criteriaOf(changesFrom(changes, person))),
     ...symptomChanges(change),
     ...landmarkChanges(change),
     /** @returns {Promise<object|null>} One person, unless removed. */

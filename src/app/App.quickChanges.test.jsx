@@ -21,11 +21,12 @@ vi.mock("virtual:pwa-register/react", () => ({
 
 let mode;
 let storage;
+let alex;
 
 beforeEach(async () => {
   mode = `test-${randomId()}`;
   storage = await startStorage({ mode });
-  const alex = await storage.people.create({ name: "Alex" });
+  alex = await storage.people.create({ name: "Alex" });
   await storage.weeks.create("2026-12-07", [alex.id]);
 });
 
@@ -81,6 +82,79 @@ describe("changes made one right after the other", () => {
     choose(group, "Preparation", "45");
     choose(group, "Cooking", "15");
     await settled((w) => expect(limitsOf(w)).toEqual({ prep: 45, cook: 15 }));
+  });
+
+  it("are all kept in the needs of a person (FOY-10 to FOY-15)", async () => {
+    mount(`#/household/${alex.id}`);
+    const tick = (name) =>
+      fireEvent.click(screen.getByRole("checkbox", { name }));
+    const add = async (label, names) => {
+      const field = screen.getByLabelText(label);
+      for (const name of names) {
+        fireEvent.change(field, { target: { value: name } });
+        fireEvent.click(
+          await screen.findByRole("button", { name: `Add ${name}` }),
+        );
+      }
+    };
+    await screen.findByRole("checkbox", { name: "Peanuts" });
+    tick("Peanuts");
+    tick("Milk");
+    tick("Vegetarian");
+    tick("No pork");
+    choose(document.body, "Lactose", "limit");
+    choose(document.body, "Fructans", "moderate");
+    await waitFor(async () => {
+      const saved = await storage.people.get(alex.id);
+      expect(saved.allergens).toEqual(["peanuts", "milk"]);
+      expect(saved.diets).toEqual(["vegetarian", "noPork"]);
+      expect(saved.fodmap).toMatchObject({
+        lactose: "limit",
+        fructans: "moderate",
+      });
+    });
+    await add("Add a trigger", ["garlic", "onion"]);
+    await add("Add a disliked food", ["spinach", "leek"]);
+    await waitFor(async () => {
+      const saved = await storage.people.get(alex.id);
+      expect(saved.triggers).toEqual(["garlic", "onion"]);
+      expect(saved.dislikes.map((item) => item.ingredientId)).toEqual([
+        "spinach",
+        "leek",
+      ]);
+    });
+  });
+
+  it("are all kept in the guests of a meal (MEN-10)", async () => {
+    await storage.people.create({ name: "Sam" });
+    await storage.people.create({ name: "Lou" });
+    // In the order of the household, which is not the one they were made in
+    // when it happened in the same millisecond.
+    const everyone = (await storage.people.all()).map(({ id }) => id);
+    mount("#/menus/2026-12-07/5");
+    fireEvent.click(await screen.findByRole("checkbox", { name: "Sam" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Lou" }));
+    await settled((w) => expect(w.slots[5].guests).toEqual(everyone));
+  });
+
+  it("are all kept in the foods always in stock (CRS-03)", async () => {
+    const { id } = await week();
+    await storage.weeks.setSlot(id, 1, { recipeId: "herb-omelette" });
+    mount("#/menus/2026-12-07/list");
+    const toBuy = await screen.findByRole("region", { name: "To buy" });
+    for (const name of ["butter", "egg"]) {
+      fireEvent.click(
+        within(toBuy).getByRole("button", {
+          name: `${name}: always in stock`,
+          hidden: true,
+        }),
+      );
+    }
+    await waitFor(async () =>
+      expect(await storage.settings.getPantry()).toEqual(
+        expect.arrayContaining(["salt", "butter", "egg"]),
+      ),
+    );
   });
 
   it("count in the meals picked: the leftovers wanted (MEN-24)", async () => {

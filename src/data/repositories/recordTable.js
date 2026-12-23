@@ -13,6 +13,16 @@ export function visibleRecords(records) {
 }
 
 /**
+ * Changes that start from what is saved are given as a function of it, so
+ * that none made just before is lost.
+ * @param {object|((saved: object) => object)} changes The changes.
+ * @param {object} saved What is saved.
+ * @returns {object} The fields to change.
+ */
+export const changesFrom = (changes, saved) =>
+  typeof changes === "function" ? changes(saved) : changes;
+
+/**
  * The changes every store of user records offers. A removed record stays
  * stored, so that a merge knows it was deleted.
  * @param {import("dexie").Dexie} database An open database.

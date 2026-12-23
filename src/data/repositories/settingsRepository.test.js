@@ -93,8 +93,15 @@ describe("settings repository", () => {
     const { database } = await open();
     const settings = createSettingsRepository(database);
     expect(await settings.getSuspendedProjectRecipes()).toEqual([]);
-    await settings.setProjectRecipeSuspended("leaf-soup", true);
-    await settings.setProjectRecipeSuspended("stem-pie", true);
+    // Both at once: neither is lost.
+    await Promise.all([
+      settings.setProjectRecipeSuspended("leaf-soup", true),
+      settings.setProjectRecipeSuspended("stem-pie", true),
+    ]);
+    expect(await settings.getSuspendedProjectRecipes()).toEqual([
+      "leaf-soup",
+      "stem-pie",
+    ]);
     await settings.setProjectRecipeSuspended("leaf-soup", false);
     expect(await settings.getSuspendedProjectRecipes()).toEqual(["stem-pie"]);
   });

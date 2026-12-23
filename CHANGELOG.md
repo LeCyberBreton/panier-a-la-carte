@@ -115,6 +115,9 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 - Changes made one right after the other are all kept: the times of a day, a date or a meal, the
   copy of the times of a day, and the leftovers wanted when the meals are picked (MEN-01, MEN-03,
   MEN-05, MEN-24).
+- Two boxes ticked one right after the other are both kept: the allergies, the diets and the other
+  needs of a person, the guests and complements of a meal, the foods always in stock, and the
+  recipes of the project suspended (FOY-10 to FOY-15, MEN-10, CRS-03, SUS-01).
 
 ## [0.9.0] - 2026-12-11
 

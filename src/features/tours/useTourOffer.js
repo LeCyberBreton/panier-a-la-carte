@@ -18,14 +18,20 @@ export function useTourOffer(repository, tour) {
 
   useEffect(() => {
     if (!repository) {
-      return;
+      return undefined;
     }
+    // What is read after the screen is gone has nowhere to show.
+    let current = true;
+    const show = (offer) => current && setOffered(offer);
     // A tour whose answer cannot be read is simply not offered.
     repository.get(tour.id).then(
       (record) =>
-        setOffered(!settledRef.current && shouldOffer(record, tour.version)),
-      () => setOffered(false),
+        show(!settledRef.current && shouldOffer(record, tour.version)),
+      () => show(false),
     );
+    return () => {
+      current = false;
+    };
   }, [repository, tour]);
 
   const settle = useCallback(

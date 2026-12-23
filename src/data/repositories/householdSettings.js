@@ -64,8 +64,14 @@ export function householdSettings(table, write) {
       return pantryOf((await table.get(SETTINGS_ID))?.pantry);
     },
 
-    /** @param {string[]} pantry Ingredient identifiers (S23). */
-    setPantry: (pantry) => write({ pantry }),
+    /** Puts a food among those always in stock, or takes it out (S23). */
+    setInPantry: (ingredientId, on) =>
+      write((record) => {
+        const others = pantryOf(record?.pantry).filter(
+          (id) => id !== ingredientId,
+        );
+        return { pantry: on ? [...others, ingredientId] : others };
+      }),
 
     ...landmarkSettings(table, write),
   };

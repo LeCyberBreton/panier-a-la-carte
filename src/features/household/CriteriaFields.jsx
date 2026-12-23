@@ -5,17 +5,21 @@ import styles from "./Household.module.css";
 /**
  * Boxes to tick, one per code, in a group with its title. With `bare`, the
  * title is only the name of the group, for a screen that shows it already.
+ * A change is a function of the saved codes: another may just have been made.
  * @param {{legend: string, codes: string[], chosen: string[],
  *   label: (code: string) => string, bare?: boolean,
- *   onChange: (chosen: string[]) => void}} props The group and its codes.
+ *   onChange: (change: (saved: string[]) => string[]) => void}} props The
+ *   group and its codes.
  */
 export function TickGroup({ legend, codes, chosen, label, bare, onChange }) {
-  const toggle = (code) =>
-    onChange(
-      chosen.includes(code)
-        ? chosen.filter((item) => item !== code)
-        : codes.filter((item) => item === code || chosen.includes(item)),
+  const toggle = (code) => {
+    const off = chosen.includes(code);
+    onChange((saved) =>
+      off
+        ? saved.filter((item) => item !== code)
+        : codes.filter((item) => item === code || saved.includes(item)),
     );
+  };
   return (
     <fieldset className={bare ? styles.bare : styles.group}>
       <legend className={bare ? styles.hidden : undefined}>{legend}</legend>

@@ -12,12 +12,16 @@ export function useSavedLanguage(settings, language) {
 
   useEffect(() => {
     if (!settings) {
-      return;
+      return undefined;
     }
+    let current = true;
     settings.setLanguage(language).then(
-      () => setFailed(false),
-      () => setFailed(true),
+      () => current && setFailed(false),
+      () => current && setFailed(true),
     );
+    return () => {
+      current = false;
+    };
   }, [settings, language]);
 
   return failed;
