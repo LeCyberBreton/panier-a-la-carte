@@ -1,6 +1,7 @@
 import { TillButton } from "../../checkout/TillButton.jsx";
 import { PriceSummary } from "../../prices/PriceSummary.jsx";
 import { createItemActions } from "../itemActions.js";
+import { LastChange } from "./LastChange.jsx";
 import { StoreFooter } from "./StoreFooter.jsx";
 import { TripItems } from "./TripItems.jsx";
 import { TripSheets } from "./TripSheets.jsx";
@@ -24,6 +25,26 @@ const tillOf = (context, split) => (
   <TillButton {...context} taken={split.taken} />
 );
 
+const BOUGHT = ["taken", "replaced"];
+
+// What notes the price of the last item bought (REF-16): nothing once it has
+// one, nor when prices are not noted while shopping (ALG-04).
+function priceOf(last, data, open) {
+  const item = data.items.find(({ id }) => id === last?.item.id);
+  const wanted =
+    data.priceEntry !== false &&
+    BOUGHT.includes(last?.status) &&
+    item?.priceRecordIds.length === 0;
+  return wanted ? () => open(item, last.productId) : null;
+}
+
+// Unticking says nothing (P4), nor does a tick when prices are not noted
+// while shopping (ALG-04): the box shows it.
+const isSaid = (last, data) =>
+  last?.status === "taken"
+    ? data.priceEntry !== false
+    : last?.status !== "todo";
+
 /**
  * The items of a trip and what can be done with them (CRS-30 to CRS-37).
  * @param {{listId: string, split: ReturnType<
@@ -34,31 +55,28 @@ const tillOf = (context, split) => (
 export function Trip({ listId, split, data, store, shopping, run }) {
   const { last, mark, undo } = usePurchase(shopping.items, run);
   const sheets = useTripSheets({ ...data, store });
-  // The box ticks at once, then the price is asked, unless the user chose
-  // not to note prices while shopping (REF-16, ALG-04).
-  const take = async (item) => {
-    if ((await mark(item, "taken")) && data.priceEntry !== false) {
-      sheets.openPrice(item);
-    }
-  };
 
   return (
     <>
       <TripItems
         split={split}
         order={store?.aisleOrder}
-        onTake={take}
+        onTake={(item) => mark(item, "taken")}
         onOptions={sheets.ask}
         onPutBack={(item) => mark(item, "todo")}
         detail={priceLine(data, sheets.openPrice)}
       />
       <StoreFooter
-        last={last}
-        onUndo={undo}
         onAdd={addTo(shopping, listId, store, run)}
         entries={data.ingredients}
         till={tillOf({ data, store, shopping, listId, run }, split)}
-      />
+      >
+        <LastChange
+          last={isSaid(last, data) ? last : null}
+          onUndo={undo}
+          onPrice={priceOf(last, data, sheets.openPrice)}
+        />
+      </StoreFooter>
       <TripSheets
         sheets={sheets}
         data={data}

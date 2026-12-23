@@ -145,7 +145,7 @@
       },
       "step4": {
         "title": "Noter le prix",
-        "body": "Après la coche, une fenêtre propose de saisir le prix, ou de répéter le dernier. On peut la fermer sans rien saisir.",
+        "body": "Après la coche, un bouton « Prix » s’affiche en bas. Touchez-le pour saisir le prix, ou répéter le dernier. Sinon, continuez vos courses.",
         "example": "Carottes 1,20 € : hausse de 5 %"
       },
       "step5": {
@@ -590,6 +590,9 @@
     "allDone": "Tout est pris !",
     "empty": "La liste est vide. Touchez « + » en bas pour ajouter un article.",
     "add": "Ajouter un article",
+    "price": "Prix",
+    "priceFor": "Prix de {{name}}",
+    "inBasket": "Dans le panier",
     "undo": "Annuler",
     "undoNotFound": "{{name}} : introuvable",
     "undoReplaced": "{{name}} : remplacé",
@@ -635,7 +638,6 @@
     "same": "Même prix : {{price}}",
     "save": "Enregistrer ce prix",
     "correctSave": "Enregistrer la correction",
-    "skip": "Cocher sans prix",
     "close": "Fermer",
     "saved": "Prix saisis",
     "correct": "Corriger",
@@ -672,7 +674,7 @@
     "more": "Plus de détails : marque, remise",
     "entry": {
       "label": "Noter les prix pendant les courses",
-      "note": "Quand vous cochez un article, l’application demande son prix. Vous pouvez aussi l’ajouter plus tard."
+      "note": "Quand vous cochez un article, un bouton « Prix » s’affiche en bas. Vous pouvez aussi ajouter le prix plus tard."
     },
     "add": "Ajouter un prix",
     "addFor": "Ajouter le prix de {{name}}"

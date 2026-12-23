@@ -47,7 +47,7 @@ const closed = () =>
   waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 const tick = async (name) => {
   fireEvent.click(await screen.findByRole("button", { name: `Tick ${name}` }));
-  await screen.findByRole("dialog");
+  return screen.findByRole("button", { name: `Price of ${name}` });
 };
 
 // Milk bought before in the same store: its price is known.
@@ -83,21 +83,14 @@ describe("the running total of a trip (PRX-01 to PRX-03)", () => {
   it("adds the prices noted and says what is partial or estimated", async () => {
     await knownMilk();
     mount();
-    await tick("Eggs");
+    fireEvent.click(await tick("Eggs"));
+    await screen.findByRole("dialog");
     type("Price shown (€)", "2,30");
     type("Quantity bought", "12");
     fireEvent.click(screen.getByRole("button", { name: "Save this price" }));
     await closed();
     await tick("Pears");
-    fireEvent.click(
-      screen.getByRole("button", { name: "Tick without a price" }),
-    );
-    await closed();
     await tick("Milk");
-    fireEvent.click(
-      screen.getByRole("button", { name: "Tick without a price" }),
-    );
-    await closed();
     const line = await screen.findByText("Total €3.45");
     expect(line.parentElement).toHaveTextContent(
       "Total €3.45 · 1 without a price · 1 estimated",

@@ -94,7 +94,7 @@ function priceSettings(table, write) {
       return (await table.get(SETTINGS_ID))?.priceEntry ?? true;
     },
 
-    /** @param {boolean} priceEntry Whether ticking asks for the price. */
+    /** @param {boolean} priceEntry Whether a price is offered after a tick. */
     setPriceEntry: (priceEntry) => write({ priceEntry }),
   };
 }

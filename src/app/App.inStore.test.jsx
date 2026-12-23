@@ -57,12 +57,10 @@ const mount = () =>
 const button = (name) => screen.getByRole("button", { name });
 const click = (name) => fireEvent.click(button(name));
 const region = (name) => screen.getByRole("region", { name });
-// Ticking asks for a price, which can be left out (REF-14).
+// Ticking offers to note a price, which can be left out (REF-14).
 const tick = async (name) => {
   click(`Tick ${name}`);
-  fireEvent.click(
-    await screen.findByRole("button", { name: "Tick without a price" }),
-  );
+  await screen.findByRole("button", { name: `Price of ${name}` });
 };
 const stored = async (label) =>
   (await storage.shopping.items.ofList(list.id)).find(
@@ -93,18 +91,31 @@ describe("in-store mode", () => {
     expect(region("Already in the basket (3)")).toBeVisible();
   });
 
-  it("moves a ticked item down, without a message, and unticks it at once (CRS-31, P4)", async () => {
+  it("moves a ticked item down, without a window, and unticks it at once (CRS-31)", async () => {
     mount();
     await screen.findByText("3 left to get");
     await tick("Bread");
     expect(screen.getByText("2 left to get")).toBeVisible();
-    expect(screen.queryByText("Bread: taken")).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull();
     const before = await stored("Bread");
     expect(before.updatedAt).toBe(before.createdAt);
     click("Untick Bread");
     expect(
       await screen.findByRole("button", { name: "Tick Bread" }),
     ).toBeVisible();
+    // Unticking says nothing (P4).
+    expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+  });
+
+  it("undoes the last tick from the bottom of the screen (CRS-31)", async () => {
+    mount();
+    await screen.findByText("3 left to get");
+    await tick("Bread");
+    click("Undo");
+    expect(
+      await screen.findByRole("button", { name: "Tick Bread" }),
+    ).toBeVisible();
+    expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
   });
 
   it("vibrates briefly when an item is ticked, if the phone can (I7)", async () => {
@@ -121,7 +132,7 @@ describe("in-store mode", () => {
     await screen.findByText("3 left to get");
     click("Tick Apples");
     expect(
-      await screen.findByRole("button", { name: "Tick without a price" }),
+      await screen.findByRole("button", { name: "Untick Apples" }),
     ).toBeVisible();
   });
 
@@ -152,9 +163,6 @@ describe("in-store mode", () => {
       target: { value: "Quinces" },
     });
     click("Mark as replaced");
-    fireEvent.click(
-      await screen.findByRole("button", { name: "Tick without a price" }),
-    );
     expect(await screen.findByText("Replaced by Quinces")).toBeVisible();
     expect(await stored("Pears")).toMatchObject({
       status: "replaced",

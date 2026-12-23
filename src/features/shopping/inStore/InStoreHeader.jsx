@@ -32,7 +32,7 @@ export function InStoreHeader(props) {
         >
           <Icon glyph={X} />
         </a>
-        <h1 className={styles.title}>{title}</h1>
+        <h1 className={parts.title}>{title}</h1>
         {menu}
       </div>
       {remaining + dealt > 0 && (

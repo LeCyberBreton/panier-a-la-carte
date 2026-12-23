@@ -1,0 +1,27 @@
+/* Across the footer, on a pale green ground: done, nothing to answer. */
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  margin: 0 calc(-1 * var(--space-3));
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+  background: color-mix(in srgb, var(--color-ok) 12%, var(--color-surface));
+}
+
+/* A long name takes a line of its own, above the buttons. */
+.name {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.name svg {
+  flex: none;
+  color: var(--color-ok);
+}

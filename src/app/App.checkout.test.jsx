@@ -56,13 +56,13 @@ const closed = () =>
 // Ticks an item and notes its price, or none.
 async function take(name, price) {
   fireEvent.click(await screen.findByRole("button", { name: `Tick ${name}` }));
-  await screen.findByRole("dialog");
+  const note = await screen.findByRole("button", { name: `Price of ${name}` });
   if (price) {
+    fireEvent.click(note);
+    await screen.findByRole("dialog");
     type("Price shown (€)", price);
     type("Quantity bought", "1");
     fireEvent.click(button("Save this price"));
-  } else {
-    fireEvent.click(button("Tick without a price"));
   }
   await closed();
 }
