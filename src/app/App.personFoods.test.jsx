@@ -41,21 +41,21 @@ const mount = (hash) => {
   );
 };
 const saved = async () => storage.people.get(person.id);
-const pick = (label, query, name) => {
+const pick = async (label, query, name) => {
   fireEvent.change(screen.getByLabelText(label), { target: { value: query } });
-  fireEvent.click(screen.getByRole("button", { name: `Add ${name}` }));
+  fireEvent.click(await screen.findByRole("button", { name: `Add ${name}` }));
 };
 
 describe("the foods a person avoids (FOY-12, FOY-15)", () => {
   it("keeps triggers chosen in the catalogue, and removes one", async () => {
     mount(`#/household/${person.id}`);
     await screen.findByRole("heading", { name: "Needs of Alex" });
-    pick("Add a trigger", "garlic", "garlic");
+    await pick("Add a trigger", "garlic", "garlic");
     await waitFor(async () =>
       expect((await saved()).triggers).toEqual(["garlic"]),
     );
     const list = screen.getByRole("list", { name: "Precise triggers" });
-    expect(within(list).getByText(/garlic/)).toBeVisible();
+    expect(await within(list).findByText(/garlic/)).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Remove garlic" }));
     await waitFor(async () => expect((await saved()).triggers).toEqual([]));
   });
@@ -63,13 +63,13 @@ describe("the foods a person avoids (FOY-12, FOY-15)", () => {
   it("keeps a disliked food, to avoid then never", async () => {
     mount(`#/household/${person.id}`);
     await screen.findByRole("heading", { name: "Needs of Alex" });
-    pick("Add a disliked food", "spinach", "spinach");
+    await pick("Add a disliked food", "spinach", "spinach");
     await waitFor(async () =>
       expect((await saved()).dislikes).toEqual([
         { ingredientId: "spinach", level: "avoid" },
       ]),
     );
-    fireEvent.change(screen.getByLabelText("spinach"), {
+    fireEvent.change(await screen.findByLabelText("spinach"), {
       target: { value: "never" },
     });
     await waitFor(async () =>
