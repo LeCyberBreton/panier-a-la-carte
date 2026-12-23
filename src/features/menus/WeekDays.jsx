@@ -4,14 +4,9 @@ import { today } from "../../domain/menus/today.js";
 import { Card } from "../../ui/components/Card.jsx";
 import { Fold } from "../../ui/components/Fold.jsx";
 import { Icon } from "../../ui/Icon.jsx";
-import {
-  ChevronRight,
-  Coffee,
-  Cookie,
-  Moon,
-  Sun,
-} from "../../ui/icons/index.js";
+import { ChevronRight } from "../../ui/icons/index.js";
 import head from "./DayHeader.module.css";
+import { MEAL_ICONS } from "./mealIcons.js";
 import styles from "./Menus.module.css";
 import { SlotSummary } from "./SlotSummary.jsx";
 import { useMenuTexts } from "./useMenuTexts.js";
@@ -46,14 +41,6 @@ function DayTitle({ date, week, level }) {
   );
 }
 
-// A drawing for each meal of the day, beside its name.
-const MEAL_ICONS = {
-  breakfast: Coffee,
-  lunch: Sun,
-  snack: Cookie,
-  dinner: Moon,
-};
-
 // The whole line of a meal leads to it: its drawing, its name, what it holds.
 function Slot({ slot, index, week, planning }) {
   const { t, day, meal } = useMenuTexts();
@@ -84,7 +71,8 @@ function Day({ date, week, planning, level = 2 }) {
   const { day } = useMenuTexts();
   const slots = week.slots
     .map((slot, index) => ({ slot, index }))
-    .filter(({ slot }) => slot.date === date);
+    .filter(({ slot }) => slot.date === date)
+    .filter(({ slot }) => planning.value.planned.includes(slot.meal));
   return (
     <Card as="section" className={styles.day} aria-label={day(date)}>
       <DayTitle {...{ date, week, level }} />

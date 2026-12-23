@@ -7,6 +7,11 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ### Added
 
+- "Meals to plan", under "More actions" on the menus and before a week is prepared: an
+  unticked meal, such as the breakfasts or the snacks, no longer shows in any week, is not
+  filled and buys nothing. Its dishes are kept and come back when it is ticked again; a meal
+  that was to eat its leftovers cooks the dish itself (MEN-32). The choice is in the backups;
+  older backups still open. No database change.
 - Pages "Legal notice" and "Privacy", in French and English, linked at the bottom of every
   screen except the in-store mode. The contact address comes from the variable
   `CONTACT_EMAIL` when the site is built (CFW-024).

@@ -1,5 +1,7 @@
 import { DAYS } from "../../domain/menus/dates.js";
+import { plannedMealsOf } from "../../domain/menus/plannedMeals.js";
 import { limitsOf } from "../../domain/menus/week.js";
+import { MEALS } from "../../domain/recipes/recipeRules.js";
 import { pantryOf } from "../../domain/shopping/pantry.js";
 
 // There is a single settings record per device.
@@ -58,6 +60,7 @@ export function householdSettings(table, write) {
     setHouseholdBudget: (householdBudget) => write({ householdBudget }),
 
     ...dayLimitSettings(table, write),
+    ...plannedMealSettings(table, write),
 
     /** @returns {Promise<string[]>} The foods always in stock (CRS-03). */
     async getPantry() {
@@ -74,6 +77,28 @@ export function householdSettings(table, write) {
       }),
 
     ...landmarkSettings(table, write),
+  };
+}
+
+// The meals the household plans, whatever the week (MEN-32). Those skipped
+// are kept, so that nothing saved means every meal.
+function plannedMealSettings(table, write) {
+  return {
+    /** @returns {Promise<string[]>} The meals planned, in their order. */
+    async getPlannedMeals() {
+      return plannedMealsOf((await table.get(SETTINGS_ID))?.skippedMeals);
+    },
+
+    /** Plans a meal every week, or skips it; the last one stays planned. */
+    setMealPlanned: (meal, on) =>
+      write((record) => {
+        const planned = plannedMealsOf(record?.skippedMeals);
+        const left = MEALS.filter((m) =>
+          m === meal ? on : planned.includes(m),
+        );
+        const kept = left.length > 0 ? left : planned;
+        return { skippedMeals: MEALS.filter((m) => !kept.includes(m)) };
+      }),
   };
 }
 

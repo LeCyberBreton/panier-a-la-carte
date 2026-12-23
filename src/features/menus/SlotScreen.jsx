@@ -1,4 +1,6 @@
 import { slotLimits } from "../../domain/menus/limits.js";
+import { changeShown } from "../../domain/menus/plannedMeals.js";
+import { Button } from "../../ui/components/Button.jsx";
 import { TextCriterion, TickGroup } from "../household/CriteriaFields.jsx";
 import { BackLink } from "../../ui/components/BackLink.jsx";
 import { ForcedLimits } from "./LimitFields.jsx";
@@ -55,6 +57,42 @@ function SlotFields({ slot, everyone, set }) {
   );
 }
 
+// A meal not planned, reached from a recipe: the way to plan it (MEN-32).
+function NotPlanned({ onPlan }) {
+  const { t } = useMenuTexts();
+  return (
+    <>
+      <p>{t("menus.notPlanned")}</p>
+      <Button variant="primary" onClick={onPlan}>
+        {t("menus.planMeal")}
+      </Button>
+    </>
+  );
+}
+
+// What a planned meal holds, and all that can be changed about it.
+function PlannedSlot({ planning, index, set, pick }) {
+  const { t } = useMenuTexts();
+  const { value } = planning;
+  const slot = value.week.slots[index];
+  return (
+    <>
+      <SlotRecipe {...{ planning, index, set, pick }} />
+      <SlotLeftovers planning={planning} index={index} set={set} />
+      <SlotExtras slot={slot} byId={planning.context?.byId} set={set} />
+      <SlotFields slot={slot} everyone={value.everyone} set={set} />
+      <ForcedLimits
+        legend={t("menus.slotLimits")}
+        forced={slot.limits ?? null}
+        applied={slotLimits(value.limits, value.week, slot)}
+        onChange={(change) =>
+          set((saved) => ({ limits: change(saved.limits ?? null) }))
+        }
+      />
+    </>
+  );
+}
+
 /**
  * One meal of a week: its guests, picnic or not (MEN-10), no meal, or a free
  * meal typed in words outside the recipes (MEN-27), its own time limits
@@ -65,13 +103,14 @@ function SlotFields({ slot, everyone, set }) {
  *   repositories, the week and the slot.
  */
 export function SlotScreen(props) {
-  const { weeks, monday, index } = props;
+  const { weeks, settings, monday, index } = props;
   const { t, day, meal } = useMenuTexts();
   const planning = useMenuPlanning(props);
   const { value, error, run } = planning;
   const slot = value?.week?.slots[index];
   const set = (changes) =>
-    run(() => weeks.setSlot(value.week.id, index, changes));
+    run(() => weeks.setSlot(value.week.id, index, changeShown(slot, changes)));
+  const planned = slot && value.planned.includes(slot.meal);
   return (
     <>
       <BackLink href={`#/menus/${monday}`}>{t("menus.backToWeek")}</BackLink>
@@ -85,19 +124,15 @@ export function SlotScreen(props) {
               day: day(slot.date),
             })}
           </h1>
-          <SlotRecipe {...{ planning, index, set }} pick={props.pick} />
-          <SlotLeftovers planning={planning} index={index} set={set} />
-          <SlotExtras slot={slot} byId={planning.context?.byId} set={set} />
-          <SlotFields slot={slot} everyone={value.everyone} set={set} />
-          <ForcedLimits
-            legend={t("menus.slotLimits")}
-            forced={slot.limits ?? null}
-            applied={slotLimits(value.limits, value.week, slot)}
-            onChange={(change) =>
-              set((saved) => ({ limits: change(saved.limits ?? null) }))
-            }
-          />
+          {!planned && (
+            <NotPlanned
+              onPlan={() => run(() => settings.setMealPlanned(slot.meal, true))}
+            />
+          )}
         </>
+      )}
+      {planned && (
+        <PlannedSlot {...{ planning, index, set }} pick={props.pick} />
       )}
     </>
   );

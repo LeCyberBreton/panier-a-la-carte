@@ -2,6 +2,7 @@ import { BACKDROP_LEVELS, DEFAULT_BACKDROP } from "../appearance/backdrop.js";
 import { DEFAULT_THRESHOLD } from "../prices/alerts.js";
 import { DEFAULT_TOLERANCE } from "../prices/checkout.js";
 import { PRICE_ORIGINS } from "../prices/origins.js";
+import { isSkippedMeals } from "../menus/plannedMeals.js";
 import { AISLES } from "../shopping/aisles.js";
 import { BASE_UNITS } from "../shopping/quantity.js";
 import { isRole } from "../substitutions/roles.js";
@@ -42,6 +43,7 @@ export const TABLE_RULES = {
     suspendedProjectRecipes: isTextList,
     householdBudget: orNull(isOneOf([1, 2, 3])),
     dayLimits: isDayLimits,
+    skippedMeals: isSkippedMeals,
     pantry: orNull(isTextList),
     backdrop: isOneOf(BACKDROP_LEVELS),
     checkoutTolerance: isCents,
@@ -118,6 +120,7 @@ export const TABLE_DEFAULTS = {
     suspendedProjectRecipes: [],
     householdBudget: null,
     dayLimits: null,
+    skippedMeals: [],
     pantry: null,
     backdrop: DEFAULT_BACKDROP,
     checkoutTolerance: DEFAULT_TOLERANCE,

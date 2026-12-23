@@ -141,3 +141,19 @@ describe("settings repository", () => {
     ]);
   });
 });
+
+describe("the meals planned (MEN-32)", () => {
+  it("are all planned until one is skipped, and the last one stays", async () => {
+    const { database } = await open();
+    const repository = createSettingsRepository(database);
+    expect(await repository.getPlannedMeals()).toHaveLength(4);
+    await Promise.all(
+      ["breakfast", "snack", "lunch", "dinner"].map((meal) =>
+        repository.setMealPlanned(meal, false),
+      ),
+    );
+    expect(await repository.getPlannedMeals()).toEqual(["dinner"]);
+    await repository.setMealPlanned("breakfast", true);
+    expect(await repository.getPlannedMeals()).toEqual(["breakfast", "dinner"]);
+  });
+});

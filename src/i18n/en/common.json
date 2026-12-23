@@ -232,7 +232,7 @@
       },
       "step2": {
         "title": "The meals and who eats",
-        "body": "Each day has four meals. Touch one to choose who eats, make it a picnic, a free meal or no meal, or serve there the leftovers of a meal before. Past days fold under “Past days”.",
+        "body": "“More actions” chooses the meals to plan. Touch one to choose who eats, make it a picnic, a free meal or no meal, or serve there the leftovers of a meal before. Past days fold under “Past days”.",
         "example": "Tuesday · Dinner: Alex, Sam · Picnic"
       },
       "step3": {
@@ -1348,6 +1348,10 @@
     "next": "Week after",
     "weekOf": "Week of {{date}}",
     "times": "Time per day",
+    "planned": "Meals to plan",
+    "plannedHelp": "An unticked meal is hidden, not deleted.",
+    "notPlanned": "This meal is hidden.",
+    "planMeal": "Plan this meal",
     "noWeek": "This week is not prepared yet.",
     "prepare": "Prepare this week",
     "copyWeek": "Or copy a past week",
@@ -1525,7 +1529,7 @@
     "undo": "Undo",
     "lead": "Tap a meal to see or change it.",
     "more": "More actions",
-    "moreSummary": "Time per day, leftovers, another week"
+    "moreSummary": "Meals, times, leftovers, another week"
   },
   "checkout": {
     "open": "Go to the till",

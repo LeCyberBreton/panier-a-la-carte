@@ -9,13 +9,14 @@ import { useMenuTexts } from "./useMenuTexts.js";
 import { CopyWeek } from "./CopyWeek.jsx";
 import { FillButton, Generate, Generated } from "./Generate.jsx";
 import { ListLink } from "./ListLink.jsx";
+import { PlannedMeals } from "./PlannedMeals.jsx";
 import { useGenerated } from "./useGenerated.js";
 import { useMenuPlanning } from "./useMenuPlanning.js";
 import { Days } from "./WeekDays.jsx";
 import { TimesLink, WeekNav } from "./WeekNav.jsx";
 
 // A week not prepared yet: to prepare it, or to copy another one (MEN-26).
-function NoWeek({ weeks, monday, planning }) {
+function NoWeek({ weeks, settings, monday, planning }) {
   const { t } = useMenuTexts();
   const { value, run } = planning;
   const prepare = () =>
@@ -28,6 +29,7 @@ function NoWeek({ weeks, monday, planning }) {
   return (
     <>
       <p>{t("menus.noWeek")}</p>
+      <PlannedMeals planning={planning} settings={settings} />
       <CopyWeek planning={planning} weeks={weeks} monday={monday} />
       <TimesLink />
       <Dock>
@@ -39,11 +41,12 @@ function NoWeek({ weeks, monday, planning }) {
   );
 }
 
-// The other actions of a week, in one fold (LIS-03, P10): the times, the
-// leftovers, another week, and the action that is not the main one.
+// The other actions of a week, in one fold (LIS-03, P10): the meals
+// planned, the times, the leftovers, another week, and the action that is not
+// the main one.
 function MoreActions({ planning, generated, props, missing }) {
   const { t } = useMenuTexts();
-  const { weeks, touring } = props;
+  const { weeks, settings, touring } = props;
   return (
     <Fold
       title={t("menus.more")}
@@ -53,6 +56,7 @@ function MoreActions({ planning, generated, props, missing }) {
       remember="menus.more"
     >
       <div className={styles.more}>
+        <PlannedMeals planning={planning} settings={settings} />
         <TimesLink />
         <Generate {...{ planning, weeks, generated }} withFill={!missing} />
         {missing && (
