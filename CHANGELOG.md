@@ -57,6 +57,12 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ### Changed
 
+- A shopping list is shorter to read: one line per item, with its drawing, its name and its
+  quantity, under the name of its aisle on a band of colour. Touching the line opens its
+  meals, its cheapest store known and what can be changed (LIS-01, CRS-05, CRS-25).
+- Under the title of a list, two icons replace the blocks at the bottom: sending the list,
+  and "⋯" for renaming, closing, the drive mode and the stores (LIS-03). The progress bar
+  shows once a first item is dealt with; until then, the items are counted.
 - In store, ticking an item no longer opens a window for its price: a quiet line at the
   bottom names the item, with "Price" and "Undo", and can be left alone. The next tick takes
   its place; with "Note prices while shopping" turned off, it does not show (REF-16).

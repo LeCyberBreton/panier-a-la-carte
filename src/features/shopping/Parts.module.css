@@ -1,12 +1,44 @@
 /* The parts of the shopping screens drawn for simplicity (SIM). */
 
-/* The less used actions of a list, in their fold. */
-.options {
+/* The line under the title of a list: where it stands, then its actions as
+   icons, which go under it with enlarged text. */
+.bar {
   display: flex;
   flex-wrap: wrap;
+  gap: var(--space-2);
   align-items: center;
-  gap: var(--space-3);
-  padding-bottom: var(--space-3);
+}
+
+.state {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+.state > * {
+  margin: 0;
+}
+
+/* The less used actions of a list, one per line in their sheet. */
+.options {
+  display: flex;
+  flex-direction: column;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  min-height: var(--action-height);
+  padding: 0;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  border-radius: 0;
+  box-shadow: none;
 }
 
 /* Items to add by touching their drawing: three in a row on a phone. */
@@ -34,48 +66,32 @@
   box-shadow: var(--shadow-card);
 }
 
-/* One aisle in its card (LIS-02). */
-/* The card of an aisle: a band of its colour on top (C3). */
+/* One aisle in its card (LIS-02), its name on a band of its colour (C3). */
 .group {
-  border-top: var(--space-1) solid var(--aisle);
-  margin: var(--space-4) 0;
-  padding-top: var(--space-3);
-  padding-bottom: var(--space-1);
+  margin: var(--space-3) 0;
+  padding: 0;
+  overflow: hidden;
 }
 
 .aisleTitle {
-  display: flex;
-  gap: var(--space-2);
-  align-items: center;
   margin: 0;
-  font-size: var(--font-size-l);
+  padding: var(--space-2) var(--space-4);
+  color: var(--aisle-ink);
+  font-family: var(--font-body);
+  font-size: var(--font-size-m);
+  font-weight: 700;
+  background: var(--aisle);
 }
 
 .groupList {
-  margin: var(--space-2) 0 0;
-}
-
-.actions {
-  display: flex;
-  gap: var(--space-2);
-  margin-left: auto;
+  margin: 0;
+  padding: var(--space-1) var(--space-4);
 }
 
 .withIcon {
   display: inline-flex;
   gap: var(--space-1);
   align-items: center;
-}
-
-/* "Change", the one button of an item: a quiet pill (S9). */
-.edit {
-  background: var(--color-surface);
-  border-color: var(--color-line);
-  border-radius: var(--radius-pill);
-}
-
-.edit svg {
-  color: var(--color-accent);
 }
 
 /* A list in its card: its name leads to it, its progress under it. */

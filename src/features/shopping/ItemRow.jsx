@@ -1,98 +1,89 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { BottomSheet } from "../../ui/BottomSheet.jsx";
 import { IconAction } from "../../ui/components/IconAction.jsx";
+import { CheapestNote } from "./CheapestNote.jsx";
 import { ItemForm } from "./ItemForm.jsx";
 import { ItemImage } from "./ItemImage.jsx";
-import { ItemSummary } from "./ItemSummary.jsx";
+import { MealsNote } from "./MealsNote.jsx";
+import { Quantity } from "./Quantity.jsx";
 import { RecurringStar } from "./RecurringStar.jsx";
-import parts from "./Parts.module.css";
-import styles from "./Shopping.module.css";
+import { StatusNote } from "./StatusNote.jsx";
+import { WatchNote } from "./WatchNote.jsx";
+import styles from "./ItemRow.module.css";
 
-// Marking as recurring and deleting are offered while the item is changed,
-// away from the everyday taps: the row keeps one button (SIM-12).
-function EditRow(props) {
-  const { item, stores, entries, onDone, onChange, onRemove, star } = props;
+// What is worth knowing about an item, then what can be changed in it: its
+// meals and its cheapest store are read here, not in the list (LIS-01).
+function ItemSheet(props) {
+  const { item, stores, known, recurring, onRecurring, onChange } = props;
   const { t } = useTranslation();
   return (
-    <li className={styles.row}>
+    <BottomSheet closable title={item.label} onClose={props.onClose}>
+      <div className={styles.details}>
+        <MealsNote meals={item.meals} />
+        <CheapestNote item={item} stores={stores} known={known} />
+      </div>
       <ItemForm
         item={item}
         stores={stores}
-        entries={entries}
+        entries={known.ingredients}
         action={t("shopping.confirm")}
         onSubmit={(content) => {
-          onDone();
+          props.onClose();
           onChange(content);
         }}
       >
-        <button type="button" className={styles.button} onClick={onDone}>
-          {t("shopping.cancel")}
-        </button>
-        {star}
-        <IconAction
-          kind="remove"
-          label={t("shopping.removeNamed", { name: item.label })}
-          onClick={onRemove}
-        />
-      </ItemForm>
-    </li>
-  );
-}
-
-// The item as it is read: its drawing, its summary and one button.
-function ShownRow({ item, stores, storeName, known, onEdit }) {
-  const { t } = useTranslation();
-  return (
-    <li className={styles.item}>
-      <ItemImage item={item} />
-      <ItemSummary
-        item={item}
-        stores={stores}
-        storeName={storeName}
-        known={known}
-      />
-      <span className={parts.actions}>
-        <IconAction
-          kind="edit"
-          label={t("shopping.editNamed", { name: item.label })}
-          onClick={onEdit}
-        />
-      </span>
-    </li>
-  );
-}
-
-/**
- * One item of a list, with its drawing (SIM-01), which can be changed in
- * place or removed.
- * @param {{item: object, stores: object[], storeName?: string,
- *   known?: {products: object[], records: object[]},
- *   recurring?: boolean, onRecurring?: () => void,
- *   onChange: (content: object) => void, onRemove: () => void}} props The
- *   item, the stores, the store to name beside it and what can be done.
- */
-export function ItemRow(props) {
-  const { item, stores, recurring, onRecurring, onChange, onRemove } = props;
-  const [editing, setEditing] = useState(false);
-  if (!editing) {
-    return <ShownRow {...props} onEdit={() => setEditing(true)} />;
-  }
-  return (
-    <EditRow
-      item={item}
-      stores={stores}
-      entries={props.known?.ingredients}
-      onDone={() => setEditing(false)}
-      onChange={onChange}
-      onRemove={onRemove}
-      star={
         <RecurringStar
           item={item}
           recurring={recurring}
           onToggle={onRecurring}
         />
-      }
-    />
+        <IconAction
+          kind="remove"
+          label={t("shopping.removeNamed", { name: item.label })}
+          onClick={props.onRemove}
+        />
+      </ItemForm>
+    </BottomSheet>
+  );
+}
+
+/**
+ * One item of a list on one line: its drawing (SIM-01), its name and its
+ * quantity. Touching the line anywhere opens what else there is to know and
+ * to change. Only a food to watch (JRN-36) and an item already dealt with add
+ * words under the name.
+ * @param {{item: object, stores: object[],
+ *   known: {products: object[], records: object[]},
+ *   recurring: boolean, onRecurring: () => void,
+ *   onChange: (content: object) => void, onRemove: () => void}} props The
+ *   item, the stores, the prices noted and what can be done.
+ */
+export function ItemRow(props) {
+  const { item, known } = props;
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  return (
+    <li className={styles.item}>
+      <ItemImage item={item} />
+      <span className={styles.words}>
+        <button
+          type="button"
+          className={styles.name}
+          aria-label={t("shopping.editNamed", { name: item.label })}
+          aria-haspopup="dialog"
+          onClick={() => setOpen(true)}
+        >
+          {item.label}
+        </button>{" "}
+        <WatchNote names={known.watched?.[item.ingredientId]} />
+        <StatusNote item={item} />
+      </span>
+      <span className={styles.amount}>
+        <Quantity item={item} />
+      </span>
+      {open && <ItemSheet {...props} onClose={() => setOpen(false)} />}
+    </li>
   );
 }

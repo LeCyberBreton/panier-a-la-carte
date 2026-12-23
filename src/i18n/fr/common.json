@@ -132,7 +132,7 @@
       "name": "la liste de courses",
       "step1": {
         "title": "Ajouter un article",
-        "body": "Touchez une image de « Souvent achetés », ou écrivez le nom et touchez « Ajouter ». Chaque article a son dessin et se range seul dans son rayon.",
+        "body": "Touchez une image de « Souvent achetés », ou écrivez le nom et touchez « Ajouter ». Sur la liste, touchez un article pour voir ses repas, le modifier ou le supprimer.",
         "example": "Carottes · 500 g"
       },
       "step2": {
@@ -150,7 +150,7 @@
       },
       "step5": {
         "title": "Partager la liste",
-        "body": "Envoyez la liste par fichier ou par texte. L’autre personne la reçoit depuis « Recevoir une liste » et choisit les lignes à fusionner."
+        "body": "Le bouton de partage, sous le titre, envoie la liste par fichier ou par texte. L’autre personne la reçoit depuis « Recevoir une liste » et choisit les lignes à fusionner."
       }
     },
     "ingredients": {
@@ -520,7 +520,9 @@
       "tomato": "Tomates",
       "apple": "Pommes"
     },
-    "recurringShort": "Souvent acheté"
+    "recurringShort": "Souvent acheté",
+    "count_one": "{{count}} article",
+    "count_other": "{{count}} articles"
   },
   "units": {
     "g": "g",
@@ -1742,7 +1744,8 @@
   "ui": {
     "showMore": "Afficher la suite ({{count}} de plus)",
     "foldOpen": "Voir",
-    "foldClose": "Fermer"
+    "foldClose": "Fermer",
+    "close": "Fermer"
   },
   "unitNames": {
     "g": "grammes",

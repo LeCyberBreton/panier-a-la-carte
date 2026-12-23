@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 
-import styles from "./Shopping.module.css";
+import parts from "./Parts.module.css";
 
 /**
  * Closes a list, or opens it again: nothing is lost, so no confirmation
@@ -11,7 +11,7 @@ import styles from "./Shopping.module.css";
 export function ListState({ closed, onChange }) {
   const { t } = useTranslation();
   return (
-    <button type="button" className={styles.button} onClick={onChange}>
+    <button type="button" className={parts.option} onClick={onChange}>
       {t(closed ? "shopping.reopen" : "shopping.close")}
     </button>
   );

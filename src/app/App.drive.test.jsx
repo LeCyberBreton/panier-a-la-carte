@@ -148,7 +148,10 @@ describe("drive mode", () => {
   it("opens from the list", async () => {
     window.location.hash = `#/shopping/${list.id}`;
     mount();
-    fireEvent.click(await screen.findByRole("link", { name: "Drive mode" }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: "More options" }),
+    );
+    fireEvent.click(screen.getByRole("link", { name: "Drive mode" }));
     expect(
       await screen.findByRole("heading", { name: "Week · drive" }),
     ).toBeVisible();

@@ -18,7 +18,15 @@
   background: var(--color-scrim);
 }
 
+.head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
 .title {
+  flex: 1;
+  min-width: 0;
   margin: 0 0 var(--space-3);
   font-size: var(--font-size-xl);
   overflow-wrap: break-word;

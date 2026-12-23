@@ -2,40 +2,17 @@ import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { readItemDraft } from "../../domain/shopping/itemDraft.js";
-import { storeOf } from "../../domain/shopping/storeFilter.js";
-import {
-  INPUT_UNIT_NAMES,
-  toShownQuantity,
-} from "../../domain/shopping/quantity.js";
+import { INPUT_UNIT_NAMES } from "../../domain/shopping/quantity.js";
+import { Button } from "../../ui/components/Button.jsx";
 import { Field } from "./Field.jsx";
+import { draftOf, EMPTY } from "./itemDraftOf.js";
 import { NameInput } from "./NameInput.jsx";
 import { PlaceFields } from "./PlaceFields.jsx";
 import styles from "./Shopping.module.css";
 import suggestions from "./Suggestions.module.css";
 
-const EMPTY = { label: "", quantity: "", unit: "piece" };
 // Empty since an item was sent: a second tap has nothing to send.
 const SENT = { ...EMPTY };
-
-function draftOf(item, stores, language) {
-  if (!item) {
-    return EMPTY;
-  }
-  const place = {
-    aisle: item.aisle ?? "",
-    storeId: storeOf(item, stores)?.id ?? "",
-  };
-  if (item.quantity === null) {
-    return { ...EMPTY, ...place, label: item.label };
-  }
-  const { value, unit } = toShownQuantity(item.quantity, item.unit);
-  const format = new Intl.NumberFormat(language, {
-    useGrouping: false,
-    maximumFractionDigits: 3,
-  });
-  const quantity = format.format(value);
-  return { ...place, label: item.label, quantity, unit };
-}
 
 // The name, and the foods offered for it (CRS-15).
 function Name({ draft, set, labelRef, entries, onPicked }) {
@@ -98,6 +75,18 @@ function Fields({ draft, set, labelRef, entries }) {
   );
 }
 
+// Changing an item is all its sheet is for; adding one is not the main action
+// of the list.
+const Submit = ({ changing, children }) => (
+  <Button
+    type="submit"
+    variant={changing ? "primary" : "secondary"}
+    wide={changing}
+  >
+    {children}
+  </Button>
+);
+
 /**
  * The fields of an item, to add a new one or to change one (CRS-06).
  * @param {{item?: object, stores?: object[], action: string,
@@ -134,9 +123,7 @@ export function ItemForm(props) {
     <form className={styles.form} onSubmit={submit}>
       <Fields {...{ draft, labelRef }} set={setDraft} entries={props.entries} />
       {item && <PlaceFields draft={draft} set={setDraft} stores={stores} />}
-      <button type="submit" className={styles.button}>
-        {action}
-      </button>
+      <Submit changing={Boolean(item)}>{action}</Submit>
       {props.children}
       {error && (
         <p role="alert" className={styles.error}>

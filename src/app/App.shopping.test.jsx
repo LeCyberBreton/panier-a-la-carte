@@ -100,6 +100,7 @@ describe("shopping lists", () => {
   it("renames a list", async () => {
     mount();
     await openNewList("Week");
+    click("More options");
     click("Rename the list");
     type("Name of the list", "Weekend");
     click("OK");
@@ -153,6 +154,33 @@ describe("shopping items", () => {
     fireEvent.change(row.getByLabelText("Unit"), { target: { value: "g" } });
     fireEvent.click(row.getByRole("button", { name: "OK" }));
     await waitFor(() => expect(items()).toHaveTextContent("Carrots 500 g"));
+  });
+
+  it("closes an item without changing it", async () => {
+    await addItem("Carrots", "1.2", "kg");
+    click("Edit Carrots");
+    const sheet = within(screen.getByRole("dialog", { name: "Carrots" }));
+    fireEvent.change(sheet.getByLabelText("Quantity (optional)"), {
+      target: { value: "3" },
+    });
+    click("Close");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(items()).toHaveTextContent("Carrots 1.2 kg");
+  });
+
+  it("counts the items, then shows the progress once one is taken", async () => {
+    await addItem("Soap");
+    await addItem("Bread");
+    expect(await screen.findByText("2 items")).toBeVisible();
+    expect(screen.queryByRole("progressbar")).toBeNull();
+    const [list] = await storage.shopping.lists.all();
+    const [first] = await storage.shopping.items.ofList(list.id);
+    await storage.shopping.items.setPurchase(first.id, { status: "taken" });
+    window.location.hash = "#/shopping";
+    fireEvent.click(await screen.findByRole("link", { name: "Week" }));
+    await screen.findByRole("region", { name: "Items" });
+    expect(screen.getByText("1 item left to get")).toBeVisible();
+    expect(screen.getByRole("progressbar")).toBeVisible();
   });
 
   it("removes an item and puts it back (UX-02)", async () => {
@@ -212,12 +240,15 @@ describe("closed lists (CRS-50)", () => {
     mount();
     await openNewList("Week");
     await addItem("Apples", "2", "kg");
+    click("More options");
     click("Close the list");
     expect(await screen.findByText(/Closed list/)).toBeVisible();
     expect(screen.getByText("Apples")).toBeVisible();
+    click("More options");
     expect(
       screen.queryByRole("button", { name: "Rename the list" }),
     ).toBeNull();
+    click("Close");
     expect(screen.queryByLabelText("Item")).toBeNull();
     expect(screen.queryByRole("link", { name: "Start shopping" })).toBeNull();
 
@@ -230,8 +261,9 @@ describe("closed lists (CRS-50)", () => {
 
     fireEvent.click(within(closed).getByRole("link", { name: "Week" }));
     fireEvent.click(
-      await screen.findByRole("button", { name: "Reopen the list" }),
+      await screen.findByRole("button", { name: "More options" }),
     );
+    click("Reopen the list");
     expect(await screen.findByText("Add an item")).toBeVisible();
     expect(screen.getByLabelText("Item")).toBeInTheDocument();
   });

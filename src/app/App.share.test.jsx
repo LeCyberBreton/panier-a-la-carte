@@ -48,11 +48,16 @@ const mount = () =>
 const click = async (name) =>
   fireEvent.click(await screen.findByRole("button", { name }));
 
+const openSheet = async () => {
+  mount();
+  await click("Send the list");
+};
+
 describe("sending a list", () => {
   it("copies the list as a text to paste (JSN-07)", async () => {
     const writeText = vi.fn().mockResolvedValue();
     define("clipboard", { writeText });
-    mount();
+    await openSheet();
     await click("Copy the text");
     expect(await screen.findByText(/Text copied/)).toBeVisible();
     const file = JSON.parse(writeText.mock.calls[0][0]);
@@ -73,14 +78,14 @@ describe("sending a list", () => {
     const click$ = vi
       .spyOn(HTMLAnchorElement.prototype, "click")
       .mockImplementation(() => {});
-    mount();
+    await openSheet();
     await click("Download a file");
     expect(await screen.findByText(/File downloaded: courses-/)).toBeVisible();
     expect(click$).toHaveBeenCalled();
   });
 
   it("offers only what the browser can do (JSN-02)", async () => {
-    mount();
+    await openSheet();
     await screen.findByRole("button", { name: "Download a file" });
     expect(
       screen.queryByRole("button", { name: "Send with an app" }),
@@ -92,7 +97,7 @@ describe("sending a list", () => {
     const share = vi.fn().mockResolvedValue();
     define("share", share);
     define("canShare", () => true);
-    mount();
+    await openSheet();
     await click("Send with an app");
     await waitFor(() => expect(share).toHaveBeenCalled());
     const [{ files }] = share.mock.calls[0];
@@ -111,7 +116,7 @@ describe("sending a list", () => {
     define("clipboard", {
       writeText: vi.fn().mockRejectedValue(new Error("no")),
     });
-    mount();
+    await openSheet();
     await click("Copy the text");
     expect(await screen.findByText(/could not be sent/)).toBeVisible();
   });

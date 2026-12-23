@@ -13,6 +13,10 @@
   border-bottom: 1px solid var(--color-line);
 }
 
+.row:last-child {
+  border-bottom: 0;
+}
+
 .name {
   /* Small basis: the buttons stay beside the name on a 360 pixel screen. */
   flex: 1 1 5rem;
@@ -102,6 +106,7 @@
 }
 
 .error {
+  box-sizing: border-box;
   width: 100%;
   margin: 0;
   padding: var(--space-2) var(--space-3);
@@ -118,33 +123,11 @@
   list-style: none;
 }
 
-/* An item: its drawing, its name and quantity, then its buttons (SIM-01). */
-.item {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-3);
-  min-height: var(--action-height);
-  padding: var(--space-2) 0;
-  border-top: 1px solid var(--color-line);
-}
-
-.list > .item:first-child {
-  border-top: 0;
-}
-
-/* Small basis: the button stays beside the name on a 360 pixel screen. */
-.item .name {
-  flex: 1 1 4.5rem;
-}
-
 .itemLabel {
-  font-size: var(--font-size-l);
   font-weight: 600;
 }
 
-.item .quantity {
-  display: block;
+.count {
+  margin: 0;
   color: var(--color-text-muted);
-  font-weight: 400;
 }

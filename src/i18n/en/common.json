@@ -132,7 +132,7 @@
       "name": "the shopping list",
       "step1": {
         "title": "Add an item",
-        "body": "Tap a picture under “Often bought”, or type the name and tap “Add”. Each item gets its drawing and goes to its aisle by itself.",
+        "body": "Tap a picture under “Often bought”, or type the name and tap “Add”. On the list, tap an item to see its meals, change it or delete it.",
         "example": "Carrots · 500 g"
       },
       "step2": {
@@ -150,7 +150,7 @@
       },
       "step5": {
         "title": "Share the list",
-        "body": "Send the list as a file or as text. The other person receives it from “Receive a list” and picks the lines to merge."
+        "body": "The share button, under the title, sends the list as a file or as text. The other person receives it from “Receive a list” and picks the lines to merge."
       }
     },
     "ingredients": {
@@ -520,7 +520,9 @@
       "tomato": "Tomatoes",
       "apple": "Apples"
     },
-    "recurringShort": "Often bought"
+    "recurringShort": "Often bought",
+    "count_one": "{{count}} item",
+    "count_other": "{{count}} items"
   },
   "units": {
     "g": "g",
@@ -1742,7 +1744,8 @@
   "ui": {
     "showMore": "Show more ({{count}} more)",
     "foldOpen": "Show",
-    "foldClose": "Hide"
+    "foldClose": "Hide",
+    "close": "Close"
   },
   "unitNames": {
     "g": "grams",
