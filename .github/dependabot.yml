@@ -1,0 +1,28 @@
+# Weekly updates of dependencies and pinned actions (CHA-010).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+  # Versions of the tools that lint the workflows (CTL-008).
+  - package-ecosystem: gomod
+    directory: /.github/tools
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+  - package-ecosystem: docker
+    directory: /.github/tools
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci

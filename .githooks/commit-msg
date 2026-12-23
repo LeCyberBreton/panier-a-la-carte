@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks a commit message that breaks the format or the privacy rules (COM-020 to COM-022).
+set -e
+node test/privacy/check-text.mjs "$1"

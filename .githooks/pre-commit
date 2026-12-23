@@ -1,0 +1,43 @@
+#!/bin/sh
+# Blocks a commit whose identity or staged content breaks the privacy rules,
+# and warns when SSH signing is not set up (documentation/specs/6_commits.md).
+set -e
+
+email=$(git config user.email || true)
+name=$(git config user.name || true)
+if [ "$name" != "LeCyberBreton" ] || ! echo "$email" | grep -Eq '^[0-9]+\+LeCyberBreton@users\.noreply\.github\.com$'; then
+  cat >&2 <<'MSG'
+pre-commit: git identity must be LeCyberBreton with the GitHub masked address (COM-001).
+How to fix:
+  git config user.name "LeCyberBreton"
+  git config user.email "<id>+LeCyberBreton@users.noreply.github.com"
+The exact address is shown in GitHub > Settings > Emails.
+MSG
+  exit 1
+fi
+
+# Signing is a recommendation (COM-010): warn, do not block, so that a clone
+# without the maintainer's key can still commit (COM-012).
+signing_problem=""
+[ "$(git config --bool commit.gpgsign || true)" = "true" ] || signing_problem="commit.gpgsign is not true"
+[ "$(git config gpg.format || true)" = "ssh" ] || signing_problem="gpg.format is not ssh (git would try GPG)"
+key=$(git config user.signingkey || true)
+case "$key" in
+  "") signing_problem="user.signingkey is not set" ;;
+  key::*|ssh-*) ;;
+  *)
+    case "$key" in "~/"*) key="$HOME/${key#\~/}" ;; esac
+    [ -f "$key" ] || signing_problem="user.signingkey file not found: $key"
+    ;;
+esac
+if [ -n "$signing_problem" ]; then
+  cat >&2 <<MSG
+pre-commit: warning: commits will not be signed ($signing_problem, COM-010).
+How to fix:
+  git config gpg.format ssh
+  git config user.signingkey ~/.ssh/id_ed25519.pub
+  git config commit.gpgsign true
+MSG
+fi
+
+node test/privacy/scan.mjs --staged

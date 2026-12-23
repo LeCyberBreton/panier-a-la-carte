@@ -1,0 +1,22 @@
+{
+  "name": "project-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Project template built on security and privacy best practices",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "npm run -s test:privacy && npm run -s test:docs && npm run -s test:github && npm run -s test:examples && npm run -s privacy:scan && npm run -s docs:check",
+    "docs:check": "node test/docs/check-docs.mjs",
+    "github:check": "node test/github/check-settings.mjs",
+    "hooks:install": "git config core.hooksPath .githooks",
+    "privacy:scan": "node test/privacy/scan.mjs",
+    "test:examples": "node --test examples/*/*.test.mjs",
+    "test:docs": "node --test test/docs/*.test.mjs",
+    "test:github": "node --test test/github/*.test.mjs",
+    "test:privacy": "node --test test/privacy/*.test.mjs"
+  }
+}

@@ -1,0 +1,43 @@
+# Secrets and local environment (CONF-010, CONF-011)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Cloudflare Workers profile
+.wrangler/
+
+# Dependencies and build output (common stacks)
+node_modules/
+.venv/
+__pycache__/
+target/
+dist/
+build/
+coverage/
+*.map
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system files (CONF-022)
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and tool local settings (CONF-022)
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.local.*
+*.swp
+*~

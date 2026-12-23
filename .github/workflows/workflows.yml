@@ -1,0 +1,36 @@
+# Lints the workflows themselves: syntax (actionlint) and security (zizmor), see CHA-023.
+name: workflows
+
+# No "paths" filter: a required check that does not run leaves the PR blocked.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # Cancel superseded runs of a pull request, never a run on main.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint:
+    name: workflows / lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Tool versions live in .github/tools (go.mod and Dockerfile): Dependabot updates them.
+      - name: Check syntax with actionlint
+        run: |
+          go -C .github/tools build -o "$RUNNER_TEMP/actionlint" github.com/rhysd/actionlint/cmd/actionlint
+          "$RUNNER_TEMP/actionlint"
+      - name: Check security with zizmor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          docker build --quiet --tag zizmor .github/tools
+          docker run --rm --env GH_TOKEN --volume "$PWD:/repo:ro" --workdir /repo zizmor --persona pedantic --no-progress .github/workflows
