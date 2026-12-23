@@ -129,6 +129,16 @@ l'exigence concernée.
   les commandes de [11_controles.md](11_controles.md#commandes-utiles), corriger
   le workflow.
 
+### `The Cloudflare secrets are not set` alors qu'ils existent
+
+- **Cause** : la tâche de déploiement est dans un workflow appelé par un
+  autre (`workflow_call`). Sans `secrets: inherit`, que `zizmor` refuse,
+  GitHub lui donne des secrets d'environnement vides, même si la tâche
+  déclare `environment`.
+- **Correction** : garder la tâche qui lit ces secrets directement dans le
+  workflow déclenché, `deploy.yml`
+  ([GH-051](3_reglages_github.md#dépôt--environments-et-secrets)).
+
 ### `warning: author date is not UTC`
 
 - **Cause** : le commit a été créé hors du fuseau UTC
