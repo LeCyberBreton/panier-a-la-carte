@@ -69,7 +69,11 @@ de CI ou de déploiement. Il fixe aussi les valeurs fictives à utiliser.
   (attaque *Trojan Source*) ou des instructions qu'un agent d'IA lirait sans
   que le relecteur les voie ([IA-030](10_agents_ia.md#contenu-externe)). Les
   espaces insécables et fines insécables de la typographie française, ainsi
-  que les liaisons des émojis (U+200C, U+200D), restent permis.
+  que les liaisons des émojis (U+200C, U+200D), restent permis. Seule
+  exception : dans la description d'une PR ouverte par `dependabot[bot]`, le
+  contrôle remplace « @ suivi de U+200B » par « @ » avant l'analyse, car ce
+  robot ajoute ce caractère pour ne notifier personne. Tout autre caractère
+  invisible y reste refusé, comme cette paire dans le titre de la PR.
 
 ## Périmètre
 

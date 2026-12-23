@@ -122,6 +122,16 @@ test('the expected lists can be read from the spec', () => {
   const e = parseSpec(readFileSync(SPEC, 'utf8').replace(/\r\n/g, '\n'));
   assert.ok(e.checks.includes('docs / check'));
   assert.ok(e.checks.includes('checks'));
-  assert.ok(e.actions.includes('astral-sh/setup-uv@*'));
+  assert.deepEqual(e.actions, ['ossf/scorecard-action@*', 'astral-sh/setup-uv@*']);
   assert.throws(() => parseSpec('# nothing here'), /cannot read/);
+});
+
+test('the allowed actions are separated by commas', () => {
+  const spec = (list) => `**GH-030**\n\`\`\`text\n${list}\n\`\`\`\n**+ Add checks** \`two\` Source`;
+  const actions = (list) => parseSpec(spec(list)).actions;
+  assert.deepEqual(actions('example/one@*'), ['example/one@*']);
+  assert.deepEqual(actions('  example/one@*, example/two@*'), ['example/one@*', 'example/two@*']);
+  assert.deepEqual(actions('example/one@*,example/two@*'), ['example/one@*', 'example/two@*']);
+  assert.throws(() => actions('example/one@*\nexample/two@*'), /cannot read/);
+  assert.throws(() => actions('example/one@* example/two@*'), /cannot read/);
 });

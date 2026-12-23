@@ -16,11 +16,12 @@ export function parseSpec(text) {
   const actions = text.match(/\*\*GH-030\*\*[\s\S]*?```text\n([\s\S]*?)```/);
   const checks = text.match(/\*\*\+ Add checks\*\*([\s\S]*?)Source/);
   const expected = {
-    actions: actions ? actions[1].split('\n').map((l) => l.trim()).filter(Boolean) : [],
+    actions: actions ? actions[1].split(',').map((l) => l.trim()).filter(Boolean) : [],
     checks: checks ? [...checks[1].matchAll(/`([^`]+)`/g)].map((m) => m[1]) : [],
   };
-  // An empty list would let the check pass without verifying anything.
-  if (!actions || expected.checks.length === 0) {
+  // An empty list would let the check pass without verifying anything. A space
+  // or a line break inside an action means that a comma is missing.
+  if (!actions || expected.checks.length === 0 || expected.actions.some((a) => /\s/.test(a))) {
     throw new Error(`cannot read the allowed actions or the required checks from ${SPEC}`);
   }
   return expected;

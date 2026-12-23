@@ -63,13 +63,12 @@ lancées par GitHub.
   uniquement **Allow actions created by GitHub** et laisser **Allow actions
   by Marketplace verified creators** décoché. Le champ **Allow or block
   specified actions and reusable workflows** ne contient que les actions
-  tierces dont un workflow a besoin, une par ligne. Toute action ajoutée à
-  ce champ DOIT aussi être ajoutée à la liste ci-dessous. Contenu actuel du
-  champ, à coller tel quel :
+  tierces dont un workflow a besoin, séparées par des virgules, sur une
+  seule ligne. Toute action ajoutée à ce champ DOIT aussi être ajoutée à la
+  liste ci-dessous. Contenu actuel du champ, à coller tel quel :
 
   ```text
-  ossf/scorecard-action@*
-  astral-sh/setup-uv@*
+  ossf/scorecard-action@*, astral-sh/setup-uv@*
   ```
 - **GH-031** Cocher **Require actions to be pinned to a full-length commit
   SHA** : chaque action est figée sur une version précise, qui ne peut pas
