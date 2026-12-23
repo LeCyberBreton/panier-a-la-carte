@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { recurringOf } from "../../domain/shopping/recurring.js";
-import { itemsForStore, storeOf } from "../../domain/shopping/storeFilter.js";
+import { itemsForStore } from "../../domain/shopping/storeFilter.js";
 import { AddPanel } from "../../ui/components/AddPanel.jsx";
 import { UndoNotice } from "../../ui/UndoNotice.jsx";
 import { AisleGroups } from "./AisleGroups.jsx";
@@ -11,7 +11,7 @@ import { ItemRow } from "./ItemRow.jsx";
 import { RecurringItems } from "./RecurringItems.jsx";
 import { useRemoval } from "./useRemoval.js";
 
-function Line({ item, stores, store, known, actions, run, onRemove }) {
+function Line({ item, stores, known, actions, run, onRemove }) {
   const kept = Boolean(recurringOf(item.label, known.recurring));
   return (
     <ItemRow
@@ -20,7 +20,6 @@ function Line({ item, stores, store, known, actions, run, onRemove }) {
       known={known}
       recurring={kept}
       onRecurring={() => run(() => actions.setRecurring(item, !kept))}
-      storeName={store ? undefined : storeOf(item, stores)?.name}
       onChange={(content) => run(() => actions.update(item, content))}
       onRemove={onRemove}
     />
@@ -74,7 +73,7 @@ export function ListItems({
   const row = (item) => (
     <Line
       key={item.id}
-      {...{ item, stores, store, known, actions, run }}
+      {...{ item, stores, known, actions, run }}
       onRemove={() => remove(item)}
     />
   );

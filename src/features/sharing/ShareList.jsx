@@ -3,7 +3,8 @@ import { useTranslation } from "react-i18next";
 
 import { shareCapabilities } from "./capabilities.js";
 import { createSender } from "./sendList.js";
-import { Card } from "../../ui/components/Card.jsx";
+import { BottomSheet } from "../../ui/BottomSheet.jsx";
+import { IconAction } from "../../ui/components/IconAction.jsx";
 import styles from "./Sharing.module.css";
 
 const WAYS = [
@@ -12,13 +13,7 @@ const WAYS = [
   { way: "copy", shown: (can) => can.copy },
 ];
 
-/**
- * Sends a list to another phone: as a file, through the share menu or as a
- * text to paste (JSN-01, JSN-02, JSN-07).
- * @param {{sharing: object, listId: string}} props The repository of shared
- *   lists and the list.
- */
-export function ShareList({ sharing, listId }) {
+function ShareSheet({ sharing, listId, onClose }) {
   const { t } = useTranslation();
   const [result, setResult] = useState(null);
   const sender = createSender(sharing, listId);
@@ -34,8 +29,7 @@ export function ShareList({ sharing, listId }) {
     }
   };
   return (
-    <Card as="section" className={styles.section} aria-label={t("share.title")}>
-      <h2 className={styles.title}>{t("share.title")}</h2>
+    <BottomSheet closable title={t("share.title")} onClose={onClose}>
       <p>{t("share.intro")}</p>
       <div className={styles.actions}>
         {WAYS.filter(({ shown }) => shown(can)).map(({ way }) => (
@@ -54,6 +48,35 @@ export function ShareList({ sharing, listId }) {
           <p>{t(`share.done.${result.way}`, { name: result.name })}</p>
         )}
       </div>
-    </Card>
+    </BottomSheet>
+  );
+}
+
+/**
+ * The button that sends a list to another phone: as a file, through the share
+ * menu or as a text to paste (JSN-01, JSN-02, JSN-07), chosen in a sheet.
+ * @param {{sharing: object, listId: string}} props The repository of shared
+ *   lists and the list.
+ */
+export function ShareList({ sharing, listId }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <IconAction
+        kind="share"
+        label={t("share.title")}
+        aria-haspopup="dialog"
+        data-tour="shopping-share"
+        onClick={() => setOpen(true)}
+      />
+      {open && (
+        <ShareSheet
+          sharing={sharing}
+          listId={listId}
+          onClose={() => setOpen(false)}
+        />
+      )}
+    </>
   );
 }

@@ -2,16 +2,14 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ButtonLink } from "../../ui/components/Button.jsx";
-import { BackLink } from "../../ui/components/BackLink.jsx";
 import { Dock } from "../../ui/components/Dock.jsx";
 import { Lead } from "../../ui/components/Lead.jsx";
 import { ShoppingCart } from "../../ui/icons/index.js";
-import { ShareList } from "../sharing/ShareList.jsx";
 import { ClosedItems } from "./ClosedItems.jsx";
 import { ListItems } from "./ListItems.jsx";
 import { ListProgress } from "./ListProgress.jsx";
-import { ListOptions } from "./ListOptions.jsx";
 import { ListTitle } from "./ListTitle.jsx";
+import { ListTop } from "./ListTop.jsx";
 import styles from "./Shopping.module.css";
 import { StoreFilter } from "./StoreFilter.jsx";
 import { useList } from "./useList.js";
@@ -52,8 +50,8 @@ function OpenList({
   const { items, stores } = value;
   return (
     <>
-      <Lead>{t("shopping.listLead")}</Lead>
-      <ListProgress items={items} />
+      {items.length === 0 && <Lead>{t("shopping.listLead")}</Lead>}
+      <ListProgress quiet items={items} />
       <StoreFilter stores={stores} storeId={storeId} onChange={setStoreId} />
       <ListItems
         listId={listId}
@@ -68,15 +66,12 @@ function OpenList({
   );
 }
 
-// Closing loses nothing, so it asks no confirmation (UX-02, CRS-50).
-const switchOf = (lists, listId, closed, run) => () =>
-  run(() => (closed ? lists.reopen(listId) : lists.close(listId)));
-
 // An open list can be changed and used in a store; a closed one is read.
-function OneList({ shopping, listId, value, run, store, setStoreId, storeId }) {
+function OneList(props) {
+  const { shopping, listId, value, run, store, setStoreId, storeId } = props;
+  const { renaming, setRenaming } = props;
   const { t } = useTranslation();
   const { list, items, stores } = value;
-  const [renaming, setRenaming] = useState(false);
   const closed = list.state === "closed";
   return (
     <>
@@ -99,15 +94,6 @@ function OneList({ shopping, listId, value, run, store, setStoreId, storeId }) {
           storeId={storeId}
         />
       )}
-      <ListOptions
-        closed={closed}
-        listId={listId}
-        onRename={() => setRenaming(true)}
-        onSwitch={switchOf(shopping.lists, listId, closed, run)}
-      />
-      <div data-tour="shopping-share">
-        <ShareList sharing={shopping.sharing} listId={listId} />
-      </div>
       <StoreModeLink {...{ listId, store, items, closed }} />
     </>
   );
@@ -123,17 +109,22 @@ export function ListScreen({ shopping, listId, tourEntry }) {
   const { t } = useTranslation();
   const { value, loaded, error, run } = useList(shopping, listId);
   const [storeId, setStoreId] = useState("");
+  const [renaming, setRenaming] = useState(false);
   const store = value?.stores.find(({ id }) => id === storeId) ?? null;
 
   return (
     <>
-      <BackLink href="#/shopping">{t("shopping.back")}</BackLink>
-      {value?.list && tourEntry}
+      <ListTop
+        {...{ shopping, listId, run, tourEntry }}
+        list={value?.list}
+        onRename={() => setRenaming(true)}
+      />
       {error && <p role="alert">{t(`shopping.error.${error}`)}</p>}
       {loaded && !value.list && <p>{t("shopping.notFound")}</p>}
       {value?.list && (
         <OneList
           {...{ shopping, listId, value, run, store, setStoreId, storeId }}
+          {...{ renaming, setRenaming }}
         />
       )}
     </>

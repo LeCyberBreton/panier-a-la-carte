@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import Dexie from "dexie";
 import { I18nextProvider } from "react-i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -66,10 +66,9 @@ const mount = () =>
   );
 
 describe("the cheapest store known (CRS-25)", () => {
-  it("is told under the items still to buy", async () => {
+  it("is told when an item still to buy is touched", async () => {
     mount();
-    const notes = await screen.findAllByText(/Cheapest known: South shop/);
-    expect(notes.length).toBeGreaterThan(0);
-    expect(notes[0]).toBeVisible();
+    fireEvent.click(await screen.findByRole("button", { name: "Edit Eggs" }));
+    expect(screen.getByText(/Cheapest known: South shop/)).toBeVisible();
   });
 });

@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { groupByAisle } from "../../domain/shopping/aisles.js";
 import { Card } from "../../ui/components/Card.jsx";
-import { aisleTone, ItemPicture } from "../../ui/components/ItemPicture.jsx";
+import { aisleTone } from "../../ui/components/ItemPicture.jsx";
 import parts from "./Parts.module.css";
 import styles from "./Shopping.module.css";
 
@@ -25,10 +25,7 @@ export function AisleGroups({ items, order, row }) {
             className={parts.group}
             style={aisleTone(group.aisle)}
           >
-            <h2 className={parts.aisleTitle}>
-              <ItemPicture aisle={group.aisle ?? "other"} size="s" />
-              {name}
-            </h2>
+            <h2 className={parts.aisleTitle}>{name}</h2>
             <ul
               className={`${styles.list} ${parts.groupList}`}
               aria-label={name}

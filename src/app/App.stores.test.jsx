@@ -118,7 +118,9 @@ describe("aisles of a list", () => {
     await place("Apples", null, a.id);
     await place("Bread", null, b.id);
     mount(`#/shopping/${list.id}`);
-    expect(await screen.findByText("Store B", { selector: "span" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Edit Bread" }));
+    expect(screen.getByLabelText("Store")).toHaveDisplayValue("Store B");
+    click("Close");
     type("Store on show", a.id);
     expect(screen.getByText("Apples")).toBeVisible();
     expect(screen.queryByText("Bread")).toBeNull();

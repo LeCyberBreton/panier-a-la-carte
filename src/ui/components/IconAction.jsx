@@ -3,6 +3,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Copy,
+  Ellipsis,
   Pencil,
   Share2,
   Trash2,
@@ -16,6 +17,7 @@ const GLYPHS = {
   edit: Pencil,
   duplicate: Copy,
   share: Share2,
+  more: Ellipsis,
   close: X,
   previous: ChevronLeft,
   next: ChevronRight,
@@ -23,11 +25,11 @@ const GLYPHS = {
 
 /**
  * A universal action drawn as its icon alone: delete (bin), edit (pencil),
- * duplicate, share, close (cross), or the arrows of the weeks (SIM-13, COL-01). The label is the full name read
+ * duplicate, share, more ("⋯"), close (cross), or the arrows of the weeks (SIM-13, COL-01). The label is the full name read
  * aloud and shown on hover, such as "Delete Lou" (ACC-05); the target is
  * 44 px at least (ACC-01). Delete takes the error colour on a pale ground
  * (COL-02). With an address, it is a link, such as the way to a form.
- * @param {{kind: "remove"|"edit"|"duplicate"|"share"|"close"|"previous"|"next",
+ * @param {{kind: "remove"|"edit"|"duplicate"|"share"|"more"|"close"|"previous"|"next",
  *   label: string,
  *   href?: string, className?: string}} props And the props of a button.
  */

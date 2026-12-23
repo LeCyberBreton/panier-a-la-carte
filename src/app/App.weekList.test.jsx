@@ -89,7 +89,8 @@ describe("the shopping list of a week (MEN-30, MEN-31, CRS-01 to CRS-13)", () =>
       ingredientId: "egg",
       fromWeek: true,
     });
-    expect((await screen.findAllByText(/^For: Mon/)).length).toBeGreaterThan(0);
+    fireEvent.click(await screen.findByRole("button", { name: "Edit egg" }));
+    expect(screen.getByText(/^For: Mon/)).toBeVisible();
     window.location.hash = "#/menus/2026-12-07/list";
     expect(
       await screen.findByText("The list of this week is up to date."),
