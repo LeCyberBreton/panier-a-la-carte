@@ -64,7 +64,8 @@ describe("the tour of the recipes (VIS)", () => {
 
   it("points at each control in six steps and changes no data (VIS-04, VIS-06)", async () => {
     mount();
-    await screen.findByRole("list", { name: "Saved recipes" });
+    // The first step points at the search, shown once the recipes are read.
+    await screen.findByLabelText("Search the titles");
     fireEvent.click(
       await screen.findByRole("button", { name: /^Help, guided tour/ }),
     );

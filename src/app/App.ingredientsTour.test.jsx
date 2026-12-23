@@ -88,9 +88,12 @@ describe("the tour of the ingredient catalogue (VIS)", () => {
     for (const target of ["ingredients-list", null, "ingredients-add"]) {
       fireEvent.click(button("Next"));
       if (target) {
-        expect(
-          document.querySelector(`[data-tour="${target}"]`),
-        ).not.toBeNull();
+        // The list only shows once the ingredients are read.
+        await waitFor(() =>
+          expect(
+            document.querySelector(`[data-tour="${target}"]`),
+          ).not.toBeNull(),
+        );
       }
     }
     fireEvent.click(button("Next"));

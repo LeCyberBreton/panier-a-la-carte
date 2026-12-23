@@ -39,7 +39,7 @@ const mount = (hash, language = "en") => {
     </I18nextProvider>,
   );
 };
-const markers = () => screen.getByRole("list", { name: "Markers" });
+const markers = () => screen.findByRole("list", { name: "Markers" });
 
 describe("the recipes of the project (2.7)", () => {
   it("come with the app, in both languages, twenty at a time", async () => {
@@ -93,7 +93,7 @@ describe("the recipes of the project (2.7)", () => {
     ).toBeVisible();
     expect(screen.getByText(/Project recipe, read only/)).toBeVisible();
     expect(screen.queryByRole("link", { name: /^Edit/ })).toBeNull();
-    const list = markers();
+    const list = await markers();
     expect(within(list).getByText("Vegetarian")).toBeVisible();
     expect(within(list).getByText("No pork")).toBeVisible();
     expect(within(list).getByText("No alcohol")).toBeVisible();
@@ -107,7 +107,7 @@ describe("the recipes of the project (2.7)", () => {
     await screen.findByRole("heading", {
       name: "Rice and corn pasta with fresh tomato sauce",
     });
-    const list = markers();
+    const list = await markers();
     expect(within(list).getByText("Fructans ↓")).toBeVisible();
     expect(within(list).getByText("Mannitol ↓")).toBeVisible();
     expect(within(list).queryByText("Fructose ↓")).toBeNull();
@@ -119,8 +119,9 @@ describe("the recipes of the project (2.7)", () => {
     await screen.findByRole("heading", {
       name: "Roast pork with carrots and potatoes",
     });
-    expect(within(markers()).getByText("Contains pork")).toBeVisible();
-    expect(within(markers()).queryByText("Vegetarian")).toBeNull();
+    const list = await markers();
+    expect(within(list).getByText("Contains pork")).toBeVisible();
+    expect(within(list).queryByText("Vegetarian")).toBeNull();
   });
 
   it("are suspended in the settings, and duplicated into the user's own", async () => {

@@ -65,7 +65,9 @@ describe("the needs of a person (FOY-10 to FOY-14, FOY-17)", () => {
         Array(6).fill("limit"),
       ),
     );
-    expect(screen.getByLabelText("Lactose")).toHaveValue("limit");
+    await waitFor(() =>
+      expect(screen.getByLabelText("Lactose")).toHaveValue("limit"),
+    );
   });
 
   it("keeps allergies, diets and the saturated fat preference", async () => {
