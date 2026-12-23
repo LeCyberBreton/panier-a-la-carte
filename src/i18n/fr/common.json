@@ -246,7 +246,7 @@
       },
       "step5": {
         "title": "La liste de courses",
-        "body": "Une fois la semaine prête, faites la liste : quantités pour ceux qui mangent, fond de placard à part. Si le menu change, la liste se met à jour en montrant d’abord les différences."
+        "body": "« Faire la liste de courses », en bas, la crée en un toucher : quantités pour ceux qui mangent, sans les jours passés. Si le menu change, la liste se met à jour en montrant d’abord les différences."
       },
       "step6": {
         "title": "Une aide, pas un avis médical",
@@ -522,7 +522,11 @@
     },
     "recurringShort": "Souvent acheté",
     "count_one": "{{count}} article",
-    "count_other": "{{count}} articles"
+    "count_other": "{{count}} articles",
+    "atHome": "Déjà chez vous ?",
+    "atHomeHelp": "Ces aliments ne sont pas sur la liste. Ajoutez ceux qui manquent.",
+    "alwaysHome": "Toujours chez moi",
+    "alwaysHomeNamed": "Toujours chez moi : {{name}}"
   },
   "units": {
     "g": "g",
@@ -1363,16 +1367,6 @@
     "makeList": "Faire la liste de courses",
     "listTitle": "Liste de courses de la semaine du {{date}}",
     "listName": "Courses, semaine du {{date}}",
-    "listToBuy": "À acheter",
-    "listPantry": "Fond de placard",
-    "listPantryHelp": "Ces aliments sont censés être déjà là. Cochez ceux à racheter.",
-    "restock": "Racheter : {{name}}",
-    "toPantry": "Toujours en stock",
-    "toPantryNamed": "{{name}} : toujours en stock",
-    "fromPantry": "Retirer du fond de placard",
-    "fromPantryNamed": "Retirer {{name}} du fond de placard",
-    "createList": "Créer la liste",
-    "listExists": "La liste de cette semaine existe déjà.",
     "openList": "Ouvrir la liste",
     "listEmpty": "Aucune recette dans la semaine : rien à acheter.",
     "listUpToDate": "La liste de cette semaine est à jour.",
@@ -1522,9 +1516,6 @@
     },
     "watch": "à surveiller : {{foods}}",
     "pastDays": "Jours passés ({{count}})",
-    "itemMeals_one": "Pour {{count}} repas",
-    "itemMeals_other": "Pour {{count}} repas",
-    "itemMore": "Options",
     "generated_one": "{{count}} repas proposé",
     "generated_other": "{{count}} repas proposés",
     "generatedNone": "Aucun repas n’a changé.",

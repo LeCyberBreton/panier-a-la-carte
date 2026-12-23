@@ -11,21 +11,30 @@ const content = (item) => ({
   fromWeek: true,
 });
 
+// A food left out as always at home, as the list keeps it (CRS-03).
+const leftOut = ({ label, quantity, unit, aisle, ingredientId, meals }) => ({
+  ...{ label, quantity, unit, aisle, ingredientId, meals },
+});
+
 /**
  * Makes the list of a week (MEN-30), then opens it.
  * @param {{lists: object, items: object}} repositories The repositories.
- * @param {object} week The week.
+ * @param {string} weekId The week.
  * @param {string} name The name of the list.
- * @param {object[]} items What to buy.
+ * @param {{toBuy: object[], atHome: object[], from: string}} needs What to
+ *   buy, what is always at home, and the first day that counts.
  */
 export async function makeList(
   { lists, items: repository },
-  week,
+  weekId,
   name,
-  items,
+  { toBuy, atHome, from },
 ) {
-  const list = await lists.create(name, week.id);
-  for (const item of items) {
+  const list = await lists.create(name, weekId, {
+    mealsFrom: from,
+    atHome: atHome.map(leftOut),
+  });
+  for (const item of toBuy) {
     await repository.add(list.id, content(item));
   }
   window.location.hash = `#/shopping/${list.id}`;
@@ -34,12 +43,18 @@ export async function makeList(
 /**
  * Applies the update of the list of a week (MEN-31): what is changed by
  * hand only if confirmed (CRS-13).
- * @param {object} repository The repository of the items.
+ * @param {{lists: object, items: object}} repositories The repositories.
  * @param {string} listId The list.
- * @param {object} plan The plan of planListUpdate.
+ * @param {{plan: object, atHome: object[]}} needs The plan of planListUpdate,
+ *   and what is always at home.
  * @param {Set<string>} confirmed The items changed by hand to replace.
  */
-export async function applyUpdate(repository, listId, plan, confirmed) {
+export async function applyUpdate(
+  { lists, items: repository },
+  listId,
+  { plan, atHome },
+  confirmed,
+) {
   const allowed = ({ item, manual }) => !manual || confirmed.has(item.id);
   for (const item of [...plan.add, ...plan.complement]) {
     await repository.add(listId, content(item));
@@ -53,4 +68,5 @@ export async function applyUpdate(repository, listId, plan, confirmed) {
   for (const { item, meals } of plan.meals) {
     await repository.update(item.id, { meals });
   }
+  await lists.setAtHome(listId, atHome.map(leftOut));
 }

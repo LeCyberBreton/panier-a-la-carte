@@ -39,6 +39,11 @@
   cursor: pointer;
 }
 
+/* The ingredients of the menus are written in small letters. */
+.name::first-letter {
+  text-transform: uppercase;
+}
+
 .name::after {
   position: absolute;
   inset: 0;

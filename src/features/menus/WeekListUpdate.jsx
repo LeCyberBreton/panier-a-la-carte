@@ -81,10 +81,10 @@ function Changes({ plan, confirmed, toggle }) {
  * The list already made from the week, and its update after the menus
  * changed (MEN-31): the differences are shown before they are applied
  * (CRS-12).
- * @param {{shopping: object, items: object}} props What useWeekList gives,
- *   and the repository of the items.
+ * @param {{shopping: object, repositories: object}} props What useWeekList
+ *   gives, and the repositories.
  */
-export function WeekListUpdate({ shopping, items }) {
+export function WeekListUpdate({ shopping, repositories }) {
   const { t } = useMenuTexts();
   const [confirmed, setConfirmed] = useState(() => new Set());
   const { list } = shopping.value;
@@ -96,7 +96,7 @@ export function WeekListUpdate({ shopping, items }) {
     );
   const update = useOnce(() =>
     shopping.run(async () => {
-      await applyUpdate(items, list.id, plan, confirmed);
+      await applyUpdate(repositories, list.id, shopping, confirmed);
       window.location.hash = `#/shopping/${list.id}`;
     }),
   );

@@ -11,7 +11,7 @@ import { useResource } from "./useResource.js";
  * @param {string} listId The list.
  * @returns {ReturnType<typeof useResource>} The value holds `list`, `items`,
  *   `stores`, `recurring`, `products`, `records`, `threshold`, `checkouts`,
- *   `tolerance`, `watched` (names, by ingredient), `priceEntry` and
+ *   `tolerance`, `watched` (names, by ingredient), `pantry`, `priceEntry` and
  *   `ingredients`; `list` is missing when it does not exist.
  */
 export function useList(shopping, listId) {
@@ -34,6 +34,8 @@ export function useList(shopping, listId) {
     const priceEntry = (await shopping.priceEntry?.()) ?? true;
     // Who watches which food, to flag it (JRN-36).
     const watched = (await shopping.watched?.()) ?? {};
+    // The foods always at home, left out of the lists (CRS-03).
+    const pantry = await shopping.pantry?.();
     // Offered while an article is typed (CRS-15).
     const own = (await shopping.ownIngredients?.()) ?? [];
     const ingredients = resolveIngredients(catalogue, own);
@@ -43,6 +45,7 @@ export function useList(shopping, listId) {
       checkouts,
       tolerance,
       watched,
+      pantry,
       priceEntry,
     };
   }, [shopping, listId]);

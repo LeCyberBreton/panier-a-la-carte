@@ -14,6 +14,7 @@ import { PERSON_DEFAULTS, PERSON_RULES } from "./personRules.js";
 import {
   SHOPPING_ITEM_DEFAULTS,
   SHOPPING_ITEM_RULES,
+  SHOPPING_LIST_DEFAULTS,
   SHOPPING_LIST_RULES,
 } from "./shoppingRules.js";
 import { WEEK_DEFAULTS, WEEK_RULES, isDayLimits } from "./weekRules.js";
@@ -128,7 +129,7 @@ export const TABLE_DEFAULTS = {
     priceEntry: true,
     openFolds: [],
   },
-  shoppingList: { weekId: null },
+  shoppingList: SHOPPING_LIST_DEFAULTS,
   checkout: CHECKOUT_DEFAULTS,
   journalEntry: JOURNAL_ENTRY_DEFAULTS,
   shoppingItem: SHOPPING_ITEM_DEFAULTS,

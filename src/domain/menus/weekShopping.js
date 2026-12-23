@@ -63,11 +63,12 @@ function addRecipe(add, week, index, context) {
  * (REC-30), with the meals it is for. A recipe is bought once for its meal
  * and the meals that eat its leftovers; complements are bought for their
  * guests unless unticked. Optional lines are left out. Quantities are not
- * rounded (REC-32).
+ * rounded (REC-32). With `from`, the meals of the days before it are left
+ * out: they are eaten, or their leftovers cooked.
  * @param {object} week The week.
  * @param {{byRecipe: Map<string, object>, byId: Map<string, object>,
- *   people: Map<string, object>}} context The recipes, the ingredients and
- *   the people of the household.
+ *   people: Map<string, object>, from?: string|null}} context The recipes, the
+ *   ingredients, the people of the household and the first day that counts.
  * @returns {{ingredientId: string, unit: string, quantity: number|null,
  *   meals: {date: string, meal: string}[]}[]} The needs.
  */
@@ -75,7 +76,7 @@ export function weekNeeds(week, context) {
   const needs = new Map();
   const add = adder(needs);
   week.slots.forEach((slot, index) => {
-    if (!eaten(slot)) {
+    if (!eaten(slot) || (context.from && slot.date < context.from)) {
       return;
     }
     if (!slot.leftovers) {

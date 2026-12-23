@@ -42,15 +42,22 @@ export function createShoppingListRepository(
     /**
      * @param {string} name The name of the list.
      * @param {string|null} [weekId] The week of menus it comes from (MEN-30).
+     * @param {{mealsFrom?: string|null, atHome?: object[]}} [origin] The first
+     *   day whose meals it counts, and the foods left out as always at home.
      * @returns {Promise<object>} The new list.
      */
-    async create(name, weekId = null) {
-      const record = newRecord({ name, state: "open", weekId }, { now });
+    async create(name, weekId = null, origin = {}) {
+      const record = newRecord(
+        { name, state: "open", weekId, mealsFrom: null, atHome: [], ...origin },
+        { now },
+      );
       await table.add(record);
       return record;
     },
 
     rename: (id, name) => change(id, () => ({ name })),
+    /** Replaces the foods left out as always at home (CRS-03). */
+    setAtHome: (id, atHome) => change(id, () => ({ atHome })),
     /** Keeps the list for consultation, without changes (CRS-50). */
     close: (id) => change(id, () => ({ state: "closed" })),
     /** Puts a closed list back among those in progress. */

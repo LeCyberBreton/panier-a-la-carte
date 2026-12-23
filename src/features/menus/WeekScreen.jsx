@@ -1,50 +1,23 @@
 import { hasMealsToPick } from "../../domain/menus/generated.js";
-import { Button } from "../../ui/components/Button.jsx";
 import { Dock } from "../../ui/components/Dock.jsx";
 import { Fold } from "../../ui/components/Fold.jsx";
 import { Lead } from "../../ui/components/Lead.jsx";
-import { Plus } from "../../ui/icons/index.js";
 import styles from "./Menus.module.css";
 import { useMenuTexts } from "./useMenuTexts.js";
-import { CopyWeek } from "./CopyWeek.jsx";
 import { FillButton, Generate, Generated } from "./Generate.jsx";
-import { ListLink } from "./ListLink.jsx";
+import { ListAction } from "./ListAction.jsx";
+import { NoWeek } from "./NoWeek.jsx";
 import { PlannedMeals } from "./PlannedMeals.jsx";
 import { useGenerated } from "./useGenerated.js";
 import { useMenuPlanning } from "./useMenuPlanning.js";
+import { useWeekList } from "./useWeekList.js";
 import { Days } from "./WeekDays.jsx";
 import { TimesLink, WeekNav } from "./WeekNav.jsx";
-
-// A week not prepared yet: to prepare it, or to copy another one (MEN-26).
-function NoWeek({ weeks, settings, monday, planning }) {
-  const { t } = useMenuTexts();
-  const { value, run } = planning;
-  const prepare = () =>
-    run(() =>
-      weeks.create(
-        monday,
-        value.everyone.filter((p) => p.kind === "member").map((p) => p.id),
-      ),
-    );
-  return (
-    <>
-      <p>{t("menus.noWeek")}</p>
-      <PlannedMeals planning={planning} settings={settings} />
-      <CopyWeek planning={planning} weeks={weeks} monday={monday} />
-      <TimesLink />
-      <Dock>
-        <Button variant="primary" wide icon={Plus} onClick={prepare}>
-          {t("menus.prepare")}
-        </Button>
-      </Dock>
-    </>
-  );
-}
 
 // The other actions of a week, in one fold (LIS-03, P10): the meals
 // planned, the times, the leftovers, another week, and the action that is not
 // the main one.
-function MoreActions({ planning, generated, props, missing }) {
+function MoreActions({ planning, generated, props, withFill }) {
   const { t } = useMenuTexts();
   const { weeks, settings, touring } = props;
   return (
@@ -58,34 +31,56 @@ function MoreActions({ planning, generated, props, missing }) {
       <div className={styles.more}>
         <PlannedMeals planning={planning} settings={settings} />
         <TimesLink />
-        <Generate {...{ planning, weeks, generated }} withFill={!missing} />
-        {missing && (
-          <ListLink {...props} planning={planning} when="unchanged" />
-        )}
+        <Generate {...{ planning, weeks, generated }} withFill={withFill} />
       </div>
     </Fold>
   );
 }
 
-// A prepared week: what the last filling did, its days, the other actions,
-// and its main action at the bottom: to pick the missing meals, then to make
-// the shopping list (SIM-12).
+// The main action of a week, always in sight (SIM-12): the shopping list as
+// soon as a dish to come needs something, else to pick the meals.
+function MainAction({ planning, generated, shopping, props, listable }) {
+  if (!shopping.items) {
+    return null;
+  }
+  return (
+    <Dock>
+      <div data-tour="menus-list">
+        {listable ? (
+          <ListAction
+            week={planning.value.week}
+            shopping={shopping}
+            repositories={props}
+          />
+        ) : (
+          <FillButton planning={planning} generated={generated} primary />
+        )}
+      </div>
+    </Dock>
+  );
+}
+
+// A prepared week: what the last filling did, the missing meals to pick while
+// the list is the main action, the other actions, its days, and its main
+// action at the bottom.
 function Week({ planning, generated, props }) {
+  const { t } = useMenuTexts();
+  const shopping = useWeekList({ planning, ...props });
   const missing = hasMealsToPick(planning.value.week.slots);
+  const listable = Boolean(shopping.value?.list || shopping.items?.length);
   const { monday, touring } = props;
   return (
     <>
+      {shopping.error && (
+        <p role="alert">{t(`shopping.error.${shopping.error}`)}</p>
+      )}
       <Generated current={generated.current} onUndo={generated.undo} />
-      {missing && <ListLink {...props} planning={planning} when="changed" />}
-      <MoreActions {...{ planning, generated, props, missing }} />
+      {missing && listable && (
+        <FillButton planning={planning} generated={generated} />
+      )}
+      <MoreActions {...{ planning, generated, props }} withFill={!missing} />
       <Days monday={monday} planning={planning} touring={touring} />
-      <Dock>
-        {missing ? (
-          <FillButton planning={planning} generated={generated} primary />
-        ) : (
-          <ListLink {...props} planning={planning} primary />
-        )}
-      </Dock>
+      <MainAction {...{ planning, generated, shopping, props, listable }} />
     </>
   );
 }

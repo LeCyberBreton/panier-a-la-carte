@@ -69,6 +69,17 @@ describe("what a week needs to be bought (CRS-01, REC-30)", () => {
     expect(of(needs, "bean").quantity).toBe(37.5);
   });
 
+  it("leaves out the days before the first one that counts", () => {
+    const later = base();
+    later.slots[5] = { ...later.slots[5], recipeId: "salad", guests: ["lou"] };
+    const needs = weekNeeds(later, { ...context, from: "2026-12-08" });
+    expect(needs).toHaveLength(1);
+    expect(of(needs, "rice")).toMatchObject({
+      quantity: 150,
+      meals: [{ date: "2026-12-08", meal: "lunch" }],
+    });
+  });
+
   it("rounds to what can be bought (REC-31)", () => {
     expect(roundedQuantity(37.5, "g")).toBe(40);
     expect(roundedQuantity(2, "g")).toBe(5);
