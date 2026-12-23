@@ -141,7 +141,7 @@
       },
       "step3": {
         "title": "Do the shopping",
-        "body": "“Start shopping” opens large boxes: one tap ticks the item at once, even without a network. “Not found” is written on each item."
+        "body": "“Start shopping” opens large boxes: one tap ticks the item at once, even without a network. At the end, tap “I have paid”, or “Finish” if items are left."
       },
       "step4": {
         "title": "Note the price",
@@ -544,7 +544,11 @@
       "speak": "Speak: “two kilos of apples, some milk”",
       "ok": "Tap “OK”",
       "note": "The keyboard of your phone does the listening. The application does not use the microphone."
-    }
+    },
+    "tripDone": "Shopping done!",
+    "tripKept": "Kept for next time: “{{name}}”",
+    "paidMore": "Paid {{amount}} more than expected: check the receipt.",
+    "paidLess": "Paid {{amount}} less than expected: check the receipt."
   },
   "units": {
     "g": "g",
@@ -608,7 +612,6 @@
     "check": "Tick {{name}}",
     "uncheck": "Untick {{name}}",
     "restore": "Put {{name}} back to take",
-    "options": "Not found or replaced: {{name}}",
     "taken": "Already in the basket ({{total}})",
     "notFound": "Not found ({{total}})",
     "allDone": "All done!",
@@ -618,9 +621,7 @@
     "priceFor": "Price of {{name}}",
     "inBasket": "In the basket",
     "undo": "Undo",
-    "undoNotFound": "{{name}}: not found",
     "undoReplaced": "{{name}}: replaced",
-    "markNotFound": "Not found",
     "replacedBy": "Replaced by",
     "markReplaced": "Mark as replaced",
     "missingReplacement": "Type the name of the replacement.",
@@ -632,10 +633,26 @@
     "left_one": "{{count}} left to get",
     "left_other": "{{count}} left to get",
     "hint": "Tap the box when the item is in the basket.",
-    "notFoundShort": "Not found",
     "menu": "Shopping options",
     "closeMenu": "Close",
-    "closeAdd": "Close adding an item"
+    "closeAdd": "Close adding an item",
+    "inBasketCount_one": "{{count}} item in the basket.",
+    "inBasketCount_other": "{{count}} items in the basket.",
+    "toTill": "Go to the till.",
+    "paid": "I have paid",
+    "forgotten": "I forgot something",
+    "finish": "Finish",
+    "back": "Back to shopping",
+    "notTaken_one": "{{count}} item not taken",
+    "notTaken_other": "{{count}} items not taken",
+    "replaced": "Replaced",
+    "replacedNamed": "Replaced: {{name}}",
+    "leftQuestion": "What to do with these items?",
+    "keep": "Keep for next time",
+    "forget": "Forget these items",
+    "paidTotal": "Total paid (€, optional)",
+    "finishTrip": "Finish shopping",
+    "markNotFound": "Not found"
   },
   "status": {
     "taken": "Taken",
@@ -1543,8 +1560,7 @@
     "moreSummary": "Meals, times, leftovers, another week"
   },
   "checkout": {
-    "open": "Go to the till",
-    "title": "Till",
+    "title": "Total paid",
     "expected": "To pay: {{amount}}",
     "paid": "Amount paid (€)",
     "discount": "Discount on the total (€, optional)",
@@ -1558,12 +1574,12 @@
     "partial_other": "Partial total ({{count}} without a price): no conclusion possible.",
     "save": "Save the checkout",
     "fix": "Correct",
-    "saved": "Checkout saved.",
-    "savedClosed": "Checkout saved, list closed.",
+    "saved": "Total noted.",
     "undo": "Undo",
     "done": "Done",
     "tolerance": "Difference accepted at the till",
-    "checkReceipt": "Check the receipt"
+    "checkReceipt": "Check the receipt",
+    "note": "Note the total paid"
   },
   "journal": {
     "title": "Journal",
@@ -1696,7 +1712,7 @@
   },
   "weekly": {
     "title": "Spending by week",
-    "empty": "No purchase yet. Go to the till, or note prices in the store mode.",
+    "empty": "No purchase yet. Note the total paid at the end of the shopping, or prices in the store mode.",
     "emptyStore": "No purchase in this store.",
     "week": "Week of {{date}}",
     "more": "{{amount}} more than the week before",

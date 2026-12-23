@@ -83,12 +83,13 @@ describe("in-store mode", () => {
     await screen.findByText("3 left to get");
     for (const name of ["Apples", "Pears", "Bread"]) {
       await tick(name);
-      await screen.findByRole("button", { name: `Untick ${name}` });
     }
     first.unmount();
     mount();
-    expect(await screen.findByText("All done!")).toBeVisible();
-    expect(region("Already in the basket (3)")).toBeVisible();
+    expect(
+      await screen.findByRole("heading", { name: "All done!" }),
+    ).toBeVisible();
+    expect(screen.getByText("3 items in the basket.")).toBeVisible();
   });
 
   it("moves a ticked item down, without a window, and unticks it at once (CRS-31)", async () => {
@@ -148,21 +149,20 @@ describe("in-store mode", () => {
     ).toBeNull();
   });
 
-  it("marks an item not found or replaced (CRS-36)", async () => {
+  it("says what replaces an item, at the end (CRS-36)", async () => {
     mount();
     await screen.findByText("3 left to get");
-    click("Not found or replaced: Bread");
-    click("Not found");
-    expect(
-      await screen.findByRole("region", { name: "Not found (1)" }),
-    ).toBeVisible();
-    click("Not found or replaced: Pears");
+    await tick("Bread");
+    click("Finish");
+    click("Replaced: Pears");
     click("Mark as replaced");
     expect(screen.getByRole("alert")).toHaveTextContent("replacement");
     fireEvent.change(screen.getByLabelText("Replaced by"), {
       target: { value: "Quinces" },
     });
     click("Mark as replaced");
+    await screen.findByRole("heading", { name: "1 item not taken" });
+    click("Back to shopping");
     expect(await screen.findByText("Replaced by Quinces")).toBeVisible();
     expect(await stored("Pears")).toMatchObject({
       status: "replaced",

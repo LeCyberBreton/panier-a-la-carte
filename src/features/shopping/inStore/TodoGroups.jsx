@@ -8,10 +8,9 @@ import { TodoRow } from "./TodoRow.jsx";
 /**
  * What is left to take, in the order of the aisles of the store, with a count
  * per aisle (CRS-30, CRS-32).
- * @param {{items: object[], order?: string[], onTake: (item: object) => void,
- *   onOptions: (item: object) => void}} props
+ * @param {{items: object[], order?: string[], onTake: (item: object) => void}} props
  */
-export function TodoGroups({ items, order, onTake, onOptions }) {
+export function TodoGroups({ items, order, onTake }) {
   const { t } = useTranslation();
   return groupByAisle(items, order).map((group) => {
     const name = t(`aisle.${group.aisle ?? "none"}`);
@@ -23,12 +22,7 @@ export function TodoGroups({ items, order, onTake, onOptions }) {
         </div>
         <ul className={styles.list}>
           {group.items.map((item) => (
-            <TodoRow
-              key={item.id}
-              item={item}
-              onTake={() => onTake(item)}
-              onOptions={() => onOptions(item)}
-            />
+            <TodoRow key={item.id} item={item} onTake={() => onTake(item)} />
           ))}
         </ul>
       </section>

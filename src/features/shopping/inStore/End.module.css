@@ -1,0 +1,128 @@
+/* The end of a trip: all is taken, or some of it is left. */
+.all {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5) var(--space-page);
+  text-align: center;
+}
+
+.disc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 9rem;
+  max-width: 60vw;
+  aspect-ratio: 1;
+  color: var(--color-surface);
+  background: var(--color-ok);
+  border-radius: var(--radius-pill);
+  animation: arrive var(--duration-celebrate) ease-out;
+}
+
+.disc svg {
+  width: 60%;
+  height: 60%;
+}
+
+.big {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+}
+
+.next {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-size: var(--font-size-l);
+}
+
+.dock {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: var(--space-2) var(--space-3)
+    calc(var(--space-3) + env(safe-area-inset-bottom));
+  background: var(--color-bg);
+}
+
+.dock > button {
+  margin: var(--space-2) 0 0;
+}
+
+/* With the text at 200% on a phone, the actions would hide the rest: they
+   come after it instead (ACC-04). */
+@media (max-width: 15em) {
+  .dock {
+    position: static;
+  }
+}
+
+.finish {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-page) 0;
+}
+
+.finish .dock {
+  margin-inline: calc(-1 * var(--space-page));
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.head > button {
+  margin-inline-start: calc(-1 * var(--space-3));
+}
+
+.head h1 {
+  margin: 0;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--font-size-m);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-1) 0;
+}
+
+.name {
+  flex: 1 1 5rem;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@keyframes arrive {
+  0% {
+    transform: scale(0.6);
+  }
+
+  60% {
+    transform: scale(1.08);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}

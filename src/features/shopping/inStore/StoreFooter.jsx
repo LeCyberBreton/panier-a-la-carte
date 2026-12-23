@@ -2,8 +2,8 @@ import { useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { IconAction } from "../../../ui/components/IconAction.jsx";
-import { Icon } from "../../../ui/Icon.jsx";
-import { Plus } from "../../../ui/icons/index.js";
+import { Button } from "../../../ui/components/Button.jsx";
+import { Check, Plus } from "../../../ui/icons/index.js";
 import { useOnce } from "../../../ui/useOnce.js";
 import { NameInput } from "../NameInput.jsx";
 import styles from "./Controls.module.css";
@@ -50,16 +50,23 @@ function QuickAdd({ entries, onAdd, onDone }) {
 }
 
 /**
- * Within reach of the thumb (UX-01): what the last item became, go to the
- * till, and a "+" that opens the quick add (P7), so that the till stays the
- * one main action.
+ * Within reach of the thumb (UX-01): what the last item became, the quick add
+ * (P7), and the end of the trip once something is taken (CRS-52).
  * @param {{children: import("react").ReactNode, entries?: object[],
  *   onAdd: (label: string) => Promise<boolean>,
- *   till?: import("react").ReactNode}} props
+ *   onFinish: (() => void)|null, startAdding: boolean}} props What was just
+ *   done, the ingredients, what adds an article and what ends the trip, and
+ *   whether the quick add is open at first.
  */
-export function StoreFooter({ children, onAdd, entries, till }) {
+export function StoreFooter({
+  children,
+  onAdd,
+  entries,
+  onFinish,
+  startAdding,
+}) {
   const { t } = useTranslation();
-  const [adding, setAdding] = useState(false);
+  const [adding, setAdding] = useState(startAdding);
   return (
     <div className={styles.footer}>
       {children}
@@ -71,16 +78,18 @@ export function StoreFooter({ children, onAdd, entries, till }) {
         />
       ) : (
         <div className={styles.actions}>
-          <div className={styles.till}>{till}</div>
-          <button
-            type="button"
-            className={styles.plus}
+          <Button
+            icon={Plus}
             aria-label={t("inStore.add")}
-            title={t("inStore.add")}
             onClick={() => setAdding(true)}
           >
-            <Icon glyph={Plus} />
-          </button>
+            {t("shopping.add")}
+          </Button>
+          {onFinish && (
+            <Button icon={Check} onClick={onFinish}>
+              {t("inStore.finish")}
+            </Button>
+          )}
         </div>
       )}
     </div>

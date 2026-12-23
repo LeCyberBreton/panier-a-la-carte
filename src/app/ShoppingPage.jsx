@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ReceiptScreen } from "../features/checkout/ReceiptScreen.jsx";
@@ -22,7 +23,7 @@ function Prices({ shopping, storeId, productId }) {
 
 // One list, or all of them, each with the entry of its tour (I3). Keyed by
 // list, so that nothing of one list shows on another.
-function Lists({ shopping, listId, entries }) {
+function Lists({ shopping, listId, entries, trip }) {
   return listId ? (
     <ListScreen
       key={listId}
@@ -32,11 +33,34 @@ function Lists({ shopping, listId, entries }) {
     />
   ) : (
     <ListsScreen
-      lists={shopping.lists}
-      items={shopping.items}
+      shopping={shopping}
+      trip={trip}
       tourEntry={<TourEntry {...entries.lists} />}
     />
   );
+}
+
+// The other screens of one list: its additions, its trip in a store, its
+// drive order, the receipt of a checkout. None of them: the list itself.
+function listScreen(shopping, route, onFinished) {
+  const { listId, inStore, adding, drive, storeId, receiptId } = route;
+  if (receiptId) {
+    return (
+      <ReceiptScreen key={receiptId} {...{ shopping, listId, receiptId }} />
+    );
+  }
+  if (drive) {
+    return <DriveScreen key={listId} {...{ shopping, listId }} />;
+  }
+  if (adding) {
+    return <AddScreen key={listId} {...{ shopping, listId, storeId }} />;
+  }
+  return inStore ? (
+    <InStoreScreen
+      key={`${listId}/${storeId}`}
+      {...{ shopping, listId, storeId, onFinished }}
+    />
+  ) : null;
 }
 
 /**
@@ -54,8 +78,10 @@ export function ShoppingPage({
   listsTourEntryProps,
 }) {
   const { t } = useTranslation();
-  const { listId, inStore, adding, drive, receive } = route;
-  const { storeId, prices, receiptId } = route;
+  const { listId, receive, prices } = route;
+  // The trip that has just ended, said above the lists until one leaves
+  // shopping or ends another.
+  const [done, setDone] = useState(null);
   if (!shopping) {
     return <h1>{t("shopping.title")}</h1>;
   }
@@ -65,21 +91,10 @@ export function ShoppingPage({
   if (receive) {
     return <ReceiveScreen backup={shopping.backup} />;
   }
-  if (receiptId) {
-    return (
-      <ReceiptScreen key={receiptId} {...{ shopping, listId, receiptId }} />
-    );
-  }
-  if (drive) {
-    return <DriveScreen key={listId} {...{ shopping, listId }} />;
-  }
-  if (adding) {
-    return <AddScreen key={listId} {...{ shopping, listId, storeId }} />;
-  }
-  if (inStore) {
-    const key = `${listId}/${storeId}`;
-    return <InStoreScreen key={key} {...{ shopping, listId, storeId }} />;
-  }
   const entries = { list: tourEntryProps, lists: listsTourEntryProps };
-  return <Lists {...{ shopping, listId, entries }} />;
+  return (
+    listScreen(shopping, route, setDone) ?? (
+      <Lists {...{ shopping, listId, entries }} trip={{ done, setDone }} />
+    )
+  );
 }

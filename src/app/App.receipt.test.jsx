@@ -68,8 +68,10 @@ async function take(name, price) {
 async function payAndCheck(amount) {
   await take("Milk", "1,15");
   await take("Pears", "2,49");
+  fireEvent.click(await screen.findByRole("button", { name: "Finish" }));
+  fireEvent.click(button("Finish shopping"));
   fireEvent.click(
-    await screen.findByRole("button", { name: "Go to the till" }),
+    await screen.findByRole("button", { name: "Note the total paid" }),
   );
   await screen.findByRole("dialog");
   type("Amount paid (€)", amount);

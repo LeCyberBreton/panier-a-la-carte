@@ -14,9 +14,7 @@ function Saved({ saved, listId, onUndo, onDone }) {
   const receipt = `#/shopping/${listId}/receipt/${saved.record.id}`;
   return (
     <div role="status" className={styles.actions}>
-      <Notice tone="ok">
-        {t(saved.closed ? "checkout.savedClosed" : "checkout.saved")}
-      </Notice>
+      <Notice tone="ok">{t("checkout.saved")}</Notice>
       <Button onClick={() => (window.location.hash = receipt)}>
         {t("checkout.checkReceipt")}
       </Button>
@@ -34,24 +32,22 @@ function Saved({ saved, listId, onUndo, onDone }) {
  * The till (2.4): the amount paid for the items taken and not yet paid in
  * this store (C1), the difference with what was expected, and the checkout
  * kept when it is within the tolerance or on demand (C4, C7).
- * @param {{items: object[], data: object, store: object|null,
+ * @param {{items: object[], data: object, storeId: string|null,
  *   shopping: object, listId: string, run: Function,
  *   onClose: () => void}} props
  */
 export function CheckoutSheet({
   items,
   data,
-  store,
+  storeId,
   shopping,
   listId,
   run,
   onClose,
 }) {
   const { t } = useTranslation();
-  const till = useTill({ items, data, store, shopping, listId, run });
+  const till = useTill({ items, data, storeId, shopping, listId, run });
   const { total, entry, checkout } = till;
-  const done = () =>
-    checkout.saved?.closed ? (window.location.hash = "#/shopping") : onClose();
   return (
     <BottomSheet title={t("checkout.title")} onClose={onClose}>
       {checkout.saved ? (
@@ -59,7 +55,7 @@ export function CheckoutSheet({
           saved={checkout.saved}
           listId={listId}
           onUndo={checkout.undo}
-          onDone={done}
+          onDone={onClose}
         />
       ) : entry ? (
         <CheckoutVerdict

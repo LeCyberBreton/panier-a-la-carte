@@ -36,6 +36,7 @@ describe("drive order", () => {
         unit: "g",
         aisle: null,
         storeId: "s1",
+        ingredientId: null,
       },
     ]);
   });

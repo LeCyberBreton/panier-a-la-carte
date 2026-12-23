@@ -5,10 +5,6 @@ import { Icon } from "../../../ui/Icon.jsx";
 import { Check, Euro, Undo2 } from "../../../ui/icons/index.js";
 import styles from "./LastChange.module.css";
 
-// What the sheet of a missing item did is said in words. A tick shows the
-// name alone, next to its icon.
-const UNDO_TEXTS = { notFound: "undoNotFound", replaced: "undoReplaced" };
-
 /**
  * One quiet line about the last item dealt with, never a window: a way back
  * (CRS-31) and, for an item bought without a price, a way to note it
@@ -20,14 +16,15 @@ const UNDO_TEXTS = { notFound: "undoNotFound", replaced: "undoReplaced" };
 export function LastChange({ last, onUndo, onPrice }) {
   const { t } = useTranslation();
   const name = last?.item.label;
-  const said = UNDO_TEXTS[last?.status];
+  // Said in words; a tick shows the name alone, next to its icon.
+  const replaced = last?.status === "replaced";
   return (
     <div role="status">
       {last && (
         <div className={styles.line}>
           <span className={styles.name}>
-            {!said && <Icon glyph={Check} label={t("inStore.inBasket")} />}
-            {said ? t(`inStore.${said}`, { name }) : name}
+            {!replaced && <Icon glyph={Check} label={t("inStore.inBasket")} />}
+            {replaced ? t("inStore.undoReplaced", { name }) : name}
           </span>
           {onPrice && (
             <Button

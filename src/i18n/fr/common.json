@@ -141,7 +141,7 @@
       },
       "step3": {
         "title": "Faire les courses",
-        "body": "« Commencer les courses » ouvre de grandes cases : une touche coche l’article aussitôt, même sans réseau. « Pas trouvé » est écrit sur chaque article."
+        "body": "« Commencer les courses » ouvre de grandes cases : une touche coche l’article aussitôt, même sans réseau. À la fin, touchez « J’ai payé », ou « Terminer » s’il reste des articles."
       },
       "step4": {
         "title": "Noter le prix",
@@ -544,7 +544,11 @@
       "speak": "Parlez : « deux kilos de pommes, du lait »",
       "ok": "Touchez « OK »",
       "note": "C’est le clavier de votre téléphone qui écoute. L’application n’utilise pas le micro."
-    }
+    },
+    "tripDone": "Courses faites !",
+    "tripKept": "Gardé pour la prochaine fois : « {{name}} »",
+    "paidMore": "Payé {{amount}} de plus que prévu : vérifiez le ticket.",
+    "paidLess": "Payé {{amount}} de moins que prévu : vérifiez le ticket."
   },
   "units": {
     "g": "g",
@@ -608,7 +612,6 @@
     "check": "Cocher {{name}}",
     "uncheck": "Décocher {{name}}",
     "restore": "Remettre {{name}} à prendre",
-    "options": "Pas trouvé ou remplacé : {{name}}",
     "taken": "Déjà dans le panier ({{total}})",
     "notFound": "Pas trouvés ({{total}})",
     "allDone": "Tout est pris !",
@@ -618,9 +621,7 @@
     "priceFor": "Prix de {{name}}",
     "inBasket": "Dans le panier",
     "undo": "Annuler",
-    "undoNotFound": "{{name}} : introuvable",
     "undoReplaced": "{{name}} : remplacé",
-    "markNotFound": "Pas trouvé",
     "replacedBy": "Remplacé par",
     "markReplaced": "Marquer remplacé",
     "missingReplacement": "Écrivez le nom du remplaçant.",
@@ -632,10 +633,26 @@
     "left_one": "Encore {{count}} à prendre",
     "left_other": "Encore {{count}} à prendre",
     "hint": "Touchez la case quand l’article est dans le panier.",
-    "notFoundShort": "Pas trouvé",
     "menu": "Options des courses",
     "closeMenu": "Fermer",
-    "closeAdd": "Fermer l’ajout d’un article"
+    "closeAdd": "Fermer l’ajout d’un article",
+    "inBasketCount_one": "{{count}} article dans le panier.",
+    "inBasketCount_other": "{{count}} articles dans le panier.",
+    "toTill": "Passez à la caisse.",
+    "paid": "J’ai payé",
+    "forgotten": "J’ai oublié quelque chose",
+    "finish": "Terminer",
+    "back": "Retour aux courses",
+    "notTaken_one": "{{count}} article pas pris",
+    "notTaken_other": "{{count}} articles pas pris",
+    "replaced": "Remplacé",
+    "replacedNamed": "Remplacé : {{name}}",
+    "leftQuestion": "Que faire de ces articles ?",
+    "keep": "Garder pour la prochaine fois",
+    "forget": "Oublier ces articles",
+    "paidTotal": "Total payé (€, facultatif)",
+    "finishTrip": "Terminer les courses",
+    "markNotFound": "Pas trouvé"
   },
   "status": {
     "taken": "Pris",
@@ -1543,8 +1560,7 @@
     "moreSummary": "Repas, temps, restes, autre semaine"
   },
   "checkout": {
-    "open": "Passer en caisse",
-    "title": "Caisse",
+    "title": "Total payé",
     "expected": "À payer : {{amount}}",
     "paid": "Total payé (€)",
     "discount": "Remise sur le total (€, facultatif)",
@@ -1558,12 +1574,12 @@
     "partial_other": "Total partiel ({{count}} sans prix) : impossible de conclure.",
     "save": "Enregistrer le passage",
     "fix": "Corriger",
-    "saved": "Passage enregistré.",
-    "savedClosed": "Passage enregistré, liste close.",
+    "saved": "Total noté.",
     "undo": "Annuler",
     "done": "Terminer",
     "tolerance": "Écart toléré en caisse",
-    "checkReceipt": "Contrôler le ticket"
+    "checkReceipt": "Contrôler le ticket",
+    "note": "Noter le total payé"
   },
   "journal": {
     "title": "Journal",
@@ -1696,7 +1712,7 @@
   },
   "weekly": {
     "title": "Dépenses par semaine",
-    "empty": "Aucun achat pour le moment. Passez en caisse, ou notez les prix en mode magasin.",
+    "empty": "Aucun achat pour le moment. Notez le total payé à la fin des courses, ou les prix en mode magasin.",
     "emptyStore": "Aucun achat dans ce magasin.",
     "week": "Semaine du {{date}}",
     "more": "{{amount}} de plus que la semaine d’avant",

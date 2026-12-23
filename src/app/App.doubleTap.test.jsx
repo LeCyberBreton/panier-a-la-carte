@@ -185,7 +185,9 @@ describe("two taps on a button of the prices", () => {
     await price();
     await click("Save this price");
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
-    await click("Go to the till");
+    await click("Finish");
+    await tapTwice("Finish shopping");
+    await click("Note the total paid");
     await type("Amount paid (€)", "2,90");
     await tapTwice("Check");
     await expectOne(() => shopping.checkouts.ofList(list.id));

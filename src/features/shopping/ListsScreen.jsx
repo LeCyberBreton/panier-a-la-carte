@@ -6,59 +6,28 @@ import { LinkCard } from "../../ui/components/Card.jsx";
 import { EmptyState } from "../../ui/components/EmptyState.jsx";
 import {
   AisleVegetables,
-  ChevronRight,
   Download,
   ShoppingBasket,
   TrendingDown,
 } from "../../ui/icons/index.js";
-import { Icon } from "../../ui/Icon.jsx";
 import { Lead } from "../../ui/components/Lead.jsx";
 import { UndoNotice } from "../../ui/UndoNotice.jsx";
-import { IconAction } from "../../ui/components/IconAction.jsx";
-import { ListProgress } from "./ListProgress.jsx";
+import { ListRows } from "./ListRows.jsx";
+import { TripDone } from "./TripDone.jsx";
 import { useListItems } from "./useListItems.js";
 import { NewList } from "./NewList.jsx";
-import parts from "./Parts.module.css";
-import styles from "./Shopping.module.css";
 import { useRemoval } from "./useRemoval.js";
 import { useResource } from "./useResource.js";
 
-// Each list says in words what is left to buy (SIM-04).
-function ListRow({ list, items, onRemove }) {
-  const { t } = useTranslation();
-  return (
-    <li className={parts.listCard}>
-      <a className={parts.listLink} href={`#/shopping/${list.id}`}>
-        {list.name}
-        <Icon glyph={ChevronRight} />
-      </a>
-      {items && <ListProgress items={items} />}
-      {items?.length === 0 && (
-        <p className={styles.store}>{t("shopping.noItem")}</p>
-      )}
-      <IconAction
-        kind="remove"
-        className={parts.listRemove}
-        label={t("shopping.removeNamed", { name: list.name })}
-        onClick={onRemove}
-      />
-    </li>
-  );
-}
-
-function Lists({ lists, label, counts, onRemove }) {
-  return (
-    <ul className={styles.list} aria-label={label}>
-      {lists.map((list) => (
-        <ListRow
-          key={list.id}
-          list={list}
-          items={counts?.[list.id]}
-          onRemove={() => onRemove(list)}
-        />
-      ))}
-    </ul>
-  );
+// The trip that has just ended, if any, and the way back to it.
+function LastTrip({ trip, shopping, run }) {
+  const { done, setDone } = trip;
+  const undo = async () => {
+    if (await run(done.undo)) {
+      setDone(null);
+    }
+  };
+  return done && <TripDone done={done} shopping={shopping} onUndo={undo} />;
 }
 
 // The screens reached from here: prices, ingredients, a received list.
@@ -88,7 +57,7 @@ function ClosedLists({ lists, onRemove }) {
   return (
     <>
       <h2>{label}</h2>
-      <Lists lists={lists} label={label} onRemove={onRemove} />
+      <ListRows lists={lists} label={label} onRemove={onRemove} />
     </>
   );
 }
@@ -107,11 +76,13 @@ const openNew = (lists, run) => async (name) => {
 /**
  * Every shopping list, and the way to create one (CRS-09). Closed lists are
  * kept apart (CRS-50).
- * @param {{lists: object, items: object,
- *   tourEntry?: import("react").ReactNode}} props The list and item
- *   repositories, and the entry of the guided tour.
+ * @param {{shopping: object, trip: {done: object|null,
+ *   setDone: (done: object|null) => void},
+ *   tourEntry?: import("react").ReactNode}} props The repositories, the trip
+ *   that has just ended if any, and the entry of the guided tour.
  */
-export function ListsScreen({ lists, items, tourEntry }) {
+export function ListsScreen({ shopping, trip, tourEntry }) {
+  const { lists, items } = shopping;
   const { t } = useTranslation();
   const resource = useResource(useCallback(() => lists.all(), [lists]));
   const { value: all, loaded, error, run } = resource;
@@ -125,10 +96,11 @@ export function ListsScreen({ lists, items, tourEntry }) {
       <h1>{t("shopping.title")}</h1>
       <Lead>{t("shopping.lead")}</Lead>
       {error && <p role="alert">{t(`shopping.error.${error}`)}</p>}
+      <LastTrip {...{ trip, shopping, run }} />
       {loaded && all.length === 0 && (
         <EmptyState icon={ShoppingBasket}>{t("shopping.empty")}</EmptyState>
       )}
-      <Lists
+      <ListRows
         lists={all?.filter((list) => !isClosed(list)) ?? []}
         label={t("shopping.lists")}
         counts={counts}

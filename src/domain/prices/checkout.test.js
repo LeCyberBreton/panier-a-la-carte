@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { checkoutVerdict, unpaidItems } from "./checkout.js";
+import { checkoutVerdict, expectedOf, unpaidItems } from "./checkout.js";
 
 const item = (id, status) => ({ id, status });
 
@@ -54,5 +54,20 @@ describe("what the amount paid says", () => {
     expect(checkoutVerdict(checkout(2340, { missing: 2 }), 100).verdict).toBe(
       "partial",
     );
+  });
+
+  it("says nothing when no price is known", () => {
+    const nothing = { expectedCents: 0, missing: 24 };
+    expect(checkoutVerdict(checkout(8000, nothing), 100).verdict).toBe("none");
+  });
+
+  it("starts from what the items are expected to cost", () => {
+    const known = { products: [], records: [] };
+    expect(expectedOf([item("a", "taken")], null, known)).toEqual({
+      itemIds: ["a"],
+      expectedCents: 0,
+      missing: 1,
+      estimated: 0,
+    });
   });
 });
