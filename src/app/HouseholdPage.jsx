@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { About } from "./About.jsx";
+import { LegalPage } from "./LegalPage.jsx";
 import { SectionLinks, SectionPage } from "./HouseholdSections.jsx";
 import { BackupScreen } from "../features/backup/BackupScreen.jsx";
 import { StoredPriceEntry } from "../features/prices/StoredPriceEntry.jsx";
@@ -75,6 +76,8 @@ const SECTIONS = {
     </Card>
   ),
   about: () => <About />,
+  legal: () => <LegalPage name="legal" />,
+  privacy: () => <LegalPage name="privacy" />,
 };
 
 // Which screens there are: the stores and the backup need their storage.

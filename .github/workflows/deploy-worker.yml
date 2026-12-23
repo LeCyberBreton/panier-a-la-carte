@@ -28,6 +28,8 @@ jobs:
       # Variables of the repository. "case" only looks at the mode, so an
       # unset variable never gives the other address.
       SITE_URL: ${{ case(inputs.mode == 'production', vars.PRODUCTION_URL, vars.PREPRODUCTION_URL) }}
+      # Shown on the legal pages. It is not written in the repository (CFW-024).
+      VITE_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
     steps:
       # Actions are pinned to a commit: a tag can be moved.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -52,6 +54,15 @@ jobs:
       - name: Check the version tag
         if: inputs.mode == 'production'
         run: uv run python -B scripts/check_release.py "$GITHUB_REF_NAME"
+
+      - name: Check the contact address
+        if: env.VITE_CONTACT_EMAIL == ''
+        run: |
+          if [ "$MODE" = "production" ]; then
+            echo "::error::The variable CONTACT_EMAIL is not set: the legal pages need it."
+            exit 1
+          fi
+          echo "::warning::The variable CONTACT_EMAIL is not set: the legal pages show no contact address."
 
       - name: Build for the environment
         run: npm run build -- --mode "$MODE"

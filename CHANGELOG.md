@@ -7,6 +7,9 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ### Added
 
+- Pages "Legal notice" and "Privacy", in French and English, linked at the bottom of every
+  screen except the in-store mode. The contact address comes from the variable
+  `CONTACT_EMAIL` when the site is built (CFW-024).
 - While an article is typed, on a list or in a store, a few foods of the catalogue are
   offered to touch; choosing one is never required (CRS-15).
 - An article named like an ingredient is linked to it, so that "to watch" shows on it
