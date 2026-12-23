@@ -9,7 +9,7 @@ from unittest import mock
 
 from check_history import check_messages, check_versions, parse_raw_log
 from check_push import check_commits
-from identity_rules import DEPENDABOT, DEPENDABOT_SIGN_OFF
+from identity_rules import DEPENDABOT, DEPENDABOT_TRAILERS
 
 AT = "@"
 
@@ -71,7 +71,7 @@ class HistoryTest(unittest.TestCase):
 
     def test_accepts_dependabot_as_an_author_only(self):
         name, email = DEPENDABOT
-        message = f"build: bump a tool\n\n{DEPENDABOT_SIGN_OFF}"
+        message = "build: bump a tool\n\n" + "\n".join(DEPENDABOT_TRAILERS)
         Path("a.md").write_text("a\n")
         commit(message, f"--author={name} <{email}>")
         self.assertEqual(check_messages(["HEAD"], []), [])
@@ -80,12 +80,25 @@ class HistoryTest(unittest.TestCase):
         self.assertEqual(len(found), 1)
         self.assertTrue(found[0].endswith("wrong committer"))
 
-    def test_keeps_refusing_that_address_from_anyone_else(self):
+    def test_keeps_refusing_these_lines_from_anyone_else(self):
         Path("a.md").write_text("a\n")
-        commit(f"build: bump a tool\n\n{DEPENDABOT_SIGN_OFF}")
+        commit("build: bump a tool\n\n" + "\n".join(DEPENDABOT_TRAILERS))
         found = check_messages(["HEAD"], [])
-        self.assertEqual(len(found), 1)
-        self.assertTrue(found[0].endswith("email address"))
+        self.assertEqual(len(found), 2)
+        self.assertTrue(found[0].endswith("line 3: email address"))
+        self.assertTrue(found[1].endswith("line 4: co-author line"))
+
+    def test_refuses_any_other_co_author_from_dependabot(self):
+        name, email = DEPENDABOT
+        others = ("Co-authored-by: Someone", f"{DEPENDABOT_TRAILERS[1]} x")
+        Path("a.md").write_text("a\n")
+        commit(
+            "build: bump a tool\n\n" + "\n".join(others),
+            f"--author={name} <{email}>",
+        )
+        found = check_messages(["HEAD"], [])
+        self.assertEqual(len(found), 2)
+        self.assertTrue(all(f.endswith("co-author line") for f in found))
 
 
 if __name__ == "__main__":

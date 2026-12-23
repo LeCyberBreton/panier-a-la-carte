@@ -90,6 +90,16 @@ test('the sign-off of Dependabot is accepted from Dependabot only', () => {
   assert.deepEqual(rules('build: bump\n\nmartin' + at + 'mail.fr', true), ['CONF-041/email']);
 });
 
+test('the co-author line GitHub adds to a merge is accepted from Dependabot only', () => {
+  const coAuthor = 'Co' + '-authored-by: dependabot[bot] <49699333+dependabot[bot]' + at + 'users.noreply.github.com>';
+  const other = 'Co' + '-authored-by: Bot <bot' + at + 'example.com>';
+  const rules = (line, robot) => scanCommitMessage(`build: bump a tool (#1)\n\n${line}`, robot).map((f) => f.rule);
+  assert.deepEqual(rules(coAuthor, true), []);
+  assert.deepEqual(rules(coAuthor, false), ['CONF-002/trailer']);
+  assert.deepEqual(rules(`${coAuthor} x`, true), ['CONF-002/trailer']);
+  assert.deepEqual(rules(other, true), ['CONF-002/trailer']);
+});
+
 test('path rules catch forbidden files', () => {
   for (const p of ['.env', 'app/.dev.vars', 'id_ed25519', 'cert.pem', '.DS_Store', 'settings.local.json']) {
     assert.ok(scanPath(p).length > 0, `not caught: ${p}`);

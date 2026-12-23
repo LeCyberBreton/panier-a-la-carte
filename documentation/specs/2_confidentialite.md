@@ -23,9 +23,11 @@ de CI ou de déploiement. Il fixe aussi les valeurs fictives à utiliser.
   donnée personnelle ni journal brut copié-collé.
 - **CONF-005** Seule exception à CONF-001 pour l'auteur : le robot
   `dependabot[bot]`, qui ouvre les PR de mise à jour des dépendances
-  ([CHA-010](9_dependances.md#mises-à-jour)). La ligne `Signed-off-by` qu'il
-  ajoute à ses messages, avec son adresse publique, est acceptée. Ses commits sont fusionnés en
-  *Squash and merge*, donc signés par GitHub.
+  ([CHA-010](9_dependances.md#mises-à-jour)). Ses commits sont
+  fusionnés en *Squash and merge*, donc signés par GitHub. Deux lignes exactes
+  de ses messages sont acceptées, dans ses seuls commits : `Signed-off-by`,
+  qu'il ajoute, et `Co-authored-by` à son propre nom, que GitHub ajoute
+  pendant la fusion (exception à CONF-002).
 
 ## Secrets et identifiants techniques
 
