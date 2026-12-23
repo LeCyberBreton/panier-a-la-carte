@@ -1,0 +1,78 @@
+{
+  "id": "salmon-rice-vegetables",
+  "title": {
+    "fr": "Saumon, riz et légumes au citron",
+    "en": "Salmon with rice and lemon vegetables"
+  },
+  "servings": 4,
+  "meals": ["dinner"],
+  "prepMinutes": 10,
+  "cookMinutes": 20,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "salmon-fillet",
+      "quantity": 500,
+      "optional": false
+    },
+    {
+      "ingredient": "white-rice",
+      "quantity": 250,
+      "optional": false
+    },
+    {
+      "ingredient": "zucchini",
+      "quantity": 250,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 350,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 100,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites cuire le riz dans deux fois son volume d’eau salée, à couvert, environ 15 minutes.",
+      "Coupez les carottes en fines rondelles et les courgettes en demi-rondelles.",
+      "Faites sauter les carottes 5 minutes dans la moitié de l’huile, puis ajoutez les courgettes pour 6 minutes.",
+      "Ajoutez aux légumes le jus du citron, le sel et le poivre.",
+      "Faites cuire le saumon dans le reste de l’huile, 4 minutes de chaque côté.",
+      "Servez le saumon sur le riz, avec les légumes."
+    ],
+    "en": [
+      "Cook the rice in twice its volume of salted water, covered, for about 15 minutes.",
+      "Slice the carrots thinly and cut the courgettes into half-moons.",
+      "Stir-fry the carrots for 5 minutes in half of the oil, then add the courgettes for 6 minutes.",
+      "Add the lemon juice, the salt and the pepper to the vegetables.",
+      "Cook the salmon in the rest of the oil, 4 minutes on each side.",
+      "Serve the salmon on the rice, with the vegetables."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "salmon-fillet",
+  "seasons": ["spring", "summer", "autumn"],
+  "cost": 3,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

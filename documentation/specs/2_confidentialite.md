@@ -12,7 +12,8 @@ de CI ou de déploiement. Il fixe aussi les valeurs fictives à utiliser.
   pour les fusions effectuées depuis l'interface web.
 - **CONF-002** Les commits NE DOIVENT contenir aucun trailer de co-auteur
   (`Co-Authored-By`), aucune mention « generated with » et aucun nom
-  d'outil, d'éditeur ou d'assistant d'IA.
+  d'outil, d'éditeur ou d'assistant d'IA. Seule exception : le nom de la
+  prune reine-claude, écrit exactement ainsi.
 - **CONF-003** Les dates des commits créés en ligne de commande DEVRAIENT
   être en UTC, pour ne pas révéler le fuseau horaire. Limite acceptée :
   les commits de fusion créés par GitHub (*Squash and merge*) peuvent
@@ -22,7 +23,8 @@ de CI ou de déploiement. Il fixe aussi les valeurs fictives à utiliser.
   donnée personnelle ni journal brut copié-collé.
 - **CONF-005** Seule exception à CONF-001 pour l'auteur : le robot
   `dependabot[bot]`, qui ouvre les PR de mise à jour des dépendances
-  ([CHA-010](9_dependances.md#mises-à-jour)). Ses commits sont fusionnés en
+  ([CHA-010](9_dependances.md#mises-à-jour)). La ligne `Signed-off-by` qu'il
+  ajoute à ses messages, avec son adresse publique, est acceptée. Ses commits sont fusionnés en
   *Squash and merge*, donc signés par GitHub.
 
 ## Secrets et identifiants techniques
@@ -83,7 +85,8 @@ de CI ou de déploiement. Il fixe aussi les valeurs fictives à utiliser.
 
 ## Données de test et exemples
 
-- **CONF-040** Prénoms : uniquement `Martin` et `Jean`.
+- **CONF-040** Prénoms fictifs : uniquement `Martin`, `Jean`, `Alex`,
+  `Alexis`, `Sam`, `Lou`, `Lee` et `Kim`.
 - **CONF-041** Courriels : domaines réservés `example.com`, `example.org`,
   `example.net` ou `.test` (RFC 2606), par exemple `martin@example.com`.
 - **CONF-042** Adresses IP : plages de documentation `192.0.2.0/24`,

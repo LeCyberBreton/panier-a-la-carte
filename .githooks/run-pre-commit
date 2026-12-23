@@ -1,0 +1,20 @@
+#!/bin/sh
+# Runs the application checks of .pre-commit-config.yaml for one hook stage.
+# "pre-commit install" refuses a repository that sets core.hooksPath, so the
+# hooks of this folder call it, after the checks of test/privacy (CTL-001).
+# Usage: run-pre-commit <stage> [option...]
+set -e
+
+if ! command -v uv >/dev/null 2>&1; then
+  cat >&2 <<'MSG'
+hooks: uv was not found, so the application checks cannot run (CTL-001).
+How to fix: install uv (https://docs.astral.sh/uv/), then run
+  uv sync --locked
+  npm ci
+MSG
+  exit 1
+fi
+
+stage=$1
+shift
+exec uv run --locked pre-commit run --hook-stage "$stage" "$@"

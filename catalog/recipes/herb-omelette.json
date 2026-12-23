@@ -1,0 +1,66 @@
+{
+  "id": "herb-omelette",
+  "title": {
+    "fr": "Omelette aux fines herbes",
+    "en": "Herb omelette"
+  },
+  "servings": 2,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 5,
+  "cookMinutes": 5,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "egg",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "chives",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "parsley",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 1,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Ciselez finement la ciboulette et le persil.",
+      "Battez les œufs à la fourchette avec les herbes, le sel et le poivre.",
+      "Faites fondre le beurre dans une poêle à feu moyen.",
+      "Versez les œufs et laissez prendre 3 à 4 minutes en ramenant les bords vers le centre.",
+      "Pliez l’omelette en deux et servez. Froide, elle se glisse dans une boîte pour un pique-nique."
+    ],
+    "en": [
+      "Finely snip the chives and the parsley.",
+      "Beat the eggs with a fork, with the herbs, the salt and the pepper.",
+      "Melt the butter in a frying pan over a medium heat.",
+      "Pour in the eggs and let them set for 3 to 4 minutes, drawing the edges to the centre.",
+      "Fold the omelette in two and serve. Once cold, it fits in a box for a picnic."
+    ]
+  },
+  "portable": true,
+  "equipment": [],
+  "main": "egg",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

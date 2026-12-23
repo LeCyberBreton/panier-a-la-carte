@@ -1,0 +1,65 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+
+.article {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-2) var(--space-2);
+  font-size: var(--font-size-m);
+  background: var(--color-chip);
+  overflow-wrap: break-word;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row,
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3.5rem;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-line);
+  overflow-wrap: anywhere;
+}
+
+/* The whole line leads to the history. */
+.row {
+  color: inherit;
+  text-decoration: none;
+}
+
+.detail {
+  display: block;
+  font-size: var(--font-size-s);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+.action {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 0 var(--space-1);
+  font: inherit;
+  font-size: var(--font-size-s);
+  color: inherit;
+  text-decoration: underline;
+  background: transparent;
+  border: none;
+}
+
+.amount {
+  flex-shrink: 0;
+  text-align: right;
+}

@@ -1,0 +1,76 @@
+{
+  "id": "tofu-green-bean-stir-fry",
+  "title": {
+    "fr": "Tofu sauté aux haricots verts et riz complet",
+    "en": "Tofu and green bean stir-fry with brown rice"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 35,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "firm-tofu",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "green-beans",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 340,
+      "optional": false
+    },
+    {
+      "ingredient": "brown-rice",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "ginger",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "spring-onion-greens",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "soy-sauce",
+      "quantity": 45,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 30,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites cuire le riz complet à l’eau environ 30 minutes.",
+      "Coupez le tofu en dés et séchez-le dans un torchon ; coupez les haricots verts en deux et les carottes en bâtonnets.",
+      "Dans un wok, faites dorer le tofu 6 minutes dans l’huile, puis réservez-le.",
+      "Faites sauter les haricots et les carottes avec le gingembre râpé 6 minutes, avec un peu d’eau.",
+      "Remettez le tofu, ajoutez la sauce soja, mélangez et servez avec le riz et le vert de cébette."
+    ],
+    "en": [
+      "Boil the brown rice for about 30 minutes.",
+      "Dice the tofu and pat it dry with a cloth; halve the green beans and cut the carrots into sticks.",
+      "In a wok, fry the tofu in the oil for 6 minutes until golden, then set it aside.",
+      "Stir-fry the beans and the carrots with the grated ginger for 6 minutes, with a little water.",
+      "Put the tofu back, add the soy sauce, toss and serve with the rice and the spring onion greens."
+    ]
+  },
+  "portable": true,
+  "equipment": [],
+  "main": "firm-tofu",
+  "seasons": ["spring", "summer", "autumn"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

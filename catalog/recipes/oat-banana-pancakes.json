@@ -1,0 +1,74 @@
+{
+  "id": "oat-banana-pancakes",
+  "title": {
+    "fr": "Pancakes à l’avoine, banane et myrtilles",
+    "en": "Oat, banana and blueberry pancakes"
+  },
+  "servings": 2,
+  "meals": ["breakfast", "snack"],
+  "prepMinutes": 10,
+  "cookMinutes": 15,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "rolled-oats",
+      "quantity": 80,
+      "optional": false
+    },
+    {
+      "ingredient": "egg",
+      "quantity": 2,
+      "optional": false
+    },
+    {
+      "ingredient": "banana",
+      "quantity": 80,
+      "optional": false
+    },
+    {
+      "ingredient": "lactose-free-milk",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "blueberries",
+      "quantity": 100,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "cinnamon",
+      "quantity": 1,
+      "optional": false
+    },
+    {
+      "ingredient": "maple-syrup",
+      "quantity": 20,
+      "optional": true
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Mixez les flocons d’avoine, les œufs, la banane bien ferme, le lait et la cannelle en une pâte épaisse.",
+      "Faites chauffer une poêle légèrement beurrée et versez de petites louches de pâte.",
+      "Parsemez de quelques myrtilles et retournez après 2 minutes, quand des bulles apparaissent.",
+      "Servez avec le reste des myrtilles et le sirop d’érable si vous le souhaitez."
+    ],
+    "en": [
+      "Blend the oats, the eggs, the firm banana, the milk and the cinnamon into a thick batter.",
+      "Heat a lightly buttered frying pan and pour in small ladles of batter.",
+      "Scatter a few blueberries and flip after 2 minutes, when bubbles appear.",
+      "Serve with the rest of the blueberries and the maple syrup if you wish."
+    ]
+  },
+  "portable": false,
+  "equipment": ["processor"],
+  "main": "rolled-oats",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

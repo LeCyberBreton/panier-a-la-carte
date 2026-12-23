@@ -13,6 +13,13 @@ updates:
       interval: weekly
     commit-message:
       prefix: build
+  # Python tools of the scripts (pyproject.toml and uv.lock).
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
   # Versions of the tools that lint the workflows (CTL-008).
   - package-ecosystem: gomod
     directory: /.github/tools

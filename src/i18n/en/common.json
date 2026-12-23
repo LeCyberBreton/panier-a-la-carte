@@ -1,0 +1,1739 @@
+{
+  "app": {
+    "name": "Panier à la carte",
+    "tagline": "From meal plan to receipt: plan, tick, compare.",
+    "status": "This app is being built.",
+    "version": "Version {{version}}",
+    "licence": "Code under the GNU AGPL v3.0 licence; the project’s texts and recipes under CC BY-NC-SA 4.0.",
+    "libraries": "Licences of the libraries used"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "offline": {
+    "failed": "Offline mode could not be turned on. Reload the page while you are online."
+  },
+  "install": {
+    "button": "Install the app"
+  },
+  "storage": {
+    "unavailable": "This browser cannot keep your data: it will be lost when you close it. Open the app in a normal window, not in private browsing.",
+    "nearlyFull": "The storage of this device is almost full. Free up some space so that no data is lost.",
+    "saveFailed": "Your settings could not be saved on this device. They will be lost when you close the app."
+  },
+  "update": {
+    "message": "A new version is available.",
+    "accept": "Update",
+    "later": "Later"
+  },
+  "backup": {
+    "title": "Backup",
+    "cancel": "Cancel",
+    "apply": "Restore",
+    "done": "Backup restored.",
+    "undo": "Undo the last restore",
+    "undone": "Last restore undone.",
+    "export": {
+      "title": "Save a backup",
+      "intro": "Save all your data in a file, so that you can get it back if the device or the browser loses it.",
+      "button": "Download a backup",
+      "warning": "This file holds all your data, including any health information. Keep it somewhere safe and do not share it.",
+      "confirm": "Download",
+      "done": "Backup downloaded: {{name}}. Keep a copy somewhere other than this device, for example on your Drive.",
+      "failed": "The backup could not be created. No data was changed.",
+      "journal": "Include the journal in the backup",
+      "journalWarning": "The journal holds health information: symptoms, meals, notes. Without it, the file keeps neither the personal symptoms nor the foods “to watch” or ignored of each person; restoring it leaves the journal of this device, and that data, as they are."
+    },
+    "import": {
+      "title": "Restore a backup",
+      "file": "Choose a backup file",
+      "paste": "Or paste the text of the backup here",
+      "check": "Check"
+    },
+    "preview": {
+      "title": "Backup from {{date}}",
+      "nothing": "Nothing to change: your data already holds everything this file brings.",
+      "added_one": "{{count}} item added",
+      "added_other": "{{count}} items added",
+      "changed_one": "{{count}} item changed",
+      "changed_other": "{{count}} items changed",
+      "deleted_one": "{{count}} item deleted",
+      "deleted_other": "{{count}} items deleted",
+      "removed_one": "{{count}} item on this device removed",
+      "removed_other": "{{count}} items on this device removed"
+    },
+    "mode": {
+      "legend": "How to restore?",
+      "merge": "Merge with my data",
+      "mergeHint": "Keeps what you have and adds or updates the rest. The most recent wins.",
+      "replace": "Replace all my data",
+      "replaceHint": "Erases what this device holds and replaces it with the file."
+    },
+    "replace": {
+      "confirm": "I understand that my current data will be replaced."
+    },
+    "error": {
+      "unchanged": "No data was changed.",
+      "notJson": "This text is not a readable backup: the file is damaged or incomplete.",
+      "tooLarge": "The file is larger than 20 MB.",
+      "wrongFormat": "This file was not made by this app.",
+      "wrongType": "This type of file ({{detail}}) cannot be restored here.",
+      "newerVersion": "This backup comes from a newer version of the app. Update the app, then try again.",
+      "invalidStructure": "The backup is damaged here: {{detail}}.",
+      "readFailed": "The file could not be read. Choose it again.",
+      "applyFailed": "The restore failed. Try again, or choose another file.",
+      "undoFailed": "The undo failed. Try again."
+    }
+  },
+  "tour": {
+    "launch": "Help, guided tour: {{name}}",
+    "step": "Step {{current}} of {{total}}",
+    "example": "Made-up example:",
+    "previous": "Back",
+    "next": "Next",
+    "finish": "Finish",
+    "quit": "Quit the tour",
+    "help": "Help",
+    "hint": "Each page has a guided tour: tap “Help”.",
+    "closeHint": "Close this message",
+    "fresh": "{{label}}, new"
+  },
+  "tours": {
+    "backup": {
+      "name": "the backup",
+      "step1": {
+        "title": "Download a backup",
+        "body": "This button creates a file with all your data. A message warns you before the download: this file is sensitive. Nothing is downloaded during the tour."
+      },
+      "step2": {
+        "title": "Keep the file elsewhere",
+        "body": "The file carries today’s date and ends in .json.txt, so that any app accepts it. Keep a copy somewhere other than this phone, for example on your Drive.",
+        "example": "sauvegarde-2026-01-15.json.txt"
+      },
+      "step3": {
+        "title": "Choose what to restore",
+        "body": "Choose a backup file, or paste its text. Nothing is changed at this stage: the whole file is checked first."
+      },
+      "step4": {
+        "title": "See what would change",
+        "body": "A preview lists what would be added, changed and deleted. You choose to merge with your data, or to replace everything.",
+        "example": "2 items added, 1 item changed"
+      },
+      "step5": {
+        "title": "Restore",
+        "body": "Merging keeps your data and updates the rest: the most recent wins. Replacing erases your data first, and a checkbox asks for your agreement."
+      },
+      "step6": {
+        "title": "Undo if needed",
+        "body": "After a restore, “Undo the last restore” puts the data back as it was, even if you close the app in between."
+      }
+    },
+    "shopping": {
+      "name": "the shopping list",
+      "step1": {
+        "title": "Add an item",
+        "body": "Tap a picture under “Often bought”, or type the name and tap “Add”. Each item gets its drawing and goes to its aisle by itself.",
+        "example": "Carrots · 500 g"
+      },
+      "step2": {
+        "title": "Choose a store",
+        "body": "With several stores, this choice shows the items of one of them, in the order of its aisles."
+      },
+      "step3": {
+        "title": "Do the shopping",
+        "body": "“Start shopping” opens large boxes: one tap ticks the item at once, even without a network. “Not found” is written on each item."
+      },
+      "step4": {
+        "title": "Note the price",
+        "body": "After the tick, a sheet offers to enter the price, or to repeat the last one. It can be closed without entering anything.",
+        "example": "Carrots €1.20: up 5%"
+      },
+      "step5": {
+        "title": "Share the list",
+        "body": "Send the list as a file or as text. The other person receives it from “Receive a list” and picks the lines to merge."
+      }
+    },
+    "ingredients": {
+      "name": "the ingredient catalogue",
+      "step1": {
+        "title": "Search for an ingredient",
+        "body": "The search ignores accents, capitals and plurals. It also finds the names in the other language.",
+        "example": "carrots → carrot"
+      },
+      "step2": {
+        "title": "Read the list",
+        "body": "Each line says how far the values can be trusted: known source, estimate, entered by you or not checked yet. “Not checked yet” never means “safe”. The list is read twenty at a time: “Show more” reveals the rest."
+      },
+      "step3": {
+        "title": "Open a sheet",
+        "body": "The sheet gives the limit for each sub-group with its source and date, the allergens and the saturated fat. You can correct a limit: it is then marked “changed by you”.",
+        "example": "Fructans: up to 12 g per serving"
+      },
+      "step4": {
+        "title": "Add your own",
+        "body": "An ingredient you create stays “not evaluated” until you have given its six limits. It is kept with your backups."
+      },
+      "step5": {
+        "title": "Try a portion",
+        "body": "Choose what the person copes with, then add the ingredients and their quantities: the trial gives a verdict, the working of the calculation and, if needed, replacements that make the portion compatible."
+      },
+      "step6": {
+        "title": "A help, not an opinion",
+        "body": "The values are not validated by a health professional and the calculation is approximate. They help you organise your meals and do not replace medical advice."
+      }
+    },
+    "recipes": {
+      "name": "the recipes",
+      "step1": {
+        "title": "Find a recipe",
+        "body": "Search the titles, without minding the accents. The filters combine preparation time, season, meal, main food, picnic and the equipment you have. The list is read twenty at a time: “Show more” reveals the rest.",
+        "example": "Season: current · Meal: dinner"
+      },
+      "step2": {
+        "title": "The project's recipes and yours",
+        "body": "The project's recipes come with the app, read only: suspend them if they do not suit you, or duplicate them to change them. Yours can be edited and deleted."
+      },
+      "step3": {
+        "title": "The sheet of a recipe",
+        "body": "Each recipe has its sheet: ingredients, steps, markers worked out for you, and what a serving brings toward the balance of the week. Here is an example."
+      },
+      "step4": {
+        "title": "Add your own",
+        "body": "Type a recipe, or ask an external AI assistant for one: the app prepares the request to copy and checks the answer, without sending anything itself."
+      },
+      "step5": {
+        "title": "Back up your recipes",
+        "body": "Your recipes can be saved alone to a file, and a reminder offers it now and then. Keep that file somewhere other than this phone."
+      },
+      "step6": {
+        "title": "A help, not an opinion",
+        "body": "The FODMAP labels of the project's recipes are general info, not checked for your household, and the balance of the week follows guidelines for adults. They help to plan your meals and do not replace a medical opinion."
+      },
+      "preview": {
+        "label": "Example of a recipe sheet",
+        "title": "Steamed salmon, brown rice and carrots",
+        "facts": "4 servings · Preparation 15 minutes · Cooking 25 minutes",
+        "labels": {
+          "lowFodmap": "FODMAP ↓",
+          "noPork": "No pork",
+          "noAlcohol": "No alcohol",
+          "homemade": "No industrial product",
+          "allergens": "Allergens: fish"
+        },
+        "brings": "A serving brings: vegetables (2 portions), whole grains (2 portions), oily fish (1 portion).",
+        "missing": "Have it in the same week with recipes that bring: pulses, dairy products, nuts."
+      }
+    },
+    "menus": {
+      "name": "the menus",
+      "step1": {
+        "title": "The times of each day",
+        "body": "Set for each day the time for preparation and cooking. A free day takes the times of Sunday, and a meal can have times of its own."
+      },
+      "step2": {
+        "title": "The meals and who eats",
+        "body": "Each day has four meals. Touch one to choose who eats, make it a picnic, a free meal or no meal, or serve there the leftovers of a meal before. Past days fold under “Past days”.",
+        "example": "Tuesday · Dinner: Alex, Sam · Picnic"
+      },
+      "step3": {
+        "title": "Generate the week",
+        "body": "“Pick the missing meals” or “Propose another week” chooses recipes that suit the guests and the times of the day, varied and balanced over 7 days, with complements to untick and the leftovers wanted. A message says what changed, and “Undo” puts the week back as it was."
+      },
+      "step4": {
+        "title": "Keep or change a meal",
+        "body": "On the screen of a meal, lock the recipe so that the generation keeps it, take one of three other choices, or choose one by hand: an allergy refuses it, an intolerance asks to confirm.",
+        "example": "Kept · Three other choices · Choose another dish"
+      },
+      "step5": {
+        "title": "The shopping list",
+        "body": "Once the week is ready, make the list: quantities for the guests, foods always in stock aside. If the menus change, the list is updated, showing the differences first."
+      },
+      "step6": {
+        "title": "A help, not a medical opinion",
+        "body": "The menus follow the needs entered for each person and guidelines for adults. A food whose content is not known is left out of the generation. The app does not replace a medical opinion."
+      }
+    },
+    "journal": {
+      "name": "the journal",
+      "step1": {
+        "title": "Note an entry",
+        "body": "“Note how I feel” opens a short form: fill in only what you want. A symptom that is “not noted” is not a zero: only what you note is kept.",
+        "example": "Gas: 3 · Bloated tummy: not noted"
+      },
+      "step2": {
+        "title": "The linked meals",
+        "body": "In the form, the meals planned in the last 24 hours where you are a guest are ticked for you. Untick a skipped meal, or mark it “changed” and say what you ate: saving counts as confirming.",
+        "example": "Yesterday’s dinner: eaten · Lunch: skipped"
+      },
+      "step3": {
+        "title": "The days",
+        "body": "Entries are listed by day, the latest first. Touch one to edit or delete it."
+      },
+      "step4": {
+        "title": "The landmarks",
+        "body": "The “What comes up often” screen counts, for each food, the meals that came before a noted symptom. It does not conclude: from three meals on, a line offers to class the food “to watch” (a sign on the menu and the list) or “to avoid” (left out of the menus). Nothing is classed without your action."
+      },
+      "step5": {
+        "title": "Backup and deletion",
+        "body": "The journal is never part of a shared list or recipe. It goes into the full backup if the box is ticked, and you can delete all of it from here, after confirming."
+      },
+      "step6": {
+        "title": "A landmark, not a medical opinion",
+        "body": "The journal keeps a record for you and to talk about with a professional. A landmark is not a diagnosis: the application does not replace medical advice. “When to see a doctor” stays within reach."
+      }
+    },
+    "shoppingLists": {
+      "name": "the shopping lists",
+      "step1": {
+        "title": "Create a list",
+        "body": "“New list” asks for a name, then opens the list, ready for its first items. One list a week, or one per store: as you prefer."
+      },
+      "step2": {
+        "title": "Open a list",
+        "body": "Each list says in words what is left to buy. Tap it to open it. Finished lists are kept lower down, apart."
+      },
+      "step3": {
+        "title": "The prices",
+        "body": "Here are the prices noted in store, product by product, and how they change. Nothing is sent: they stay on this device."
+      },
+      "step4": {
+        "title": "Receive a list",
+        "body": "Did someone send you a list? Open it here, then choose the lines to merge with yours."
+      }
+    }
+  },
+  "nav": {
+    "label": "Main navigation",
+    "shopping": "Shopping",
+    "household": "Household",
+    "recipes": "Recipes",
+    "menus": "Menus",
+    "journal": "Journal"
+  },
+  "household": {
+    "title": "Household",
+    "people": {
+      "addTitle": "Add a person",
+      "title": "Who eats at home?",
+      "intro": "A name or a nickname is enough; the age band proposes the portion, which you can change. Each person's needs come later.",
+      "name": "Name or nickname",
+      "guestName": "Name of a guest",
+      "addMember": "Add to the household",
+      "addGuest": "Add a guest",
+      "missingName": "Give a name or a nickname.",
+      "empty": "No one yet: add the first person.",
+      "summary": "{{kind}} · {{ageBand}} · eats {{coefficient}} adult share",
+      "edit": "Edit",
+      "editNamed": "Edit {{name}}",
+      "remove": "Delete",
+      "removeNamed": "Delete {{name}}",
+      "removed": "{{name}} deleted from the household.",
+      "rename": "Rename",
+      "kindLabel": "Status",
+      "kind": {
+        "member": "Household member",
+        "guest": "Guest"
+      },
+      "ageBandLabel": "Age band",
+      "ageBand": {
+        "adult": "11 years and over",
+        "child": "4 to 10 years",
+        "toddler": "Under 4 years"
+      },
+      "coefficient": "Portion (1 = an adult's portion)",
+      "badCoefficient": "Give a number above 0, up to 3, for example 0.6.",
+      "criteria": "Needs",
+      "criteriaNamed": "Needs of {{name}}"
+    },
+    "criteria": {
+      "back": "Back to the household",
+      "notFound": "Person not found",
+      "title": "Needs of {{name}}",
+      "privacy": "These details stay on this device and in your backups. They help choose each person's meals; the app does not replace a medical opinion.",
+      "fodmap": "FODMAP",
+      "fodmapNote": "“Moderate” allows up to twice the limit of a serving; “Limit”, up to the limit. Nothing is loosened without you.",
+      "fodmapStatus": {
+        "tolerated": "Tolerated",
+        "moderate": "Moderate",
+        "limit": "Limit"
+      },
+      "elimination": "Elimination: limit all six",
+      "allergies": "Allergies",
+      "allergyOther": "Other allergy (in words)",
+      "allergyNote": "The app helps to filter, without making sure an allergen is absent: always read the labels. An ingredient whose allergens are not given is kept away from a person with an allergy.",
+      "diets": "Diet",
+      "diet": {
+        "vegetarian": "Vegetarian",
+        "vegan": "Vegan",
+        "noPork": "No pork",
+        "noAlcohol": "No alcohol"
+      },
+      "dietOther": "Other diet (in words)",
+      "lessSaturatedFat": "Prefer less saturated fat",
+      "triggers": "Precise triggers",
+      "triggersNote": "Ingredients to leave out whatever the quantity: a recipe holding one is left out, unless it can be replaced.",
+      "addTrigger": "Add a trigger",
+      "dislikes": "Disliked foods",
+      "dislikesNote": "“Avoid”: the recipe is offered less often. “Never”: the recipe is left out.",
+      "addDislike": "Add a disliked food",
+      "dislikeLevel": {
+        "avoid": "Avoid",
+        "never": "Never"
+      },
+      "remove": "Remove",
+      "removeNamed": "Remove {{name}}",
+      "unknownIngredient": "Unknown ingredient",
+      "allergiesChosen_zero": "Allergies: none",
+      "allergiesChosen_one": "Allergies: {{count}} chosen",
+      "allergiesChosen_other": "Allergies: {{count}} chosen"
+    },
+    "budget": {
+      "label": "Household budget",
+      "note": "A preference: dearer recipes are offered less often, never left out."
+    },
+    "theme": {
+      "label": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "Like the phone"
+    },
+    "backdrop": {
+      "label": "Illustrated background",
+      "note": "A drawing of the subject of each page, at the bottom of the screen. The store mode always stays plain.",
+      "normal": "Normal",
+      "subtle": "Subtle",
+      "none": "None"
+    },
+    "landmarks": {
+      "label": "What comes up often in the journal",
+      "note": "Shows, in the journal, the foods that appear in meals before a symptom noted. Entries are kept if you turn it off."
+    },
+    "priceSettings": "Prices and budget settings",
+    "lead": "The people who eat here, and the settings.",
+    "back": "Back to the household",
+    "sectionsLabel": "Other screens of the household",
+    "sections": {
+      "settings": {
+        "title": "Settings",
+        "summary": "Language, theme, background, prices",
+        "lead": "Choose how the app looks and works."
+      },
+      "stores": {
+        "title": "Stores",
+        "summary": "The order of the aisles in each store",
+        "lead": "Put the aisles in the order of your shopping."
+      },
+      "backup": {
+        "title": "Backup",
+        "summary": "Save or restore your data",
+        "lead": "Keep a copy of your data in a file."
+      },
+      "about": {
+        "title": "About",
+        "summary": "Version, licences and sources",
+        "lead": "What the app is, and where its data comes from."
+      }
+    }
+  },
+  "shopping": {
+    "title": "Shopping",
+    "lists": "My lists",
+    "empty": "No list yet. Touch \"New list\" to start.",
+    "newList": "Name of the new list",
+    "newListButton": "New list",
+    "addTitle": "Add an item",
+    "howMany": "How many do you need?",
+    "lessOf": "Less {{name}}",
+    "moreOf": "More {{name}}",
+    "addToList": "Add to the list",
+    "create": "Create the list",
+    "listName": "Name of the list",
+    "rename": "Rename the list",
+    "back": "My lists",
+    "notFound": "This list does not exist or was deleted.",
+    "items": "Items",
+    "itemsEmpty": "The list is empty: add a first item.",
+    "suggestions": "Suggested foods",
+    "add": "Add",
+    "confirm": "OK",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "editNamed": "Edit {{name}}",
+    "remove": "Delete",
+    "removeNamed": "Delete {{name}}",
+    "undo": "Undo the deletion",
+    "listRemoved": "List “{{name}}” deleted.",
+    "itemRemoved": "“{{name}}” deleted.",
+    "field": {
+      "label": "Item",
+      "quantity": "Quantity (optional)",
+      "unit": "Unit",
+      "aisle": "Aisle",
+      "store": "Store",
+      "filter": "Store on show"
+    },
+    "error": {
+      "name": "Give the list a name.",
+      "label": "Type the name of the item.",
+      "quantity": "The quantity must be a positive number, for example 1.5.",
+      "load": "Reading failed. Reload the page.",
+      "save": "The change could not be saved. Try again."
+    },
+    "allStores": "All stores",
+    "noStore": "None in particular",
+    "manageStores": "Manage the stores",
+    "close": "Close the list",
+    "reopen": "Reopen the list",
+    "closedNotice": "Closed list: you can read it, but no longer change it.",
+    "closedLists": "Closed lists",
+    "closedEmpty": "This list was empty.",
+    "cheapest": "Cheapest known: {{store}}, {{price}}",
+    "recurringNamed": "Often bought: {{name}}",
+    "recurringTitle": "Often bought",
+    "addRecurring": "Add {{name}}",
+    "forMeals": "For: {{meals}}",
+    "watch": "to watch ({{names}})",
+    "lead": "Tap a list to open it.",
+    "listLead": "Add what you need, then start shopping.",
+    "left_one": "{{count}} item left to get",
+    "left_other": "{{count}} items left to get",
+    "progress": "{{done}} taken out of {{total}}",
+    "allTaken": "All done",
+    "noItem": "No item",
+    "more": "More options",
+    "added": "Added",
+    "food": {
+      "milk": "Milk",
+      "bread": "Bread",
+      "egg": "Eggs",
+      "banana": "Bananas",
+      "tomato": "Tomatoes",
+      "apple": "Apples"
+    },
+    "recurringShort": "Often bought"
+  },
+  "units": {
+    "g": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "l": "L",
+    "piece": "piece(s)",
+    "bunch": "bunch(es)"
+  },
+  "amount": {
+    "g": "{{value}} g",
+    "kg": "{{value}} kg",
+    "ml": "{{value}} ml",
+    "l": "{{value}} L",
+    "piece_one": "{{value}} piece",
+    "piece_other": "{{value}} pieces",
+    "bunch_one": "{{value}} bunch",
+    "bunch_other": "{{value}} bunches"
+  },
+  "aisle": {
+    "none": "Unsorted",
+    "vegetables": "Fruit and vegetables",
+    "bakery": "Bakery",
+    "meatFish": "Meat and fish",
+    "chilled": "Chilled",
+    "frozen": "Frozen",
+    "savoury": "Savoury groceries",
+    "sweet": "Sweet groceries",
+    "drinks": "Drinks",
+    "hygiene": "Toiletries",
+    "household": "Household supplies",
+    "other": "Other"
+  },
+  "stores": {
+    "title": "Stores",
+    "new": "Name of the new store",
+    "add": "Add the store",
+    "name": "Name of the store",
+    "missingName": "Give the store a name.",
+    "empty": "No store yet. Add one to put the aisles in the order you walk them.",
+    "order": "Aisles",
+    "orderNamed": "Aisles of {{name}}",
+    "orderOf": "Aisle order of {{name}}",
+    "rename": "Rename",
+    "renameNamed": "Rename {{name}}",
+    "remove": "Delete",
+    "removeNamed": "Delete {{name}}",
+    "removed": "Store “{{name}}” deleted.",
+    "up": "Up",
+    "upNamed": "Move {{name}} up",
+    "down": "Down",
+    "downNamed": "Move {{name}} down"
+  },
+  "inStore": {
+    "enter": "Start shopping",
+    "quit": "Close",
+    "remaining_one": "{{count}} item left",
+    "remaining_other": "{{count}} items left",
+    "keepAwake": "Screen on",
+    "toTake": "{{count}} to take",
+    "check": "Tick {{name}}",
+    "uncheck": "Untick {{name}}",
+    "restore": "Put {{name}} back to take",
+    "options": "Not found or replaced: {{name}}",
+    "taken": "Already in the basket ({{total}})",
+    "notFound": "Not found ({{total}})",
+    "allDone": "All done!",
+    "empty": "The list is empty. Tap “+” at the bottom to add an item.",
+    "add": "Add an item",
+    "undo": "Undo",
+    "undoNotFound": "{{name}}: not found",
+    "undoReplaced": "{{name}}: replaced",
+    "markNotFound": "Not found",
+    "replacedBy": "Replaced by",
+    "markReplaced": "Mark as replaced",
+    "missingReplacement": "Type the name of the replacement.",
+    "total": "Total {{amount}}",
+    "partial_one": "{{count}} without a price",
+    "partial_other": "{{count}} without a price",
+    "estimated_one": "{{count}} estimated",
+    "estimated_other": "{{count}} estimated",
+    "left_one": "{{count}} left to get",
+    "left_other": "{{count}} left to get",
+    "hint": "Tap the box when the item is in the basket.",
+    "notFoundShort": "Not found",
+    "menu": "Shopping options",
+    "closeMenu": "Close",
+    "closeAdd": "Close adding an item"
+  },
+  "status": {
+    "taken": "Taken",
+    "notFound": "Not found",
+    "replaced": "Replaced by {{name}}",
+    "inCart": "In basket"
+  },
+  "prices": {
+    "title": "{{name}}: which product?",
+    "newProduct": "New product",
+    "brand": "Brand (optional)",
+    "noBrand": "No brand",
+    "byWeight": "by weight",
+    "sellByWeight": "Sold by weight",
+    "typePerMeasure": "Type the price per kilo or litre",
+    "price": "Price shown (€)",
+    "perMeasure": {
+      "kg": "Price per kilo (€)",
+      "l": "Price per litre (€)"
+    },
+    "quantity": "Quantity bought",
+    "discount": "Discount (€)",
+    "store": "Store (optional)",
+    "same": "Same price: {{price}}",
+    "save": "Save this price",
+    "correctSave": "Save the correction",
+    "skip": "Tick without a price",
+    "close": "Close",
+    "saved": "Prices noted",
+    "correct": "Correct",
+    "correctNamed": "Correct the price of {{name}}",
+    "delete": "Delete",
+    "deleteNamed": "Delete the price of {{name}}",
+    "removed": "Price deleted.",
+    "before": "Before?",
+    "former": "On {{date}}: {{price}} for {{quantity}}.",
+    "open": "Price of {{name}}: {{text}}",
+    "threshold": "Signal a rise or a fall from",
+    "percent": "{{value}}%",
+    "per": {
+      "kg": "{{price}}/kg",
+      "l": "{{price}}/L",
+      "piece": "{{price}} each",
+      "bunch": "{{price}} per bunch"
+    },
+    "alert": {
+      "new": "New product",
+      "up": "Up {{percent}}%",
+      "down": "Down {{percent}}%",
+      "check": "Check what you typed",
+      "format": "Size changed",
+      "cheaper": "Cheaper one known: {{name}}, {{price}}"
+    },
+    "error": {
+      "price": "Type the price, for example 2.30.",
+      "quantity": "Type the quantity bought, for example 1.5.",
+      "weight": "By weight, choose a unit in g, kg, ml or L.",
+      "discount": "The discount must be an amount below the price."
+    },
+    "when": "When?",
+    "more": "More details: brand, discount",
+    "entry": {
+      "label": "Note prices while shopping",
+      "note": "When you tick an item, the app asks for its price. You can also add it later."
+    },
+    "add": "Add a price",
+    "addFor": "Add the price of {{name}}"
+  },
+  "catalogue": {
+    "title": "Products and prices",
+    "back": "Back to shopping",
+    "backToProducts": "Back to products",
+    "shownStore": "Store shown",
+    "empty": "No price yet. Tick an item in store mode to note one.",
+    "emptyStore": "No price noted in this store.",
+    "notFound": "This product no longer exists.",
+    "history": "Price history",
+    "removedStore": "Removed store",
+    "paidFor": "{{price}} for {{quantity}}",
+    "discount": "Discount {{price}}",
+    "change": {
+      "first": "New",
+      "firstHere": "First price here",
+      "incomparable": "Cannot compare",
+      "same": "Same price",
+      "minor": "Change {{sign}}{{percent}}%"
+    },
+    "correctTitle": "Correct a price of {{name}}",
+    "correctPrice": "Correct the price of {{date}}",
+    "deletePrice": "Delete the price of {{date}}"
+  },
+  "drive": {
+    "enter": "Drive mode",
+    "title": "{{name}} · drive",
+    "back": "Back to the list",
+    "step": {
+      "order": "1. Order",
+      "reception": "2. Reception"
+    },
+    "copy": "Copy the list",
+    "copied": "List copied.",
+    "copyFailed": "Copying failed. Copy the text below.",
+    "text": "Text of the list",
+    "nothing": "Nothing to order.",
+    "inCart": "In basket",
+    "inCartNamed": "In basket: {{name}}",
+    "receive": "Received",
+    "receiveNamed": "Received: {{name}}",
+    "unavailable": "Missing or replaced",
+    "unavailableNamed": "Missing or replaced: {{name}}",
+    "reset": "Redo",
+    "resetNamed": "Put back to do: {{name}}",
+    "outcome": {
+      "received": "Received",
+      "notFound": "Missing",
+      "replaced": "Replaced by {{name}}"
+    },
+    "pending_one": "{{count}} item left to deal with.",
+    "pending_other": "{{count}} items left to deal with.",
+    "finish": "Confirm the reception",
+    "finished": "Reception confirmed: the list is closed.",
+    "openMissing": "Open “{{name}}”",
+    "noMissing": "Nothing is missing.",
+    "undoFinish": "Undo the confirmation",
+    "missingName": "Missing: {{name}}"
+  },
+  "share": {
+    "title": "Send the list",
+    "intro": "Send this list to another phone, with its stores and prices. It holds no health information.",
+    "download": "Download a file",
+    "share": "Send with an app",
+    "copy": "Copy the text",
+    "done": {
+      "download": "File downloaded: {{name}}.",
+      "share": "List sent: {{name}}.",
+      "copy": "Text copied. Paste it in a message.",
+      "failed": "The list could not be sent. Nothing was changed."
+    }
+  },
+  "receive": {
+    "enter": "Receive a list",
+    "title": "Receive a list",
+    "back": "Back to shopping",
+    "file": "Choose the file received",
+    "paste": "Or paste the text received here",
+    "check": "Check",
+    "target": "Add to the list",
+    "newList": "New list “{{name}}”",
+    "lines": "Lines received",
+    "nothing": "Nothing to receive: this list is empty, or already deleted here.",
+    "all": "Check all",
+    "none": "Uncheck all",
+    "merge": "Merge",
+    "cancel": "Cancel",
+    "clockAhead": "The clock of the phone that sent this file seems ahead. The merge goes by dates: check the lines that change.",
+    "effect": {
+      "new": "New",
+      "same": "Identical",
+      "changed": "Changed",
+      "kept": "Your version is more recent",
+      "deleted": "Deleted by the sender",
+      "duplicate": "Already in the list",
+      "updated": "Contribution updated",
+      "merged": "Already merged"
+    },
+    "done": "List merged.",
+    "open": "Open the list",
+    "undo": "Undo the last merge",
+    "undone": "Last merge undone.",
+    "count": {
+      "new_one": "{{count}} line added",
+      "new_other": "{{count}} lines added",
+      "changed_one": "{{count}} line changed",
+      "changed_other": "{{count}} lines changed",
+      "deleted_one": "{{count}} line deleted",
+      "deleted_other": "{{count}} lines deleted",
+      "kept_one": "{{count}} line replaced",
+      "kept_other": "{{count}} lines replaced",
+      "duplicate_one": "{{count}} line put together",
+      "duplicate_other": "{{count}} lines put together",
+      "updated_one": "{{count}} contribution updated",
+      "updated_other": "{{count}} contributions updated"
+    },
+    "error": {
+      "unchanged": "No data was changed.",
+      "notJson": "This text is not a readable list: the file is damaged or incomplete.",
+      "tooLarge": "The file is over 5 MB.",
+      "wrongFormat": "This file was not made by this application.",
+      "wrongType": "This type of file ({{detail}}) is not a shopping list.",
+      "newerVersion": "This list comes from a newer version of the application. Update the application, then try again.",
+      "invalidStructure": "The list is damaged here: {{detail}}.",
+      "readFailed": "The file could not be read. Choose it again.",
+      "applyFailed": "The merge failed. Try again, or choose another file.",
+      "undoFailed": "The undo failed. Try again."
+    },
+    "choice": {
+      "legend": "What to do with “{{label}}”?",
+      "add": "Add up",
+      "max": "Merge (the larger quantity)",
+      "set": "Choose the quantity",
+      "keep": "Keep both lines"
+    },
+    "typed": {
+      "quantity": "Quantity",
+      "unit": "Unit"
+    },
+    "applyAll": {
+      "add": "Add up all",
+      "max": "Merge all"
+    }
+  },
+  "ingredients": {
+    "title": "Ingredient catalogue",
+    "back": "Back to shopping",
+    "backToList": "Back to the catalogue",
+    "search": "Search for an ingredient",
+    "count_one": "{{count}} ingredient",
+    "count_other": "{{count}} ingredients",
+    "noResult": "No ingredient matches. You can add it yourself.",
+    "add": "Add my own ingredient",
+    "notice": "Values not validated by a health professional. They help you organise your meals and do not replace medical advice.",
+    "version": "Ingredient catalogue: version {{version}}",
+    "notFound": "This ingredient no longer exists.",
+    "own": "Added by you",
+    "ownNote": "An ingredient you added stays “not evaluated” while a limit is missing.",
+    "confidence": {
+      "sourced": "Known source",
+      "estimated": "Estimate",
+      "unevaluated": "Not checked yet",
+      "personal": "Entered by you"
+    },
+    "facts": {
+      "aisle": "Aisle",
+      "unit": "Base unit",
+      "allergens": "Allergens",
+      "diets": "Labels",
+      "saturatedFat": "Saturated fat",
+      "weighed": "Quantity to give"
+    },
+    "allergen": {
+      "none": "None",
+      "unknown": "Not filled in",
+      "gluten": "Gluten",
+      "crustaceans": "Crustaceans",
+      "eggs": "Eggs",
+      "fish": "Fish",
+      "peanuts": "Peanuts",
+      "soy": "Soy",
+      "milk": "Milk",
+      "nuts": "Tree nuts",
+      "celery": "Celery",
+      "mustard": "Mustard",
+      "sesame": "Sesame",
+      "sulphites": "Sulphites",
+      "lupin": "Lupin",
+      "molluscs": "Molluscs"
+    },
+    "diet": {
+      "none": "None",
+      "meat": "Meat",
+      "fish": "Fish",
+      "animal": "Animal origin",
+      "pork": "Pork",
+      "alcohol": "Alcohol",
+      "processed": "Industrial product"
+    },
+    "fat": {
+      "unknown": "Unknown",
+      "value": "{{value}} g per 100 g"
+    },
+    "limits": "Limits per serving",
+    "subgroup": {
+      "fructose": "Excess fructose",
+      "lactose": "Lactose",
+      "sorbitol": "Sorbitol",
+      "mannitol": "Mannitol",
+      "fructans": "Fructans",
+      "gos": "GOS (galacto-oligosaccharides)"
+    },
+    "limit": {
+      "upTo": "Up to {{quantity}}",
+      "zero": "Any quantity goes over the limit",
+      "free": "No limit",
+      "unknown": "Unknown"
+    },
+    "from": "{{source}}, read on {{date}}",
+    "byYou": "Changed by you",
+    "enteredByYou": "Entered by you",
+    "edit": "Change",
+    "editNamed": "Change the limit: {{group}}",
+    "reset": "Back to the catalogue",
+    "resetNamed": "Back to the catalogue value: {{group}}",
+    "clear": "Remove the limit",
+    "clearNamed": "Remove the limit: {{group}}",
+    "limitSheet": {
+      "title": "{{group}} · {{name}}",
+      "field": "Largest quantity per serving (g)",
+      "free": "No limit",
+      "error": "Write a quantity in grams, for example 12.5."
+    },
+    "ownSheet": {
+      "title": "My ingredient",
+      "name": "Name",
+      "aisle": "Aisle",
+      "unit": "Base unit",
+      "weight": "Average weight of a piece (g, optional)",
+      "density": "Mass of one millilitre (g, optional)",
+      "errorName": "Give the ingredient a name.",
+      "errorNumber": "Write a number above zero, or leave it empty."
+    },
+    "save": "Save",
+    "cancel": "Cancel",
+    "remove": "Delete this ingredient",
+    "removed": "“{{name}}” is deleted.",
+    "undo": "Undo the deletion",
+    "error": {
+      "load": "The data could not be read. Reload the page.",
+      "save": "The change could not be saved. Try again."
+    },
+    "trial": "Portion trial",
+    "trialLead": "Put a plate together: the app tells whether it suits.",
+    "tryPortion": "Try it in a portion",
+    "sources": {
+      "ciqual": "Saturated fats and sugar contents (fructose, glucose, lactose) come from the Ciqual French food composition table (Anses, 2020), licence CC BY 4.0, https://doi.org/10.5281/zenodo.4770202. For saturated fats, a value written “< x” in the table is kept at x, which never understates it.",
+      "varney": "The FODMAP limits are estimates: the per-serve cutoff of Varney and colleagues (J Gastroenterol Hepatol 2017; 32 (S1): 53-61, https://doi.org/10.1111/jgh.13698) divided by the content per 100 g of the ingredient, measured in the same state (raw, cooked…) or in a state the source does not give. When several contents are known, the highest is kept. A content given only as “< x” cannot be used: the limit stays unknown.",
+      "ferjancic": "Fructan contents come from Ferjančič and colleagues (Frontiers in Nutrition 2024; 11: 1446771, https://doi.org/10.3389/fnut.2024.1446771, licence CC BY 4.0), per 100 g fresh weight. The paper does not say which foods were raw or cooked.",
+      "afcd": "Some contents come from the Australian Food Composition Database (Release 3, 2025, https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd), from Food Standards Australia New Zealand, licence CC BY 4.0. Food Standards Australia New Zealand does not endorse this application.",
+      "spf": "The guidelines of the balance of the week and the portions come from the recommendations of Santé publique France for adults (Delamaire, Escalon, Noirot, 2019, https://www.santepubliquefrance.fr/determinants-de-sante/nutrition-et-activite-physique/documents/rapport-synthese/recommandations-relatives-a-l-alimentation-a-l-activite-physique-et-a-la-sedentarite-pour-les-adultes). The portions they give no figure for are choices of the project.",
+      "title": "Sources of the data"
+    },
+    "weighed": {
+      "dry": "Dry weight, before cooking",
+      "cooked": "Weight once cooked and drained",
+      "canned": "Drained weight, out of the can"
+    },
+    "lead": "What each food contains, and where the information comes from."
+  },
+  "trial": {
+    "title": "Portion trial",
+    "intro": "Choose what the person copes with, then add the ingredients of one portion with their quantity. For each limited sub-group, the shares of every ingredient are added up: the sum must not go over 1 (2 for a moderate sub-group).",
+    "approx": "This calculation rule is approximate and has not been validated by a health professional.",
+    "person": "What the person copes with",
+    "status": {
+      "tolerated": "Tolerated",
+      "moderate": "Moderate",
+      "limited": "Limit"
+    },
+    "lines": "Ingredients of the portion",
+    "pick": "Ingredient to add",
+    "add": "Add",
+    "quantity": "Quantity of {{name}} ({{unit}})",
+    "remove": "Remove",
+    "removeNamed": "Remove {{name}}",
+    "empty": "Add an ingredient and its quantity to see the verdict.",
+    "verdict": {
+      "label": "Verdict",
+      "compatible": "Suits",
+      "adjust": "To check",
+      "incompatible": "Incompatible",
+      "unevaluated": "Not evaluated"
+    },
+    "why": {
+      "compatible": "Every sum stays under the limit.",
+      "adjust": "A limit is passed: lower a quantity or change an ingredient.",
+      "incompatible": "A limit is passed by an ingredient of which no quantity is allowed.",
+      "unevaluated": "A content or a conversion is unknown: the meal is not declared harmless."
+    },
+    "detail": "How it was worked out",
+    "sum": "{{group}}: {{sum}} of {{ceiling}}",
+    "sumNone": "{{group}}: no quantity allowed",
+    "over": "passed",
+    "share": "{{name}}: {{ratio}}",
+    "shareNone": "{{name}}: no quantity allowed",
+    "unknown": {
+      "limit": "{{name}}: content unknown",
+      "conversion": "{{name}}: quantity cannot be converted to grams (weight of a piece or mass of a millilitre unknown)"
+    },
+    "none": "No sub-group is limited: everything is compatible.",
+    "fat": {
+      "title": "Saturated fat",
+      "total": "{{value}} of saturated fat in the portion",
+      "atLeast": "At least {{value}} of saturated fat: the content of some ingredients is unknown, so it is not counted as zero.",
+      "share": "{{name}}: {{value}}",
+      "unknown": {
+        "content": "{{name}}: saturated fat unknown",
+        "conversion": "{{name}}: quantity cannot be converted to grams (weight of a piece or mass of a millilitre unknown)"
+      },
+      "noCeiling": "No ceiling is applied: the application sets none."
+    },
+    "suggest": {
+      "title": "Replacements that make the portion compatible",
+      "item": "Replace {{from}} with {{to}} ({{quantity}} {{unit}})",
+      "apply": "Apply",
+      "applyNamed": "Replace {{from}} with {{to}}"
+    },
+    "variant": {
+      "notice": "This is a variant of the portion. The original portion is kept.",
+      "restore": "Back to the original portion"
+    }
+  },
+  "substitutions": {
+    "title": "Replacements",
+    "none": "No replacement yet for this ingredient.",
+    "item": "{{name}}: {{quantity}} for 100 g",
+    "catalogue": "From the catalogue",
+    "own": "Added by you",
+    "add": "Add a replacement",
+    "remove": "Delete",
+    "removeNamed": "Delete the replacement by {{name}}",
+    "removed": "The replacement by “{{name}}” is deleted.",
+    "role": {
+      "aromatic": "Aromatic",
+      "binder": "Binder",
+      "starch": "Starch",
+      "fat": "Fat",
+      "sweetener": "Sweetener",
+      "dairy": "Dairy",
+      "protein": "Protein",
+      "other": "Other"
+    },
+    "sheet": {
+      "title": "Replace {{name}}",
+      "replacement": "Replaced by",
+      "per100": "Grams of replacement for 100 g replaced",
+      "role": "Role in the dish",
+      "note": "Preparation note (optional)",
+      "errorIngredient": "Choose the ingredient that replaces it.",
+      "errorRatio": "Write a quantity above zero, for example 50."
+    },
+    "detail": "{{role}} · {{origin}}"
+  },
+  "recipes": {
+    "toMenu": {
+      "button": "Add to the menu",
+      "day": "Which day?",
+      "meal": "Which meal?",
+      "open": "Open this meal",
+      "note": "On the page of the meal, touch \"Choose\" to keep the recipe."
+    },
+    "title": "Recipes",
+    "new": "New recipe",
+    "empty": "No recipe yet. Create your own with “New recipe” or import one.",
+    "list": "Saved recipes",
+    "back": "All recipes",
+    "remove": "Delete",
+    "removeNamed": "Delete “{{name}}”",
+    "removed": "Recipe “{{name}}” deleted.",
+    "undo": "Undo",
+    "suspended": "Suspended",
+    "notFound": "This recipe no longer exists.",
+    "edit": "Edit",
+    "editNamed": "Edit \"{{name}}\"",
+    "duplicate": "Duplicate",
+    "duplicateNamed": "Duplicate \"{{name}}\"",
+    "suspend": "Suspend",
+    "reactivate": "Reactivate",
+    "copyTitle": "{{title}} (copy)",
+    "duplicated": "Copy made: “{{title}}”.",
+    "error": {
+      "load": "The recipes could not be read on this device. Reload the page.",
+      "save": "The change could not be saved. Try again."
+    },
+    "meal": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "snack": "Afternoon snack",
+      "dinner": "Dinner"
+    },
+    "season": {
+      "spring": "Spring",
+      "summer": "Summer",
+      "autumn": "Autumn",
+      "winter": "Winter",
+      "allYear": "All year"
+    },
+    "equipment": {
+      "oven": "Oven",
+      "microwave": "Microwave",
+      "processor": "Food processor",
+      "pressureCooker": "Pressure cooker",
+      "breadMachine": "Bread machine"
+    },
+    "source": {
+      "personal": "Personal",
+      "thirdParty": "Third party (book, website…)",
+      "assistant": "AI assistant",
+      "project": "Project"
+    },
+    "cost": {
+      "none": "Not given",
+      "1": "€ low price",
+      "2": "€€ medium price",
+      "3": "€€€ high price"
+    },
+    "language": {
+      "fr": "French",
+      "en": "English"
+    },
+    "sheet": {
+      "more": "More details",
+      "forHowMany": "For how many people?",
+      "people_one": "{{count}} person",
+      "people_other": "{{count}} people",
+      "lessPeople": "One person less",
+      "morePeople": "One person more",
+      "servings_one": "{{count}} serving",
+      "servings_other": "{{count}} servings",
+      "times": "Preparation {{prep}} minutes · cooking {{cook}} minutes",
+      "rest": "Resting {{rest}} minutes",
+      "ingredients": "Ingredients",
+      "steps": "Steps",
+      "optional": "optional",
+      "unknownIngredient": "Unknown ingredient",
+      "main": "Main food",
+      "meals": "Meals",
+      "seasons": "Seasons",
+      "equipment": "Equipment",
+      "noEquipment": "None",
+      "cost": "Cost",
+      "source": "Source",
+      "portable": "Portable",
+      "shareable": "Shareable",
+      "language": "Language",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "form": {
+      "titleNew": "New recipe",
+      "titleEdit": "Edit the recipe",
+      "draftKept": "What you typed and did not save was kept.",
+      "save": "Save",
+      "cancel": "Give up",
+      "title": "Title",
+      "servings": "Number of servings",
+      "meals": "Meals",
+      "prepMinutes": "Preparation (min, cooking aside)",
+      "cookMinutes": "Cooking (min, 0 if none)",
+      "restMinutes": "Resting (min, optional)",
+      "language": "Language of the recipe",
+      "lines": "Ingredients",
+      "addIngredient": "Add an ingredient",
+      "noMatch": "No ingredient found.",
+      "add": "Add {{name}}",
+      "quantity": "Quantity of {{name}} in {{unit}}",
+      "optional": "Optional",
+      "removeLine": "Remove {{name}}",
+      "main": "Main food",
+      "chooseMain": "Choose among the ingredients",
+      "steps": "Steps",
+      "portable": "Portable: eaten cold away from home",
+      "equipment": "Equipment needed",
+      "seasons": "Seasons",
+      "cost": "Cost",
+      "source": "Source",
+      "shareable": "Shareable",
+      "error": {
+        "title": "Give the recipe a title.",
+        "servings": "Give a whole number of servings, at least 1.",
+        "meals": "Choose at least one meal.",
+        "prepMinutes": "Give the preparation time in whole minutes.",
+        "cookMinutes": "Give the cooking time in whole minutes (0 if there is none).",
+        "restMinutes": "The resting time is in whole minutes, or left empty.",
+        "lines": "Add at least one ingredient.",
+        "quantity": "Give a quantity for every ingredient.",
+        "mainIngredientId": "Choose the main food among the ingredients.",
+        "seasons": "Choose at least one season.",
+        "other": "Check the form: a value is not valid."
+      }
+    },
+    "search": {
+      "text": "Search the titles",
+      "filters": "Filters",
+      "filtersActive": "Filters ({{count}})",
+      "maxPrep": "Preparation at most",
+      "any": "Any",
+      "minutes": "{{count}} minutes",
+      "season": "Season",
+      "currentSeason": "Current season",
+      "meal": "Meal",
+      "main": "Main food",
+      "portable": "Picnic: portable recipes only",
+      "equipment": "Equipment at hand",
+      "suspended": "Show only the suspended recipes",
+      "clear": "Clear the filters",
+      "count_one": "{{count}} recipe",
+      "count_other": "{{count}} recipes",
+      "none": "No recipe matches.",
+      "loosen": "Try without the “{{filter}}” filter.",
+      "filter": {
+        "text": "Search",
+        "maxPrep": "Preparation",
+        "season": "Season",
+        "meal": "Meal",
+        "mainIngredientId": "Main food",
+        "portable": "Picnic",
+        "equipment": "Equipment"
+      }
+    },
+    "import": {
+      "review": "Check the ingredients",
+      "titleRead": "Title read: {{title}}",
+      "noTitle": "No title read: you will give it in the recipe.",
+      "lines": "Lines of ingredients",
+      "quantity": "{{quantity}} {{unit}}",
+      "problem": {
+        "ingredient": "Ingredient not recognised: choose it, create it or leave the line out.",
+        "quantity": "Quantity not read: you will give it in the recipe.",
+        "unit": "Unit that cannot be converted: you will give the quantity in the recipe.",
+        "cooked": "Quantity given cooked: give the dry weight in the recipe."
+      },
+      "change": "Choose another ingredient",
+      "create": "Create “{{name}}” (own ingredient, not evaluated)",
+      "skip": "Leave this line out",
+      "keep": "Take this line back",
+      "skipped": "Line left out.",
+      "left_one": "{{count}} line to correct before going on.",
+      "left_other": "{{count}} lines to correct before going on.",
+      "noLine": "Keep at least one ingredient.",
+      "continue": "Go on to the recipe",
+      "back": "Back to the answer"
+    },
+    "assistant": {
+      "link": "Ask an AI assistant for a recipe",
+      "title": "Recipe from an AI assistant",
+      "intro": "The app calls no AI service: you copy a request into the assistant of your choice, then paste its answer here.",
+      "request": "1. Prepare the request",
+      "servings": "Number of servings",
+      "maxPrep": "Preparation at most (min, optional)",
+      "maxCook": "Cooking at most (min, optional)",
+      "exclusions": "Ingredients to leave out",
+      "removeExclusion": "Stop leaving out {{name}}",
+      "other": "Other constraints (optional)",
+      "preview": "Request to copy",
+      "warning": "The exclusions and constraints you copy will be sent to the service you choose. The request holds no name and no journal.",
+      "chooseMeal": "Choose at least one meal to prepare the request.",
+      "copy": "Copy the request",
+      "copied": "Request copied.",
+      "copyFailed": "The copy failed: select the text of the request and copy it.",
+      "answer": "2. Paste the answer",
+      "answerText": "Answer of the assistant",
+      "readAnswer": "Read the answer",
+      "ignored": "Any opinion of the assistant on FODMAPs or health is ignored: the app works out its own verdicts with the catalogue.",
+      "error": {
+        "noJson": "No JSON object in the answer. Ask the assistant to answer in the format given.",
+        "badJson": "The JSON of the answer is malformed. Ask the assistant to correct it, or correct it here.",
+        "field": "The “{{field}}” field of the answer is missing or not valid."
+      }
+    },
+    "toTry": "To try",
+    "toTryNotice": "Recipe from an assistant, to try: validate it once cooked and checked.",
+    "validate": "Validate the recipe",
+    "backup": {
+      "link": "Save or restore the recipes",
+      "title": "Backup of the recipes",
+      "intro": "The file holds all your recipes, suspended and third-party ones included, and the own ingredients they use. No profile, no journal, no price. Keep it on your Drive or elsewhere.",
+      "save": "Save the recipes",
+      "shared": "File “{{name}}” sent to the share menu.",
+      "downloaded": "File “{{name}}” downloaded. Add it to your Drive from its app.",
+      "failed": "The backup could not be made.",
+      "last": "Last backup of the recipes: {{date}}.",
+      "never": "No backup of the recipes yet.",
+      "reminder": "Remind me each week to save the recipes",
+      "remindOld": "Your recipes have not been saved for more than a week.",
+      "remindNever": "Your recipes have never been saved to a file.",
+      "remindAction": "Save now",
+      "restore": "Restore recipes",
+      "restoreIntro": "Choose a backup file of the recipes. It is checked before anything changes.",
+      "mode": {
+        "legend": "How to restore?",
+        "merge": "Merge with my recipes",
+        "mergeHint": "Keeps your recipes and adds or updates those of the file. The most recent wins.",
+        "replace": "Replace all my recipes",
+        "replaceHint": "Removes from this device the recipes the file does not hold. Your own ingredients are kept."
+      },
+      "replace": {
+        "confirm": "I understand that my current recipes will be replaced."
+      }
+    },
+    "project": "Project recipe",
+    "projectNotice": "Project recipe, read only. Duplicate it to change it.",
+    "labels": {
+      "title": "Markers",
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "noPork": "No pork",
+      "pork": "Contains pork",
+      "noAlcohol": "No alcohol",
+      "alcohol": "Contains alcohol",
+      "homemade": "No industrial product",
+      "allergens": "Contains: {{list}}",
+      "noAllergen": "None of the 14 allergens to declare",
+      "allergensUnknown": "Allergens not given for an ingredient",
+      "unknown": "No markers: an ingredient is not described (own or unknown ingredient).",
+      "lowFodmap": "FODMAP ↓",
+      "lowFodmapNote": "“FODMAP ↓”: a project recipe planned to hold few FODMAPs; “Fructose ↓”: little fructose, and so on for the others. General info, not checked for your household: everyone reacts in their own way.",
+      "low": {
+        "fructans": "Fructans ↓",
+        "gos": "GOS ↓",
+        "lactose": "Lactose ↓",
+        "fructose": "Fructose ↓",
+        "sorbitol": "Sorbitol ↓",
+        "mannitol": "Mannitol ↓"
+      },
+      "lowSpoken": "Low in {{name}}"
+    },
+    "balance": {
+      "title": "Balance of the week",
+      "brings": "A serving brings: {{list}}.",
+      "bringsNothing": "A serving brings none of the weekly guidelines: have it with other recipes.",
+      "portions_one": "{{name}} (1 portion)",
+      "portions_other": "{{name}} ({{count}} portions)",
+      "redMeat": "Meat other than poultry: {{grams}} g a serving; guideline: {{limit}} g a week at most.",
+      "missing": "Have it in the same week with recipes that bring: {{list}}. For example:",
+      "note": "Guidelines of Santé publique France (2019) for adults, to plan balanced menus over 7 days, with fruit, dairy products and nuts on the side. It is no medical opinion: for a child, a pregnancy or a long elimination diet, ask a health professional.",
+      "guideline": {
+        "vegetables": "vegetables",
+        "fruitVegetables": "fruit or vegetables",
+        "legumes": "pulses",
+        "wholegrain": "whole grains",
+        "fish": "fish",
+        "fishWithOily": "fish, one of them oily",
+        "oilyFish": "oily fish",
+        "dairy": "dairy products",
+        "nuts": "nuts"
+      }
+    },
+    "lead": "Tap a recipe to read it or add it to the menu.",
+    "more": "More actions",
+    "moreSummary": "AI assistant, backup"
+  },
+  "menus": {
+    "title": "Menus",
+    "weeks": "Weeks",
+    "previous": "Week before",
+    "next": "Week after",
+    "weekOf": "Week of {{date}}",
+    "times": "Time per day",
+    "noWeek": "This week is not prepared yet.",
+    "prepare": "Prepare this week",
+    "copyWeek": "Or copy a past week",
+    "copyWeekFrom": "Week to copy",
+    "copyThisWeek": "Copy this week",
+    "weekCopied": "Copied from the week of {{date}}: check the meals marked “To check again” or “Out of season”.",
+    "makeList": "Make the shopping list",
+    "listTitle": "Shopping list for the week of {{date}}",
+    "listName": "Shopping, week of {{date}}",
+    "listToBuy": "To buy",
+    "listPantry": "Always in stock",
+    "listPantryHelp": "These foods should already be at home. Tick those to buy again.",
+    "restock": "Buy again: {{name}}",
+    "toPantry": "Always in stock",
+    "toPantryNamed": "{{name}}: always in stock",
+    "fromPantry": "Take out of the stock",
+    "fromPantryNamed": "Take {{name}} out of the stock",
+    "createList": "Create the list",
+    "listExists": "The list of this week already exists.",
+    "openList": "Open the list",
+    "listEmpty": "No recipe in the week: nothing to buy.",
+    "listUpToDate": "The list of this week is up to date.",
+    "listChanged": "The menus changed since the shopping list.",
+    "listAdd": "To add",
+    "listComplement": "on top of what is already taken",
+    "listRemove": "To take out",
+    "listChange": "Quantities to change",
+    "listTo": "becomes",
+    "listMeals_one": "Meals updated for {{count}} item.",
+    "listMeals_other": "Meals updated for {{count}} items.",
+    "byHandReplace": "Replace too, though changed by hand: {{name}}",
+    "updateList": "Update the list",
+    "seeList": "See the shopping list",
+    "toUpdateList": "Update the shopping list",
+    "toFill": "To fill",
+    "noMeal": "No meal",
+    "picnic": "Picnic",
+    "guests_one": "{{count}} person",
+    "guests_other": "{{count}} people",
+    "openSlot": "{{meal}} on {{day}}",
+    "slotTitle": "{{meal}} on {{day}}",
+    "slotNotFound": "Meal not found",
+    "backToWeek": "Back to the week",
+    "guestsLegend": "Who is eating?",
+    "nobody": "Nobody in the household: add people from the household page.",
+    "picnicLabel": "Picnic (to take away, cold)",
+    "noMealLabel": "No meal",
+    "freeText": "Free meal, without a recipe (in words)",
+    "limits": "Preparation {{prep}} · cooking {{cook}}",
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "noLimit": "no limit",
+    "timesIntro": "The longest preparation and cooking time of each day. Rest (marinating, rising) is shown, never limited.",
+    "prep": "Preparation",
+    "cook": "Cooking",
+    "copy": "Copy the times of a day",
+    "copyFrom": "Day to copy",
+    "copyTo": "To",
+    "copyAction": "Copy",
+    "day": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
+    },
+    "applied": "Times that apply: {{limits}}",
+    "force": "Force other times",
+    "freeDay": "Free day: the times of Sunday",
+    "freeDayShort": "Free day",
+    "dateLimits": "Times of this date",
+    "slotLimits": "Times of this meal",
+    "dayNotFound": "Day not found",
+    "ownLimits": "Forced times",
+    "fillEmpty": "Pick the missing meals",
+    "another": "Propose another week",
+    "recipeGone": "Recipe not found",
+    "locked": "Kept",
+    "toTry": "To try",
+    "tooLong": "Too long",
+    "toTryNote": "Recipe to try: it has not been validated yet.",
+    "lock": "Keep this dish: the generation does not change it",
+    "takeOut": "Take the recipe out",
+    "others": "Other choices",
+    "choose": "Choose: {{title}}",
+    "recipe": "Recipe",
+    "pick": "No recipe yet: choose one, or fill the week.",
+    "causes": "No recipe suits this meal:",
+    "noRecipe": "No recipe for this meal yet.",
+    "causesActions": "You can change the times of this meal, take out a person, or type a free meal.",
+    "leftoversWanted": "Meals of leftovers proposed a week",
+    "leftoversWantedHelp": "The generation has some lunches or dinners cooked for one more meal, the same day or within two days.",
+    "leftoversLegend": "Leftovers",
+    "leftoversShort": "Leftovers: {{title}}",
+    "leftoversOf": "Leftovers: {{meal}} on {{day}}",
+    "leftoversNoRecipe": "The meal they come from has no recipe yet.",
+    "leftoversProposed": "Proposed by the generation.",
+    "stopLeftovers": "No more leftovers here",
+    "serveLeftovers": "Serve the leftovers of a meal",
+    "noLeftovers": "None",
+    "cookedFor": "To cook also for: {{meals}}",
+    "mealOfDay": "{{meal}} on {{day}}",
+    "extrasLegend": "Side items",
+    "extrasHelp": "Proposed for the balance of the week, for an adult portion. Untick those you do not want.",
+    "extra": "{{name}}, {{quantity}} {{unit}}",
+    "extrasShort": "+ {{names}}",
+    "chooseByHand": "Choose another dish",
+    "pickerSearch": "Search a recipe",
+    "pickerList": "Recipes of this meal",
+    "fits": "Suits",
+    "toConfirm": "To confirm",
+    "refusedShort": "Not possible: allergy",
+    "confirmTitle": "This recipe does not suit everyone at the meal:",
+    "confirmChoose": "Choose anyway",
+    "cancel": "Cancel",
+    "refusedNote": "Refused while this person is at the meal.",
+    "suitsAll": "Suits everyone",
+    "checkFor": "Check for: {{names}}",
+    "recheckTitle": "To check for this meal:",
+    "pickedLocked": "A recipe chosen by hand is locked: the generation does not change it.",
+    "check": {
+      "meal": "Not a recipe of this meal",
+      "suspended": "Suspended recipe",
+      "season": "Out of season",
+      "time": "Too long for the times of this meal",
+      "picnic": "Not to take away",
+      "allergen": "Allergy of {{name}} ({{detail}})",
+      "allergenUnknown": "Allergens not given, for {{name}}",
+      "diet": "Diet of {{name}} ({{detail}})",
+      "dietUnknown": "Diet of {{name}} ({{detail}}), unknown ingredient",
+      "trigger": "Trigger of {{name}} ({{detail}})",
+      "dislike": "{{detail}}, “never” for {{name}}",
+      "avoid": "{{detail}}, “to avoid” for {{name}}",
+      "fodmap": "Over the limit of {{name}} ({{detail}})",
+      "fodmapUnknown": "FODMAPs not evaluated, for {{name}}",
+      "repeated": "Already on the menu this week",
+      "budget": "Above the budget of the household"
+    },
+    "cause": {
+      "season_one": "Out of season: {{count}} recipe",
+      "season_other": "Out of season: {{count}} recipes",
+      "time_one": "Too long for the times of this meal: {{count}} recipe",
+      "time_other": "Too long for the times of this meal: {{count}} recipes",
+      "picnic_one": "Not to take away: {{count}} recipe",
+      "picnic_other": "Not to take away: {{count}} recipes",
+      "allergen_one": "Allergy of {{name}} ({{detail}}): {{count}} recipe",
+      "allergen_other": "Allergy of {{name}} ({{detail}}): {{count}} recipes",
+      "allergenUnknown_one": "Allergens not given, for {{name}}: {{count}} recipe",
+      "allergenUnknown_other": "Allergens not given, for {{name}}: {{count}} recipes",
+      "diet_one": "Diet of {{name}} ({{detail}}): {{count}} recipe",
+      "diet_other": "Diet of {{name}} ({{detail}}): {{count}} recipes",
+      "dietUnknown_one": "Diet of {{name}} ({{detail}}), unknown ingredient: {{count}} recipe",
+      "dietUnknown_other": "Diet of {{name}} ({{detail}}), unknown ingredient: {{count}} recipes",
+      "trigger_one": "Trigger of {{name}} ({{detail}}): {{count}} recipe",
+      "trigger_other": "Trigger of {{name}} ({{detail}}): {{count}} recipes",
+      "dislike_one": "{{detail}}, “never” for {{name}}: {{count}} recipe",
+      "dislike_other": "{{detail}}, “never” for {{name}}: {{count}} recipes",
+      "fodmap_one": "Over the limit of {{name}} ({{detail}}): {{count}} recipe",
+      "fodmap_other": "Over the limit of {{name}} ({{detail}}): {{count}} recipes",
+      "fodmapUnknown_one": "FODMAPs not evaluated, for {{name}}: {{count}} recipe",
+      "fodmapUnknown_other": "FODMAPs not evaluated, for {{name}}: {{count}} recipes",
+      "repeated_one": "Already on the menu this week: {{count}} recipe",
+      "repeated_other": "Already on the menu this week: {{count}} recipes"
+    },
+    "watch": "to watch: {{foods}}",
+    "pastDays": "Past days ({{count}})",
+    "itemMeals_one": "For {{count}} meal",
+    "itemMeals_other": "For {{count}} meals",
+    "itemMore": "Options",
+    "generated_one": "{{count}} meal proposed",
+    "generated_other": "{{count}} meals proposed",
+    "generatedNone": "No meal changed.",
+    "undo": "Undo",
+    "lead": "Tap a meal to see or change it.",
+    "more": "More actions",
+    "moreSummary": "Time per day, leftovers, another week"
+  },
+  "checkout": {
+    "open": "Go to the till",
+    "title": "Till",
+    "expected": "To pay: {{amount}}",
+    "paid": "Amount paid (€)",
+    "discount": "Discount on the total (€, optional)",
+    "validate": "Check",
+    "errorPaid": "Give the amount paid, for example 23.40.",
+    "errorDiscount": "Write the discount as an amount, for example 2.00.",
+    "ok": "Difference of {{amount}}: all good.",
+    "checkMore": "Paid {{amount}} more than expected, beyond {{tolerance}}: check the receipt.",
+    "checkLess": "Paid {{amount}} less than expected, beyond {{tolerance}}: check the receipt.",
+    "partial_one": "Partial total ({{count}} without a price): no conclusion possible.",
+    "partial_other": "Partial total ({{count}} without a price): no conclusion possible.",
+    "save": "Save the checkout",
+    "fix": "Correct",
+    "saved": "Checkout saved.",
+    "savedClosed": "Checkout saved, list closed.",
+    "undo": "Undo",
+    "done": "Done",
+    "tolerance": "Difference accepted at the till",
+    "checkReceipt": "Check the receipt"
+  },
+  "journal": {
+    "title": "Journal",
+    "intro": "Note your symptoms, to observe yourself and talk about it with a professional. The application draws no conclusion.",
+    "add": "Note how I feel",
+    "empty": "No note yet. “Note how I feel” notes a meal and how you feel.",
+    "noPeople": "First add a person in Household.",
+    "toHousehold": "Go to Household",
+    "newTitle": "Note how I feel",
+    "editTitle": "Edit the entry",
+    "back": "Back to the journal",
+    "person": "Person",
+    "date": "Date",
+    "time": "Time",
+    "notNoted": "Not noted",
+    "scale": {
+      "pain": "Pain",
+      "bloating": "Bloated tummy",
+      "gas": "Gas"
+    },
+    "scaleHint": "0: none; 10: the worst possible.",
+    "bristol": "Transit (Bristol scale)",
+    "bristolType": {
+      "1": "1: separate hard lumps",
+      "2": "2: lumpy sausage",
+      "3": "3: sausage with cracks",
+      "4": "4: smooth, soft sausage",
+      "5": "5: soft blobs",
+      "6": "6: fluffy pieces",
+      "7": "7: liquid"
+    },
+    "note": "Note (optional)",
+    "save": "Save",
+    "saved": "Entry saved.",
+    "nothing": "Note at least a symptom, the transit or a note.",
+    "errorPerson": "Choose the person.",
+    "errorMoment": "Give the date and time.",
+    "remove": "Delete the entry",
+    "removed": "Entry of {{time}} deleted.",
+    "notFound": "This entry no longer exists.",
+    "summary": {
+      "pain": "Pain {{value}}",
+      "bloating": "Bloated tummy {{value}}",
+      "gas": "Gas {{value}}",
+      "bristol": "Bristol {{value}}",
+      "personal": "{{label}} {{value}}"
+    },
+    "onlyNote": "Note only",
+    "unknownPerson": "Person removed",
+    "open": "{{time}}, {{person}}: edit",
+    "consult": "When to see a doctor",
+    "consultIntro": "See a doctor without waiting in case of:",
+    "signs": {
+      "blood": "blood in the stools or bleeding, whatever its supposed cause;",
+      "weight": "unexplained weight loss;",
+      "fever": "fever;",
+      "night": "symptoms that wake you at night;",
+      "transit": "a recent and lasting change of transit, above all after 50;",
+      "family": "a family history of colorectal cancer or inflammatory bowel disease."
+    },
+    "emergency": "In case of intense and sudden pain or an allergic reaction, call 112 (15 in France).",
+    "close": "Close",
+    "symptoms": {
+      "manage": "Symptoms of {{name}}",
+      "title": "Symptoms of {{name}}",
+      "intro": "Your own symptoms, only shown for this person. A hidden symptom is no longer offered, but its past scores stay.",
+      "name": "Symptom name",
+      "rename": "Rename",
+      "hide": "Hide",
+      "show": "Show",
+      "new": "New symptom",
+      "add": "Add",
+      "full": "{{max}} symptoms at most: hide one to add another."
+    },
+    "meals": {
+      "title": "Meals of the last 24 hours",
+      "hint": "Planned meals are marked as eaten: change those you skipped or altered. Saving confirms them.",
+      "eaten": "Eaten",
+      "skipped": "Skipped",
+      "changed": "Changed",
+      "instead": "What you ate instead"
+    },
+    "mealsLinked_one": "{{count}} linked meal",
+    "mealsLinked_other": "{{count}} linked meals",
+    "landmarks": {
+      "title": "What comes up often",
+      "link": "What comes up often",
+      "rule": "A landmark counts the meals eaten in the 24 hours before an entry where a symptom is noted at 1 or more (the transit is not counted). “Without symptom” counts the meals before an entry where every symptom noted is 0. Spices, oils and other pantry foods are not counted. These rules are fixed.",
+      "notDiagnosis": "A landmark is not a diagnosis.",
+      "off": "Landmarks are turned off in Household. Your entries are kept.",
+      "empty": "No landmark yet. They appear when meals linked to your entries come before a symptom noted.",
+      "before_one": "in {{count}} meal before a symptom (mean intensity {{mean}}/10)",
+      "before_other": "in {{count}} meals before a symptom (mean intensity {{mean}}/10)",
+      "without_one": "{{count}} meal without symptom",
+      "without_other": "{{count}} meals without symptom",
+      "meals": "See the meals",
+      "mealLine": "{{meal}} on {{day}}: {{name}} (symptom noted up to {{peak}}/10)",
+      "classify": "Classify",
+      "change": "Change the class",
+      "classNamed": "Classify {{food}}",
+      "classTitle": "Classify {{food}} for {{person}}",
+      "classIntro": "You alone decide: the application classes nothing by itself.",
+      "class": {
+        "watch": "To watch",
+        "avoid": "To avoid",
+        "none": "Remove the class"
+      },
+      "classHelp": {
+        "watch": "Flags the food in your landmarks, on the meals of the menu and in the shopping list, excluding nothing.",
+        "avoid": "Leaves the food out of this person’s menus, like a precise trigger."
+      },
+      "professional": "Talk to a health professional before removing a food, especially for a child, during pregnancy, or with a past or present eating disorder.",
+      "cancel": "Cancel",
+      "prompt": "For {{person}}: {{food}} is in {{count}} meals before a symptom.",
+      "promptWithout_one": "(and in {{count}} meal without symptom.)",
+      "promptWithout_other": "(and in {{count}} meals without symptom.)",
+      "seeMeals": "See the meals",
+      "ignore": "Ignore"
+    },
+    "deleteAll": {
+      "button": "Delete the whole journal",
+      "title": "Delete the whole journal?",
+      "warning_one": "This entry will be deleted from this device for good: no score, meal or note is kept. Backups already downloaded keep the journal; delete them too if you wish.",
+      "warning_other": "These {{count}} entries will be deleted from this device for good: no score, meal or note is kept. Backups already downloaded keep the journal; delete them too if you wish.",
+      "confirm": "Delete everything",
+      "cancel": "Cancel",
+      "done": "Journal deleted."
+    },
+    "lead": "Note how you feel after a meal."
+  },
+  "weekly": {
+    "title": "Spending by week",
+    "empty": "No purchase yet. Go to the till, or note prices in the store mode.",
+    "emptyStore": "No purchase in this store.",
+    "week": "Week of {{date}}",
+    "more": "{{amount}} more than the week before",
+    "less": "{{amount}} less than the week before",
+    "same": "Same as the week before",
+    "noted": "Prices noted",
+    "partial_one": "Partial: {{count}} without a price",
+    "partial_other": "Partial: {{count}} without a price",
+    "showMore": "Show more"
+  },
+  "receipt": {
+    "title": "Receipt check",
+    "back": "Back to the list",
+    "amounts": "Expected {{expected}} · paid {{paid}} · difference {{difference}}",
+    "expected": "Lines expected",
+    "markLabel": "{{name}} on the receipt",
+    "mark": {
+      "match": "Matches",
+      "repeated": "Charged several times",
+      "price": "Other price",
+      "absent": "Missing from the receipt"
+    },
+    "times": "Number of times",
+    "ticketPrice": "Price on the receipt (€)",
+    "noPrice": "no price",
+    "estimated": "estimated",
+    "extras": "Extra lines",
+    "extraLabel": "Article on the receipt",
+    "extraPrice": "Price (€)",
+    "addExtra": "Add the line",
+    "removeExtra": "Remove {{name}}",
+    "explained": "Explained by the anomalies: {{amount}}",
+    "unexplained": "Left unexplained: {{amount}}",
+    "desk": "Summary for the desk",
+    "deskTitle": "Anomalies of the receipt",
+    "copy": "Copy the text",
+    "copied": "Text copied.",
+    "close": "Close",
+    "anomaly": {
+      "repeated": "{{name}}: charged {{times}} times, {{amount}} too much",
+      "price": "{{name}}: {{ticket}} instead of {{shelf}}, difference {{amount}}",
+      "absent": "{{name}}: missing from the receipt, {{amount}} not counted",
+      "extra": "{{name}}: not bought, {{amount}}"
+    },
+    "net": "Total of the anomalies: {{amount}}",
+    "none": "No anomaly noted.",
+    "validate": "Save the check",
+    "saved": "Check saved; the receipt prices are the last ones known.",
+    "errorTimes": "Say how many times the article was charged, 2 or more.",
+    "errorPrice": "Give the price read on the receipt, for example 2.99.",
+    "errorExtra": "Give the name and price of the line, for example Batteries and 4.90.",
+    "notFound": "This checkout no longer exists."
+  },
+  "ui": {
+    "showMore": "Show more ({{count}} more)",
+    "foldOpen": "Show",
+    "foldClose": "Hide"
+  },
+  "unitNames": {
+    "g": "grams",
+    "kg": "kilos",
+    "ml": "millilitres",
+    "l": "litres",
+    "piece": "pieces",
+    "bunch": "bunches"
+  }
+}

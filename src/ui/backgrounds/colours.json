@@ -1,0 +1,80 @@
+{
+  "shopping": {
+    "default": "brown",
+    "yellow": [0, 3],
+    "green": [1, 2, 9, 10, 11, 13, 14, 15, 17, 18, 19],
+    "orange": [4],
+    "red": [5, 8, 12, 16]
+  },
+  "menus": {
+    "default": "cream",
+    "yellow": [0, 6],
+    "red": [2, 28, 29],
+    "green": [3, 24, 25, 26, 27],
+    "blue": [4, 5],
+    "brown": [7, 8, 15, 16, 17, 18, 19, 20, 30]
+  },
+  "recipes": {
+    "default": "brown",
+    "yellow": [0],
+    "cream": [1, 22, 23, 28, 29, 32],
+    "blue": [6, 7, 9, 24],
+    "orange": [10, 11, 12],
+    "red": [16, 17, 18, 19, 20, 21, 30, 31, 33],
+    "green": [25]
+  },
+  "household": {
+    "default": "brown",
+    "cream": [1],
+    "orange": [2, 4, 6, 8, 10, 12],
+    "white": [14, 15, 17, 18, 19, 20, 21, 22],
+    "green": [23, 30, 31, 32],
+    "yellow": [16, 24, 25, 26, 27, 28, 29]
+  },
+  "catalogue": {
+    "default": "brown",
+    "yellow": [0],
+    "cream": [2, 4, 6, 8, 13],
+    "blue": [3],
+    "red": [5],
+    "green": [7],
+    "orange": [9],
+    "white": [10, 11]
+  },
+  "checkout": {
+    "default": "blue",
+    "yellow": [0, 6],
+    "white": [1, 14],
+    "orange": [4],
+    "red": [5, 7],
+    "brown": [8, 9],
+    "cream": [13]
+  },
+  "prices": {
+    "default": "brown",
+    "yellow": [0, 3],
+    "white": [1],
+    "blue": [2, 5],
+    "orange": [4],
+    "red": [6],
+    "cream": [8]
+  },
+  "journal": {
+    "default": "brown",
+    "yellow": [0, 3],
+    "orange": [1],
+    "blue": [2],
+    "red": [4]
+  },
+  "data": {
+    "default": "cream",
+    "yellow": [0, 16, 17, 18, 21, 22, 23, 40, 41, 44, 45, 46, 47, 64, 65],
+    "orange": [1, 2, 3, 6, 7, 8],
+    "red": [4, 5, 27, 28, 42, 43, 51, 52, 61, 62, 63, 66, 67, 68],
+    "brown": [9, 10, 13, 14, 15, 48, 49, 50],
+    "blue": [11, 12, 56, 57],
+    "green": [
+      19, 20, 24, 25, 26, 29, 30, 31, 35, 36, 53, 54, 55, 58, 59, 60, 69, 70
+    ]
+  }
+}

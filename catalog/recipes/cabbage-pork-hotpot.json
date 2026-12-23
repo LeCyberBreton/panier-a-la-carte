@@ -1,0 +1,74 @@
+{
+  "id": "cabbage-pork-hotpot",
+  "title": {
+    "fr": "Potée au chou vert, porc et légumes",
+    "en": "Green cabbage, pork and vegetable hotpot"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 20,
+  "cookMinutes": 90,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "pork-loin",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "green-cabbage",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "turnip",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 600,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 6,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Coupez le porc en gros morceaux, mettez-le dans une grande cocotte avec le thym, couvrez d’eau froide et portez à frémissement ; écumez.",
+      "Laissez cuire 45 minutes à petit feu.",
+      "Ajoutez les carottes et les navets en tronçons, le chou en quartiers et les pommes de terre ; salez.",
+      "Laissez cuire encore 45 minutes. Poivrez et servez le bouillon à part."
+    ],
+    "en": [
+      "Cut the pork into large pieces, put it in a large casserole with the thyme, cover with cold water and bring to a simmer; skim.",
+      "Simmer gently for 45 minutes.",
+      "Add the carrots and the turnips in chunks, the cabbage in quarters and the potatoes; salt.",
+      "Cook for 45 more minutes. Season with pepper and serve the broth on the side."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "pork-loin",
+  "seasons": ["autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

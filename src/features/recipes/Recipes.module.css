@@ -1,0 +1,127 @@
+.list {
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.detail {
+  display: block;
+  font-size: var(--font-size-s);
+}
+
+.notice {
+  text-shadow: none;
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  font-size: var(--font-size-s);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.group {
+  margin: var(--space-3) 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+
+/* Smallest comfortable touch target (ACC-01). */
+.button,
+.field {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  font: inherit;
+}
+
+.button {
+  padding: 0 var(--space-3);
+}
+
+.field {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.name {
+  flex: 1 1 8rem;
+}
+
+.quantity {
+  width: 6rem;
+}
+
+.facts dt {
+  font-weight: bold;
+}
+
+.facts dd {
+  margin: 0 0 var(--space-2);
+}
+
+.steps {
+  white-space: pre-wrap;
+}
+
+.error {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border) solid var(--color-line-strong);
+  border-radius: var(--radius-small);
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-2) 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A label of a recipe, on its chip (DSG-06, like the tags). */
+.label {
+  text-shadow: none;
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-chip);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-s);
+  font-weight: 600;
+}
+
+/* Read aloud, not shown: what an arrow stands for. */
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

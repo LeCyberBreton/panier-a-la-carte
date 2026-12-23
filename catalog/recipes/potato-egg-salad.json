@@ -1,0 +1,73 @@
+{
+  "id": "potato-egg-salad",
+  "title": {
+    "fr": "Salade de pommes de terre aux œufs et à la ciboulette",
+    "en": "Potato salad with eggs and chives"
+  },
+  "servings": 4,
+  "meals": ["lunch"],
+  "prepMinutes": 15,
+  "cookMinutes": 20,
+  "restMinutes": 30,
+  "lines": [
+    {
+      "ingredient": "potato",
+      "quantity": 800,
+      "optional": false
+    },
+    {
+      "ingredient": "egg",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "chives",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "wine-vinegar",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites cuire les pommes de terre entières dans l’eau salée 20 minutes environ, jusqu’à ce qu’une lame y entre facilement.",
+      "En même temps, faites cuire les œufs 10 minutes dans l’eau bouillante, puis refroidissez-les.",
+      "Mélangez l’huile, le vinaigre, le sel et le poivre.",
+      "Épluchez les pommes de terre encore tièdes, coupez-les en rondelles et mélangez-les avec la sauce.",
+      "Ajoutez les œufs écalés et coupés en quartiers, et la ciboulette ciselée.",
+      "Laissez refroidir au moins 30 minutes. Se transporte bien dans une boîte fermée."
+    ],
+    "en": [
+      "Cook the whole potatoes in salted water for about 20 minutes, until a knife goes in easily.",
+      "At the same time, boil the eggs for 10 minutes, then cool them.",
+      "Mix the oil, the vinegar, the salt and the pepper.",
+      "Peel the potatoes while still warm, slice them and toss them with the dressing.",
+      "Add the shelled eggs cut in quarters, and the snipped chives.",
+      "Leave to cool for at least 30 minutes. Travels well in a closed box."
+    ]
+  },
+  "portable": true,
+  "equipment": [],
+  "main": "potato",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

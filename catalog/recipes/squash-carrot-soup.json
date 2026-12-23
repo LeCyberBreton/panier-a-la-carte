@@ -1,0 +1,74 @@
+{
+  "id": "squash-carrot-soup",
+  "title": {
+    "fr": "Velouté de potimarron et carottes",
+    "en": "Red kuri squash and carrot soup"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 30,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "red-kuri-squash",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "ginger",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "lactose-free-milk",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Lavez le potimarron (sa peau se mange), retirez les graines et coupez-le en morceaux ; coupez les carottes et les pommes de terre en rondelles.",
+      "Faites revenir le gingembre râpé 1 minute dans l’huile, ajoutez les légumes et couvrez d’eau à hauteur, sans bouillon du commerce.",
+      "Laissez cuire 25 minutes, jusqu’à ce que tout soit tendre.",
+      "Mixez avec le lait, salez et poivrez."
+    ],
+    "en": [
+      "Wash the squash (its skin can be eaten), take out the seeds and cut it into pieces; slice the carrots and the potatoes.",
+      "Fry the grated ginger in the oil for 1 minute, add the vegetables and just cover with water; use no ready-made stock.",
+      "Cook for 25 minutes, until everything is tender.",
+      "Blend with the milk and season with salt and pepper."
+    ]
+  },
+  "portable": true,
+  "equipment": ["processor"],
+  "main": "red-kuri-squash",
+  "seasons": ["autumn", "winter"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

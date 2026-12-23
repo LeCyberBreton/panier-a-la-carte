@@ -1,0 +1,7 @@
+# actionlint 1.7.12 does not know the "$/" syntax yet, which zizmor requires
+# for the workflows of this repository (CTL-008). Only that message is ignored.
+# Remove this file once actionlint accepts "$/".
+paths:
+  .github/workflows/deploy.yml:
+    ignore:
+      - 'reusable workflow call "\$/\.github/workflows/[a-z-]+\.yml" at "uses" is not following the format'

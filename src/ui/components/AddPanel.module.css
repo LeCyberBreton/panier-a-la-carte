@@ -1,0 +1,67 @@
+/* A dashed button that opens the fields to add with. */
+.add {
+  margin: var(--space-3) 0;
+}
+
+.button {
+  text-shadow: none;
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  min-height: var(--action-height);
+  list-style: none;
+  background: var(--color-surface);
+  border: var(--border) dashed var(--color-line-strong);
+  border-radius: var(--radius-action);
+  font-size: var(--font-size-l);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Open, the button becomes the heading of the fields (P11). */
+.heading {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--target-min);
+  list-style: none;
+  font-size: var(--font-size-l);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.title {
+  flex: 1;
+}
+
+.button .title {
+  flex: none;
+}
+
+.hide {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  color: var(--color-accent);
+  font-size: var(--font-size-m);
+}
+
+/* Upside down: it folds the fields away. */
+.hide svg {
+  transform: rotate(180deg);
+}
+
+.button::-webkit-details-marker,
+.heading::-webkit-details-marker {
+  display: none;
+}
+
+.button svg,
+.heading > svg {
+  color: var(--color-accent);
+}
+
+.body {
+  padding-top: var(--space-3);
+}

@@ -1,0 +1,69 @@
+{
+  "id": "beef-carrot-stew",
+  "title": {
+    "fr": "Bœuf aux carottes",
+    "en": "Beef and carrot stew"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 20,
+  "cookMinutes": 150,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "braising-beef",
+      "quantity": 480,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 700,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 600,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 6,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Coupez le bœuf en gros cubes et faites-le dorer dans l’huile, dans une cocotte.",
+      "Ajoutez les carottes en rondelles épaisses, le thym et 50 cl d’eau ; salez, couvrez.",
+      "Laissez mijoter 2 heures à feu très doux.",
+      "Ajoutez les pommes de terre en morceaux et laissez cuire encore 30 minutes ; poivrez."
+    ],
+    "en": [
+      "Cut the beef into large cubes and brown it in the oil, in a casserole.",
+      "Add the carrots in thick slices, the thyme and 500 ml of water; salt and cover.",
+      "Simmer very gently for 2 hours.",
+      "Add the potatoes in pieces and cook for 30 more minutes; season with pepper."
+    ]
+  },
+  "portable": false,
+  "equipment": ["pressureCooker"],
+  "main": "braising-beef",
+  "seasons": ["autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

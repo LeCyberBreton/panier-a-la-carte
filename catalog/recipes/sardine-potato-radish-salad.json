@@ -1,0 +1,79 @@
+{
+  "id": "sardine-potato-radish-salad",
+  "title": {
+    "fr": "Salade de pommes de terre, sardines et radis",
+    "en": "Potato, sardine and radish salad"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 20,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "canned-sardines",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 800,
+      "optional": false
+    },
+    {
+      "ingredient": "radish",
+      "quantity": 320,
+      "optional": false
+    },
+    {
+      "ingredient": "chives",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "wine-vinegar",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites cuire les pommes de terre 20 minutes à l’eau salée, puis coupez-les en rondelles tièdes.",
+      "Coupez les radis en fines rondelles et ciselez la ciboulette.",
+      "Mélangez l’huile, le vinaigre, le jus de citron, le sel et le poivre ; versez sur les pommes de terre encore tièdes.",
+      "Ajoutez les radis et les sardines égouttées en morceaux, parsemez de ciboulette. Se garde au frais jusqu’au lendemain."
+    ],
+    "en": [
+      "Boil the potatoes in salted water for 20 minutes, then slice them while warm.",
+      "Slice the radishes thinly and chop the chives.",
+      "Mix the oil, the vinegar, the lemon juice, the salt and the pepper; pour it over the warm potatoes.",
+      "Add the radishes and the drained sardines in pieces, and scatter the chives. It keeps in the fridge until the next day."
+    ]
+  },
+  "portable": true,
+  "equipment": [],
+  "main": "canned-sardines",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "egg-fried-brown-rice",
+  "title": {
+    "fr": "Riz complet sauté aux œufs et aux légumes",
+    "en": "Egg fried brown rice with vegetables"
+  },
+  "servings": 2,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 35,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "brown-rice",
+      "quantity": 140,
+      "optional": false
+    },
+    {
+      "ingredient": "egg",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 180,
+      "optional": false
+    },
+    {
+      "ingredient": "bok-choy",
+      "quantity": 150,
+      "optional": false
+    },
+    {
+      "ingredient": "spring-onion-greens",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "ginger",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "soy-sauce",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 20,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites cuire le riz complet à l’eau environ 30 minutes, puis égouttez-le. Il est encore meilleur cuit la veille.",
+      "Coupez les carottes en petits dés, émincez le pak-choï et râpez le gingembre.",
+      "Dans une grande poêle ou un wok, faites sauter les carottes 5 minutes dans l’huile, puis le pak-choï et le gingembre 2 minutes.",
+      "Poussez les légumes sur le côté, battez les œufs et brouillez-les dans la poêle.",
+      "Ajoutez le riz et la sauce soja, mélangez 3 minutes à feu vif.",
+      "Parsemez de vert de cébette émincé."
+    ],
+    "en": [
+      "Boil the brown rice for about 30 minutes, then drain it. It is even better cooked the day before.",
+      "Dice the carrots, slice the bok choy and grate the ginger.",
+      "In a large frying pan or a wok, stir-fry the carrots in the oil for 5 minutes, then the bok choy and the ginger for 2 minutes.",
+      "Push the vegetables aside, beat the eggs and scramble them in the pan.",
+      "Add the rice and the soy sauce, and stir over high heat for 3 minutes.",
+      "Scatter the sliced spring onion greens."
+    ]
+  },
+  "portable": true,
+  "equipment": [],
+  "main": "brown-rice",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

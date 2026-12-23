@@ -1,0 +1,79 @@
+{
+  "id": "warm-lentils-soft-egg",
+  "title": {
+    "fr": "Lentilles tièdes aux carottes et œuf mollet",
+    "en": "Warm lentils with carrots and a soft-boiled egg"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 15,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "canned-lentils",
+      "quantity": 180,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "spinach",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "egg",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "wine-vinegar",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "chives",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Égouttez et rincez bien les lentilles : le rinçage retire une partie des FODMAP.",
+      "Faites cuire les carottes en petits dés 10 minutes à l’eau salée, ajoutez les lentilles 2 minutes pour les réchauffer, égouttez.",
+      "Faites cuire les œufs 6 minutes à l’eau bouillante, rafraîchissez-les et écalez-les.",
+      "Mélangez lentilles, carottes et jeunes pousses d’épinard avec l’huile, le vinaigre et la ciboulette ; posez un œuf sur chaque assiette."
+    ],
+    "en": [
+      "Drain and rinse the lentils well: rinsing removes part of the FODMAPs.",
+      "Boil the diced carrots in salted water for 10 minutes, add the lentils for 2 minutes to warm them, and drain.",
+      "Boil the eggs for 6 minutes, cool them in cold water and peel them.",
+      "Toss the lentils, the carrots and the baby spinach with the oil, the vinegar and the chives; lay an egg on each plate."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "canned-lentils",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

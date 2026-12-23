@@ -65,13 +65,7 @@ Chaque étape renvoie vers la règle qu'elle applique.
   il publie les résultats du projet, et l'action `ossf/scorecard-action@*`
   DOIT figurer dans la liste de [GH-030](3_reglages_github.md#dépôt--actions--general).
   Supprimé, retirer aussi cette action de la liste.
-- **NEW-027** Reprendre ou supprimer le dossier `examples` : il contient du
-  code d'exemple que le projet peut copier
-  ([JOU-014](17_journalisation.md#journaux-de-sécurité)). Supprimé, retirer
-  aussi le script `test:examples` de `package.json`, son appel dans le script
-  `check` de `package.json` (sinon `npm run check` échoue), l'étape « Test the
-  examples » de `.github/workflows/docs.yml` et la ligne correspondante de
-  [11_controles.md](11_controles.md#outils).
+- **NEW-027** (retirée) Reprise ou suppression des exemples de code du modèle.
 
 ## 4. Avant les premières données personnelles
 

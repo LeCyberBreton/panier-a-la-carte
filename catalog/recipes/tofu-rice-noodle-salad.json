@@ -1,0 +1,81 @@
+{
+  "id": "tofu-rice-noodle-salad",
+  "title": {
+    "fr": "Salade de nouilles de riz au tofu, concombre et carottes",
+    "en": "Rice noodle salad with tofu, cucumber and carrots"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 20,
+  "cookMinutes": 10,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "rice-vermicelli",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "firm-tofu",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "cucumber",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 320,
+      "optional": false
+    },
+    {
+      "ingredient": "spring-onion-greens",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "ginger",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "soy-sauce",
+      "quantity": 45,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 40,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites tremper ou cuire les nouilles de riz comme indiqué sur le paquet, rafraîchissez-les et égouttez-les.",
+      "Coupez le tofu en dés et faites-le dorer 6 minutes dans la moitié de l’huile.",
+      "Coupez le concombre et les carottes en fins bâtonnets.",
+      "Mélangez la sauce soja, le reste d’huile, le jus de citron et le gingembre râpé.",
+      "Réunissez tout et parsemez de vert de cébette. Se garde au frais jusqu’au lendemain."
+    ],
+    "en": [
+      "Soak or boil the rice noodles as the packet says, rinse them in cold water and drain.",
+      "Dice the tofu and fry it in half the oil for 6 minutes until golden.",
+      "Cut the cucumber and the carrots into thin sticks.",
+      "Mix the soy sauce, the rest of the oil, the lemon juice and the grated ginger.",
+      "Toss everything together and scatter the spring onion greens. It keeps in the fridge until the next day."
+    ]
+  },
+  "portable": true,
+  "equipment": [],
+  "main": "firm-tofu",
+  "seasons": ["spring", "summer", "autumn"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

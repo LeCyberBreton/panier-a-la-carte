@@ -1,0 +1,117 @@
+/* The parts of the shopping screens drawn for simplicity (SIM). */
+
+/* The less used actions of a list, in their fold. */
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+/* Items to add by touching their drawing: three in a row on a phone. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-2) 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 6rem;
+  padding: var(--space-2);
+  border-color: var(--color-line);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-card);
+}
+
+/* One aisle in its card (LIS-02). */
+/* The card of an aisle: a band of its colour on top (C3). */
+.group {
+  border-top: var(--space-1) solid var(--aisle);
+  margin: var(--space-4) 0;
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-1);
+}
+
+.aisleTitle {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin: 0;
+  font-size: var(--font-size-l);
+}
+
+.groupList {
+  margin: var(--space-2) 0 0;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.withIcon {
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+/* "Change", the one button of an item: a quiet pill (S9). */
+.edit {
+  background: var(--color-surface);
+  border-color: var(--color-line);
+  border-radius: var(--radius-pill);
+}
+
+.edit svg {
+  color: var(--color-accent);
+}
+
+/* A list in its card: its name leads to it, its progress under it. */
+.listCard {
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-3) 0;
+  padding: var(--space-2) var(--space-4) var(--space-1);
+  text-shadow: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.listLink {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--target-min);
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--font-size-l);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Removing a list is rare: a quiet word at the end of its card. */
+.listRemove {
+  align-self: flex-end;
+  padding: 0 var(--space-2);
+}
+
+/* A store: its name on its own line, its buttons under it. */
+.storeName {
+  flex-basis: 100%;
+  font-weight: 600;
+}

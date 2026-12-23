@@ -1,0 +1,14 @@
+// Preproduction: the Worker that serves the build of the main branch.
+{
+  "name": "panier-a-la-carte-preprod",
+  "compatibility_date": "2026-12-04",
+  "assets": {
+    "directory": "./dist",
+  },
+  // The address is https://<name>.<account subdomain>.workers.dev.
+  "workers_dev": true,
+  // Wrangler sends no usage statistics.
+  "send_metrics": false,
+  // No extra address for each uploaded version.
+  "preview_urls": false,
+}

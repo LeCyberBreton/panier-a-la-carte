@@ -1,0 +1,73 @@
+{
+  "id": "chicken-carrots-thyme",
+  "title": {
+    "fr": "Poulet aux carottes et au thym",
+    "en": "Chicken with carrots and thyme"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 35,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "chicken-breast",
+      "quantity": 600,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 500,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "parsley",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Épluchez les carottes et coupez-les en rondelles.",
+      "Coupez les filets de poulet en morceaux.",
+      "Dans une cocotte, faites dorer le poulet dans l’huile 5 minutes, puis réservez-le.",
+      "Faites revenir les carottes 5 minutes, ajoutez le thym, 10 cl d’eau, le sel et le poivre.",
+      "Couvrez et laissez cuire 20 minutes à feu doux.",
+      "Remettez le poulet, poursuivez 5 minutes à couvert et parsemez de persil ciselé."
+    ],
+    "en": [
+      "Peel the carrots and slice them into rounds.",
+      "Cut the chicken breasts into pieces.",
+      "In a casserole, brown the chicken in the oil for 5 minutes, then set it aside.",
+      "Soften the carrots for 5 minutes, then add the thyme, 100 ml of water, the salt and the pepper.",
+      "Cover and cook over a low heat for 20 minutes.",
+      "Put the chicken back, cook for 5 more minutes, covered, and scatter with chopped parsley."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "chicken-breast",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

@@ -1,0 +1,41 @@
+/* The parts of the journal list drawn as cards (LIS-02). */
+.days > li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+/* A day in its card; the caution in its own, quiet (SAN-07). */
+.day,
+.caution {
+  text-shadow: none;
+  margin: var(--space-3) 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.day > h2 {
+  margin: 0;
+  font-size: var(--font-size-l);
+}
+
+.caution {
+  display: flex;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+  box-shadow: none;
+  font-size: var(--font-size-s);
+}
+
+.caution > svg {
+  flex: none;
+  color: var(--color-accent);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}

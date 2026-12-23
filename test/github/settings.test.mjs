@@ -36,7 +36,7 @@ const conforming = () => ({
         { context: 'two', integration_id: 15368 }, { context: 'a / one', integration_id: 15368 }] } },
     ],
   },
-  productionBranches: ['main'],
+  deploymentPolicies: { preproduction: ['branch main'], production: ['tag v*'] },
   hooks: [],
   deployKeys: [],
   collaborators: [{ login: 'LeCyberBreton' }],
@@ -65,7 +65,7 @@ const DEVIATIONS = {
   'GH-043': (d) => without(d, 'required_signatures'),
   'GH-044': (d) => { param(d, 'required_status_checks').required_status_checks.pop(); },
   'GH-045': (d) => { d.ruleset.bypass_actors.push({ actor_type: 'RepositoryRole' }); },
-  'GH-050': (d) => { d.productionBranches = []; },
+  'GH-050': (d) => { d.deploymentPolicies.production = []; },
   'GH-060': (d) => { d.repo.has_pages = true; },
   'GH-061': (d) => { d.hooks.push({}); },
   'GH-062': (d) => { d.collaborators.push({ login: 'jean' }); },
@@ -92,6 +92,21 @@ for (const [id, change] of Object.entries(DEVIATIONS)) {
   });
 }
 
+test('GH-050 refuses any other branch, tag or missing environment', () => {
+  for (const policies of [
+    {},
+    { production: ['tag v*'] },
+    { preproduction: ['branch main'] },
+    { preproduction: ['branch main'], production: ['branch main'] },
+    { preproduction: ['branch main'], production: ['branch v*'] },
+    { preproduction: ['branch main'], production: ['tag v*', 'branch main'] },
+    { preproduction: ['tag main'], production: ['tag v*'] },
+  ]) {
+    const r = checkSettings({ ...conforming(), deploymentPolicies: policies }, expected);
+    assert.deepEqual(ids(r.failed), ['GH-050'], JSON.stringify(policies));
+  }
+});
+
 test('a missing answer is "not verified", never "ok"', () => {
   const r = checkSettings({}, expected);
   assert.equal(r.passed.length, 0);
@@ -106,5 +121,7 @@ test('a missing ruleset fails the ruleset checks', () => {
 test('the expected lists can be read from the spec', () => {
   const e = parseSpec(readFileSync(SPEC, 'utf8').replace(/\r\n/g, '\n'));
   assert.ok(e.checks.includes('docs / check'));
+  assert.ok(e.checks.includes('checks'));
+  assert.ok(e.actions.includes('astral-sh/setup-uv@*'));
   assert.throws(() => parseSpec('# nothing here'), /cannot read/);
 });

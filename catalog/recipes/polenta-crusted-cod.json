@@ -1,0 +1,79 @@
+{
+  "id": "polenta-crusted-cod",
+  "title": {
+    "fr": "Cabillaud en croûte de polenta, panais et carottes rôtis",
+    "en": "Polenta-crusted cod with roast parsnips and carrots"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 20,
+  "cookMinutes": 30,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "cod-fillet",
+      "quantity": 480,
+      "optional": false
+    },
+    {
+      "ingredient": "polenta",
+      "quantity": 80,
+      "optional": false
+    },
+    {
+      "ingredient": "egg",
+      "quantity": 1,
+      "optional": false
+    },
+    {
+      "ingredient": "parsnip",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "parsley",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Préchauffez le four à 200 °C. Coupez les panais et les carottes en bâtonnets, mélangez-les avec la moitié de l’huile et le sel, et enfournez 15 minutes.",
+      "Trempez les morceaux de cabillaud dans l’œuf battu puis dans la polenta mêlée au persil haché.",
+      "Posez-les sur les légumes, arrosez du reste d’huile et enfournez 15 minutes.",
+      "Servez avec le jus de citron."
+    ],
+    "en": [
+      "Heat the oven to 200 °C. Cut the parsnips and the carrots into sticks, toss them with half the oil and the salt, and roast for 15 minutes.",
+      "Dip the pieces of cod in the beaten egg, then in the polenta mixed with the chopped parsley.",
+      "Lay them on the vegetables, drizzle with the rest of the oil and roast for 15 minutes.",
+      "Serve with the lemon juice."
+    ]
+  },
+  "portable": false,
+  "equipment": ["oven"],
+  "main": "cod-fillet",
+  "seasons": ["autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

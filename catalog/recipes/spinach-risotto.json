@@ -1,0 +1,81 @@
+{
+  "id": "spinach-risotto",
+  "title": {
+    "fr": "Risotto aux épinards, courgette et parmesan",
+    "en": "Spinach, courgette and parmesan risotto"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 10,
+  "cookMinutes": 30,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "risotto-rice",
+      "quantity": 320,
+      "optional": false
+    },
+    {
+      "ingredient": "spinach",
+      "quantity": 320,
+      "optional": false
+    },
+    {
+      "ingredient": "zucchini",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "hard-cheese",
+      "quantity": 60,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites chauffer 1,2 litre d’eau salée. Coupez la courgette en petits dés.",
+      "Dans une casserole, faites nacrer le riz 2 minutes dans l’huile, sans bouillon du commerce, qui contient souvent oignon et ail.",
+      "Versez l’eau chaude louche par louche, en remuant, pendant 18 minutes ; ajoutez la courgette à mi-cuisson.",
+      "Ajoutez les épinards 2 minutes, puis, hors du feu, le beurre, le fromage râpé (parmesan ou autre pâte dure) et le jus de citron.",
+      "Poivrez et servez aussitôt."
+    ],
+    "en": [
+      "Heat 1.2 litres of salted water. Dice the courgette.",
+      "In a saucepan, toast the rice in the oil for 2 minutes; use no ready-made stock, which often holds onion and garlic.",
+      "Add the hot water ladle by ladle, stirring, for 18 minutes; add the courgette halfway through.",
+      "Add the spinach for 2 minutes then, off the heat, the butter, the grated cheese (parmesan or another hard cheese) and the lemon juice.",
+      "Season with pepper and serve at once."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "risotto-rice",
+  "seasons": ["spring", "summer", "autumn"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

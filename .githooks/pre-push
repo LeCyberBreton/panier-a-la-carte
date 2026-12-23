@@ -1,0 +1,17 @@
+#!/bin/sh
+# Blocks a push while a local commit or tag has a wrong identity (CONF-001).
+# Git gives one line per pushed reference:
+#   <local ref> <local id> <remote ref> <remote id>
+set -e
+
+while read -r _ local_id _ remote_id; do
+  # An id made of zeros is a missing side, whatever its length (SHA-1 or
+  # SHA-256): on the left, a deletion, which sends no commit.
+  case "$local_id" in *[!0]*) ;; *) continue ;; esac
+  from=$remote_id
+  # New branch, or remote commit that this clone does not have.
+  if ! git cat-file -e "$from^{commit}" 2>/dev/null; then
+    from=$(git merge-base "$local_id" origin/main 2>/dev/null || echo "$local_id")
+  fi
+  sh .githooks/run-pre-commit pre-push --from-ref "$from" --to-ref "$local_id" </dev/null
+done

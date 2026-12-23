@@ -1,0 +1,194 @@
+[
+  {
+    "picture": "potato",
+    "aisle": "vegetables",
+    "words": [
+      "pommes de terre",
+      "pomme de terre",
+      "patate",
+      "potato",
+      "potatoe"
+    ]
+  },
+  {
+    "picture": "roll",
+    "aisle": "hygiene",
+    "words": ["papier toilette", "mouchoir", "toilet paper", "tissue"]
+  },
+  {
+    "picture": "spray",
+    "aisle": "household",
+    "words": ["liquide vaisselle", "lessive", "eponge", "detergent", "sponge"]
+  },
+  {
+    "picture": "carrot",
+    "aisle": "vegetables",
+    "words": ["carotte", "carrot"]
+  },
+  {
+    "picture": "leek",
+    "aisle": "vegetables",
+    "words": ["poireau", "leek"]
+  },
+  {
+    "picture": "apple",
+    "aisle": "vegetables",
+    "words": ["pomme", "poire", "apple", "pear"]
+  },
+  {
+    "picture": "banana",
+    "aisle": "vegetables",
+    "words": ["banane", "banana"]
+  },
+  {
+    "picture": "tomato",
+    "aisle": "vegetables",
+    "words": ["tomate", "tomato", "tomatoe"]
+  },
+  {
+    "picture": "salad",
+    "aisle": "vegetables",
+    "words": ["salade", "laitue", "epinard", "lettuce", "salad", "spinach"]
+  },
+  {
+    "picture": "onion",
+    "aisle": "vegetables",
+    "words": ["oignon", "echalote", "ail", "onion", "shallot", "garlic"]
+  },
+  {
+    "picture": "lemon",
+    "aisle": "vegetables",
+    "words": ["citron", "orange", "clementine", "lemon"]
+  },
+  {
+    "picture": "bread",
+    "aisle": "bakery",
+    "words": ["pain", "baguette", "brioche", "bread"]
+  },
+  {
+    "picture": "milk",
+    "aisle": "chilled",
+    "words": ["lait", "milk"]
+  },
+  {
+    "picture": "yogurt",
+    "aisle": "chilled",
+    "words": ["yaourt", "yogourt", "fromage blanc", "yogurt", "yoghurt"]
+  },
+  {
+    "picture": "cheese",
+    "aisle": "chilled",
+    "words": [
+      "fromage",
+      "comte",
+      "emmental",
+      "gruyere",
+      "mozzarella",
+      "parmesan",
+      "chevre",
+      "cheese"
+    ]
+  },
+  {
+    "picture": "egg",
+    "aisle": "chilled",
+    "words": ["œuf", "oeuf", "egg"]
+  },
+  {
+    "picture": "butter",
+    "aisle": "chilled",
+    "words": ["beurre", "creme", "butter", "cream"]
+  },
+  {
+    "picture": "fish",
+    "aisle": "meatFish",
+    "words": [
+      "poisson",
+      "saumon",
+      "cabillaud",
+      "thon",
+      "sardine",
+      "fish",
+      "salmon",
+      "cod",
+      "tuna"
+    ]
+  },
+  {
+    "picture": "meat",
+    "aisle": "meatFish",
+    "words": [
+      "viande",
+      "poulet",
+      "boeuf",
+      "bœuf",
+      "steak",
+      "jambon",
+      "dinde",
+      "porc",
+      "meat",
+      "chicken",
+      "beef",
+      "ham",
+      "turkey",
+      "pork"
+    ]
+  },
+  {
+    "picture": "rice",
+    "aisle": "savoury",
+    "words": ["riz", "rice"]
+  },
+  {
+    "picture": "pasta",
+    "aisle": "savoury",
+    "words": ["pate", "spaghetti", "coquillette", "nouille", "pasta", "noodle"]
+  },
+  {
+    "picture": "oil",
+    "aisle": "savoury",
+    "words": ["huile", "vinaigre", "oil", "vinegar"]
+  },
+  {
+    "picture": "bag",
+    "aisle": "savoury",
+    "words": ["farine", "sucre", "sel", "flour", "sugar", "salt"]
+  },
+  {
+    "picture": "chocolate",
+    "aisle": "sweet",
+    "words": [
+      "chocolat",
+      "biscuit",
+      "gateau",
+      "confiture",
+      "chocolate",
+      "cookie",
+      "cake",
+      "jam"
+    ]
+  },
+  {
+    "picture": "bottle",
+    "aisle": "drinks",
+    "words": ["eau", "jus", "soda", "water", "juice"]
+  },
+  {
+    "picture": "mug",
+    "aisle": "drinks",
+    "words": ["cafe", "the", "tisane", "coffee", "tea"]
+  },
+  {
+    "picture": "soap",
+    "aisle": "hygiene",
+    "words": [
+      "savon",
+      "shampoing",
+      "dentifrice",
+      "gel douche",
+      "soap",
+      "shampoo",
+      "toothpaste"
+    ]
+  }
+]

@@ -1,0 +1,86 @@
+{
+  "id": "mackerel-quinoa-carrots",
+  "title": {
+    "fr": "Maquereau rôti, carottes au cumin et quinoa",
+    "en": "Roast mackerel with cumin carrots and quinoa"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 30,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "mackerel-fillet",
+      "quantity": 480,
+      "optional": false
+    },
+    {
+      "ingredient": "quinoa",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 480,
+      "optional": false
+    },
+    {
+      "ingredient": "green-beans",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "ground-cumin",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "parsley",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Préchauffez le four à 200 °C. Coupez les carottes en bâtonnets, mélangez-les avec la moitié de l’huile, le cumin et un peu de sel.",
+      "Enfournez les carottes 15 minutes.",
+      "Pendant ce temps, rincez le quinoa et faites-le cuire 15 minutes dans deux fois son volume d’eau salée ; faites cuire les haricots verts 8 minutes à l’eau bouillante.",
+      "Posez les filets de maquereau sur les carottes, peau dessous, arrosez du reste d’huile et enfournez 10 minutes.",
+      "Servez avec le quinoa et les haricots, arrosez de jus de citron et parsemez de persil."
+    ],
+    "en": [
+      "Heat the oven to 200 °C. Cut the carrots into sticks and toss them with half the oil, the cumin and a little salt.",
+      "Roast the carrots for 15 minutes.",
+      "Meanwhile, rinse the quinoa and cook it for 15 minutes in twice its volume of salted water; boil the green beans for 8 minutes.",
+      "Lay the mackerel fillets on the carrots, skin down, drizzle with the rest of the oil and roast for 10 minutes.",
+      "Serve with the quinoa and the beans, with lemon juice and parsley."
+    ]
+  },
+  "portable": false,
+  "equipment": ["oven"],
+  "main": "mackerel-fillet",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

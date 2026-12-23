@@ -1,0 +1,81 @@
+{
+  "id": "polenta-pizza",
+  "title": {
+    "fr": "Pizza de polenta à la mozzarella, poivrons et courgettes",
+    "en": "Polenta pizza with mozzarella, peppers and courgettes"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 20,
+  "cookMinutes": 35,
+  "restMinutes": 30,
+  "lines": [
+    {
+      "ingredient": "polenta",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "parmesan",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "mozzarella",
+      "quantity": 250,
+      "optional": false
+    },
+    {
+      "ingredient": "tomato",
+      "quantity": 180,
+      "optional": false
+    },
+    {
+      "ingredient": "bell-pepper",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "zucchini",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "basil",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Portez 1 litre d’eau salée à ébullition, versez la polenta en pluie et remuez 5 minutes ; ajoutez le parmesan.",
+      "Étalez-la sur une plaque huilée sur 1 cm d’épaisseur et laissez-la prendre 30 minutes.",
+      "Préchauffez le four à 220 °C. Enfournez la polenta 15 minutes, jusqu’à ce qu’elle dore.",
+      "Couvrez de tomates en rondelles, de poivron et de courgette en fines lamelles et de mozzarella en tranches ; arrosez d’huile.",
+      "Enfournez encore 15 minutes, parsemez de basilic et servez."
+    ],
+    "en": [
+      "Bring 1 litre of salted water to the boil, rain in the polenta and stir for 5 minutes; add the parmesan.",
+      "Spread it 1 cm thick on an oiled tray and let it set for 30 minutes.",
+      "Heat the oven to 220 °C. Bake the polenta for 15 minutes, until golden.",
+      "Top with sliced tomatoes, thin strips of pepper and courgette, and sliced mozzarella; drizzle with oil.",
+      "Bake for 15 more minutes, scatter the basil and serve."
+    ]
+  },
+  "portable": true,
+  "equipment": ["oven"],
+  "main": "polenta",
+  "seasons": ["summer", "autumn"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

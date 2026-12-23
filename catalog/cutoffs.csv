@@ -1,0 +1,9 @@
+subgroup,category,cutoff_g,source
+fructose,any,0.15,varney-2017
+lactose,any,1.00,varney-2017
+sorbitol,any,0.20,varney-2017
+mannitol,any,0.20,varney-2017
+fructans,grains,0.30,varney-2017
+fructans,other,0.20,varney-2017
+gos,grains,0.30,varney-2017
+gos,other,0.20,varney-2017

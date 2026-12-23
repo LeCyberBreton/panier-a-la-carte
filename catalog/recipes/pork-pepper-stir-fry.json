@@ -1,0 +1,81 @@
+{
+  "id": "pork-pepper-stir-fry",
+  "title": {
+    "fr": "Porc sauté aux poivrons et pak-choï, riz complet",
+    "en": "Pork stir-fry with peppers and bok choy, brown rice"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 35,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "pork-loin",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "bell-pepper",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "bok-choy",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "brown-rice",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "ginger",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "soy-sauce",
+      "quantity": 45,
+      "optional": false
+    },
+    {
+      "ingredient": "spring-onion-greens",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 20,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites cuire le riz complet à l’eau environ 30 minutes.",
+      "Coupez le porc en fines lamelles, le poivron et les carottes en bâtonnets, le pak-choï en morceaux ; râpez le gingembre.",
+      "Dans un wok, faites sauter le porc 4 minutes dans l’huile très chaude, puis réservez-le.",
+      "Faites sauter les carottes, le poivron et le gingembre 4 minutes, puis le pak-choï 2 minutes.",
+      "Remettez le porc, ajoutez la sauce soja, parsemez de vert de cébette et servez avec le riz."
+    ],
+    "en": [
+      "Boil the brown rice for about 30 minutes.",
+      "Cut the pork into thin strips, the pepper and the carrots into sticks and the bok choy into pieces; grate the ginger.",
+      "In a wok, stir-fry the pork in very hot oil for 4 minutes, then set it aside.",
+      "Stir-fry the carrots, the pepper and the ginger for 4 minutes, then the bok choy for 2 minutes.",
+      "Put the pork back, add the soy sauce, scatter the spring onion greens and serve with the rice."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "pork-loin",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

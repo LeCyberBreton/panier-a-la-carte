@@ -1,0 +1,46 @@
+.card {
+  text-shadow: none;
+  display: block;
+  box-sizing: border-box;
+  padding: var(--space-4);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.link {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: var(--target-min);
+  margin-bottom: var(--space-3);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-box);
+  height: var(--icon-box);
+  padding: var(--space-1);
+  color: var(--color-accent);
+  background: var(--color-chip);
+  border-radius: var(--radius-small);
+}
+
+.detail {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-s);
+  font-weight: 400;
+}

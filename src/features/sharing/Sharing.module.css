@@ -1,0 +1,21 @@
+.section {
+  margin: var(--space-4) 0;
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-l);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.button {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  font: inherit;
+}

@@ -1,0 +1,89 @@
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
+default_stages: [pre-commit]
+
+repos:
+  # Blocking checks first: they matter more than formatting.
+  - repo: local
+    hooks:
+      - id: check-privacy
+        name: personal data and secrets
+        entry: python -B scripts/check_privacy.py
+        language: python
+        pass_filenames: false
+        always_run: true
+      - id: check-file-length
+        name: file lengths
+        entry: python -B scripts/check_file_length.py
+        language: python
+        pass_filenames: false
+      - id: check-theme
+        name: theme tokens and hard-coded values
+        entry: python -B scripts/check_theme.py
+        language: python
+        pass_filenames: false
+        files: \.css$|^scripts/(check_theme|theme_)
+      - id: check-commit-message
+        name: commit message
+        entry: python -B scripts/check_commit_message.py
+        language: python
+        stages: [commit-msg]
+      - id: check-push
+        name: identities before push
+        entry: python -B scripts/check_push.py
+        language: python
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+
+  # Finds more kinds of secrets; it does not replace the privacy check.
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+      # Whole history, for continuous integration.
+      - id: gitleaks
+        alias: gitleaks-history
+        name: Detect secrets in the history
+        entry: gitleaks git --redact --no-banner
+        stages: [manual]
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: no-commit-to-branch
+        args: [--branch, main]
+      - id: check-case-conflict
+      - id: check-merge-conflict
+        # Without this, markers are only searched for during a merge.
+        args: [--assume-in-merge]
+      - id: check-added-large-files
+      - id: check-json
+      - id: check-yaml
+      - id: check-toml
+      - id: end-of-file-fixer
+
+  - repo: https://github.com/PyCQA/isort
+    rev: 9.0.2
+    hooks:
+      - id: isort
+
+  - repo: https://github.com/psf/black-pre-commit-mirror
+    rev: 26.10.1
+    hooks:
+      - id: black
+
+  - repo: local
+    hooks:
+      - id: eslint
+        name: eslint
+        entry: node node_modules/eslint/bin/eslint.js
+        args: [--max-warnings=0]
+        language: system
+        files: \.(js|jsx)$
+      # Runs the version locked in package-lock.json (needs "npm ci").
+      - id: prettier
+        name: prettier
+        entry: node node_modules/prettier/bin/prettier.cjs
+        args: [--write, --ignore-unknown]
+        language: system
+        types: [text]

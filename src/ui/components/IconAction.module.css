@@ -1,0 +1,29 @@
+/* A universal action as an icon alone (SIM-13): a 44 px square at least. */
+.action {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--target-min);
+  height: var(--target-min);
+  padding: 0;
+  color: var(--color-accent);
+  background: var(--color-surface);
+  border: var(--border) solid var(--color-line);
+  border-radius: var(--radius-small);
+  text-shadow: none;
+  cursor: pointer;
+  transition: transform var(--duration-fast);
+}
+
+.action:active {
+  transform: scale(0.94);
+}
+
+/* Delete: the error colour on a pale ground (COL-02). */
+.remove {
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger-soft);
+}

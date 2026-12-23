@@ -1,0 +1,84 @@
+/*
+ * Colour tokens of the aisles and of the tabs, kept beside tokens.css so
+ * that each file stays short (DSG-01). scripts/check_theme.py reads both.
+ */
+:root {
+  /* Aisles (C3, COL-03): a pale ground and an ink, always beside the
+     name of the aisle (DSG-05). */
+  --color-aisle-vegetables: #dff2d3;
+  --color-aisle-vegetables-ink: #2f7d32;
+  --color-aisle-bakery: #fbe7c2;
+  --color-aisle-bakery-ink: #9a5b00;
+  --color-aisle-meat-fish: #fcdcd6;
+  --color-aisle-meat-fish-ink: #b3361e;
+  --color-aisle-chilled: #dcebfa;
+  --color-aisle-chilled-ink: #1f5fa0;
+  --color-aisle-frozen: #d9f1f5;
+  --color-aisle-frozen-ink: #137080;
+  --color-aisle-savoury: #ffe9b0;
+  --color-aisle-savoury-ink: #8a5a00;
+  --color-aisle-sweet: #fbdceb;
+  --color-aisle-sweet-ink: #a3245e;
+  --color-aisle-drinks: #e5e0fa;
+  --color-aisle-drinks-ink: #5b3fb0;
+  --color-aisle-hygiene: #ddf3ec;
+  --color-aisle-hygiene-ink: #0f6e56;
+  --color-aisle-household: #ece6dd;
+  --color-aisle-household-ink: #5e5048;
+  --color-aisle-other: #f4e5ce;
+  --color-aisle-other-ink: #6f5a49;
+  /* The current tab of the bottom bar, on top of its chip and weight
+     (C6, COL-06). */
+  --color-tab-shopping: #ffece6;
+  --color-tab-shopping-ink: #b8331a;
+  --color-tab-menus: #ddf1df;
+  --color-tab-menus-ink: #1e7a3c;
+  --color-tab-recipes: #ffe9b0;
+  --color-tab-recipes-ink: #8a5300;
+  --color-tab-journal: #ece4fb;
+  --color-tab-journal-ink: #6a3fb5;
+  --color-tab-household: #dcebfa;
+  --color-tab-household-ink: #1f5fa0;
+  /* Fills of the item drawings (SIM-02): decoration, the outline carries the
+     shape, so no contrast is needed. */
+}
+
+/* The dark theme, chosen in the settings or by the phone (THM-01). */
+:root[data-theme="dark"] {
+  /* Aisles (C3, COL-03): a pale ground and an ink, always beside the
+     name of the aisle (DSG-05). */
+  --color-aisle-vegetables: #23361f;
+  --color-aisle-vegetables-ink: #9ad98a;
+  --color-aisle-bakery: #3a2c15;
+  --color-aisle-bakery-ink: #f2c374;
+  --color-aisle-meat-fish: #3d211c;
+  --color-aisle-meat-fish-ink: #ff9c85;
+  --color-aisle-chilled: #1c2b3d;
+  --color-aisle-chilled-ink: #8ec1f2;
+  --color-aisle-frozen: #173238;
+  --color-aisle-frozen-ink: #7fd6e3;
+  --color-aisle-savoury: #3a2f12;
+  --color-aisle-savoury-ink: #f5d06a;
+  --color-aisle-sweet: #3a1d2b;
+  --color-aisle-sweet-ink: #f59ac4;
+  --color-aisle-drinks: #2a2440;
+  --color-aisle-drinks-ink: #b9a8f5;
+  --color-aisle-hygiene: #173229;
+  --color-aisle-hygiene-ink: #7fdbbe;
+  --color-aisle-household: #2f2a25;
+  --color-aisle-household-ink: #cfc2b4;
+  --color-aisle-other: #3a2d23;
+  --color-aisle-other-ink: #cdb9a3;
+  /* The current tab of the bottom bar, on top of its chip and weight
+     (C6, COL-06). */
+  --color-tab-shopping: #3d211c;
+  --color-tab-shopping-ink: #ff8a5c;
+  --color-tab-menus: #1f3322;
+  --color-tab-menus-ink: #7fdb8a;
+  --color-tab-recipes: #3a2f12;
+  --color-tab-recipes-ink: #f5c04d;
+  --color-tab-journal: #2c2442;
+  --color-tab-journal-ink: #c4aef7;
+  --color-tab-household: #1c2b3d;
+  --color-tab-household-ink: #8ec1f2;
+}

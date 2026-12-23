@@ -1,0 +1,13 @@
+// Production: the Worker that serves the build of a version tag.
+// Its address is fixed before any real data is entered (ARC-13).
+{
+  "name": "panier-a-la-carte-prod",
+  "compatibility_date": "2026-12-04",
+  "assets": {
+    "directory": "./dist",
+  },
+  "workers_dev": true,
+  // Wrangler sends no usage statistics.
+  "send_metrics": false,
+  "preview_urls": false,
+}

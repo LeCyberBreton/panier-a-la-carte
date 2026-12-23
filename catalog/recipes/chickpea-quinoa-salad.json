@@ -1,0 +1,91 @@
+{
+  "id": "chickpea-quinoa-salad",
+  "title": {
+    "fr": "Salade de pois chiches, quinoa et feta",
+    "en": "Chickpea, quinoa and feta salad"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 20,
+  "cookMinutes": 15,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "canned-chickpeas",
+      "quantity": 168,
+      "optional": false
+    },
+    {
+      "ingredient": "quinoa",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "cucumber",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "tomato",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "feta",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "parsley",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Rincez le quinoa, faites-le cuire 15 minutes dans deux fois son volume d’eau salée, puis laissez-le refroidir.",
+      "Égouttez et rincez bien les pois chiches.",
+      "Coupez le concombre et les tomates en dés, râpez les carottes, émiettez la feta.",
+      "Mélangez l’huile, le jus de citron, le sel et le poivre.",
+      "Réunissez tout avec le persil ciselé. Se garde au frais jusqu’au lendemain."
+    ],
+    "en": [
+      "Rinse the quinoa, cook it for 15 minutes in twice its volume of salted water, then let it cool.",
+      "Drain and rinse the chickpeas well.",
+      "Dice the cucumber and the tomatoes, grate the carrots and crumble the feta.",
+      "Mix the oil, the lemon juice, the salt and the pepper.",
+      "Toss everything with the chopped parsley. It keeps in the fridge until the next day."
+    ]
+  },
+  "portable": true,
+  "equipment": [],
+  "main": "canned-chickpeas",
+  "seasons": ["spring", "summer", "autumn"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

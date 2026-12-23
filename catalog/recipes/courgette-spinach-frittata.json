@@ -1,0 +1,81 @@
+{
+  "id": "courgette-spinach-frittata",
+  "title": {
+    "fr": "Frittata aux courgettes, épinards et pommes de terre",
+    "en": "Courgette, spinach and potato frittata"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 30,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "egg",
+      "quantity": 8,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "zucchini",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "spinach",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "hard-cheese",
+      "quantity": 60,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "chives",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Coupez les pommes de terre en fines rondelles et faites-les cuire 10 minutes à l’eau salée.",
+      "Dans une grande poêle allant au four, faites revenir la courgette en dés 5 minutes dans l’huile, puis les épinards 2 minutes.",
+      "Battez les œufs avec le fromage râpé, la ciboulette, le sel et le poivre.",
+      "Ajoutez les pommes de terre dans la poêle, versez les œufs et laissez prendre 8 minutes à feu doux.",
+      "Finissez 5 minutes sous le gril du four. Se mange chaude ou froide."
+    ],
+    "en": [
+      "Slice the potatoes thinly and boil them in salted water for 10 minutes.",
+      "In a large ovenproof frying pan, fry the diced courgette in the oil for 5 minutes, then the spinach for 2 minutes.",
+      "Beat the eggs with the grated cheese, the chives, the salt and the pepper.",
+      "Add the potatoes to the pan, pour in the eggs and let set over low heat for 8 minutes.",
+      "Finish under the oven grill for 5 minutes. Eat it hot or cold."
+    ]
+  },
+  "portable": true,
+  "equipment": ["oven"],
+  "main": "egg",
+  "seasons": ["spring", "summer", "autumn"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

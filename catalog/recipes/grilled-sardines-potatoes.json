@@ -1,0 +1,79 @@
+{
+  "id": "grilled-sardines-potatoes",
+  "title": {
+    "fr": "Sardines grillées, pommes de terre et salade de tomates",
+    "en": "Grilled sardines with potatoes and tomato salad"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 20,
+  "cookMinutes": 25,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "fresh-sardines",
+      "quantity": 480,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 800,
+      "optional": false
+    },
+    {
+      "ingredient": "tomato",
+      "quantity": 180,
+      "optional": false
+    },
+    {
+      "ingredient": "cucumber",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "parsley",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Demandez au poissonnier de vider les sardines. Faites cuire les pommes de terre 20 minutes à l’eau salée.",
+      "Coupez les tomates et le concombre en dés, assaisonnez avec la moitié de l’huile, le sel et le poivre.",
+      "Badigeonnez les sardines du reste d’huile et faites-les griller 2 à 3 minutes de chaque côté, à la poêle, au gril ou au barbecue.",
+      "Servez avec les pommes de terre et la salade, arrosez de jus de citron et parsemez de persil."
+    ],
+    "en": [
+      "Ask the fishmonger to gut the sardines. Boil the potatoes in salted water for 20 minutes.",
+      "Dice the tomatoes and the cucumber, and dress them with half the oil, the salt and the pepper.",
+      "Brush the sardines with the rest of the oil and grill them for 2 to 3 minutes a side, in a pan, under the grill or on a barbecue.",
+      "Serve with the potatoes and the salad, with lemon juice and parsley."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "fresh-sardines",
+  "seasons": ["summer"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

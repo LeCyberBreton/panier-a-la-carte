@@ -1,0 +1,71 @@
+{
+  "id": "roast-pork-vegetables",
+  "title": {
+    "fr": "Rôti de porc aux carottes et pommes de terre",
+    "en": "Roast pork with carrots and potatoes"
+  },
+  "servings": 4,
+  "meals": ["dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 60,
+  "restMinutes": 10,
+  "lines": [
+    {
+      "ingredient": "pork-loin",
+      "quantity": 800,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 600,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Préchauffez le four à 180 °C.",
+      "Salez et poivrez le rôti, puis faites-le dorer sur toutes ses faces dans le beurre, dans un plat allant au four.",
+      "Ajoutez autour les pommes de terre et les carottes épluchées et coupées en morceaux, le thym et 10 cl d’eau.",
+      "Enfournez pour 1 heure, en arrosant de temps en temps.",
+      "Laissez reposer 10 minutes avant de trancher."
+    ],
+    "en": [
+      "Heat the oven to 180 °C.",
+      "Season the roast with salt and pepper, then brown it on all sides in the butter, in an ovenproof dish.",
+      "Add the peeled potatoes and carrots cut in pieces around it, with the thyme and 100 ml of water.",
+      "Roast for 1 hour, basting from time to time.",
+      "Leave to rest for 10 minutes before slicing."
+    ]
+  },
+  "portable": false,
+  "equipment": ["oven"],
+  "main": "pork-loin",
+  "seasons": ["autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

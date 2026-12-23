@@ -1,0 +1,74 @@
+{
+  "id": "carrot-ginger-soup",
+  "title": {
+    "fr": "Velouté de carottes au gingembre",
+    "en": "Carrot and ginger soup"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 25,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "carrot",
+      "quantity": 700,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "ginger",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "lactose-free-milk",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    },
+    {
+      "ingredient": "chives",
+      "quantity": 5,
+      "optional": true
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Coupez les carottes et les pommes de terre en rondelles ; râpez le gingembre.",
+      "Dans une casserole, faites revenir le gingembre 1 minute dans l’huile, ajoutez les légumes et couvrez d’eau à hauteur, sans bouillon du commerce.",
+      "Laissez cuire 20 minutes, jusqu’à ce que les carottes soient tendres.",
+      "Mixez avec le lait, salez et poivrez. Parsemez de ciboulette si vous le souhaitez."
+    ],
+    "en": [
+      "Slice the carrots and the potatoes; grate the ginger.",
+      "In a saucepan, fry the ginger in the oil for 1 minute, add the vegetables and just cover with water; use no ready-made stock.",
+      "Cook for 20 minutes, until the carrots are tender.",
+      "Blend with the milk and season with salt and pepper. Add chives if you wish."
+    ]
+  },
+  "portable": true,
+  "equipment": ["processor"],
+  "main": "carrot",
+  "seasons": ["autumn", "winter", "spring"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

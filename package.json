@@ -1,22 +1,64 @@
 {
-  "name": "project-template",
-  "version": "0.1.0",
+  "name": "panier-a-la-carte",
+  "version": "0.9.0",
   "private": true,
-  "description": "Project template built on security and privacy best practices",
+  "description": "Installable web app to plan meals and shopping, special diets included",
   "license": "AGPL-3.0-only",
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=26.2.0 <27"
   },
   "scripts": {
-    "check": "npm run -s test:privacy && npm run -s test:docs && npm run -s test:github && npm run -s test:examples && npm run -s privacy:scan && npm run -s docs:check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node scripts/run-vitest.js run",
+    "test:watch": "node scripts/run-vitest.js",
+    "lint": "eslint . --max-warnings=0",
+    "build:preproduction": "vite build --mode preproduction",
+    "check": "npm run -s test:privacy && npm run -s test:docs && npm run -s test:github && npm run -s privacy:scan && npm run -s docs:check",
     "docs:check": "node test/docs/check-docs.mjs",
     "github:check": "node test/github/check-settings.mjs",
     "hooks:install": "git config core.hooksPath .githooks",
     "privacy:scan": "node test/privacy/scan.mjs",
-    "test:examples": "node --test examples/*/*.test.mjs",
     "test:docs": "node --test test/docs/*.test.mjs",
     "test:github": "node --test test/github/*.test.mjs",
     "test:privacy": "node --test test/privacy/*.test.mjs"
+  },
+  "dependencies": {
+    "dexie": "4.4.7",
+    "i18next": "27.2.10",
+    "lucide-react": "1.89.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-i18next": "18.0.3",
+    "workbox-window": "7.4.1"
+  },
+  "devDependencies": {
+    "@eslint-react/eslint-plugin": "5.30.7",
+    "@eslint/js": "10.0.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "8.0.0",
+    "@testing-library/react": "16.3.3",
+    "@vitejs/plugin-react": "6.3.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "fake-indexeddb": "6.2.8",
+    "globals": "17.14.0",
+    "jsdom": "31.0.1",
+    "prettier": "3.10.1",
+    "vite": "8.4.0",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2",
+    "workbox-build": "7.4.1",
+    "wrangler": "4.171.0"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "15.0.0"
+    }
   }
 }

@@ -1,0 +1,100 @@
+/*
+ * The drawing holds its own colours, those of the item drawings (C4,
+ * COL-04): scripts/colour_backdrops.py writes them, in a light file and a
+ * dark one, since an image cannot see the theme chosen (THM-01). It stays
+ * still (FND-07).
+ */
+.backdrop {
+  position: fixed;
+  right: 0;
+  bottom: var(--bottom-bar-room);
+  left: 0;
+  z-index: -1;
+  max-width: 40rem;
+  height: 45vh;
+  margin: 0 auto;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: contain;
+}
+
+.normal {
+  opacity: var(--backdrop-normal);
+}
+
+.subtle {
+  opacity: var(--backdrop-subtle);
+}
+
+.menus {
+  background-image: url("./menus.svg");
+}
+
+:global(:root[data-theme="dark"]) .menus {
+  background-image: url("./menus-dark.svg");
+}
+
+.shopping {
+  background-image: url("./shopping.svg");
+}
+
+:global(:root[data-theme="dark"]) .shopping {
+  background-image: url("./shopping-dark.svg");
+}
+
+.recipes {
+  background-image: url("./recipes.svg");
+}
+
+:global(:root[data-theme="dark"]) .recipes {
+  background-image: url("./recipes-dark.svg");
+}
+
+.household {
+  background-image: url("./household.svg");
+}
+
+:global(:root[data-theme="dark"]) .household {
+  background-image: url("./household-dark.svg");
+}
+
+.catalogue {
+  background-image: url("./catalogue.svg");
+}
+
+:global(:root[data-theme="dark"]) .catalogue {
+  background-image: url("./catalogue-dark.svg");
+}
+
+.prices {
+  background-image: url("./prices.svg");
+}
+
+:global(:root[data-theme="dark"]) .prices {
+  background-image: url("./prices-dark.svg");
+}
+
+.data {
+  background-image: url("./data.svg");
+}
+
+:global(:root[data-theme="dark"]) .data {
+  background-image: url("./data-dark.svg");
+}
+
+.checkout {
+  background-image: url("./checkout.svg");
+}
+
+:global(:root[data-theme="dark"]) .checkout {
+  background-image: url("./checkout-dark.svg");
+}
+
+.journal {
+  background-image: url("./journal.svg");
+}
+
+:global(:root[data-theme="dark"]) .journal {
+  background-image: url("./journal-dark.svg");
+}

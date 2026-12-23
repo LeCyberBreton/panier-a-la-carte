@@ -1,0 +1,10 @@
+# Identifiers that were removed from the catalogue: never to be reused (DAT-04).
+chickpeas
+green-lentils
+cooked-chickpeas
+cooked-green-lentils
+green-lentil-salad
+apple-cinnamon-porridge
+salmon-rice-courgettes
+yoghurt-banana-honey
+roast-pork-apples

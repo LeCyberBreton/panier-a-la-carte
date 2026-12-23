@@ -1,0 +1,64 @@
+{
+  "id": "blueberry-bircher",
+  "title": {
+    "fr": "Bircher aux myrtilles et aux noix",
+    "en": "Blueberry and walnut bircher"
+  },
+  "servings": 2,
+  "meals": ["breakfast", "snack"],
+  "prepMinutes": 10,
+  "cookMinutes": 0,
+  "restMinutes": 480,
+  "lines": [
+    {
+      "ingredient": "rolled-oats",
+      "quantity": 80,
+      "optional": false
+    },
+    {
+      "ingredient": "lactose-free-milk",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "blueberries",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "walnuts",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "maple-syrup",
+      "quantity": 10,
+      "optional": true
+    },
+    {
+      "ingredient": "cinnamon",
+      "quantity": 1,
+      "optional": true
+    }
+  ],
+  "steps": {
+    "fr": [
+      "La veille, mélangez les flocons d’avoine et le lait dans une boîte.",
+      "Couvrez et laissez gonfler une nuit au réfrigérateur.",
+      "Le matin, ajoutez les myrtilles et les noix concassées.",
+      "Ajoutez le sirop d’érable et la cannelle si vous le souhaitez."
+    ],
+    "en": [
+      "The day before, mix the oats and the milk in a box.",
+      "Cover and leave to soak overnight in the fridge.",
+      "In the morning, add the blueberries and the roughly chopped walnuts.",
+      "Add the maple syrup and the cinnamon if you wish."
+    ]
+  },
+  "portable": true,
+  "equipment": [],
+  "main": "rolled-oats",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

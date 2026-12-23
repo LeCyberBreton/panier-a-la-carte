@@ -1,0 +1,110 @@
+/* The ways to the assistant and to the backup, side by side. */
+.entries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+}
+
+/* A recipe in its card: the whole title leads to it (ACC-01). */
+.row {
+  text-shadow: none;
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-3) 0;
+  padding: var(--space-1) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* The title, its details under it, the arrow at the right. */
+.link {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-2);
+  align-items: center;
+  min-height: var(--action-height);
+  padding: var(--space-2) 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--font-size-l);
+  font-weight: var(--font-weight-display);
+  text-decoration: none;
+}
+
+.link > svg {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+}
+
+.detail {
+  grid-column: 1;
+  font-size: var(--font-size-s);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.remove {
+  align-self: flex-end;
+  color: var(--color-accent);
+  background: transparent;
+  border-color: transparent;
+}
+
+/* The filters, folded in their card under the search. */
+.filters {
+  text-shadow: none;
+  margin: var(--space-3) 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.filters > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0 var(--space-4);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filters[open] > :not(summary) {
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+/* The sheet of a recipe: what it takes and its steps, each in its card. */
+.summary {
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.block {
+  margin: var(--space-3) 0;
+}
+
+.block > h2 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-l);
+}
+
+.block ul {
+  margin: 0;
+}
+
+.block li:last-child {
+  border-bottom: 0;
+}
+
+/* A question of the sheet "Add to the menu", its answer under it. */
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-3) 0;
+  font-weight: 600;
+}

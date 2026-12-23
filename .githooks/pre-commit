@@ -41,3 +41,4 @@ MSG
 fi
 
 node test/privacy/scan.mjs --staged
+sh .githooks/run-pre-commit pre-commit

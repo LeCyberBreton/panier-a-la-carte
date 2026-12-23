@@ -1,0 +1,74 @@
+:global(:root) {
+  /* Light until the theme chosen is applied (THM-02, applyTheme.js); fonts
+     come from the theme (base.css). */
+  color-scheme: light;
+}
+
+:global(body) {
+  margin: 0;
+}
+
+.screen {
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin: 0 auto;
+  /* Room for the floating navigation bar at the bottom. */
+  padding: var(--space-4) var(--space-page) var(--screen-end-room);
+  overflow-wrap: break-word;
+  text-shadow: var(--shadow-veil);
+}
+
+/* The title and the "Help" button share a line (SIM-11). */
+.screen::after {
+  display: block;
+  clear: both;
+  content: "";
+}
+
+/* After a swipe, the page slides in from its side; not at all when motion
+   is reduced, as the durations are then nil (ACC-07). */
+.next,
+.previous {
+  animation: slide-in var(--duration-base) ease-out;
+}
+
+.next {
+  --slide-from: var(--space-6);
+}
+
+.previous {
+  --slide-from: calc(-1 * var(--space-6));
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--slide-from));
+  }
+}
+
+.full {
+  max-width: 40rem;
+  margin: 0 auto;
+  overflow-wrap: break-word;
+}
+
+/* A block of the household page in its card (LIS-02). */
+.block {
+  margin: var(--space-4) 0;
+}
+
+.block h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-l);
+}
+
+.footer {
+  margin-top: var(--space-6);
+  font-size: var(--font-size-s);
+}
+
+/* While a tour runs, the card covers the bottom of the screen. */
+.touring {
+  padding-bottom: 70vh;
+}

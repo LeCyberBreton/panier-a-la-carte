@@ -1,0 +1,68 @@
+{
+  "id": "leek-potato-soup",
+  "title": {
+    "fr": "Soupe au vert de poireau et pommes de terre",
+    "en": "Leek greens and potato soup"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 30,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "leek-greens",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 600,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "cream",
+      "quantity": 50,
+      "optional": true
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Gardez seulement le vert des poireaux : lavez-le avec soin et émincez-le.",
+      "Épluchez les pommes de terre et coupez-les en cubes.",
+      "Dans une grande casserole, faites revenir le vert de poireau dans le beurre 5 minutes sans le colorer.",
+      "Ajoutez les pommes de terre, couvrez d’eau (environ 1 litre), salez et poivrez.",
+      "Laissez cuire 25 minutes à petit bouillon, puis écrasez ou mixez.",
+      "Ajoutez la crème au moment de servir, si vous le souhaitez."
+    ],
+    "en": [
+      "Keep only the green part of the leeks: wash it carefully and slice it.",
+      "Peel the potatoes and cut them into cubes.",
+      "In a large saucepan, soften the leek greens in the butter for 5 minutes without browning them.",
+      "Add the potatoes, cover with water (about 1 litre), and season with salt and pepper.",
+      "Simmer for 25 minutes, then mash or blend.",
+      "Stir in the crème fraîche just before serving, if you wish."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "potato",
+  "seasons": ["autumn", "winter", "spring"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

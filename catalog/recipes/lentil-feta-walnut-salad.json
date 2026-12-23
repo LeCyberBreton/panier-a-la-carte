@@ -1,0 +1,89 @@
+{
+  "id": "lentil-feta-walnut-salad",
+  "title": {
+    "fr": "Salade de lentilles, carottes, feta et noix",
+    "en": "Lentil, carrot, feta and walnut salad"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 20,
+  "cookMinutes": 0,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "canned-lentils",
+      "quantity": 180,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 320,
+      "optional": false
+    },
+    {
+      "ingredient": "cucumber",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "spinach",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "feta",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "walnuts",
+      "quantity": 60,
+      "optional": false
+    },
+    {
+      "ingredient": "rapeseed-oil",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "wine-vinegar",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "chives",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Égouttez et rincez bien les lentilles : le rinçage retire une partie des FODMAP.",
+      "Râpez les carottes, coupez le concombre en dés et émincez les jeunes pousses d’épinard.",
+      "Mélangez l’huile, le vinaigre, le sel et le poivre.",
+      "Réunissez tout avec la feta émiettée, les noix concassées et la ciboulette. Se garde au frais jusqu’au lendemain."
+    ],
+    "en": [
+      "Drain and rinse the lentils well: rinsing removes part of the FODMAPs.",
+      "Grate the carrots, dice the cucumber and shred the baby spinach.",
+      "Mix the oil, the vinegar, the salt and the pepper.",
+      "Toss everything with the crumbled feta, the roughly chopped walnuts and the chives. It keeps in the fridge until the next day."
+    ]
+  },
+  "portable": true,
+  "equipment": [],
+  "main": "canned-lentils",
+  "seasons": ["spring", "summer", "autumn"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

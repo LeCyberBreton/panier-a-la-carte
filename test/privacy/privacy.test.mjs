@@ -3,7 +3,7 @@
 // Bad samples are built at run time so that this file passes the scan.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CONTENT_RULES, PATH_RULES, TOOL_NAMES, checkSubject, fixFor, hasImageMetadata, scanPath, scanText } from './rules.mjs';
+import { CONTENT_RULES, PATH_RULES, TOOL_NAMES, checkSubject, fixFor, hasImageMetadata, scanCommitMessage, scanPath, scanText } from './rules.mjs';
 
 const at = '@';
 const rulesOf = (text) => scanText(text).map((f) => f.rule);
@@ -68,6 +68,27 @@ for (const sample of GOOD) {
     assert.deepEqual(rulesOf(sample), []);
   });
 }
+
+test('the plum variety is accepted, and nothing that looks like it', () => {
+  const tool = TOOL_NAMES[0];
+  const plum = `reine-${tool}`;
+  for (const s of [plum, `Reine-${tool[0].toUpperCase()}${tool.slice(1)}`, `prune|${plum}|mirabelle`, `"${plum}",`]) {
+    assert.deepEqual(rulesOf(s), [], s);
+  }
+  for (const s of [tool, `reine ${tool}`, `${plum}-code`, `la${plum}`, `${plum} ${tool}`, `x-${plum}`]) {
+    assert.deepEqual(rulesOf(s), ['CONF-002/tool-name'], s);
+  }
+  assert.ok(scanPath(`${plum}.md`).length > 0);
+});
+
+test('the sign-off of Dependabot is accepted from Dependabot only', () => {
+  const signOff = 'Signed-off-by: dependabot[bot] <support' + at + 'github.com>';
+  const rules = (body, robot) => scanCommitMessage(body, robot).map((f) => f.rule);
+  assert.deepEqual(rules(`build: bump a tool\n\n${signOff}`, true), []);
+  assert.deepEqual(rules(`build: bump a tool\n\n${signOff}`, false), ['CONF-041/email']);
+  assert.deepEqual(rules(`build: bump a tool\n\n${signOff}.fr`, true), ['CONF-041/email']);
+  assert.deepEqual(rules('build: bump\n\nmartin' + at + 'mail.fr', true), ['CONF-041/email']);
+});
 
 test('path rules catch forbidden files', () => {
   for (const p of ['.env', 'app/.dev.vars', 'id_ed25519', 'cert.pem', '.DS_Store', 'settings.local.json']) {

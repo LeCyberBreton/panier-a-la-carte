@@ -1,0 +1,79 @@
+{
+  "id": "light-cod-brandade",
+  "title": {
+    "fr": "Brandade légère de cabillaud et carottes",
+    "en": "Light cod and potato brandade with carrots"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 20,
+  "cookMinutes": 30,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "cod-fillet",
+      "quantity": 480,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 800,
+      "optional": false
+    },
+    {
+      "ingredient": "lactose-free-milk",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "parsley",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites cuire les pommes de terre et les carottes en rondelles 20 minutes à l’eau salée.",
+      "Faites pocher le cabillaud 8 minutes dans le lait frémissant, puis émiettez-le.",
+      "Écrasez les pommes de terre avec l’huile et le lait de cuisson, mélangez le poisson, le jus de citron et le persil ; poivrez.",
+      "Servez avec les carottes, ou gratinez 10 minutes au four si vous le souhaitez."
+    ],
+    "en": [
+      "Boil the potatoes and the sliced carrots in salted water for 20 minutes.",
+      "Poach the cod in the simmering milk for 8 minutes, then flake it.",
+      "Mash the potatoes with the oil and the poaching milk, stir in the fish, the lemon juice and the parsley; season with pepper.",
+      "Serve with the carrots, or brown it in the oven for 10 minutes if you wish."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "cod-fillet",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

@@ -1,0 +1,58 @@
+.section {
+  margin: var(--space-5) 0;
+}
+
+.panel {
+  padding: var(--space-3) var(--space-4);
+  border: var(--border) solid var(--color-line-strong);
+  border-radius: var(--radius-small);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+/* Smallest comfortable touch target. */
+.button,
+.field {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  font: inherit;
+}
+
+.button {
+  padding: 0 var(--space-4);
+}
+
+.field {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.choice {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  min-height: var(--target-min);
+  padding: var(--space-1) 0;
+}
+
+.choice input {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: var(--space-2);
+}
+
+.label {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.hint {
+  display: block;
+  font-size: var(--font-size-s);
+}

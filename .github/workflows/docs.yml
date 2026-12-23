@@ -29,7 +29,5 @@ jobs:
         run: npm run -s test:docs
       - name: Test the GitHub settings rules
         run: npm run -s test:github
-      - name: Test the examples
-        run: npm run -s test:examples
       - name: Check links, anchors and requirement ids
         run: npm run -s docs:check

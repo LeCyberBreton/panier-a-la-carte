@@ -1,0 +1,127 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+
+.scale {
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.scale > legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.hint {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-s);
+  color: var(--color-text-muted);
+}
+
+/* "Not noted", then 0 to 10: two rows of six, each within reach. */
+.chips {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: 0 var(--space-2);
+  background: var(--color-surface);
+  border: var(--border) solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  text-align: center;
+  /* A control stands on its own surface: no readability veil. */
+  text-shadow: none;
+  cursor: pointer;
+}
+
+.chips > .chip {
+  min-width: 0;
+  padding: 0 var(--space-1);
+  font-size: var(--font-size-s);
+}
+
+.column > .chip {
+  justify-content: flex-start;
+}
+
+/* The radio stays reachable by keyboard and screen readers, under the chip. */
+.chip > input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip:has(input:checked) {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  font-weight: 600;
+}
+
+.chip:has(input:focus-visible) {
+  outline: var(--border) solid var(--color-accent);
+  outline-offset: var(--border);
+}
+
+.moment {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.moment > * {
+  flex: 1;
+}
+
+.days {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--target-min);
+  padding: var(--space-2) 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.detail {
+  font-size: var(--font-size-s);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-4);
+}
+
+.who {
+  display: flex;
+  gap: var(--space-2);
+}

@@ -1,0 +1,52 @@
+{
+  "id": "banana-blueberry-smoothie",
+  "title": {
+    "fr": "Smoothie banane et myrtilles",
+    "en": "Banana and blueberry smoothie"
+  },
+  "servings": 1,
+  "meals": ["breakfast", "snack"],
+  "prepMinutes": 5,
+  "cookMinutes": 0,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "lactose-free-milk",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "banana",
+      "quantity": 60,
+      "optional": false
+    },
+    {
+      "ingredient": "blueberries",
+      "quantity": 60,
+      "optional": false
+    },
+    {
+      "ingredient": "maple-syrup",
+      "quantity": 5,
+      "optional": true
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Choisissez une banane bien ferme : mûre, elle apporte plus de fructanes.",
+      "Mixez le lait, la banane et les myrtilles (fraîches ou surgelées) jusqu’à obtenir un mélange lisse.",
+      "Ajoutez le sirop d’érable si vous le souhaitez et buvez aussitôt."
+    ],
+    "en": [
+      "Choose a firm banana: a ripe one brings more fructans.",
+      "Blend the milk, the banana and the blueberries (fresh or frozen) until smooth.",
+      "Add the maple syrup if you wish and drink at once."
+    ]
+  },
+  "portable": false,
+  "equipment": ["processor"],
+  "main": "lactose-free-milk",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

@@ -1,0 +1,24 @@
+.tag {
+  text-shadow: none;
+  display: inline-flex;
+  gap: var(--space-1);
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  color: var(--color-text);
+  background: var(--color-chip);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-tight);
+}
+
+.ok svg {
+  color: var(--color-ok);
+}
+
+.warn svg {
+  color: var(--color-warn);
+}
+
+.danger svg {
+  color: var(--color-danger);
+}
