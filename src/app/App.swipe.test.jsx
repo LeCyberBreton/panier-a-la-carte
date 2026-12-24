@@ -47,7 +47,7 @@ function swipe(target, dx) {
 
 describe("changing page by swiping (UX-08)", () => {
   it("shows the next page after a swipe to the left", async () => {
-    mount("#/menus");
+    mount("#/shopping");
     const title = await screen.findByRole("heading", { level: 1 });
     swipe(title, -300);
     expect(
@@ -60,7 +60,7 @@ describe("changing page by swiping (UX-08)", () => {
     mount("#/menus");
     swipe(await screen.findByRole("heading", { level: 1 }), 300);
     expect(
-      await screen.findByRole("heading", { level: 1, name: "Shopping" }),
+      await screen.findByRole("heading", { level: 1, name: "This week" }),
     ).toBeVisible();
   });
 

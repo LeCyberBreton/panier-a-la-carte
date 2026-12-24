@@ -23,7 +23,7 @@ let mode;
 let storage;
 
 beforeEach(async () => {
-  window.location.hash = "";
+  window.location.hash = "#/shopping";
   mode = `test-${randomId()}`;
   storage = await startStorage({ mode });
 });
@@ -44,20 +44,11 @@ const type = (label, value) =>
 const click = (name) => fireEvent.click(screen.getByRole("button", { name }));
 const items = () => screen.getByRole("region", { name: "Items" });
 
-// A new list opens where items are added (P12); its name leads to it.
+// Opens a list with a name of its own.
 async function openNewList(name) {
-  click("New list");
-  type("Name of the new list", name);
-  click("Create the list");
-  await screen.findByRole("heading", { name: "Add" });
-  fireEvent.click(await screen.findByRole("link", { name }));
+  const { id } = await storage.shopping.lists.create(name);
+  window.location.hash = `#/shopping/${id}`;
   await screen.findByRole("heading", { name });
-}
-
-async function createList(name) {
-  await openNewList(name);
-  window.location.hash = "#/shopping";
-  return screen.findByRole("link", { name });
 }
 
 // Adds an item from the list, and comes back to it.
@@ -75,28 +66,60 @@ async function addItem(label, quantity = "") {
 
 describe("shopping lists", () => {
   it("explains the first step, then keeps several lists (CRS-09)", async () => {
+    await storage.shopping.lists.create("Party");
     const first = mount();
-    expect(await screen.findByText(/^No list yet/)).toBeInTheDocument();
-    await createList("Week");
-    await createList("Party");
+    expect(await screen.findByRole("link", { name: "Party" })).toBeVisible();
     first.unmount();
+    const [party] = await storage.shopping.lists.all();
+    await storage.shopping.lists.remove(party.id);
     mount();
-    expect(await screen.findByRole("link", { name: "Week" })).toBeVisible();
-    expect(screen.getByRole("link", { name: "Party" })).toBeVisible();
+    expect(await screen.findByText(/^No list yet/)).toBeInTheDocument();
   });
 
-  it("refuses a list without a name", () => {
+  it("creates a list in one tap, with no name to type (P12)", async () => {
+    const names = async () =>
+      (await storage.shopping.lists.all()).map(({ name }) => name);
+    const back = async () => {
+      window.location.hash = "#/shopping";
+      await screen.findByRole("list", { name: "My lists" });
+    };
     mount();
     click("New list");
-    click("Create the list");
-    expect(screen.getByRole("alert")).toHaveTextContent(
-      "Give the list a name.",
-    );
+    // It opens where items are added.
+    await screen.findByLabelText("Write or dictate");
+    expect(await names()).toEqual(["My list"]);
+    // One still empty is used again; else its name says which it is.
+    await back();
+    click("New list");
+    await screen.findByLabelText("Write or dictate");
+    expect(await names()).toEqual(["My list"]);
+    const [first] = await storage.shopping.lists.all();
+    await storage.shopping.items.add(first.id, { label: "Milk" });
+    await back();
+    click("New list");
+    await screen.findByLabelText("Write or dictate");
+    expect(await names()).toEqual(["My list", "My list 2"]);
+  });
+
+  it("starts the shopping from the lists, once they hold something", async () => {
+    const { lists, items: stored } = storage.shopping;
+    const week = await lists.create("Week");
+    await lists.create("Party");
+    await stored.add(week.id, { label: "Milk" });
+    mount();
+    expect(
+      await screen.findByRole("link", { name: "Start shopping: Week" }),
+    ).toHaveAttribute("href", `#/shopping/${week.id}/store`);
+    expect(
+      screen.queryByRole("link", { name: "Start shopping: Party" }),
+    ).toBeNull();
+    expect(screen.getByText("1 item")).toBeVisible();
   });
 
   it("removes a list and puts it back (UX-02)", async () => {
+    await storage.shopping.lists.create("Week");
     mount();
-    await createList("Week");
+    await screen.findByRole("link", { name: "Week" });
     click("Delete Week");
     expect(await screen.findByText("List “Week” deleted.")).toBeVisible();
     expect(screen.queryByRole("link", { name: "Week" })).toBeNull();
@@ -203,17 +226,21 @@ describe("shopping items", () => {
 });
 
 describe("navigation", () => {
-  it("goes from the lists to the household screen and back", async () => {
+  it("goes from the lists to the household, under More, and back", async () => {
     mount();
-    fireEvent.click(screen.getByRole("link", { name: "Household" }));
+    fireEvent.click(screen.getByRole("link", { name: "More" }));
+    fireEvent.click(await screen.findByRole("link", { name: "Household" }));
     expect(
       await screen.findByRole("heading", { name: "Household" }),
     ).toBeVisible();
-    expect(screen.getByRole("link", { name: "Household" })).toHaveAttribute(
+    const nav = within(
+      screen.getByRole("navigation", { name: "Main navigation" }),
+    );
+    expect(nav.getByRole("link", { name: "More" })).toHaveAttribute(
       "aria-current",
       "page",
     );
-    fireEvent.click(screen.getByRole("link", { name: "Shopping" }));
+    fireEvent.click(nav.getByRole("link", { name: "Shopping" }));
     expect(
       await screen.findByRole("heading", { name: "Shopping" }),
     ).toBeVisible();

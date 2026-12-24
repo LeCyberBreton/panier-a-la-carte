@@ -47,19 +47,15 @@ const type = (label, value) =>
 const counted = () => screen.findByText(/^\d+ ingr(é|e)dients?$/);
 const search = (text) => type("Search for an ingredient", text);
 const names = () =>
-  within(screen.getByRole("list", { name: /catalogue/i }))
+  within(screen.getByRole("list", { name: /foods|aliments/i }))
     .getAllByRole("link")
     .map((link) => link.textContent);
 
 describe("the ingredient catalogue (lot 3)", () => {
-  it("is reached from the shopping lists", async () => {
-    mount("en", "#/shopping");
-    fireEvent.click(
-      await screen.findByRole("link", { name: /Ingredient catalogue/ }),
-    );
-    expect(
-      await screen.findByRole("heading", { name: "Ingredient catalogue" }),
-    ).toBeVisible();
+  it("is reached from More", async () => {
+    mount("en", "#/more");
+    fireEvent.click(await screen.findByRole("link", { name: "Foods" }));
+    expect(await screen.findByRole("heading", { name: "Foods" })).toBeVisible();
     expect(await counted()).toHaveTextContent(
       `${catalogue.ingredients.length} ingredients`,
     );

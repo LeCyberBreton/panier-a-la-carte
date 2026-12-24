@@ -1,5 +1,4 @@
-/** The pages of the navigation bar, from left to right. */
-export const TABS = ["shopping", "menus", "recipes", "journal", "household"];
+import { TABS } from "./route.js";
 
 // A swipe starting this close to an edge is left to the system: it is the
 // "back" gesture of the phone (px).
@@ -19,8 +18,8 @@ const RATIO = 2;
  */
 export function isTabRoot(hash) {
   const [page = "", id, mode] = hash.replace(/^#\/?/, "").split("/");
-  if (page === "" || page === "shopping") {
-    return !id;
+  if (page === "") {
+    return true;
   }
   if (page === "menus") {
     return !mode && (!id || /^\d{4}-\d{2}-\d{2}$/.test(id));

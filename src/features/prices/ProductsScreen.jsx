@@ -74,7 +74,7 @@ export function ProductsScreen({ shopping, storeId }) {
   const shown = known ? storeId : null;
   return (
     <>
-      <BackLink href="#/shopping">{t("catalogue.back")}</BackLink>
+      <BackLink href="#/more">{t("nav.more")}</BackLink>
       <h1>{t("catalogue.title")}</h1>
       {error && <p role="alert">{t(`shopping.error.${error}`)}</p>}
       {loaded && (

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 
+import { BackLink } from "../../../ui/components/BackLink.jsx";
 import shopping from "../../shopping/Shopping.module.css";
 import { ReceivePreview } from "./ReceivePreview.jsx";
 import styles from "./Receive.module.css";
@@ -51,9 +52,7 @@ export function ReceiveScreen({ backup }) {
   const { state } = flow;
   return (
     <>
-      <a className={shopping.link} href="#/shopping">
-        {t("receive.back")}
-      </a>
+      <BackLink href="#/more">{t("nav.more")}</BackLink>
       <h1>{t("receive.title")}</h1>
       {state.step === "preview" ? (
         <ReceivePreview

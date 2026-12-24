@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { entriesByDay } from "../../domain/journal/entries.js";
+import { BackLink } from "../../ui/components/BackLink.jsx";
 import { Button, ButtonLink } from "../../ui/components/Button.jsx";
 import { Icon } from "../../ui/Icon.jsx";
 import { NotebookPen, ShieldAlert } from "../../ui/icons/index.js";
@@ -17,6 +18,7 @@ function Intro({ data, peopleStore, run, tourEntry }) {
   const { t } = useTranslation();
   return (
     <>
+      <BackLink href="#/more">{t("nav.more")}</BackLink>
       {tourEntry}
       <h1>{t("journal.title")}</h1>
       <Lead>{t("journal.lead")}</Lead>

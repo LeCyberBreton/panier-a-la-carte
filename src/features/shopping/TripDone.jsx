@@ -23,13 +23,13 @@ function Difference({ verdict }) {
 }
 
 /**
- * "Shopping done!", on the way back from a store: how many items, what was
+ * "Shopping done!", once back from a store: how many items, what was
  * kept for next time, and the way back (UX-02). The total paid can be noted,
  * and its receipt checked, or left alone.
  * @param {{done: {listId: string, storeId: string|null, count: number,
  *   created: object|null, checkout: object|null, verdict: object|null},
- *   shopping: object, onUndo: () => void}} props The trip that has ended, the
- *   repositories, and what undoes its end.
+ *   shopping: object, onUndo?: (() => void)|null}} props The trip that has ended, the
+ *   repositories, and what undoes its end, for as long as it can be.
  */
 export function TripDone({ done, shopping, onUndo }) {
   const { t } = useTranslation();
@@ -42,7 +42,7 @@ export function TripDone({ done, shopping, onUndo }) {
         </span>
         <div className={styles.words}>
           <strong className={styles.title}>{t("shopping.tripDone")}</strong>
-          <span>{t("shopping.count", { count })}</span>
+          {count > 0 && <span>{t("shopping.count", { count })}</span>}
           {created && (
             <span>{t("shopping.tripKept", { name: created.name })}</span>
           )}
@@ -60,9 +60,11 @@ export function TripDone({ done, shopping, onUndo }) {
         ) : (
           <NoteTotal {...{ shopping, listId, storeId }} />
         )}
-        <Button variant="quiet" onClick={onUndo}>
-          {t("inStore.undo")}
-        </Button>
+        {onUndo && (
+          <Button variant="quiet" onClick={onUndo}>
+            {t("inStore.undo")}
+          </Button>
+        )}
       </div>
     </Card>
   );

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 
+import { today } from "../../../domain/menus/today.js";
 import {
   checkoutVerdict,
   expectedOf,
@@ -9,7 +10,7 @@ import { useOnce } from "../../../ui/useOnce.js";
 import { finishTrip } from "./finishTrip.js";
 
 /**
- * Ends the trip, then goes back to the lists, which say it is done (C7).
+ * Ends the trip, then goes to the home page, which says it is done (C7).
  * @param {{shopping: object, listId: string, store: object|null,
  *   split: object, data: object, onFinished: (done: object) => void,
  *   run: (change: () => Promise<unknown>) => Promise<boolean>}} trip
@@ -39,8 +40,9 @@ export function useFinish(trip) {
       onFinished({
         ...{ ...done, listId, storeId, verdict },
         count: split.taken.length,
+        day: today(),
       });
-      window.location.hash = "#/shopping";
+      window.location.hash = "#/home";
     }
   });
 }

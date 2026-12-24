@@ -70,7 +70,7 @@ export function IngredientsScreen({ repository, tourEntry = null }) {
   );
   return (
     <>
-      <BackLink href="#/shopping">{t("ingredients.back")}</BackLink>
+      <BackLink href="#/more">{t("nav.more")}</BackLink>
       {tourEntry}
       <h1>{t("ingredients.title")}</h1>
       <Lead>{t("ingredients.lead")}</Lead>

@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ReceiptScreen } from "../features/checkout/ReceiptScreen.jsx";
@@ -23,7 +22,7 @@ function Prices({ shopping, storeId, productId }) {
 
 // One list, or all of them, each with the entry of its tour (I3). Keyed by
 // list, so that nothing of one list shows on another.
-function Lists({ shopping, listId, entries, trip }) {
+function Lists({ shopping, listId, entries }) {
   return listId ? (
     <ListScreen
       key={listId}
@@ -34,7 +33,6 @@ function Lists({ shopping, listId, entries, trip }) {
   ) : (
     <ListsScreen
       shopping={shopping}
-      trip={trip}
       tourEntry={<TourEntry {...entries.lists} />}
     />
   );
@@ -67,21 +65,20 @@ function listScreen(shopping, route, onFinished) {
  * The shopping lists, one of them, one to add to or used in a store, or the prices.
  * @param {{shopping: object|null, route: {listId: string|null,
  *   inStore: boolean, adding: boolean, drive: boolean, storeId: string|null,
- *   receiptId: string|null, prices: object|null}}} props The
- *   repositories, null without storage, the screen in the address, and the
+ *   receiptId: string|null, prices: object|null},
+ *   onFinished: (done: object) => void}} props The repositories, null without
+ *   storage, the screen in the address, what to do once a trip ends, and the
  *   entries of the tours of a list and of the lists.
  */
 export function ShoppingPage({
   shopping,
   route,
+  onFinished,
   tourEntryProps,
   listsTourEntryProps,
 }) {
   const { t } = useTranslation();
   const { listId, receive, prices } = route;
-  // The trip that has just ended, said above the lists until one leaves
-  // shopping or ends another.
-  const [done, setDone] = useState(null);
   if (!shopping) {
     return <h1>{t("shopping.title")}</h1>;
   }
@@ -93,8 +90,8 @@ export function ShoppingPage({
   }
   const entries = { list: tourEntryProps, lists: listsTourEntryProps };
   return (
-    listScreen(shopping, route, setDone) ?? (
-      <Lists {...{ shopping, listId, entries }} trip={{ done, setDone }} />
+    listScreen(shopping, route, onFinished) ?? (
+      <Lists {...{ shopping, listId, entries }} />
     )
   );
 }

@@ -286,29 +286,71 @@
       "name": "les listes de courses",
       "step1": {
         "title": "Créer une liste",
-        "body": "« Nouvelle liste » demande un nom, puis ouvre la liste, prête pour ses premiers articles. Une liste par semaine, ou une par magasin : comme vous préférez."
+        "body": "« Nouvelle liste » ouvre une liste, prête pour ses premiers articles. Pour lui donner un nom, ouvrez-la, puis touchez « ⋯ »."
       },
       "step2": {
         "title": "Ouvrir une liste",
-        "body": "Chaque liste dit en mots ce qu’il reste à acheter. Touchez-la pour l’ouvrir. Les listes terminées sont rangées plus bas, à part."
+        "body": "Chaque liste dit combien d’articles elle contient. Touchez son nom pour l’ouvrir, ou « Commencer les courses » pour partir au magasin. Les listes terminées sont rangées plus bas."
       },
       "step3": {
-        "title": "Les prix",
-        "body": "Ici, les prix notés en magasin, produit par produit, et leur évolution. Rien n’est envoyé : ils restent sur cet appareil."
+        "title": "Prix et listes reçues",
+        "body": "Les prix notés en magasin et « Recevoir une liste » sont dans « Plus », en bas à droite."
+      }
+    },
+    "home": {
+      "name": "l’accueil",
+      "step1": {
+        "title": "Votre semaine en trois étapes",
+        "body": "D’abord les menus, puis la liste, puis les courses. Le bouton rouge montre toujours la prochaine étape. Une coche verte dit ce qui est fait."
       },
-      "step4": {
-        "title": "Recevoir une liste",
-        "body": "Quelqu’un vous a envoyé une liste ? Ouvrez-la ici, puis choisissez les lignes à fusionner avec la vôtre."
+      "step2": {
+        "title": "Une liste sans menus",
+        "body": "Pas besoin de menus ? Touchez ce bouton, puis ajoutez vos articles : une liste s’ouvre aussitôt."
+      },
+      "step3": {
+        "title": "Le reste est dans « Plus »",
+        "body": "En bas à droite, « Plus » range ce qui sert de temps en temps : le foyer, le journal, les prix, les magasins, la sauvegarde et les réglages."
       }
     }
   },
   "nav": {
     "label": "Navigation principale",
-    "shopping": "Courses",
-    "household": "Foyer",
-    "recipes": "Recettes",
+    "home": "Accueil",
     "menus": "Menus",
-    "journal": "Journal"
+    "shopping": "Courses",
+    "recipes": "Recettes",
+    "more": "Plus"
+  },
+  "home": {
+    "thisWeek": "Cette semaine",
+    "nextWeek": "Semaine prochaine",
+    "done": "Fait",
+    "menus": "Menus",
+    "list": "Liste",
+    "trip": "Courses",
+    "chooseMenus": "Choisir mes menus",
+    "meals_one": "{{count}} repas choisi",
+    "meals_other": "{{count}} repas choisis",
+    "see": "Voir",
+    "seeMenus": "Voir les menus",
+    "seeList": "Voir la liste",
+    "update": "Mettre à jour",
+    "updateList": "Mettre à jour la liste",
+    "nothingToBuy": "Rien à acheter",
+    "afterList": "Après la liste",
+    "tonight": "Ce soir",
+    "nextMenus": "Semaine suivante",
+    "freeList": "Faire une liste sans menus"
+  },
+  "more": {
+    "household": "Foyer",
+    "journal": "Journal",
+    "prices": "Prix et dépenses",
+    "foods": "Aliments",
+    "stores": "Magasins",
+    "receive": "Recevoir une liste",
+    "backup": "Sauvegarde",
+    "settings": "Réglages"
   },
   "household": {
     "title": "Foyer",
@@ -410,37 +452,29 @@
     },
     "priceSettings": "Réglages des prix et du budget",
     "lead": "Les personnes qui mangent ici, et les réglages.",
-    "back": "Retour au foyer",
-    "sectionsLabel": "Autres écrans du foyer",
     "sections": {
       "settings": {
         "title": "Réglages",
-        "summary": "Langue, thème, fond, prix",
         "lead": "Choisissez comment l’application se présente."
       },
       "stores": {
         "title": "Magasins",
-        "summary": "L’ordre des rayons de chaque magasin",
         "lead": "Rangez les rayons dans l’ordre de vos courses."
       },
       "backup": {
         "title": "Sauvegarde",
-        "summary": "Enregistrer ou restaurer vos données",
         "lead": "Gardez une copie de vos données dans un fichier."
       },
       "about": {
         "title": "À propos",
-        "summary": "Version, licences et sources",
         "lead": "Ce qu’est l’application, et d’où viennent ses données."
       },
       "legal": {
         "title": "Mentions légales",
-        "summary": "Éditeur, hébergeur et contact",
         "lead": "Qui publie ce site, et qui l’héberge."
       },
       "privacy": {
         "title": "Vie privée",
-        "summary": "Vos données et vos droits",
         "lead": "Ce que vous enregistrez reste sur votre appareil. L’éditeur n’y a pas accès."
       }
     }
@@ -449,12 +483,10 @@
     "title": "Courses",
     "lists": "Mes listes",
     "empty": "Aucune liste pour l’instant. Touchez « Nouvelle liste » pour commencer.",
-    "newList": "Nom de la nouvelle liste",
     "newListButton": "Nouvelle liste",
     "addTitle": "Ajouter un article",
     "lessOf": "Moins de {{name}}",
     "moreOf": "Plus de {{name}}",
-    "create": "Créer la liste",
     "listName": "Nom de la liste",
     "rename": "Renommer la liste",
     "back": "Mes listes",
@@ -548,7 +580,9 @@
     "tripDone": "Courses faites !",
     "tripKept": "Gardé pour la prochaine fois : « {{name}} »",
     "paidMore": "Payé {{amount}} de plus que prévu : vérifiez le ticket.",
-    "paidLess": "Payé {{amount}} de moins que prévu : vérifiez le ticket."
+    "paidLess": "Payé {{amount}} de moins que prévu : vérifiez le ticket.",
+    "quickName": "Ma liste",
+    "startNamed": "Commencer les courses : {{name}}"
   },
   "units": {
     "g": "g",
@@ -721,8 +755,7 @@
     "addFor": "Ajouter le prix de {{name}}"
   },
   "catalogue": {
-    "title": "Produits et prix",
-    "back": "Retour aux courses",
+    "title": "Prix et dépenses",
     "backToProducts": "Retour aux produits",
     "shownStore": "Magasin affiché",
     "empty": "Aucun prix pour le moment. Cochez un article en mode magasin pour en noter un.",
@@ -792,9 +825,7 @@
     }
   },
   "receive": {
-    "enter": "Recevoir une liste",
     "title": "Recevoir une liste",
-    "back": "Retour aux courses",
     "file": "Choisir le fichier reçu",
     "paste": "Ou collez ici le texte reçu",
     "check": "Vérifier",
@@ -864,8 +895,7 @@
     }
   },
   "ingredients": {
-    "title": "Catalogue des ingrédients",
-    "back": "Retour aux courses",
+    "title": "Aliments",
     "backToList": "Retour au catalogue",
     "search": "Chercher un ingrédient",
     "count_one": "{{count}} ingrédient",
@@ -1427,7 +1457,7 @@
     "slotNotFound": "Repas introuvable",
     "backToWeek": "Retour à la semaine",
     "guestsLegend": "Qui mange ?",
-    "nobody": "Personne dans le foyer : ajoutez-en depuis la page Foyer.",
+    "nobody": "Personne dans le foyer : ajoutez-en dans « Plus », puis « Foyer ».",
     "picnicLabel": "Pique-nique (à emporter, froid)",
     "noMealLabel": "Pas de repas",
     "freeText": "Repas libre, sans recette (en clair)",
@@ -1669,7 +1699,7 @@
       "link": "Ce qui revient souvent",
       "rule": "Un repère compte les repas mangés dans les 24 heures avant une entrée où un symptôme est noté à 1 ou plus (le transit n’est pas compté). « Sans symptôme » compte les repas avant une entrée où tous les symptômes notés sont à 0. Les épices, huiles et autres aliments du fond de placard ne sont pas comptés. Ces règles sont fixes.",
       "notDiagnosis": "Un repère n’est pas un diagnostic.",
-      "off": "Les repères sont désactivés dans Foyer. Vos entrées sont conservées.",
+      "off": "Les repères sont désactivés dans « Plus », puis « Réglages ». Vos entrées sont conservées.",
       "empty": "Aucun repère pour l’instant. Ils apparaissent quand des repas liés à vos entrées précèdent un symptôme noté.",
       "before_one": "dans {{count}} repas avant un symptôme (intensité moyenne {{mean}}/10)",
       "before_other": "dans {{count}} repas avant un symptôme (intensité moyenne {{mean}}/10)",

@@ -51,10 +51,13 @@ const entry = {
 };
 
 describe("the journal (2.9)", () => {
-  it("is a tab of its own (J1), and asks for a person first", async () => {
+  it("is under More (P13), and asks for a person first", async () => {
     mount();
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
-    expect(within(nav).getByRole("link", { name: "Journal" })).toBeVisible();
+    expect(within(nav).getByRole("link", { name: "More" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
     expect(
       await screen.findByText("First add a person in Household."),
     ).toBeVisible();

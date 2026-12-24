@@ -1,3 +1,6 @@
+// Pages that share the drawing of another.
+const SAME_AS = { home: "shopping", more: "household" };
+
 /**
  * The illustrated background of the screen in the address (FND-01), by
  * subject: the screens of a page share its background, the catalogue, the
@@ -22,5 +25,5 @@ export function backdropOf(route) {
   if (route.recipes?.backingUp) {
     return "data";
   }
-  return route.page;
+  return SAME_AS[route.page] ?? route.page;
 }
