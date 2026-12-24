@@ -51,7 +51,7 @@ describe("the time limits of a date or a meal (MEN-04, MEN-05)", () => {
     );
     expect(
       await screen.findByText(
-        "Times that apply: Preparation 60 minutes · cooking no limit",
+        "Times planned: Preparation 60 minutes · cooking no limit",
       ),
     ).toBeVisible();
     expect((await week()).days["2026-12-08"].free).toBe(true);
@@ -74,11 +74,11 @@ describe("the time limits of a date or a meal (MEN-04, MEN-05)", () => {
     });
     expect(
       within(own).getByText(
-        "Times that apply: Preparation 20 minutes · cooking 60 minutes",
+        "Times planned: Preparation 20 minutes · cooking 60 minutes",
       ),
     ).toBeVisible();
     fireEvent.click(
-      within(own).getByRole("checkbox", { name: "Force other times" }),
+      within(own).getByRole("checkbox", { name: "Choose other times" }),
     );
     fireEvent.change(await within(own).findByLabelText("Preparation"), {
       target: { value: "45" },
@@ -87,7 +87,7 @@ describe("the time limits of a date or a meal (MEN-04, MEN-05)", () => {
       expect((await week()).slots[5].limits).toEqual({ prep: 45, cook: 60 }),
     );
     fireEvent.click(
-      within(own).getByRole("checkbox", { name: "Force other times" }),
+      within(own).getByRole("checkbox", { name: "Choose other times" }),
     );
     await waitFor(async () =>
       expect((await week()).slots[5].limits).toBeNull(),

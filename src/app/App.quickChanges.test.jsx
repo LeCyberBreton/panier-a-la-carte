@@ -77,7 +77,7 @@ describe("changes made one right after the other", () => {
   ])("are all kept in the times of %s (MEN-05)", async (_, hash, limitsOf) => {
     mount(hash);
     const force = await screen.findByRole("checkbox", {
-      name: "Force other times",
+      name: "Choose other times",
     });
     fireEvent.click(force);
     const group = force.closest("fieldset");
@@ -169,10 +169,9 @@ describe("changes made one right after the other", () => {
     });
     await waitFor(() => expect(fill).toBeEnabled());
     fireEvent.click(screen.getByRole("button", { name: "More actions" }));
-    fireEvent.change(
-      screen.getByLabelText("Meals of leftovers proposed a week"),
-      { target: { value: "2" } },
-    );
+    fireEvent.change(screen.getByLabelText("Meals of leftovers a week"), {
+      target: { value: "2" },
+    });
     fireEvent.click(fill);
     await settled((w) =>
       expect(w.slots.filter((slot) => slot.leftovers)).toHaveLength(2),

@@ -116,7 +116,7 @@ describe("the tour of the ingredient catalogue (VIS)", () => {
     mount("#/ingredients", "fr");
     expect(
       await screen.findByRole("button", {
-        name: "Aide, visite guidée : le catalogue des ingrédients",
+        name: "Aide, visite guidée\u00a0: le catalogue des ingrédients",
       }),
     ).toBeVisible();
     window.location.hash = "#/ingredients/carrot";

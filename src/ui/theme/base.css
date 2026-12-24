@@ -21,6 +21,16 @@ body {
   line-height: var(--line-height-tight);
 }
 
+/* A long word is cut between two syllables with enlarged text (ACC-04), and
+   a title starts with a capital: "carotte", "lundi 21 décembre". */
+:where(h1, h2) {
+  hyphens: auto;
+}
+
+:where(h1)::first-letter {
+  text-transform: uppercase;
+}
+
 :where(h1) {
   margin: var(--space-1) 0 var(--space-2);
   font-size: var(--font-size-2xl);

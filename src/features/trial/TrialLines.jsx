@@ -25,12 +25,12 @@ function Line({ line, entry, onChange, onRemove }) {
         aria-describedby={hint ? hintId : undefined}
         aria-label={t("trial.quantity", {
           name: label,
-          unit: t(`units.${entry.unit}`),
+          unit: t(`unitNames.${entry.unit}`),
         })}
         value={line.text}
         onChange={(event) => onChange(line.key, event.target.value)}
       />
-      <span>{t(`units.${entry.unit}`)}</span>
+      <span>{t(`unitNames.${entry.unit}`)}</span>
       <IconAction
         kind="remove"
         label={t("trial.removeNamed", { name: label })}

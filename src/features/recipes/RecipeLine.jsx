@@ -15,7 +15,7 @@ export function RecipeLine({ line, name, entry, onChange, onRemove }) {
   const { t, weighed } = useIngredientTexts();
   const hint = entry ? weighed(entry) : null;
   const hintId = useId();
-  const unit = t(`units.${line.unit}`);
+  const unit = t(`unitNames.${line.unit}`);
   return (
     <li className={styles.line}>
       <span className={styles.name}>

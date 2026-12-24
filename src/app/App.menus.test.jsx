@@ -74,7 +74,7 @@ describe("a week of menus (MEN, 2.2)", () => {
     fireEvent.click(screen.getByRole("link", { name: "Times of this day" }));
     expect(
       await screen.findByText(
-        "Times that apply: Preparation 20 minutes · cooking 60 minutes",
+        "Times planned: Preparation 20 minutes · cooking 60 minutes",
       ),
     ).toBeVisible();
     fireEvent.click(screen.getByRole("link", { name: "Back to the week" }));
@@ -82,7 +82,7 @@ describe("a week of menus (MEN, 2.2)", () => {
     window.location.hash = "#/menus/2026-12-07/2026-12-13";
     expect(
       await screen.findByText(
-        "Times that apply: Preparation 60 minutes · cooking no limit",
+        "Times planned: Preparation 60 minutes · cooking no limit",
       ),
     ).toBeVisible();
     expect((await week()).slots).toHaveLength(28);
@@ -100,9 +100,7 @@ describe("a week of menus (MEN, 2.2)", () => {
     fireEvent.click(
       screen.getByRole("checkbox", { name: "Picnic (to take away, cold)" }),
     );
-    const free = screen.getByLabelText(
-      "Free meal, without a recipe (in words)",
-    );
+    const free = screen.getByLabelText("Another dish, without a recipe");
     fireEvent.change(free, { target: { value: "Restaurant" } });
     fireEvent.blur(free);
     await waitFor(async () =>

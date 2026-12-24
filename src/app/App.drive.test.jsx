@@ -141,7 +141,7 @@ describe("drive mode", () => {
   it("is only read once the list is closed", async () => {
     await storage.shopping.lists.close(list.id);
     mount();
-    expect(await screen.findByText(/Closed list/)).toBeVisible();
+    expect(await screen.findByText(/Finished list/)).toBeVisible();
     expect(screen.queryByRole("button", { name: "Copy the list" })).toBeNull();
   });
 

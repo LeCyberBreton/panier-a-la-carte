@@ -43,7 +43,7 @@ function Typed({ choice, onChange }) {
       >
         {INPUT_UNIT_NAMES.map((unit) => (
           <option key={unit} value={unit}>
-            {t(`units.${unit}`)}
+            {t(`unitNames.${unit}`)}
           </option>
         ))}
       </select>

@@ -111,7 +111,9 @@ describe("the people of the household (FOY-01 to FOY-05)", () => {
   it("is in French too", async () => {
     mount("fr");
     expect(
-      await screen.findByRole("heading", { name: "Qui mange à la maison ?" }),
+      await screen.findByRole("heading", {
+        name: "Qui mange à la maison\u00a0?",
+      }),
     ).toBeVisible();
   });
 });

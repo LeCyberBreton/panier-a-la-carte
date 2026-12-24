@@ -1,13 +1,14 @@
 import { useTranslation } from "react-i18next";
 
 import styles from "./InStore.module.css";
+import row from "./Row.module.css";
 import { Icon } from "../../../ui/Icon.jsx";
 import { Check, X } from "../../../ui/icons/index.js";
 
 // A word in the heading and an icon in the box: never colour alone (ACC-03).
 const KINDS = {
-  taken: { sign: Check, action: "uncheck", box: styles.done },
-  notFound: { sign: X, action: "restore", box: styles.box },
+  taken: { sign: Check, action: "uncheck", box: row.done },
+  notFound: { sign: X, action: "restore", box: row.box },
 };
 
 /**
@@ -32,7 +33,7 @@ export function DoneSection({ name, items, onPutBack, detail }) {
       </div>
       <ul className={styles.list}>
         {items.map((item) => (
-          <li key={item.id} className={styles.item}>
+          <li key={item.id} className={row.item}>
             <button
               type="button"
               className={box}
@@ -41,12 +42,12 @@ export function DoneSection({ name, items, onPutBack, detail }) {
             >
               <Icon glyph={sign} />
             </button>
-            <span className={styles.name}>
-              <span className={name === "taken" ? styles.struck : undefined}>
+            <span className={row.name}>
+              <span className={name === "taken" ? row.struck : undefined}>
                 {item.label}
               </span>
               {item.replacement && (
-                <span className={styles.detail}>
+                <span className={row.detail}>
                   {t("status.replaced", { name: item.replacement })}
                 </span>
               )}

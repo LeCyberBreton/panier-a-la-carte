@@ -85,9 +85,7 @@ describe("the week of menus in two levels (LIS-01)", () => {
       "href",
       "#/menus/times",
     );
-    expect(
-      sheet.getByLabelText("Meals of leftovers proposed a week"),
-    ).toBeVisible();
+    expect(sheet.getByLabelText("Meals of leftovers a week")).toBeVisible();
     const another = sheet.getByRole("button", { name: "Propose another week" });
     await waitFor(() => expect(another).toBeEnabled());
     fireEvent.click(another);

@@ -51,7 +51,9 @@ export function SlotExtras({ slot, byId, set }) {
           {t("menus.extra", {
             name: name(extra),
             quantity: extra.quantity,
-            unit: t(`units.${byId?.get(extra.ingredientId)?.unit ?? "g"}`),
+            unit: t(`units.${byId?.get(extra.ingredientId)?.unit ?? "g"}`, {
+              count: extra.quantity,
+            }),
           })}
         </label>
       ))}
