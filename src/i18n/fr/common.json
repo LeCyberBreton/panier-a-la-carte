@@ -582,7 +582,8 @@
     "paidMore": "Payé {{amount}} de plus que prévu : vérifiez le ticket.",
     "paidLess": "Payé {{amount}} de moins que prévu : vérifiez le ticket.",
     "quickName": "Ma liste",
-    "startNamed": "Commencer les courses : {{name}}"
+    "startNamed": "Commencer les courses : {{name}}",
+    "ready": "Liste prête !"
   },
   "units": {
     "g": "g",
@@ -1587,7 +1588,28 @@
     "undo": "Annuler",
     "lead": "Touchez un repas pour le voir ou le changer.",
     "more": "Plus d’actions",
-    "moreSummary": "Repas, temps, restes, autre semaine"
+    "moreSummary": "Repas, temps, restes, autre semaine",
+    "first": {
+      "title": "Mes menus",
+      "howMany": "Vous êtes combien ?",
+      "less": "Une personne de moins",
+      "more": "Une personne de plus",
+      "whichMeals": "Quels repas ?",
+      "meal": {
+        "breakfast": "Matin",
+        "lunch": "Midi",
+        "snack": "Goûter",
+        "dinner": "Soir"
+      },
+      "allergy": "Une allergie ?",
+      "allergyHelp": "Cochez ce qu’il faut éviter : les menus proposés l’écartent, pour tout le monde. Vous pourrez dire qui est concerné dans « Plus », puis « Foyer ».",
+      "allergyDone": "C’est noté",
+      "start": "Voir mes menus",
+      "person": "Personne {{number}}",
+      "ready": "Menus prêts !",
+      "readyFor_one": "Pour {{count}} personne, {{meals}}",
+      "readyFor_other": "Pour {{count}} personnes, {{meals}}"
+    }
   },
   "checkout": {
     "title": "Total payé",

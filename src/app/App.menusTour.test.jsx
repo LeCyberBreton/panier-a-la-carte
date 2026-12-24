@@ -101,6 +101,7 @@ describe("the tour of the menus (VIS)", () => {
   });
 
   it("ends by itself when the person opens a meal, and is in French", async () => {
+    await storage.people.create({ name: "Alex" });
     const { unmount } = mount();
     fireEvent.click(
       await screen.findByRole("button", { name: /^Help, guided tour/ }),

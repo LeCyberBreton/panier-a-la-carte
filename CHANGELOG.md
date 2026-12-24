@@ -60,6 +60,11 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ### Changed
 
+- The first day asks two questions, with nothing to write: "How many are you?", with "−" and
+  "+", and "Which meals?". "An allergy?" keeps what is ticked out of the menus, for everyone.
+  "See my menus" then gives the week, "Menus ready!", and one more tap its list, "List
+  ready!". The people are called "Person 1", "Person 2"; they are renamed and completed in the
+  household. A week prepared while nobody was there is taken up with them.
 - The application opens on a home page: the week in three steps, menus, list and shopping,
   where only the next one has a button. Under it, tonight's dinner opens its recipe, and
   "Make a list without menus" opens a list in one tap, with no name to type. Once the menus

@@ -582,7 +582,8 @@
     "paidMore": "Paid {{amount}} more than expected: check the receipt.",
     "paidLess": "Paid {{amount}} less than expected: check the receipt.",
     "quickName": "My list",
-    "startNamed": "Start shopping: {{name}}"
+    "startNamed": "Start shopping: {{name}}",
+    "ready": "List ready!"
   },
   "units": {
     "g": "g",
@@ -1587,7 +1588,28 @@
     "undo": "Undo",
     "lead": "Tap a meal to see or change it.",
     "more": "More actions",
-    "moreSummary": "Meals, times, leftovers, another week"
+    "moreSummary": "Meals, times, leftovers, another week",
+    "first": {
+      "title": "My menus",
+      "howMany": "How many are you?",
+      "less": "One person fewer",
+      "more": "One person more",
+      "whichMeals": "Which meals?",
+      "meal": {
+        "breakfast": "Morning",
+        "lunch": "Lunch",
+        "snack": "Snack",
+        "dinner": "Dinner"
+      },
+      "allergy": "An allergy?",
+      "allergyHelp": "Tick what to avoid: the menus proposed leave it out, for everyone. You can say who is concerned under “More”, then “Household”.",
+      "allergyDone": "Done",
+      "start": "See my menus",
+      "person": "Person {{number}}",
+      "ready": "Menus ready!",
+      "readyFor_one": "For {{count}} person, {{meals}}",
+      "readyFor_other": "For {{count}} people, {{meals}}"
+    }
   },
   "checkout": {
     "title": "Total paid",

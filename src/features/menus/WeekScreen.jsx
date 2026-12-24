@@ -1,9 +1,11 @@
+import { useState } from "react";
+
 import { hasMealsToPick } from "../../domain/menus/generated.js";
 import { Dock } from "../../ui/components/Dock.jsx";
 import { Fold } from "../../ui/components/Fold.jsx";
-import { Lead } from "../../ui/components/Lead.jsx";
 import styles from "./Menus.module.css";
 import { useMenuTexts } from "./useMenuTexts.js";
+import { FirstMenus } from "./first/FirstMenus.jsx";
 import { FillButton, Generate, Generated } from "./Generate.jsx";
 import { ListAction } from "./ListAction.jsx";
 import { NoWeek } from "./NoWeek.jsx";
@@ -13,6 +15,7 @@ import { useMenuPlanning } from "./useMenuPlanning.js";
 import { useWeekList } from "./useWeekList.js";
 import { Days } from "./WeekDays.jsx";
 import { TimesLink, WeekNav } from "./WeekNav.jsx";
+import { WeekTitle } from "./WeekTitle.jsx";
 
 // The other actions of a week, in one fold (LIS-03, P10): the meals
 // planned, the times, the leftovers, another week, and the action that is not
@@ -90,7 +93,8 @@ function Week({ planning, generated, props }) {
  * meal and its guests, and the time limits of each day (2.2). A week is
  * prepared when asked, with the members of the household at every meal, then
  * filled by the generation; locked slots stay as they are. A past week can
- * be copied instead, then checked again (MEN-26).
+ * be copied instead, then checked again (MEN-26). While nobody is in the
+ * household, two questions come first (A14).
  * @param {{weeks: object, people: object, settings: object, recipes: object,
  *   ingredients: object, monday: string, tourEntry: object|null,
  *   touring?: boolean}} props The repositories, the Monday of the week, the
@@ -101,12 +105,24 @@ export function WeekScreen(props) {
   const { t, short } = useMenuTexts();
   const planning = useMenuPlanning(props);
   const generated = useGenerated(planning, props.weeks);
+  const [ready, setReady] = useState(false);
   const { value, error } = planning;
+  if (value?.everyone.length === 0) {
+    return (
+      <>
+        <FirstMenus
+          {...props}
+          planning={planning}
+          onReady={() => setReady(true)}
+        />
+        {error && <p role="alert">{t(`shopping.error.${error}`)}</p>}
+      </>
+    );
+  }
   return (
     <>
-      {tourEntry}
-      <h1>{t("menus.title")}</h1>
-      <Lead>{t("menus.lead")}</Lead>
+      {!ready && tourEntry}
+      <WeekTitle planning={planning} ready={ready} />
       <WeekNav monday={monday} />
       {error && <p role="alert">{t(`shopping.error.${error}`)}</p>}
       {value && !value.week && <NoWeek {...props} planning={planning} />}

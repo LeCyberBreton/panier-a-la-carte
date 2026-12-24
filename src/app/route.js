@@ -5,7 +5,7 @@
  *   "#/prices/all/abc".
  * @returns {{page: "home"|"shopping"|"household"|"recipes"|"menus"|"journal"|"more",
  *   listId: string|null,
- *   inStore: boolean, adding: boolean, drive: boolean, receive: boolean, storeId: string|null,
+ *   inStore: boolean, adding: boolean, ready: boolean, drive: boolean, receive: boolean, storeId: string|null,
  *   receiptId: string|null, prices: {storeId: string|null,
  *   productId: string|null}|null, ingredients: {ingredientId: string|null}|null,
  *   trial: {ingredientId: string|null}|null, recipes: {creating: boolean,
@@ -23,6 +23,8 @@ export function parseRoute(hash) {
   const listId = (page === "shopping" && id) || null;
   const inStore = Boolean(listId) && mode === "store";
   const adding = Boolean(listId) && mode === "add";
+  // The list has just been made from the menus.
+  const ready = Boolean(listId) && mode === "ready";
   const receiptId = (listId && mode === "receipt" && store) || null;
   const drive = Boolean(listId) && mode === "drive";
   return {
@@ -30,6 +32,7 @@ export function parseRoute(hash) {
     listId,
     inStore,
     adding,
+    ready,
     drive,
     receive: page === "receive",
     storeId: ((inStore || adding) && store) || null,

@@ -27,6 +27,9 @@ export function useMenuTexts() {
         at(start),
         at(end),
       ),
+    /** "lunch and dinner": names in a sentence. */
+    list: (names) =>
+      new Intl.ListFormat(language, { type: "conjunction" }).format(names),
     meal: (code) => t(`recipes.meal.${code}`),
     minutes,
     limits: ({ prep, cook }) =>

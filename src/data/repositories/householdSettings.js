@@ -89,6 +89,12 @@ function plannedMealSettings(table, write) {
       return plannedMealsOf((await table.get(SETTINGS_ID))?.skippedMeals);
     },
 
+    /** Plans these meals every week, and skips the others. */
+    setPlannedMeals: (planned) =>
+      write(() => ({
+        skippedMeals: MEALS.filter((meal) => !planned.includes(meal)),
+      })),
+
     /** Plans a meal every week, or skips it; the last one stays planned. */
     setMealPlanned: (meal, on) =>
       write((record) => {

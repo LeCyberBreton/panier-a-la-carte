@@ -9,6 +9,23 @@ import { symptomChanges } from "./personSymptoms.js";
 import { changesFrom, recordChanges, visibleRecords } from "./recordTable.js";
 
 /**
+ * The first people of a household, all at once (A14): nobody is added when
+ * some are already there, so that two taps make one household.
+ */
+const firstPeople = (database, table, now, choices) =>
+  database.transaction("rw", table, async () => {
+    const already = visibleRecords(await table.toArray());
+    if (already.length > 0) {
+      return already;
+    }
+    const people = choices.map(({ allergens, ...choice }) =>
+      newRecord({ ...newPerson(choice), allergens: [...allergens] }, { now }),
+    );
+    await table.bulkAdd(people);
+    return people;
+  });
+
+/**
  * Reads and writes the people of the household and their guests (FOY-01 to
  * FOY-05). Only what the portions need is kept: a name, an age band, a
  * coefficient and a kind.
@@ -21,9 +38,7 @@ export function createPersonRepository(database, { now = currentTime } = {}) {
 
   return {
     /** @returns {Promise<object[]>} The people, oldest first. */
-    async all() {
-      return visibleRecords(await table.toArray());
-    },
+    all: async () => visibleRecords(await table.toArray()),
 
     /** @returns {Promise<object>} The new person (FOY-05). */
     async create(choices) {
@@ -31,6 +46,8 @@ export function createPersonRepository(database, { now = currentTime } = {}) {
       await table.add(record);
       return record;
     },
+
+    createFirst: (choices) => firstPeople(database, table, now, choices),
 
     rename: (id, name) => change(id, () => ({ name: name.trim() })),
     setKind: (id, kind) => change(id, () => ({ kind })),
