@@ -90,8 +90,8 @@ export const TABS = ["home", "menus", "shopping", "recipes", "more"];
  * @returns {string} One of TABS.
  */
 export function tabOf(route) {
-  const { page, prices, ingredients, trial, receive } = route;
-  if (prices || ingredients || trial || receive || !TABS.includes(page)) {
+  const { page, prices, ingredients, trial } = route;
+  if (prices || ingredients || trial || !TABS.includes(page)) {
     return "more";
   }
   return page;

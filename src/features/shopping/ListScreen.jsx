@@ -65,14 +65,14 @@ function OpenList({
 // An open list can be changed and used in a store; a closed one is read.
 function OneList(props) {
   const { shopping, listId, value, run, store, setStoreId, storeId } = props;
-  const { ready } = props;
+  const { ready, onUndo } = props;
   const { list, items, stores } = value;
   const [renaming, setRenaming] = useState(false);
   const closed = list.state === "closed";
   return (
     <>
       <ListHeading
-        {...{ list, items, ready }}
+        {...{ list, items, ready, onUndo }}
         renaming={renaming}
         onCancel={() => setRenaming(false)}
         onRename={(name) => {
@@ -106,10 +106,11 @@ function OneList(props) {
 /**
  * One shopping list and its items.
  * @param {{shopping: object, listId: string, ready?: boolean,
- *   tourEntry?: import("react").ReactNode}} props The repositories, the list,
- *   whether it has just been made from the menus, and the entry of the guided tour.
+ *   onUndo?: () => void, tourEntry?: import("react").ReactNode}} props The repositories, the list,
+ *   whether it has just been made from the menus,
+ *   how to undo it when it has just been received, and the entry of the guided tour.
  */
-export function ListScreen({ shopping, listId, ready, tourEntry }) {
+export function ListScreen({ shopping, listId, ready, onUndo, tourEntry }) {
   const { t } = useTranslation();
   const { value, loaded, error, run } = useList(shopping, listId);
   const [storeId, setStoreId] = useState("");
@@ -132,6 +133,7 @@ export function ListScreen({ shopping, listId, ready, tourEntry }) {
             setStoreId,
             storeId,
             ready,
+            onUndo,
           }}
         />
       )}

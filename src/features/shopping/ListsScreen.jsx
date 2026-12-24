@@ -1,10 +1,10 @@
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Button } from "../../ui/components/Button.jsx";
+import { Button, ButtonLink } from "../../ui/components/Button.jsx";
 import { Dock } from "../../ui/components/Dock.jsx";
 import { EmptyState } from "../../ui/components/EmptyState.jsx";
-import { Plus, ShoppingBasket } from "../../ui/icons/index.js";
+import { Plus, ScanQrCode, ShoppingBasket } from "../../ui/icons/index.js";
 import { Lead } from "../../ui/components/Lead.jsx";
 import { UndoNotice } from "../../ui/UndoNotice.jsx";
 import { ListRows } from "./ListRows.jsx";
@@ -27,12 +27,15 @@ function ClosedLists({ lists, onRemove }) {
   );
 }
 
-// "New list", at the bottom within reach of the thumb (SIM-12): the main
+// Receiving a list from another phone, then "New list", at the bottom within reach of the thumb (SIM-12): the main
 // action until there is a list to shop with.
 function NewList({ first, onCreate }) {
   const { t } = useTranslation();
   return (
     <Dock>
+      <ButtonLink href="#/receive" icon={ScanQrCode} data-tour="lists-receive">
+        {t("receive.title")}
+      </ButtonLink>
       <Button
         variant={first ? "primary" : "secondary"}
         wide

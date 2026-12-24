@@ -39,6 +39,12 @@
   --color-tab-journal-ink: #6a3fb5;
   --color-tab-household: #dcebfa;
   --color-tab-household-ink: #1f5fa0;
+  /* The code of a list, dark on white in both themes, and the screen of the
+     camera (3.5). */
+  --color-code: #111111;
+  --color-code-paper: #ffffff;
+  --color-camera: #1b1512;
+  --color-on-camera: #ffffff;
   /* Fills of the item drawings (SIM-02): decoration, the outline carries the
      shape, so no contrast is needed. */
 }

@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 
 import { useOnce } from "../../../ui/useOnce.js";
-import { mergePreview, readFile, readReceived } from "./receiveActions.js";
+import {
+  mergePreview,
+  readCodes,
+  readFile,
+  readReceived,
+} from "./receiveActions.js";
 import { withTarget } from "./receiveFlow.js";
 
 // Whether the last merge can be undone, and the way to say it changed.
@@ -50,6 +55,7 @@ export function useReceive(backup) {
     canUndo,
     check: run(readReceived),
     checkFile: run(readFile),
+    checkCodes: run(readCodes),
     merge,
     undo,
     update: (change) =>

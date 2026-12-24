@@ -293,8 +293,8 @@
         "body": "Chaque liste dit combien d’articles elle contient. Touchez son nom pour l’ouvrir, ou « Commencer les courses » pour partir au magasin. Les listes terminées sont rangées plus bas."
       },
       "step3": {
-        "title": "Prix et listes reçues",
-        "body": "Les prix notés en magasin et « Recevoir une liste » sont dans « Plus », en bas à droite."
+        "title": "Recevoir une liste",
+        "body": "L’autre téléphone montre un code : visez-le, et la liste arrive, même sans réseau. Les prix notés en magasin sont dans « Plus », en bas à droite."
       }
     },
     "home": {
@@ -348,7 +348,6 @@
     "prices": "Prix et dépenses",
     "foods": "Aliments",
     "stores": "Magasins",
-    "receive": "Recevoir une liste",
     "backup": "Sauvegarde",
     "settings": "Réglages"
   },
@@ -825,6 +824,14 @@
       "share": "Liste envoyée : {{name}}.",
       "copy": "Texte copié. Collez-le dans un message.",
       "failed": "La liste n’a pas pu être envoyée. Rien n’a été modifié."
+    },
+    "otherwise": "Envoyer autrement",
+    "code": {
+      "show": "Montrez ce code à l’autre téléphone.",
+      "name": "Code de la liste",
+      "where": "Sur l’autre téléphone : <b>Courses</b>, puis <b>Recevoir une liste</b>.",
+      "tooLong": "Cette liste est trop longue pour un code. Envoyez-la autrement.",
+      "failed": "Le code n’a pas pu être fait. Envoyez la liste autrement."
     }
   },
   "receive": {
@@ -879,7 +886,8 @@
       "invalidStructure": "La liste est abîmée à cet endroit : {{detail}}.",
       "readFailed": "Le fichier n’a pas pu être lu. Choisissez-le de nouveau.",
       "applyFailed": "La fusion a échoué. Réessayez, ou choisissez un autre fichier.",
-      "undoFailed": "L’annulation a échoué. Réessayez."
+      "undoFailed": "L’annulation a échoué. Réessayez.",
+      "codeDamaged": "La liste n’a pas pu être lue. Scannez le code de nouveau."
     },
     "choice": {
       "legend": "Que faire de « {{label}} » ?",
@@ -895,6 +903,37 @@
     "applyAll": {
       "add": "Tout additionner",
       "max": "Tout fusionner"
+    },
+    "scan": {
+      "title": "Visez le code",
+      "start": "Scanner un code",
+      "waiting": "Sur l’autre téléphone, touchez « Envoyer la liste ».",
+      "partial": "Encore un instant…",
+      "complete": "Liste lue.",
+      "foreign": "Ce code n’est pas une liste de courses.",
+      "newer": "Ce code vient d’une version plus récente. Mettez l’application à jour."
+    },
+    "refused": {
+      "title": "L’appareil photo est bloqué",
+      "help": "Autorisez l’appareil photo pour ce site dans les réglages du navigateur.",
+      "retry": "Réessayer",
+      "otherwise": "Ou sans appareil photo :"
+    },
+    "brief": {
+      "ready": "Liste reçue !",
+      "have": "Vous avez déjà « {{name}} »",
+      "changes_one": "{{count}} changement",
+      "changes_other": "{{count}} changements",
+      "none": "Votre liste est déjà à jour.",
+      "apart_one": "{{count}} autre ligne demande votre avis : choisissez ligne par ligne.",
+      "apart_other": "{{count}} autres lignes demandent votre avis : choisissez ligne par ligne.",
+      "update": "Mettre à jour ma liste",
+      "lines": "Choisir ligne par ligne",
+      "new": "Nouveau",
+      "instead": "{{after}} au lieu de {{before}}",
+      "changed": "Modifié",
+      "taken": "Déjà pris",
+      "undo": "Annuler"
     }
   },
   "ingredients": {
@@ -1878,6 +1917,7 @@
         "text": [
           "Des données ne quittent l’appareil que si vous le décidez. Une fois sorties, elles dépendent de la personne ou du service à qui vous les confiez.",
           "Une liste de courses partagée contient ses articles, même supprimés, avec les magasins et les prix liés. Elle ne contient ni les personnes du foyer, ni le journal.",
+          "Pour recevoir une liste, l’appareil photo lit le code montré par l’autre téléphone, si vous l’autorisez. Aucune image n’est enregistrée ni envoyée.",
           "Une sauvegarde complète contient toutes vos données, dont les régimes et les allergies. Vous pouvez en exclure le journal. Une sauvegarde des recettes ne contient que les recettes et vos ingrédients ajoutés.",
           "La demande de recette à copier pour un assistant d’IA contient seulement vos choix pour cette recette, dont les ingrédients à exclure. Le site ne l’envoie pas lui-même."
         ]
@@ -1925,7 +1965,7 @@
       },
       "updated": {
         "title": "Mise à jour",
-        "text": ["Page mise à jour le 23 décembre 2026."]
+        "text": ["Page mise à jour le 24 décembre 2026."]
       }
     }
   }

@@ -43,7 +43,7 @@ describe("the tour of the shopping lists (I3)", () => {
       await screen.findByRole("heading", { name: "Create a list" }),
     ).toBeVisible();
     expect(document.querySelector("main")).toHaveAttribute("inert");
-    for (const title of ["Open a list", "Prices and lists received"]) {
+    for (const title of ["Open a list", "Receive a list"]) {
       await click("Next");
       expect(await screen.findByRole("heading", { name: title })).toBeVisible();
     }

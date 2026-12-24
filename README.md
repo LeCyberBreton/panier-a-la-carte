@@ -42,7 +42,8 @@ se remplit. Un toucher de plus, et la liste de courses est faite. Il ne reste qu
 - 🧾 **Le ticket vérifié** : signalez un article compté deux fois ou un autre prix,
   l’application calcule l’écart.
 - 🚗 **Un mode drive**, de la commande à la réception.
-- 📲 **La liste à deux** : envoyez-la à un autre téléphone, qui choisit les lignes à fusionner.
+- 📲 **La liste à deux** : montrez un code à l’autre téléphone, et la liste arrive, même sans réseau. Déjà
+  là ? Seuls les changements s’ajoutent.
 - 🥗 **Chacun son assiette** : allergies, aliments à éviter, régimes végétarien, végétalien
   ou pauvre en FODMAP. Un mini journal permet aussi de noter comment on se sent.
 - 🌗 **Clair ou sombre, en français ou en anglais**, avec une visite guidée sur les pages

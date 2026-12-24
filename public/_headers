@@ -6,7 +6,8 @@
   Referrer-Policy: no-referrer
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), payment=(), usb=()
+# The camera only reads the code of a list; its pictures stay on the device.
 # Licence texts hold accented letters and signs such as ©.
 /licences.txt
   Content-Type: text/plain; charset=utf-8

@@ -1,0 +1,117 @@
+/* The code is dark on white in both themes: some readers miss a light one. */
+.code {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 60dvh;
+  margin: 0 auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--color-code-paper);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-control);
+}
+
+.code svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--color-code);
+}
+
+.where {
+  color: var(--color-text-muted);
+}
+
+.where strong {
+  color: var(--color-text);
+}
+
+/* The camera on the whole screen, the title above and the progress below. */
+.scanner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  color: var(--color-on-camera);
+  text-shadow: none;
+  background: var(--color-camera);
+  border: 0;
+}
+
+.scanner[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.head,
+.foot {
+  position: relative;
+  padding: var(--space-3) var(--space-page);
+  background: var(--color-camera);
+}
+
+.head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.head h1 {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+/* Where to hold the code: only a mark, the whole width is searched. */
+.frame {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: min(80vw, 50dvh);
+  margin: auto;
+  aspect-ratio: 1;
+  border: 4px solid var(--color-on-camera);
+  border-radius: var(--radius-card);
+}
+
+.foot {
+  text-align: center;
+}
+
+.foot p {
+  margin: var(--space-2) 0;
+  font-weight: 600;
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: center;
+  min-height: var(--space-3);
+}
+
+.dots span {
+  box-sizing: border-box;
+  width: var(--space-3);
+  height: var(--space-3);
+  border: 2px solid var(--color-on-camera);
+  border-radius: var(--radius-pill);
+}
+
+.dots span[data-read] {
+  background: var(--color-on-camera);
+}

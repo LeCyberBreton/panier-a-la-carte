@@ -5,6 +5,21 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+### Added
+
+- A list goes from one phone to another with a code on the screen, without a network, a server
+  or an account, prices included. "Send the list" shows the code at once; a long list takes
+  several, shown in turn. The other ways are under "Send another way" (JSN-50).
+- "Receive a list" opens the camera and reads the code by itself. A list new here opens at once
+  and can be undone until it is changed; for a list already here, the changes are shown first,
+  then made with one button or line by line. Without a camera, the file and the text still work
+  (JSN-51, FUS-40, FUS-41). The pictures of the camera are neither saved nor sent.
+
+### Changed
+
+- "Receive a list" moved from "More" to the shopping lists.
+- The site may now ask for the camera, for itself only (`Permissions-Policy`).
+
 ## [0.10.0] - 2026-12-24
 
 ### Added
