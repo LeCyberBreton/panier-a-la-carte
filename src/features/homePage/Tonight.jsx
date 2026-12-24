@@ -3,21 +3,23 @@ import { useTranslation } from "react-i18next";
 import { mondayOf } from "../../domain/menus/dates.js";
 import { servedRecipeId } from "../../domain/menus/leftovers.js";
 import { today } from "../../domain/menus/today.js";
+import { slotOf } from "../../domain/menus/week.js";
 import { LinkCard } from "../../ui/components/Card.jsx";
 import { Moon } from "../../ui/icons/index.js";
 import { useWeek } from "../menus/useWeek.js";
 import styles from "./Home.module.css";
 
 // The dinner of today: its name and where it leads, the recipe to cook, or
-// the meal when it has none.
-function dinnerOf(week, monday, recipeOf) {
-  const day = today();
-  const index = week.slots.findIndex(
-    ({ date, meal }) => date === day && meal === "dinner",
-  );
+// the meal when it has none; "free" when nothing is chosen yet.
+function dinnerOf({ week, everyone, planned }, monday, recipeOf) {
+  const free = everyone.length > 0 && planned.includes("dinner");
+  if (!week) {
+    return { free };
+  }
+  const { index } = slotOf(today(), "dinner");
   const slot = week.slots[index];
-  if (!slot || slot.state === "noMeal") {
-    return null;
+  if (slot.state === "noMeal") {
+    return { free: false };
   }
   const recipe = recipeOf(servedRecipeId(week.slots, index));
   if (recipe) {
@@ -25,12 +27,13 @@ function dinnerOf(week, monday, recipeOf) {
   }
   return slot.freeText
     ? { title: slot.freeText, href: `#/menus/${monday}/${index}` }
-    : null;
+    : { free };
 }
 
 /**
  * What is for dinner today, if a dish is chosen: one tap opens its recipe
- * (A13).
+ * (A13). Else the way to cook with what is left (2.8), once someone is in the
+ * household and dinners are planned.
  * @param {{weeks: object, people: object, settings: object,
  *   recipeOf: (id: string|null) => object|undefined}} props The repositories,
  *   and the recipe of an identifier.
@@ -39,13 +42,16 @@ export function Tonight({ weeks, people, settings, recipeOf }) {
   const { t } = useTranslation();
   const monday = mondayOf(today());
   const { value } = useWeek({ weeks, people, settings, monday });
-  const dinner = value?.week && dinnerOf(value.week, monday, recipeOf);
+  const dinner = value && dinnerOf(value, monday, recipeOf);
+  if (!dinner?.title && !dinner?.free) {
+    return null;
+  }
   return (
-    dinner && (
-      <LinkCard href={dinner.href} icon={Moon}>
-        <span className={styles.above}>{t("home.tonight")}</span>
-        <span className={styles.dish}>{dinner.title}</span>
-      </LinkCard>
-    )
+    <LinkCard href={dinner.href ?? "#/fridge"} icon={Moon}>
+      <span className={styles.above}>
+        {t(dinner.free ? "home.tonightFree" : "home.tonight")}
+      </span>
+      <span className={styles.dish}>{dinner.title ?? t("fridge.entry")}</span>
+    </LinkCard>
   );
 }

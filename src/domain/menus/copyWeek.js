@@ -23,6 +23,11 @@ export function copyWeek(source, monday) {
         own,
       ]),
     ),
-    slots: source.slots.map((slot) => ({ ...slot, date: moved(slot.date) })),
+    slots: source.slots.map((slot) => ({
+      ...slot,
+      date: moved(slot.date),
+      // What was at home that week is to buy again (DIS).
+      atHand: null,
+    })),
   };
 }

@@ -9,6 +9,7 @@ describe("a past week copied (MEN-26)", () => {
     source.leftoversWanted = 2;
     source.days = { "2026-12-09": { free: true, limits: null } };
     source.slots[5] = { ...source.slots[5], recipeId: "a", state: "locked" };
+    source.slots[5].atHand = "a";
     const copy = copyWeek(source, "2027-01-04");
     expect(copy).toMatchObject({
       startDate: "2027-01-04",
@@ -22,6 +23,8 @@ describe("a past week copied (MEN-26)", () => {
       guests: ["lou", "sam"],
       recipeId: "a",
       state: "locked",
+      // To buy again: what was at home that week is eaten.
+      atHand: null,
     });
     expect(copy.slots[27].date).toBe("2027-01-10");
   });

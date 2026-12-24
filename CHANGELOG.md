@@ -22,6 +22,17 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
   moving an aisle takes it back. Nothing is learned without a chosen store. Database version
   18: the ticks of the trip and the last 8 trips of each store stay on the device, out of the
   backups and of the shared lists.
+- "Cook what I have left", from the home page when nothing is planned tonight, and from the
+  recipes: touch the drawings of the foods left at home, and the dishes that use them come,
+  the most complete first, each with what is missing (DIS-01 to DIS-05). Foods to finish
+  first can be told. Allergies, diets, seasons and suspended recipes are respected, and a
+  dish left out says why. What is missing goes to a list in one tap; "Cook tonight" makes the
+  dish the dinner of today, and the list of the week does not buy it. Both can be undone. No
+  quantity is tracked; the foods ticked last time are in the backups, and older backups still
+  open. No database change.
+- Drawings for more foods, on the lists too: courgette, pepper, squash, parsnip, cabbage,
+  pak choi, spinach, chicory, radish, sweet potato, green beans, chicken, ham, pulses and
+  tins.
 
 ### Changed
 

@@ -142,6 +142,16 @@ describe("settings repository", () => {
   });
 });
 
+describe("the foods ticked to cook with what is left (DIS-01)", () => {
+  it("are none at first, then those of last time", async () => {
+    const { database } = await open();
+    const settings = createSettingsRepository(database);
+    expect(await settings.getFridgeFoods()).toEqual([]);
+    await settings.setFridgeFoods(["carrot", "cheese"]);
+    expect(await settings.getFridgeFoods()).toEqual(["carrot", "cheese"]);
+  });
+});
+
 describe("the meals planned (MEN-32)", () => {
   it("are all planned until one is skipped, and the last one stays", async () => {
     const { database } = await open();

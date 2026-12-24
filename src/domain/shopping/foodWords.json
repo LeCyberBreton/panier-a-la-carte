@@ -1,5 +1,26 @@
 [
   {
+    "picture": "sweetPotato",
+    "aisle": "vegetables",
+    "words": ["patates douces", "patate douce", "sweet potato", "sweet potatoe"]
+  },
+  {
+    "picture": "beans",
+    "aisle": "vegetables",
+    "words": ["haricots verts", "haricot vert", "green bean"]
+  },
+  {
+    "picture": "can",
+    "aisle": "savoury",
+    "words": [
+      "pois chiche",
+      "chickpea",
+      "sardines en boite",
+      "sardines a l huile",
+      "canned sardine"
+    ]
+  },
+  {
     "picture": "potato",
     "aisle": "vegetables",
     "words": [
@@ -31,6 +52,73 @@
     "words": ["poireau", "leek"]
   },
   {
+    "picture": "zucchini",
+    "aisle": "vegetables",
+    "words": ["courgette", "zucchini"]
+  },
+  {
+    "picture": "pepper",
+    "aisle": "vegetables",
+    "words": ["poivron", "bell pepper"]
+  },
+  {
+    "picture": "squash",
+    "aisle": "vegetables",
+    "words": [
+      "potimarron",
+      "potiron",
+      "courge",
+      "butternut",
+      "squash",
+      "pumpkin"
+    ]
+  },
+  {
+    "picture": "parsnip",
+    "aisle": "vegetables",
+    "words": ["panais", "parsnip"]
+  },
+  {
+    "picture": "cabbage",
+    "aisle": "vegetables",
+    "words": ["chou", "cabbage"]
+  },
+  {
+    "picture": "bokChoy",
+    "aisle": "vegetables",
+    "words": ["pak choi", "pak-choi", "bok choy"]
+  },
+  {
+    "picture": "spinach",
+    "aisle": "vegetables",
+    "words": ["epinard", "spinach"]
+  },
+  {
+    "picture": "endive",
+    "aisle": "vegetables",
+    "words": ["endive"]
+  },
+  {
+    "picture": "radish",
+    "aisle": "vegetables",
+    "words": ["radis", "radish", "radishe"]
+  },
+  {
+    "picture": "chicken",
+    "aisle": "meatFish",
+    "words": ["poulet", "chicken"]
+  },
+  {
+    "picture": "ham",
+    "aisle": "chilled",
+    "words": ["jambon", "ham"]
+  },
+  {
+    "picture": "bowl",
+    "aisle": "savoury",
+    "words": ["lentille", "quinoa", "lentil"]
+  },
+  {
     "picture": "apple",
     "aisle": "vegetables",
     "words": ["pomme", "poire", "apple", "pear"]
@@ -48,7 +136,7 @@
   {
     "picture": "salad",
     "aisle": "vegetables",
-    "words": ["salade", "laitue", "epinard", "lettuce", "salad", "spinach"]
+    "words": ["salade", "laitue", "lettuce", "salad"]
   },
   {
     "picture": "onion",
@@ -119,17 +207,13 @@
     "aisle": "meatFish",
     "words": [
       "viande",
-      "poulet",
       "boeuf",
       "bœuf",
       "steak",
-      "jambon",
       "dinde",
       "porc",
       "meat",
-      "chicken",
       "beef",
-      "ham",
       "turkey",
       "pork"
     ]

@@ -36,7 +36,8 @@ function adder(needs) {
 function addRecipe(add, week, index, context) {
   const slot = week.slots[index];
   const recipe = context.byRecipe.get(slot.recipeId);
-  if (!recipe) {
+  // Cooked with what is at home: what was missing is on a list by hand (DIS).
+  if (!recipe || slot.atHand === slot.recipeId) {
     return;
   }
   const eating = [

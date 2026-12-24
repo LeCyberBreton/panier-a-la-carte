@@ -1,0 +1,98 @@
+/* Cooking with what is left (2.8). */
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+  font-weight: 600;
+}
+
+/* A long name is cut between two syllables in its narrow tile (ACC-04). */
+.name {
+  max-width: none;
+  margin: 0 calc(-1 * var(--space-1));
+  hyphens: auto;
+}
+
+.choice {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+/* Twice, to win over the padding of the badge. */
+.tick.tick {
+  padding: 0;
+}
+
+.ideas,
+.lines,
+.hidden {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hidden > li {
+  padding: var(--space-2) 0;
+  font-weight: 600;
+}
+
+.hidden > li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+.hidden ul {
+  margin: 0;
+  padding: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-s);
+  font-weight: 400;
+  list-style: none;
+}
+
+/* The name of a dish, smaller than that of a page. */
+.title {
+  font-size: var(--font-size-xl);
+}
+
+.block {
+  margin: var(--space-3) 0;
+}
+
+.block > h2 {
+  margin: 0;
+  font-size: var(--font-size-l);
+}
+
+.block > p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-s);
+}
+
+.lines > li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+  padding: var(--space-2) 0;
+}
+
+.lines > li + li {
+  border-top: 1px solid var(--color-line);
+}
+
+.label {
+  flex: 1 1 6rem;
+  min-width: 0;
+  font-weight: 600;
+}
+
+/* Enlarged text: the longest name stays inside its pill. */
+@media (max-width: 16em) {
+  .choice.choice {
+    gap: var(--space-1);
+    padding-inline: var(--space-1);
+    border-radius: var(--radius-control);
+  }
+}

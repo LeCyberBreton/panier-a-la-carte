@@ -17,6 +17,10 @@ describe("foodOf", () => {
   it("reads the longest name first", () => {
     expect(foodOf("Pommes de terre")?.picture).toBe("potato");
     expect(foodOf("Pommes")?.picture).toBe("apple");
+    expect(foodOf("Patate douce")?.picture).toBe("sweetPotato");
+    expect(foodOf("Sardines à l'huile d'olive")?.picture).toBe("can");
+    expect(foodOf("Sardines")?.picture).toBe("fish");
+    expect(foodOf("Pak-choï")?.picture).toBe("bokChoy");
   });
 
   it("matches whole words only", () => {

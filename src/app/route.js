@@ -3,7 +3,7 @@
  * to the home page.
  * @param {string} hash The anchor, for example "#/shopping/abc/store/xyz" or
  *   "#/prices/all/abc".
- * @returns {{page: "home"|"shopping"|"household"|"recipes"|"menus"|"journal"|"more",
+ * @returns {{page: "home"|"shopping"|"household"|"recipes"|"menus"|"journal"|"more"|"fridge",
  *   listId: string|null,
  *   inStore: boolean, adding: boolean, ready: boolean, drive: boolean, receive: boolean, storeId: string|null,
  *   receiptId: string|null, prices: {storeId: string|null,
@@ -14,7 +14,8 @@
  *   menus: {times: boolean, monday: string|null, slot: number|null,
  *   pick: string|null, date: string|null, list: boolean}|null,
  *   journal: {creating: boolean, landmarks: boolean,
- *     entryId: string|null}|null}}
+ *     entryId: string|null}|null,
+ *   fridge: {step: "foods"|"ideas"|"dish", recipeId: string|null}|null}}
  *   The screen, whether the list is added to or used in a store, and in which one. The
  *   prices and the ingredient catalogue are parts of the shopping page.
  */
@@ -44,6 +45,7 @@ export function parseRoute(hash) {
     household: page === "household" ? householdRoute(id) : null,
     menus: page === "menus" ? menusRoute(id, mode, store) : null,
     journal: page === "journal" ? journalRoute(id) : null,
+    fridge: page === "fridge" ? fridgeRoute(id, mode) : null,
   };
 }
 
@@ -70,7 +72,18 @@ const journalRoute = (id) => ({
   entryId: id && !["new", "landmarks"].includes(id) ? id : null,
 });
 
-const PAGES = ["shopping", "household", "recipes", "menus", "journal", "more"];
+// Cooking with what is left (2.8): the foods, the dishes, then one of them.
+const fridgeRoute = (id, recipeId) => {
+  if (id === "dish" && recipeId) {
+    return { step: "dish", recipeId };
+  }
+  return { step: id === "ideas" ? "ideas" : "foods", recipeId: null };
+};
+
+const PAGES = [
+  ...["shopping", "household", "recipes", "menus", "journal", "more"],
+  "fridge",
+];
 // Receiving a list, the prices and the foods are parts of shopping.
 const IN_SHOPPING = ["receive", "prices", "ingredients", "trial"];
 const pageOf = (page) => {
@@ -91,6 +104,9 @@ export const TABS = ["home", "menus", "shopping", "recipes", "more"];
  */
 export function tabOf(route) {
   const { page, prices, ingredients, trial } = route;
+  if (page === "fridge") {
+    return "home";
+  }
   if (prices || ingredients || trial || !TABS.includes(page)) {
     return "more";
   }

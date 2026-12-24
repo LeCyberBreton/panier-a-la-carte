@@ -1,5 +1,5 @@
 // Pages that share the drawing of another.
-const SAME_AS = { home: "shopping", more: "household" };
+const SAME_AS = { home: "shopping", more: "household", fridge: "recipes" };
 
 /**
  * The illustrated background of the screen in the address (FND-01), by

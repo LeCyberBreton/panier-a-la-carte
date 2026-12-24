@@ -53,10 +53,12 @@ function useRestore({ settings, savedTheme, savedFolds }) {
   return { dataVersion, onDataChanged, backdrop, theme, folds };
 }
 
-// The trip that has just ended, said on the home page.
+// The trip that has just ended, and the dish just chosen for tonight with what
+// is left: both are said on the home page.
 function useTrip() {
   const [done, setDone] = useState(null);
-  return { done, setDone };
+  const [cooked, setCooked] = useState(null);
+  return { done, setDone, cooked, setCooked };
 }
 
 // The offer to install the app, and what to know about the storage.

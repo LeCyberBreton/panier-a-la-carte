@@ -13,6 +13,7 @@ import { useRemoval } from "../shopping/useRemoval.js";
 import { BackupReminder } from "./backup/BackupReminder.jsx";
 import { RecipeFilters } from "./RecipeFilters.jsx";
 import {
+  FridgeLink,
   MoreRecipeActions,
   NewRecipe,
   RecipesHeader,
@@ -131,6 +132,7 @@ export function RecipesScreen({
       {all.some((recipe) => recipe.origin !== "project") && (
         <BackupReminder settings={settings} />
       )}
+      {loaded && all.length > 0 && <FridgeLink />}
       <Found {...{ all, entries, remove, touring }} />
       <UndoNotice
         message={removed && t("recipes.removed", { name: removed.title })}
