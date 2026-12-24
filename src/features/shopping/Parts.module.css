@@ -100,3 +100,9 @@
   flex-basis: 100%;
   font-weight: 600;
 }
+
+/* Who sets the aisle order, above the aisles, on the whole width. */
+.order {
+  flex-basis: 100%;
+  min-width: 0;
+}

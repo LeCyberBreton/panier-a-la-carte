@@ -14,6 +14,14 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
   and can be undone until it is changed; for a list already here, the changes are shown first,
   then made with one button or line by line. Without a camera, the file and the text still work
   (JSN-51, FUS-40, FUS-41). The pictures of the camera are neither saved nor sent.
+- The aisles of a store follow the path walked in it (CRS-26 to CRS-28). The order the items
+  are ticked in is noted while shopping; once the trip is over, the aisles are put in that
+  order for the next one, and a line says so. An item fetched at the end does not move its
+  aisle, and items all ticked at once teach nothing. An order set by hand stays: the
+  application asks once whether to follow the path. "Stores" shows who sets the order, and
+  moving an aisle takes it back. Nothing is learned without a chosen store. Database version
+  18: the ticks of the trip and the last 8 trips of each store stay on the device, out of the
+  backups and of the shared lists.
 
 ### Changed
 

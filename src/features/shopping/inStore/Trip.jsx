@@ -114,7 +114,11 @@ function Stage({ trip, stage, sheets, mark, finish, lastChange }) {
  */
 export function Trip(props) {
   const { split, data, store, shopping, run } = props;
-  const { last, mark, undo } = usePurchase(shopping.items, run);
+  const { last, mark, undo } = usePurchase(
+    shopping.items,
+    run,
+    store ? ({ id }) => shopping.stores.noteTick(store.id, id) : undefined,
+  );
   const sheets = useTripSheets({ ...data, store });
   const stage = useStage(split);
   const finish = useFinish(props);
