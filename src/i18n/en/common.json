@@ -227,22 +227,22 @@
     "menus": {
       "name": "the menus",
       "step1": {
-        "title": "The times of each day",
-        "body": "Set for each day the time for preparation and cooking. A free day takes the times of Sunday, and a meal can have times of its own."
+        "title": "The meals planned",
+        "body": "“Meals planned” chooses the meals of all your weeks. An unticked meal is hidden, not deleted."
       },
       "step2": {
-        "title": "The meals and who eats",
-        "body": "“More actions” chooses the meals to plan. Touch one to choose who eats, make it a picnic, a free meal or no meal, or serve there the leftovers of a meal before. Past days fold under “Past days”.",
-        "example": "Tuesday · Dinner: Alex, Sam · Picnic"
+        "title": "Your meals",
+        "body": "Tap a meal to change its dish, say who eats or remove it. “Choose a dish” marks a meal still empty. Past days fold away.",
+        "example": "Tuesday 8 · Lunch: Herb omelette · Check for: Lou"
       },
       "step3": {
-        "title": "Generate the week",
-        "body": "“Pick the missing meals” or “Propose another week” chooses recipes that suit the guests and the times of the day, varied and balanced over 7 days, with complements to untick and the leftovers wanted. A message says what changed, and “Undo” puts the week back as it was."
+        "title": "More actions",
+        "body": "“Propose another week” changes the dishes, except those you keep. You also set there the cooking time of each day and the meals of leftovers. “Undo” puts the week back as it was."
       },
       "step4": {
-        "title": "Keep or change a meal",
-        "body": "On the screen of a meal, lock the recipe so that the generation keeps it, take one of three other choices, or choose one by hand: an allergy refuses it, an intolerance asks to confirm.",
-        "example": "Kept · Three other choices · Choose another dish"
+        "title": "Change a meal",
+        "body": "“Take out” removes the dish, “Choose” takes another, “No meal” removes the meal. “More choices” lets you keep a dish, search for one, or plan a picnic or leftovers.",
+        "example": "Other ideas: Carrot soup · Choose"
       },
       "step5": {
         "title": "The shopping list",
@@ -1429,7 +1429,7 @@
     "copyWeek": "Or copy a past week",
     "copyWeekFrom": "Week to copy",
     "copyThisWeek": "Copy this week",
-    "weekCopied": "Copied from the week of {{date}}: check the meals marked “To check again” or “Out of season”.",
+    "weekCopied": "Copied from the week of {{date}}: check the meals marked “Check for” or “Out of season”.",
     "makeList": "Make the shopping list",
     "listTitle": "Shopping list for the week of {{date}}",
     "listName": "Shopping, week of {{date}}",
@@ -1448,19 +1448,15 @@
     "updateList": "Update the list",
     "seeList": "See the shopping list",
     "toUpdateList": "Update the shopping list",
-    "toFill": "To fill",
     "noMeal": "No meal",
     "picnic": "Picnic",
-    "guests_one": "{{count}} person",
-    "guests_other": "{{count}} people",
     "openSlot": "{{meal}} on {{day}}",
-    "slotTitle": "{{meal}} on {{day}}",
+    "slotTitle": "{{day}} {{meal}}",
     "slotNotFound": "Meal not found",
     "backToWeek": "Back to the week",
     "guestsLegend": "Who is eating?",
     "nobody": "Nobody in the household: add people under “More”, then “Household”.",
     "picnicLabel": "Picnic (to take away, cold)",
-    "noMealLabel": "No meal",
     "freeText": "Free meal, without a recipe (in words)",
     "limits": "Preparation {{prep}} · cooking {{cook}}",
     "minutes_one": "{{count}} minute",
@@ -1489,20 +1485,16 @@
     "dateLimits": "Times of this date",
     "slotLimits": "Times of this meal",
     "dayNotFound": "Day not found",
-    "ownLimits": "Forced times",
     "fillEmpty": "Pick the missing meals",
     "another": "Propose another week",
     "recipeGone": "Recipe not found",
-    "locked": "Kept",
-    "toTry": "To try",
     "tooLong": "Too long",
     "toTryNote": "Recipe to try: it has not been validated yet.",
-    "lock": "Keep this dish: the generation does not change it",
-    "takeOut": "Take the recipe out",
-    "others": "Other choices",
+    "lock": "Keep this dish",
+    "takeOut": "Take out",
+    "others": "Other ideas",
     "choose": "Choose: {{title}}",
     "recipe": "Recipe",
-    "pick": "No recipe yet: choose one, or fill the week.",
     "causes": "No recipe suits this meal:",
     "noRecipe": "No recipe for this meal yet.",
     "causesActions": "You can change the times of this meal, take out a person, or type a free meal.",
@@ -1513,7 +1505,6 @@
     "leftoversOf": "Leftovers: {{meal}} on {{day}}",
     "leftoversNoRecipe": "The meal they come from has no recipe yet.",
     "leftoversProposed": "Proposed by the generation.",
-    "stopLeftovers": "No more leftovers here",
     "serveLeftovers": "Serve the leftovers of a meal",
     "noLeftovers": "None",
     "cookedFor": "To cook also for: {{meals}}",
@@ -1532,7 +1523,6 @@
     "confirmChoose": "Choose anyway",
     "cancel": "Cancel",
     "refusedNote": "Refused while this person is at the meal.",
-    "suitsAll": "Suits everyone",
     "checkFor": "Check for: {{names}}",
     "recheckTitle": "To check for this meal:",
     "pickedLocked": "A recipe chosen by hand is locked: the generation does not change it.",
@@ -1586,21 +1576,13 @@
     "generated_other": "{{count}} meals proposed",
     "generatedNone": "No meal changed.",
     "undo": "Undo",
-    "lead": "Tap a meal to see or change it.",
     "more": "More actions",
-    "moreSummary": "Meals, times, leftovers, another week",
     "first": {
       "title": "My menus",
       "howMany": "How many are you?",
       "less": "One person fewer",
       "more": "One person more",
       "whichMeals": "Which meals?",
-      "meal": {
-        "breakfast": "Morning",
-        "lunch": "Lunch",
-        "snack": "Snack",
-        "dinner": "Dinner"
-      },
       "allergy": "An allergy?",
       "allergyHelp": "Tick what to avoid: the menus proposed leave it out, for everyone. You can say who is concerned under “More”, then “Household”.",
       "allergyDone": "Done",
@@ -1609,7 +1591,20 @@
       "ready": "Menus ready!",
       "readyFor_one": "For {{count}} person, {{meals}}",
       "readyFor_other": "For {{count}} people, {{meals}}"
-    }
+    },
+    "mealShort": {
+      "breakfast": "Morning",
+      "lunch": "Lunch",
+      "snack": "Snack",
+      "dinner": "Dinner"
+    },
+    "plannedShort": "Meals planned: {{meals}}",
+    "chooseDish": "Choose a dish",
+    "chooseShort": "Choose",
+    "mealBack": "Put this meal back",
+    "moreChoices": "More choices",
+    "moreChoicesSummary": "Times, picnic, another dish",
+    "dayTimes": "Times of this day"
   },
   "checkout": {
     "title": "Total paid",

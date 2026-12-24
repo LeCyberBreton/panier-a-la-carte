@@ -63,12 +63,15 @@ describe("the generation says what it did, and can be undone (ERG-03, UX-02)", (
     await screen.findByText(/proposed$/);
     unmount();
     mount();
-    await screen.findByRole("button", { name: "Pick the missing meals" });
+    await screen.findByRole("link", { name: "Lunch on Tuesday, December 8" });
     expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
     expect(screen.queryByText(/proposed$/)).toBeNull();
   });
 
   it("says so when no meal changed", async () => {
+    // No recipe takes one minute: this meal stays to choose.
+    const { id } = await week();
+    await storage.weeks.setSlot(id, 5, { limits: { prep: 1, cook: 1 } });
     mount();
     await fill();
     await screen.findByText(/proposed$/);

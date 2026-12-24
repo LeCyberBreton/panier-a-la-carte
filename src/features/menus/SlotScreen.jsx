@@ -1,61 +1,16 @@
-import { slotLimits } from "../../domain/menus/limits.js";
 import { changeShown } from "../../domain/menus/plannedMeals.js";
-import { Button } from "../../ui/components/Button.jsx";
-import { TextCriterion, TickGroup } from "../household/CriteriaFields.jsx";
 import { BackLink } from "../../ui/components/BackLink.jsx";
-import { ForcedLimits } from "./LimitFields.jsx";
-import styles from "./Menus.module.css";
-import { useMenuTexts } from "./useMenuTexts.js";
-import { SlotExtras } from "./SlotExtras.jsx";
-import { SlotLeftovers } from "./SlotLeftovers.jsx";
-import { SlotRecipe } from "./SlotRecipe.jsx";
+import { Button } from "../../ui/components/Button.jsx";
+import { Card } from "../../ui/components/Card.jsx";
+import { CalendarOff, Undo2 } from "../../ui/icons/index.js";
+import { RecipePicker } from "./RecipePicker.jsx";
+import styles from "./Slot.module.css";
+import { SlotDish } from "./SlotDish.jsx";
+import { SlotGuests } from "./SlotGuests.jsx";
+import { SlotIdeas } from "./SlotIdeas.jsx";
+import { SlotMore } from "./SlotMore.jsx";
 import { useMenuPlanning } from "./useMenuPlanning.js";
-
-function Tick({ label, checked, onChange }) {
-  return (
-    <label className={styles.tick}>
-      <input type="checkbox" checked={checked} onChange={onChange} />
-      {label}
-    </label>
-  );
-}
-
-// Who eats, whether it is a picnic, whether there is a meal, a free meal.
-function SlotFields({ slot, everyone, set }) {
-  const { t } = useMenuTexts();
-  const name = (id) => everyone.find((person) => person.id === id)?.name;
-  return (
-    <>
-      <TickGroup
-        legend={t("menus.guestsLegend")}
-        codes={everyone.map((person) => person.id)}
-        chosen={slot.guests}
-        label={name}
-        onChange={(change) =>
-          set((saved) => ({ guests: change(saved.guests) }))
-        }
-      />
-      {everyone.length === 0 && <p>{t("menus.nobody")}</p>}
-      <Tick
-        label={t("menus.picnicLabel")}
-        checked={slot.picnic}
-        onChange={() => set({ picnic: !slot.picnic })}
-      />
-      <Tick
-        label={t("menus.noMealLabel")}
-        checked={slot.state === "noMeal"}
-        onChange={() =>
-          set({ state: slot.state === "noMeal" ? "toFill" : "noMeal" })
-        }
-      />
-      <TextCriterion
-        label={t("menus.freeText")}
-        value={slot.freeText}
-        onChange={(freeText) => set({ freeText })}
-      />
-    </>
-  );
-}
+import { useMenuTexts } from "./useMenuTexts.js";
 
 // A meal not planned, reached from a recipe: the way to plan it (MEN-32).
 function NotPlanned({ onPlan }) {
@@ -70,33 +25,57 @@ function NotPlanned({ onPlan }) {
   );
 }
 
-// What a planned meal holds, and all that can be changed about it.
-function PlannedSlot({ planning, index, set, pick }) {
+// No meal: said, with the way to have it again, its dish as it was (A15).
+function NoMeal({ slot, set }) {
   const { t } = useMenuTexts();
-  const { value } = planning;
-  const slot = value.week.slots[index];
+  const filled = slot.recipeId ? "proposed" : "toFill";
+  const back = () => set({ state: slot.leftovers ? "leftovers" : filled });
+  return (
+    <Card as="section" className={styles.card}>
+      <h2 className={styles.dish}>{t("menus.noMeal")}</h2>
+      <Button wide icon={Undo2} onClick={back}>
+        {t("menus.mealBack")}
+      </Button>
+    </Card>
+  );
+}
+
+// A planned meal (A15): its dish, other ideas, who eats, no meal, then all
+// that is rarer in one fold. A recipe brought from its sheet comes first.
+function PlannedSlot({ planning, index, set, pick, leave }) {
+  const { t } = useMenuTexts();
+  const { value, context } = planning;
+  const { week, everyone } = value;
+  const slot = week.slots[index];
+  if (slot.state === "noMeal") {
+    return <NoMeal slot={slot} set={set} />;
+  }
+  const other = slot.freeText || slot.leftovers;
+  const choose = (recipeId) => leave({ recipeId, state: "proposed" });
   return (
     <>
-      <SlotRecipe {...{ planning, index, set, pick }} />
-      <SlotLeftovers planning={planning} index={index} set={set} />
-      <SlotExtras slot={slot} byId={planning.context?.byId} set={set} />
-      <SlotFields slot={slot} everyone={value.everyone} set={set} />
-      <ForcedLimits
-        legend={t("menus.slotLimits")}
-        forced={slot.limits ?? null}
-        applied={slotLimits(value.limits, value.week, slot)}
-        onChange={(change) =>
-          set((saved) => ({ limits: change(saved.limits ?? null) }))
-        }
-      />
+      {pick && !other && context && (
+        <RecipePicker {...{ week, index, context, set, pick }} />
+      )}
+      {(other || slot.recipeId) && <SlotDish {...{ planning, index, set }} />}
+      {!other && <SlotIdeas {...{ planning, index }} onChoose={choose} />}
+      <SlotGuests slot={slot} everyone={everyone} set={set} />
+      <Button
+        wide
+        icon={CalendarOff}
+        onClick={() => leave({ state: "noMeal" })}
+      >
+        {t("menus.noMeal")}
+      </Button>
+      <SlotMore {...{ planning, index, set }} picking={Boolean(pick)} />
     </>
   );
 }
 
 /**
- * One meal of a week: its guests, picnic or not (MEN-10), no meal, or a free
- * meal typed in words outside the recipes (MEN-27), its own time limits
- * (MEN-05), its leftovers (MEN-24), its complements (M2). Each change is kept at once.
+ * One meal of a week: its dish, three others, its guests, no meal, and the
+ * rest in one fold (A15). Each change is kept at once; a dish chosen or no
+ * meal then leads back to the week, where it shows.
  * @param {{weeks: object, people: object, settings: object, recipes: object,
  *   ingredients: object, monday: string, index: number,
  *   pick?: string|null}} props The
@@ -104,35 +83,36 @@ function PlannedSlot({ planning, index, set, pick }) {
  */
 export function SlotScreen(props) {
   const { weeks, settings, monday, index } = props;
-  const { t, day, meal } = useMenuTexts();
+  const { t, weekday, mealShort } = useMenuTexts();
   const planning = useMenuPlanning(props);
   const { value, error, run } = planning;
   const slot = value?.week?.slots[index];
   const set = (changes) =>
     run(() => weeks.setSlot(value.week.id, index, changeShown(slot, changes)));
+  const leave = async (changes) => {
+    if (await set(changes)) {
+      window.location.hash = `#/menus/${monday}`;
+    }
+  };
   const planned = slot && value.planned.includes(slot.meal);
+  const title =
+    slot &&
+    t("menus.slotTitle", {
+      day: weekday(slot.date),
+      meal: mealShort(slot.meal).toLocaleLowerCase(),
+    });
   return (
     <>
       <BackLink href={`#/menus/${monday}`}>{t("menus.backToWeek")}</BackLink>
       {error && <p role="alert">{t(`shopping.error.${error}`)}</p>}
-      {value && !slot && <h1>{t("menus.slotNotFound")}</h1>}
-      {slot && (
-        <>
-          <h1>
-            {t("menus.slotTitle", {
-              meal: meal(slot.meal),
-              day: day(slot.date),
-            })}
-          </h1>
-          {!planned && (
-            <NotPlanned
-              onPlan={() => run(() => settings.setMealPlanned(slot.meal, true))}
-            />
-          )}
-        </>
+      {value && <h1>{title ?? t("menus.slotNotFound")}</h1>}
+      {slot && !planned && (
+        <NotPlanned
+          onPlan={() => run(() => settings.setMealPlanned(slot.meal, true))}
+        />
       )}
       {planned && (
-        <PlannedSlot {...{ planning, index, set }} pick={props.pick} />
+        <PlannedSlot {...{ planning, index, set, leave }} pick={props.pick} />
       )}
     </>
   );

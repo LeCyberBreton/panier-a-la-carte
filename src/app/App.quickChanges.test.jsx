@@ -168,6 +168,7 @@ describe("changes made one right after the other", () => {
       name: "Pick the missing meals",
     });
     await waitFor(() => expect(fill).toBeEnabled());
+    fireEvent.click(screen.getByRole("button", { name: "More actions" }));
     fireEvent.change(
       screen.getByLabelText("Meals of leftovers proposed a week"),
       { target: { value: "2" } },

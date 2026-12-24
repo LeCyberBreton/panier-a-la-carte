@@ -7,11 +7,9 @@ import { useMenuTexts } from "../useMenuTexts.js";
  * @param {{planning: object}} props The planning of the week.
  */
 export function MenusReady({ planning }) {
-  const { t, list } = useMenuTexts();
+  const { t, list, mealShort } = useMenuTexts();
   const { everyone, planned } = planning.value;
-  const meals = planned.map((meal) =>
-    t(`menus.first.meal.${meal}`).toLocaleLowerCase(),
-  );
+  const meals = planned.map((meal) => mealShort(meal).toLocaleLowerCase());
   return (
     <ReadyHead
       as="h1"

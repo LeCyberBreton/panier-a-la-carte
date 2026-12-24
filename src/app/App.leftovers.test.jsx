@@ -39,6 +39,9 @@ const week = () => storage.weeks.forMonday("2026-12-07");
 describe("leftovers (MEN-24)", () => {
   it("are proposed by the generation, as many as wanted", async () => {
     mount("#/menus/2026-12-07");
+    fireEvent.click(
+      await screen.findByRole("button", { name: "More actions" }),
+    );
     fireEvent.change(
       await screen.findByLabelText("Meals of leftovers proposed a week"),
       { target: { value: "2" } },
@@ -50,6 +53,7 @@ describe("leftovers (MEN-24)", () => {
         screen.getByLabelText("Meals of leftovers proposed a week"),
       ).toHaveValue("2"),
     );
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
     const button = screen.getByRole("button", {
       name: "Pick the missing meals",
     });
@@ -84,11 +88,13 @@ describe("leftovers (MEN-24)", () => {
       await screen.findByText("Leftovers: Dinner on Monday, December 7"),
     ).toBeVisible();
     expect(
-      await screen.findByRole("link", { name: /omelette/i }),
+      await screen.findByRole("heading", { name: /omelette/i }),
     ).toBeVisible();
-    fireEvent.click(
-      screen.getByRole("button", { name: "No more leftovers here" }),
+    expect(screen.getByRole("link", { name: "Recipe" })).toHaveAttribute(
+      "href",
+      "#/recipes/herb-omelette",
     );
+    fireEvent.click(screen.getByRole("button", { name: "Take out" }));
     await waitFor(async () =>
       expect((await week()).slots[5]).toMatchObject({
         leftovers: null,

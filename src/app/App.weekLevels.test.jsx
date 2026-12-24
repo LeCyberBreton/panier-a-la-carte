@@ -1,4 +1,10 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import Dexie from "dexie";
 import { I18nextProvider } from "react-i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -41,7 +47,7 @@ const mount = () => {
 describe("the week of menus in two levels (LIS-01)", () => {
   it("shows every day when none is past", async () => {
     mount();
-    await screen.findByRole("heading", { name: /Monday, December 7/ });
+    await screen.findByRole("heading", { name: /^Monday 7/ });
     expect(screen.queryByText(/Past days/)).toBeNull();
     expect(screen.getAllByRole("heading", { level: 2 }).length).toBeGreaterThan(
       6,
@@ -53,39 +59,43 @@ describe("the week of menus in two levels (LIS-01)", () => {
     mount();
     const fold = await screen.findByText("Past days (3)");
     expect(
-      screen.getByRole("heading", { name: /Monday, December 7/ }),
+      screen.getByRole("heading", { name: /^Monday 7/ }),
     ).not.toBeVisible();
-    expect(
-      screen.getByRole("heading", { name: /Thursday, December 10/ }),
-    ).toBeVisible();
+    expect(screen.getByRole("heading", { name: /^Thursday 10/ })).toBeVisible();
     fireEvent.click(fold);
-    expect(
-      screen.getByRole("heading", { name: /Monday, December 7/ }),
-    ).toBeVisible();
+    expect(screen.getByRole("heading", { name: /^Monday 7/ })).toBeVisible();
   });
 
   it("shows a week wholly past as it is", async () => {
     today.mockReturnValue("2026-12-20");
     mount();
-    await screen.findByRole("heading", { name: /Monday, December 7/ });
+    await screen.findByRole("heading", { name: /^Monday 7/ });
     expect(screen.queryByText(/Past days/)).toBeNull();
   });
 
-  it("keeps one main action, the others folded under More actions (P10)", async () => {
+  it("keeps one main action, the others behind ⋯ (P10, A15)", async () => {
     mount();
     expect(
       await screen.findByRole("button", { name: "Pick the missing meals" }),
     ).toBeVisible();
-    expect(screen.getByText("More actions")).toBeVisible();
-    for (const name of ["Propose another week", "Time per day"]) {
-      expect(screen.getByText(name)).not.toBeVisible();
-    }
+    expect(screen.queryByText("Propose another week")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "More actions" }));
+    const sheet = within(screen.getByRole("dialog", { name: "More actions" }));
+    expect(sheet.getByRole("link", { name: "Time per day" })).toHaveAttribute(
+      "href",
+      "#/menus/times",
+    );
     expect(
-      screen.getByLabelText("Meals of leftovers proposed a week"),
-    ).not.toBeVisible();
+      sheet.getByLabelText("Meals of leftovers proposed a week"),
+    ).toBeVisible();
+    const another = sheet.getByRole("button", { name: "Propose another week" });
+    await waitFor(() => expect(another).toBeEnabled());
+    fireEvent.click(another);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(await screen.findByText(/proposed$/)).toBeVisible();
   });
 
-  it("keeps both folds open while the tour of the menus runs", async () => {
+  it("keeps the past days open while the tour of the menus runs", async () => {
     today.mockReturnValue("2026-12-10");
     mount();
     fireEvent.click(
@@ -97,12 +107,9 @@ describe("the week of menus in two levels (LIS-01)", () => {
     // the accessibility tree, but they must be shown.
     expect(
       await screen.findByRole("heading", {
-        name: /Monday, December 7/,
+        name: /^Monday 7/,
         hidden: true,
       }),
-    ).toBeVisible();
-    expect(
-      screen.getByLabelText("Meals of leftovers proposed a week"),
     ).toBeVisible();
   });
 });

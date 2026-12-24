@@ -53,6 +53,8 @@ describe("a past week copied (MEN-26)", () => {
       date: "2026-12-08",
       recipeId: "grilled-sardines-potatoes",
     });
-    expect(screen.getByText(/^Grilled sardines.*Out of season/)).toBeVisible();
+    expect(
+      screen.getByRole("link", { name: "Lunch on Tuesday, December 8" }),
+    ).toHaveAccessibleDescription(/^Grilled sardines.*Out of season/);
   });
 });

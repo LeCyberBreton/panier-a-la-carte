@@ -2,11 +2,9 @@ import { useState } from "react";
 
 import { hasMealsToPick } from "../../domain/menus/generated.js";
 import { Dock } from "../../ui/components/Dock.jsx";
-import { Fold } from "../../ui/components/Fold.jsx";
-import styles from "./Menus.module.css";
 import { useMenuTexts } from "./useMenuTexts.js";
 import { FirstMenus } from "./first/FirstMenus.jsx";
-import { FillButton, Generate, Generated } from "./Generate.jsx";
+import { FillButton, Generated } from "./Generate.jsx";
 import { ListAction } from "./ListAction.jsx";
 import { NoWeek } from "./NoWeek.jsx";
 import { PlannedMeals } from "./PlannedMeals.jsx";
@@ -14,31 +12,9 @@ import { useGenerated } from "./useGenerated.js";
 import { useMenuPlanning } from "./useMenuPlanning.js";
 import { useWeekList } from "./useWeekList.js";
 import { Days } from "./WeekDays.jsx";
-import { TimesLink, WeekNav } from "./WeekNav.jsx";
+import { WeekNav } from "./WeekNav.jsx";
+import { WeekOptions } from "./WeekOptions.jsx";
 import { WeekTitle } from "./WeekTitle.jsx";
-
-// The other actions of a week, in one fold (LIS-03, P10): the meals
-// planned, the times, the leftovers, another week, and the action that is not
-// the main one.
-function MoreActions({ planning, generated, props, withFill }) {
-  const { t } = useMenuTexts();
-  const { weeks, settings, touring } = props;
-  return (
-    <Fold
-      title={t("menus.more")}
-      summary={t("menus.moreSummary")}
-      level={2}
-      forceOpen={touring}
-      remember="menus.more"
-    >
-      <div className={styles.more}>
-        <PlannedMeals planning={planning} settings={settings} />
-        <TimesLink />
-        <Generate {...{ planning, weeks, generated }} withFill={withFill} />
-      </div>
-    </Fold>
-  );
-}
 
 // The main action of a week, always in sight (SIM-12): the shopping list as
 // soon as a dish to come needs something, else to pick the meals.
@@ -63,8 +39,8 @@ function MainAction({ planning, generated, shopping, props, listable }) {
   );
 }
 
-// A prepared week: what the last filling did, the missing meals to pick while
-// the list is the main action, the other actions, its days, and its main
+// A prepared week: what the last filling did, the meals planned, the missing
+// ones to pick while the list is the main action, its days, and its main
 // action at the bottom.
 function Week({ planning, generated, props }) {
   const { t } = useMenuTexts();
@@ -78,10 +54,10 @@ function Week({ planning, generated, props }) {
         <p role="alert">{t(`shopping.error.${shopping.error}`)}</p>
       )}
       <Generated current={generated.current} onUndo={generated.undo} />
+      <PlannedMeals planning={planning} settings={props.settings} />
       {missing && listable && (
         <FillButton planning={planning} generated={generated} />
       )}
-      <MoreActions {...{ planning, generated, props }} withFill={!missing} />
       <Days monday={monday} planning={planning} touring={touring} />
       <MainAction {...{ planning, generated, shopping, props, listable }} />
     </>
@@ -121,6 +97,9 @@ export function WeekScreen(props) {
   }
   return (
     <>
+      {!ready && value?.week && (
+        <WeekOptions {...{ planning, generated }} weeks={props.weeks} />
+      )}
       {!ready && tourEntry}
       <WeekTitle planning={planning} ready={ready} />
       <WeekNav monday={monday} />

@@ -1,4 +1,3 @@
-import { Lead } from "../../ui/components/Lead.jsx";
 import { MenusReady } from "./first/MenusReady.jsx";
 import { useMenuTexts } from "./useMenuTexts.js";
 
@@ -12,9 +11,6 @@ export function WeekTitle({ planning, ready }) {
   return ready && planning.value?.week ? (
     <MenusReady planning={planning} />
   ) : (
-    <>
-      <h1>{t("menus.title")}</h1>
-      <Lead>{t("menus.lead")}</Lead>
-    </>
+    <h1>{t("menus.title")}</h1>
   );
 }

@@ -72,16 +72,19 @@ describe("the generation of the menus (MEN-20 to MEN-25)", () => {
     );
     fireEvent.click(
       await screen.findByRole("checkbox", {
-        name: "Keep this dish: the generation does not change it",
+        name: "Keep this dish",
       }),
     );
     await waitFor(async () =>
       expect((await week()).slots[5].state).toBe("locked"),
     );
     expect(
-      await screen.findByRole("list", { name: "Other choices" }),
+      await screen.findByRole("list", { name: "Other ideas" }),
     ).toBeVisible();
     fireEvent.click(screen.getByRole("link", { name: "Back to the week" }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: "More actions" }),
+    );
     const another = await screen.findByRole("button", {
       name: "Propose another week",
     });

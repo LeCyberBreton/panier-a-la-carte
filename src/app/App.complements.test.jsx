@@ -48,7 +48,6 @@ describe("the complements of the balance (M2)", () => {
     await waitFor(async () =>
       expect(extras((await week()).slots).length).toBeGreaterThan(0),
     );
-    expect((await screen.findAllByText(/\+ /)).length).toBeGreaterThan(0);
     const { slots } = await week();
     const index = slots.findIndex((slot) => slot.extras.length > 0);
     window.location.hash = `#/menus/2026-12-07/${index}`;
@@ -56,6 +55,7 @@ describe("the complements of the balance (M2)", () => {
       name: /, \d+ (g|ml)$/,
     });
     expect(boxes[0]).toBeChecked();
+    expect(screen.getByText(/^\+ /)).toBeVisible();
     fireEvent.click(boxes[0]);
     await waitFor(async () =>
       expect((await week()).slots[index].extras[0].off).toBe(true),

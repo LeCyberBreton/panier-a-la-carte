@@ -1,6 +1,6 @@
 /**
- * The guided tour of the menus (2.10): times, meals and guests, generation,
- * lock and change, shopping list, warning. It changes nothing: the screen is
+ * The guided tour of the menus (2.10): meals planned, the days, the rarer
+ * actions, a meal, the shopping list, warning. It changes nothing: the screen is
  * inert while it runs. Raise `version` after an important change (VIS-10).
  * The texts are under "tours.menus" in the translations. A step without a
  * `target` describes what is not on this screen: the screen of a meal, and
@@ -8,12 +8,12 @@
  */
 export const MENUS_TOUR = {
   id: "menus",
-  version: 4,
+  version: 5,
   textKey: "tours.menus",
   steps: [
-    { target: "menus-times" },
+    { target: "menus-planned" },
     { target: "menus-days", example: true },
-    { target: "menus-generate" },
+    { target: "menus-more" },
     { target: null, example: true },
     { target: "menus-list" },
     { target: null },

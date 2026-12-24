@@ -1,5 +1,4 @@
 import { addDays } from "../../domain/menus/dates.js";
-import { ButtonLink } from "../../ui/components/Button.jsx";
 import { IconAction } from "../../ui/components/IconAction.jsx";
 import styles from "./Menus.module.css";
 import { useMenuTexts } from "./useMenuTexts.js";
@@ -25,15 +24,5 @@ export function WeekNav({ monday }) {
         href={`#/menus/${addDays(monday, 7)}`}
       />
     </nav>
-  );
-}
-
-/** The way to the time limits of each day, out of the main way (P10). */
-export function TimesLink() {
-  const { t } = useMenuTexts();
-  return (
-    <ButtonLink compact href="#/menus/times" data-tour="menus-times">
-      {t("menus.times")}
-    </ButtonLink>
   );
 }

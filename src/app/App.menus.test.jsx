@@ -61,24 +61,25 @@ describe("a week of menus (MEN, 2.2)", () => {
     const tuesday = await screen.findByRole("region", {
       name: "Tuesday, December 8",
     });
-    // The times of a day are read in its detail, not under each day (I6).
+    // The times of a day are read in its detail, not under each day (I6),
+    // reached from any of its meals (A15).
     expect(within(tuesday).queryByText(/Preparation/)).toBeNull();
-    expect(within(tuesday).getAllByText("To fill · 1 person")).toHaveLength(4);
+    expect(within(tuesday).getAllByText("Choose a dish")).toHaveLength(4);
     fireEvent.click(
-      within(tuesday).getByRole("link", { name: "Tuesday, December 8" }),
+      within(tuesday).getByRole("link", {
+        name: "Lunch on Tuesday, December 8",
+      }),
     );
+    fireEvent.click(await screen.findByText("More choices"));
+    fireEvent.click(screen.getByRole("link", { name: "Times of this day" }));
     expect(
       await screen.findByText(
         "Times that apply: Preparation 20 minutes · cooking 60 minutes",
       ),
     ).toBeVisible();
     fireEvent.click(screen.getByRole("link", { name: "Back to the week" }));
-    const sunday = await screen.findByRole("region", {
-      name: "Sunday, December 13",
-    });
-    fireEvent.click(
-      within(sunday).getByRole("link", { name: "Sunday, December 13" }),
-    );
+    await screen.findByRole("region", { name: "Sunday, December 13" });
+    window.location.hash = "#/menus/2026-12-07/2026-12-13";
     expect(
       await screen.findByText(
         "Times that apply: Preparation 60 minutes · cooking no limit",
@@ -92,7 +93,7 @@ describe("a week of menus (MEN, 2.2)", () => {
     mount("#/menus/2026-12-07/5");
     expect(
       await screen.findByRole("heading", {
-        name: "Lunch on Tuesday, December 8",
+        name: "Tuesday lunch",
       }),
     ).toBeVisible();
     fireEvent.click(screen.getByRole("checkbox", { name: "Sam" }));
@@ -111,7 +112,7 @@ describe("a week of menus (MEN, 2.2)", () => {
       }),
     );
     expect((await week()).slots[5].guests).toHaveLength(1);
-    fireEvent.click(screen.getByRole("checkbox", { name: "No meal" }));
+    fireEvent.click(screen.getByRole("button", { name: "No meal" }));
     await waitFor(async () =>
       expect((await week()).slots[5].state).toBe("noMeal"),
     );

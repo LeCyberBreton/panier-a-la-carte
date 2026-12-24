@@ -8,7 +8,7 @@ import styles from "./First.module.css";
  * @param {{meals: string[], onChange: (meals: string[]) => void}} props
  */
 export function WhichMeals({ meals, onChange }) {
-  const { t } = useMenuTexts();
+  const { t, mealShort } = useMenuTexts();
   const toggle = (meal) =>
     onChange(
       MEALS.filter((m) =>
@@ -29,7 +29,7 @@ export function WhichMeals({ meals, onChange }) {
                 disabled={on && meals.length === 1}
                 onChange={() => toggle(meal)}
               />
-              {t(`menus.first.meal.${meal}`)}
+              {mealShort(meal)}
             </label>
           );
         })}
