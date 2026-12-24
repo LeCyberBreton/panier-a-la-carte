@@ -69,19 +69,21 @@ function Where({ recipe }) {
 }
 
 /**
- * "Add to the menu", the main action of a recipe (SIM-12): a day and a meal,
+ * "Add to the menu", at the bottom of a recipe (SIM-12): a day and a meal,
  * then the page of that meal, where the recipe is found and chosen with the
  * checks of a hand choice (2.2).
- * @param {{recipe: object}} props The recipe.
+ * @param {{recipe: object, children?: import("react").ReactNode}} props The
+ *   recipe, and what comes first when this is not the main action.
  */
-export function AddToMenu({ recipe }) {
+export function AddToMenu({ recipe, children = null }) {
   const { t } = useRecipeTexts();
   const [open, setOpen] = useState(false);
   return (
     <>
       <Dock>
+        {children}
         <Button
-          variant="primary"
+          variant={children ? "secondary" : "primary"}
           wide
           icon={CalendarDays}
           onClick={() => setOpen(true)}

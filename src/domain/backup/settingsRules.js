@@ -31,6 +31,8 @@ export const SETTINGS_RULES = {
   priceEntry: isFlag,
   openFolds: isTextList,
   fridgeFoods: isTextList,
+  cookingAwake: isFlag,
+  cookingAloud: isFlag,
 };
 
 /** The settings a file made before them stands for (DAT-10). */
@@ -49,4 +51,6 @@ export const SETTINGS_DEFAULTS = {
   priceEntry: true,
   openFolds: [],
   fridgeFoods: [],
+  cookingAwake: true,
+  cookingAloud: false,
 };

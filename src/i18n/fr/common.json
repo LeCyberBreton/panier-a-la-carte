@@ -195,7 +195,7 @@
       },
       "step3": {
         "title": "La fiche d’une recette",
-        "body": "Chaque recette a sa fiche : ingrédients, étapes, repères calculés et ce qu’une portion apporte pour l’équilibre de la semaine. En voici un exemple."
+        "body": "Chaque recette a sa fiche : ingrédients, étapes, repères calculés et ce qu’une portion apporte pour l’équilibre de la semaine. En voici un exemple. « Cuisiner » la suit étape par étape, avec les minuteurs."
       },
       "step4": {
         "title": "Ajouter la vôtre",
@@ -1223,6 +1223,58 @@
     "detail": "{{role}} · {{origin}}"
   },
   "recipes": {
+    "cooking": {
+      "start": "Cuisiner",
+      "back": "Retour à la recette",
+      "noSteps": "Cette recette n’a pas d’étapes à suivre.",
+      "quit": "Fermer le mode cuisine",
+      "menu": "Mode cuisine",
+      "awake": {
+        "label": "Garder l’écran allumé",
+        "note": "Pendant toute la recette"
+      },
+      "aloud": {
+        "label": "Lire chaque étape à voix haute",
+        "note": "Dès qu’elle s’affiche"
+      },
+      "ready": "On sort tout",
+      "forPeople_one": "Pour {{count}} personne",
+      "forPeople_other": "Pour {{count}} personnes",
+      "begin": "Commencer",
+      "step": "Étape {{step}} sur {{total}}",
+      "previous": "Étape précédente",
+      "next": "Étape suivante",
+      "done": "C’est prêt",
+      "hear": "Écouter",
+      "hush": "Arrêter la lecture",
+      "launch": "Lancer {{time}}",
+      "timer": "Minuteur de {{time}}",
+      "timerOf": "Minuteur, étape {{step}}",
+      "stopTimer": "Arrêter",
+      "keepOpen": "Gardez cet écran ouvert pour l’entendre sonner.",
+      "hours_one": "{{count}} heure",
+      "hours_other": "{{count}} heures",
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes",
+      "seconds_one": "{{count}} seconde",
+      "seconds_other": "{{count}} secondes",
+      "over": "C’est l’heure !",
+      "overSince_one": "Fini depuis {{count}} minute",
+      "overSince_other": "Fini depuis {{count}} minutes",
+      "about": "Étape {{step}} : {{text}}",
+      "stopRinging": "Arrêter la sonnerie",
+      "moreTime_one": "Encore {{count}} minute",
+      "moreTime_other": "Encore {{count}} minutes",
+      "enjoy": "Bon appétit !",
+      "finish": "Terminer",
+      "lastStep": "Revoir la dernière étape",
+      "leave": {
+        "title": "Un minuteur tourne",
+        "note": "Il ne sonnera pas si vous fermez.",
+        "stay": "Continuer à cuisiner",
+        "go": "Fermer quand même"
+      }
+    },
     "toMenu": {
       "button": "Ajouter au menu",
       "day": "Quel jour ?",
@@ -1340,6 +1392,7 @@
       "main": "Aliment principal",
       "chooseMain": "Choisir parmi les ingrédients",
       "steps": "Étapes",
+      "stepsHint": "Une étape par ligne : le mode cuisine les montre une à une.",
       "portable": "Transportable : se mange froid hors de la maison",
       "equipment": "Équipement nécessaire",
       "seasons": "Saisons",

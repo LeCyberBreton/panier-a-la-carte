@@ -64,6 +64,7 @@ export function RecipeMore({ form, set }) {
     <>
       <TextArea
         label={t("recipes.form.steps")}
+        hint={t("recipes.form.stepsHint")}
         value={form.steps}
         onChange={set("steps")}
       />

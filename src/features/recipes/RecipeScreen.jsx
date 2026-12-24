@@ -1,14 +1,13 @@
-import { useCallback } from "react";
+import { useCallback, useState } from "react";
 
-import { catalogue } from "../../data/catalogue/catalogue.js";
-import { projectRecipes } from "../../domain/recipes/projectRecipes.js";
 import { useIngredients } from "../ingredients/useIngredients.js";
 import { useResource } from "../shopping/useResource.js";
+import { MainActions } from "./MainActions.jsx";
 import { RecipeBalance } from "./RecipeBalance.jsx";
-import { AddToMenu } from "./AddToMenu.jsx";
 import { RecipeDetails } from "./RecipeDetails.jsx";
 import { RecipeLabels } from "./RecipeLabels.jsx";
 import styles from "./Recipes.module.css";
+import { readRecipe } from "./readRecipe.js";
 import { useRecipeActions } from "./useRecipeActions.js";
 import { useRecipeTexts } from "./useRecipeTexts.js";
 import { BackLink } from "../../ui/components/BackLink.jsx";
@@ -92,20 +91,10 @@ function Notices({ recipe }) {
   ));
 }
 
-// A recipe of the project, from the embedded catalogue, or one of the user's.
-async function readRecipe(recipes, settings, recipeId, language) {
-  const project = catalogue.recipes.find((recipe) => recipe.id === recipeId);
-  if (!project) {
-    return recipes.get(recipeId);
-  }
-  const suspended = settings ? await settings.getSuspendedProjectRecipes() : [];
-  return projectRecipes([project], language, suspended)[0];
-}
-
 /**
  * The sheet of one recipe, its markers, and what can be done with it: edit,
- * duplicate, suspend or reactivate (REC-03, SUS-01), and add it to the menu,
- * its main action. A recipe of the project is read only.
+ * duplicate, suspend or reactivate (REC-03, SUS-01), cook it step by step, its
+ * main action, and add it to the menu. A recipe of the project is read only.
  * @param {{recipes: object, ingredients: object, settings: object|null,
  *   recipeId: string}} props The repositories, and the recipe to show.
  */
@@ -117,6 +106,8 @@ export function RecipeScreen({ recipes, ingredients, settings, recipeId }) {
   );
   const { value: recipe, loaded, error, run } = useResource(load);
   const { entries } = useIngredients(ingredients);
+  const [chosen, setChosen] = useState(null);
+  const people = chosen ?? recipe?.servings;
   return (
     <>
       <BackLink href="#/recipes">{t("recipes.back")}</BackLink>
@@ -127,10 +118,13 @@ export function RecipeScreen({ recipes, ingredients, settings, recipeId }) {
           <h1>{recipe.title}</h1>
           <Notices recipe={recipe} />
           <RecipeLabels recipe={recipe} entries={entries} />
-          <RecipeDetails recipe={recipe} entries={entries} />
+          <RecipeDetails
+            {...{ recipe, entries, people }}
+            onPeople={setChosen}
+          />
           <RecipeBalance recipe={recipe} entries={entries} />
           <Actions {...{ recipe, recipes, settings, run }} />
-          <AddToMenu recipe={recipe} />
+          <MainActions recipe={recipe} people={people} />
         </>
       )}
     </>

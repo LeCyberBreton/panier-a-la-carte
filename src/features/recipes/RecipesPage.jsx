@@ -1,14 +1,24 @@
 import { useTranslation } from "react-i18next";
 
 import { AssistantScreen } from "./assistant/AssistantScreen.jsx";
+import { CookingScreen } from "./cooking/CookingScreen.jsx";
 import { RecipeBackupScreen } from "./backup/RecipeBackupScreen.jsx";
 import { RecipeFormScreen } from "./RecipeFormScreen.jsx";
 import { RecipeScreen } from "./RecipeScreen.jsx";
 import { RecipesScreen } from "./RecipesScreen.jsx";
 
-// The screens that work on one task: backup, assistant or form.
+// The screens that work on one task: backup, assistant, cooking or form.
 function taskScreen({ recipes, ingredients, backup, settings, route }) {
   const { creating, assisting, backingUp, recipeId, editing } = route;
+  if (route.cooking) {
+    return (
+      <CookingScreen
+        key={recipeId}
+        {...{ recipes, ingredients, settings, recipeId }}
+        people={route.people}
+      />
+    );
+  }
   if (backingUp) {
     return <RecipeBackupScreen backup={backup} settings={settings} />;
   }
@@ -32,7 +42,8 @@ function taskScreen({ recipes, ingredients, backup, settings, route }) {
  * @param {{recipes: object|null, ingredients: object|null,
  *   backup: object|null, settings: object|null,
  *   route: {creating: boolean, assisting: boolean,
- *   recipeId: string|null, editing: boolean}, tourEntry?: object,
+ *   recipeId: string|null, editing: boolean, cooking: boolean,
+ *   people: number|null}, tourEntry?: object,
  *   touring?: boolean}} props The repositories, null without storage, the
  *   screen to show, the entry of the tour of the list, and whether it runs.
  */

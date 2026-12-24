@@ -9,7 +9,8 @@
  *   receiptId: string|null, prices: {storeId: string|null,
  *   productId: string|null}|null, ingredients: {ingredientId: string|null}|null,
  *   trial: {ingredientId: string|null}|null, recipes: {creating: boolean,
- *   assisting: boolean, backingUp: boolean, recipeId: string|null, editing: boolean}|null,
+ *   assisting: boolean, backingUp: boolean, recipeId: string|null, editing: boolean,
+ *   cooking: boolean, people: number|null}|null,
  *   household: {personId: string|null, section: string|null}|null,
  *   menus: {times: boolean, monday: string|null, slot: number|null,
  *   pick: string|null, date: string|null, list: boolean}|null,
@@ -41,7 +42,7 @@ export function parseRoute(hash) {
     prices: page === "prices" ? pricesRoute(id, mode) : null,
     ingredients: page === "ingredients" ? { ingredientId: id || null } : null,
     trial: page === "trial" ? { ingredientId: id || null } : null,
-    recipes: page === "recipes" ? recipesRoute(id, mode) : null,
+    recipes: page === "recipes" ? recipesRoute(id, mode, store) : null,
     household: page === "household" ? householdRoute(id) : null,
     menus: page === "menus" ? menusRoute(id, mode, store) : null,
     journal: page === "journal" ? journalRoute(id) : null,
@@ -125,10 +126,10 @@ const menusRoute = (id, mode, pick) => ({
   list: Boolean(id) && id !== "times" && mode === "list",
 });
 
-// A new recipe, one recipe, or its form. "import" named a screen now
+// A new recipe, one recipe, its form, or its cooking, for how many people. "import" named a screen now
 // gone: its address finds no recipe.
 const SPECIAL = ["new", "assistant", "backup"];
-const recipesRoute = (id, mode) => {
+const recipesRoute = (id, mode, people) => {
   const recipeId = id && !SPECIAL.includes(id) ? id : null;
   return {
     creating: id === "new",
@@ -136,6 +137,9 @@ const recipesRoute = (id, mode) => {
     backingUp: id === "backup",
     recipeId,
     editing: Boolean(recipeId) && mode === "edit",
+    cooking: Boolean(recipeId) && mode === "cook",
+    people:
+      mode === "cook" && /^\d+$/.test(people ?? "") ? Number(people) : null,
   };
 };
 

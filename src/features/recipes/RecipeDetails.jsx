@@ -40,10 +40,11 @@ function Facts({ recipe, entries }) {
 
 /**
  * What a recipe says: servings, times, ingredients, steps and the rest (2.7).
- * @param {{recipe: object, entries: object[]}} props The recipe, and the
- *   ingredients that name its lines.
+ * @param {{recipe: object, entries: object[], people: number,
+ *   onPeople: (people: number) => void}} props The recipe, the ingredients
+ *   that name its lines, for how many it is made, and how to change it.
  */
-export function RecipeDetails({ recipe, entries }) {
+export function RecipeDetails({ recipe, entries, people, onPeople }) {
   const { t } = useRecipeTexts();
   const summary = [
     t("recipes.sheet.servings", { count: recipe.servings }),
@@ -57,7 +58,7 @@ export function RecipeDetails({ recipe, entries }) {
   return (
     <>
       <p className={cards.summary}>{summary.filter(Boolean).join(SEPARATOR)}</p>
-      <Portions recipe={recipe} entries={entries} />
+      <Portions {...{ recipe, entries, people, onPeople }} />
       {recipe.steps && (
         <Card as="section" className={cards.block}>
           <h2>{t("recipes.sheet.steps")}</h2>
