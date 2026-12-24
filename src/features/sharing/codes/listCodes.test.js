@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import { createCollector } from "../../../domain/sharing/codeFrames.js";
 import { parseSharedList } from "../../../domain/sharing/parseSharedList.js";
 import { sampleList } from "../../../domain/sharing/sharedList.fixture.js";
+import { MAX_SHARED_BYTES } from "../../../domain/sharing/sharedList.js";
+import { compress } from "./compress.js";
 import { drawCode } from "./drawCode.js";
 import { bytesToListText, listToFrames } from "./listCodes.js";
 
@@ -49,6 +51,14 @@ describe("a list through its codes", () => {
       ((i * 7919 + 13) ** 2).toString(36),
     ).join("");
     expect(await listToFrames(file)).toBeNull();
+  });
+
+  it("stops at the size allowed, whatever a few bytes hide (JSN-10)", async () => {
+    const hidden = await compress(new Uint8Array(MAX_SHARED_BYTES + 1));
+    expect(hidden.length).toBeLessThan(10_000);
+    await expect(
+      bytesToListText(Uint8Array.of(0, 0, ...hidden)),
+    ).rejects.toThrow("Too large");
   });
 
   it("cannot be read once damaged", async () => {

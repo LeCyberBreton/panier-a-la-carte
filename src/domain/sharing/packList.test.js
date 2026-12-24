@@ -34,6 +34,13 @@ describe("packList", () => {
     expect(back(file)).toEqual(file);
   });
 
+  it("refuses a small text that would grow without end (JSN-10)", () => {
+    const name = "a".repeat(40_000);
+    const table = { count: 10_000, columns: [["name", [name]]] };
+    const text = JSON.stringify([{}, [["store", table]]]);
+    expect(() => unpackList({ ids: [], text })).toThrow("Too large");
+  });
+
   it.each([
     ["not json", []],
     ['[{"a":"~5"},[]]', []],

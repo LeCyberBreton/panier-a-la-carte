@@ -1,3 +1,4 @@
+import { MAX_SHARED_BYTES } from "./sharedList.js";
 import { createRestorer, createShortener } from "./packTokens.js";
 
 // Every value of one field together: they look alike, so they compress well.
@@ -46,11 +47,18 @@ export function packList(file) {
   return { ids, text: JSON.stringify(packed) };
 }
 
-/**
- * The most records a table may hold: a small damaged text must not ask for an
- * endless table.
- */
-const MAX_RECORDS = 10_000;
+// The least room a table takes once put back. A field written once is repeated
+// for each record: a few bytes could otherwise ask for a text without end.
+function sizeOf({ count, columns }) {
+  if (!Number.isInteger(count) || count < 0) {
+    throw new Error("Damaged table");
+  }
+  const perRecord = columns.reduce((sum, [field, values]) => {
+    const repeated = values.length === 1 ? JSON.stringify(values[0]).length : 0;
+    return sum + field.length + repeated;
+  }, 2);
+  return count * perRecord;
+}
 
 /**
  * Puts back what packList rewrote. The result is not trusted: it is checked
@@ -62,11 +70,13 @@ export function unpackList({ ids, text }) {
   const [head, tables] = JSON.parse(text);
   const restore = createRestorer(ids);
   const file = restore(head);
-  const read = tables.map(([name, table]) => {
-    if (!(table.count <= MAX_RECORDS)) {
-      throw new Error("Too many records");
-    }
-    return [name, unpackTable(table, restore)];
-  });
+  const size = tables.reduce((sum, [, table]) => sum + sizeOf(table), 0);
+  if (size > MAX_SHARED_BYTES) {
+    throw new Error("Too large");
+  }
+  const read = tables.map(([name, table]) => [
+    name,
+    unpackTable(table, restore),
+  ]);
   return JSON.stringify({ ...file, tables: Object.fromEntries(read) });
 }
