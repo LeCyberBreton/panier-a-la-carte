@@ -33,7 +33,9 @@ jobs:
 
   commits:
     name: privacy / commits
-    if: github.event_name == 'pull_request'
+    # A merged pull request has lost its branch: editing its description later
+    # must not look for commits that are gone. Its text is still checked below.
+    if: github.event_name == 'pull_request' && github.event.pull_request.state == 'open'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
