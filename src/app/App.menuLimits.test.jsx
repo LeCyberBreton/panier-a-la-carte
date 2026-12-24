@@ -25,7 +25,8 @@ let storage;
 beforeEach(async () => {
   mode = `test-${randomId()}`;
   storage = await startStorage({ mode });
-  await storage.weeks.create("2026-12-07", []);
+  const alex = await storage.people.create({ name: "Alex" });
+  await storage.weeks.create("2026-12-07", [alex.id]);
 });
 
 afterEach(() => Dexie.delete(`pac-${mode}`));

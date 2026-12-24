@@ -22,12 +22,13 @@ function Prices({ shopping, storeId, productId }) {
 
 // One list, or all of them, each with the entry of its tour (I3). Keyed by
 // list, so that nothing of one list shows on another.
-function Lists({ shopping, listId, entries }) {
+function Lists({ shopping, listId, ready, entries }) {
   return listId ? (
     <ListScreen
       key={listId}
       shopping={shopping}
       listId={listId}
+      ready={ready}
       tourEntry={<TourEntry {...entries.list} />}
     />
   ) : (
@@ -91,7 +92,7 @@ export function ShoppingPage({
   const entries = { list: tourEntryProps, lists: listsTourEntryProps };
   return (
     listScreen(shopping, route, onFinished) ?? (
-      <Lists {...{ shopping, listId, entries }} />
+      <Lists {...{ shopping, listId, entries }} ready={route.ready} />
     )
   );
 }

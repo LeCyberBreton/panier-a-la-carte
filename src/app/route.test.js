@@ -7,6 +7,7 @@ const screen = (page, listId = null, inStore = false, storeId = null) => ({
   listId,
   inStore,
   adding: false,
+  ready: false,
   drive: false,
   receive: false,
   storeId,
@@ -77,6 +78,13 @@ describe("parseRoute", () => {
       adding: true,
     });
     expect(parseRoute("#/shopping/l1/add/s1").storeId).toBe("s1");
+  });
+
+  it("reads a list just made from the menus", () => {
+    expect(parseRoute("#/shopping/l1/ready")).toEqual({
+      ...screen("shopping", "l1"),
+      ready: true,
+    });
   });
 
   it("reads the screens of the application", () => {

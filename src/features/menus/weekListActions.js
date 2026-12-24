@@ -17,7 +17,7 @@ const leftOut = ({ label, quantity, unit, aisle, ingredientId, meals }) => ({
 });
 
 /**
- * Makes the list of a week (MEN-30), then opens it.
+ * Makes the list of a week (MEN-30), then opens it, said to be ready (A14).
  * @param {{lists: object, items: object}} repositories The repositories.
  * @param {string} weekId The week.
  * @param {string} name The name of the list.
@@ -37,7 +37,7 @@ export async function makeList(
   for (const item of toBuy) {
     await repository.add(list.id, content(item));
   }
-  window.location.hash = `#/shopping/${list.id}`;
+  window.location.hash = `#/shopping/${list.id}/ready`;
 }
 
 /**

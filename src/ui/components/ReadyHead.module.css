@@ -1,0 +1,33 @@
+.head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  margin: var(--space-2) 0;
+}
+
+.disc {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--picture-size);
+  height: var(--picture-size);
+  color: var(--color-surface);
+  background: var(--color-ok);
+  border-radius: var(--radius-pill);
+}
+
+.words {
+  min-width: 0;
+}
+
+.title {
+  display: block;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+}
+
+.detail {
+  color: var(--color-text-muted);
+}

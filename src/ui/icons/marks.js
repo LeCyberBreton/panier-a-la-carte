@@ -61,3 +61,10 @@ export const Store = /* @__PURE__ */ icon(
   "M5 12v8.5h14V12",
   "M10 20.5v-5h4v5",
 );
+
+// Someone at the table, shown filled, as many as there are people.
+export const Person = /* @__PURE__ */ icon(
+  "person",
+  "M16.5 7.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z",
+  "M3.5 21a8.5 7.5 0 0 1 17 0Z",
+);

@@ -1,9 +1,7 @@
 import { useMemo } from "react";
 
 import { catalogue } from "../../data/catalogue/catalogue.js";
-import { generateWeek } from "../../domain/menus/generate.js";
-import { countChanged } from "../../domain/menus/generated.js";
-import { mergeSlots, plannedSlots } from "../../domain/menus/plannedMeals.js";
+import { fillWeek } from "../../domain/menus/fillWeek.js";
 import { recipeLabels } from "../../domain/recipes/recipeLabels.js";
 import { useIngredients } from "../ingredients/useIngredients.js";
 import { useRecipes } from "../recipes/useRecipes.js";
@@ -41,18 +39,8 @@ async function generation({
   const { onlyEmpty, another } = options;
   let done = null;
   const fill = (week) => {
-    const previous = { slots: week.slots, seed: week.seed ?? 0 };
-    const seed = previous.seed + (another ? 1 : 0);
-    const shown = plannedSlots(week.slots, planned);
-    const filled = generateWeek({
-      week: { ...week, slots: shown, seed },
-      onlyEmpty,
-      ...context,
-    });
-    const slots = mergeSlots(week.slots, shown, filled);
-    const changed = countChanged(shown, filled);
-    done = { previous, slots, changed };
-    return { slots, seed };
+    done = fillWeek(week, { planned, context, onlyEmpty, another });
+    return { slots: done.slots, seed: done.seed };
   };
   const kept = await run(() => weeks.fillSlots(weekId, fill));
   return kept ? done : null;

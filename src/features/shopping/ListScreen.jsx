@@ -9,7 +9,7 @@ import { ClosedItems } from "./ClosedItems.jsx";
 import { ListBar } from "./ListBar.jsx";
 import { ListItems } from "./ListItems.jsx";
 import { ListProgress } from "./ListProgress.jsx";
-import { ListTitle } from "./ListTitle.jsx";
+import { ListHeading } from "./ListHeading.jsx";
 import styles from "./Shopping.module.css";
 import { StartLink } from "./StartLink.jsx";
 import { StoreFilter } from "./StoreFilter.jsx";
@@ -65,13 +65,14 @@ function OpenList({
 // An open list can be changed and used in a store; a closed one is read.
 function OneList(props) {
   const { shopping, listId, value, run, store, setStoreId, storeId } = props;
+  const { ready } = props;
   const { list, items, stores } = value;
   const [renaming, setRenaming] = useState(false);
   const closed = list.state === "closed";
   return (
     <>
-      <ListTitle
-        name={list.name}
+      <ListHeading
+        {...{ list, items, ready }}
         renaming={renaming}
         onCancel={() => setRenaming(false)}
         onRename={(name) => {
@@ -104,11 +105,11 @@ function OneList(props) {
 
 /**
  * One shopping list and its items.
- * @param {{shopping: object, listId: string,
+ * @param {{shopping: object, listId: string, ready?: boolean,
  *   tourEntry?: import("react").ReactNode}} props The repositories, the list,
- *   and the entry of the guided tour.
+ *   whether it has just been made from the menus, and the entry of the guided tour.
  */
-export function ListScreen({ shopping, listId, tourEntry }) {
+export function ListScreen({ shopping, listId, ready, tourEntry }) {
   const { t } = useTranslation();
   const { value, loaded, error, run } = useList(shopping, listId);
   const [storeId, setStoreId] = useState("");
@@ -122,7 +123,16 @@ export function ListScreen({ shopping, listId, tourEntry }) {
       {loaded && !value.list && <p>{t("shopping.notFound")}</p>}
       {value?.list && (
         <OneList
-          {...{ shopping, listId, value, run, store, setStoreId, storeId }}
+          {...{
+            shopping,
+            listId,
+            value,
+            run,
+            store,
+            setStoreId,
+            storeId,
+            ready,
+          }}
         />
       )}
     </>
