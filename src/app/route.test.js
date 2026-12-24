@@ -206,7 +206,7 @@ describe("tabOf", () => {
     ["#/prices/all/abc", "more"],
     ["#/ingredients", "more"],
     ["#/trial", "more"],
-    ["#/receive", "more"],
+    ["#/receive", "shopping"],
   ])("puts %s under %s", (hash, tab) => {
     expect(tabOf(parseRoute(hash))).toBe(tab);
   });

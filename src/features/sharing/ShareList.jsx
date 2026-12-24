@@ -2,8 +2,10 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { shareCapabilities } from "./capabilities.js";
+import { ListCode } from "./codes/ListCode.jsx";
 import { createSender } from "./sendList.js";
 import { BottomSheet } from "../../ui/BottomSheet.jsx";
+import { Fold } from "../../ui/components/Fold.jsx";
 import { IconAction } from "../../ui/components/IconAction.jsx";
 import styles from "./Sharing.module.css";
 
@@ -13,11 +15,33 @@ const WAYS = [
   { way: "copy", shown: (can) => can.copy },
 ];
 
+// Without a camera on the other phone, or from afar.
+function OtherWays({ onSend }) {
+  const { t } = useTranslation();
+  const can = shareCapabilities();
+  return (
+    <Fold title={t("share.otherwise")}>
+      <p>{t("share.intro")}</p>
+      <div className={styles.actions}>
+        {WAYS.filter(({ shown }) => shown(can)).map(({ way }) => (
+          <button
+            key={way}
+            type="button"
+            className={styles.button}
+            onClick={() => onSend(way)}
+          >
+            {t(`share.${way}`)}
+          </button>
+        ))}
+      </div>
+    </Fold>
+  );
+}
+
 function ShareSheet({ sharing, listId, onClose }) {
   const { t } = useTranslation();
   const [result, setResult] = useState(null);
   const sender = createSender(sharing, listId);
-  const can = shareCapabilities();
 
   const send = async (way) => {
     try {
@@ -30,19 +54,8 @@ function ShareSheet({ sharing, listId, onClose }) {
   };
   return (
     <BottomSheet closable title={t("share.title")} onClose={onClose}>
-      <p>{t("share.intro")}</p>
-      <div className={styles.actions}>
-        {WAYS.filter(({ shown }) => shown(can)).map(({ way }) => (
-          <button
-            key={way}
-            type="button"
-            className={styles.button}
-            onClick={() => send(way)}
-          >
-            {t(`share.${way}`)}
-          </button>
-        ))}
-      </div>
+      <ListCode {...{ sharing, listId }} />
+      <OtherWays onSend={send} />
       <div role="status">
         {result && (
           <p>{t(`share.done.${result.way}`, { name: result.name })}</p>
@@ -53,7 +66,8 @@ function ShareSheet({ sharing, listId, onClose }) {
 }
 
 /**
- * The button that sends a list to another phone: as a file, through the share
+ * The button that sends a list to another phone: with a code to scan (JSN-50),
+ * or as a file, through the share
  * menu or as a text to paste (JSN-01, JSN-02, JSN-07), chosen in a sheet.
  * @param {{sharing: object, listId: string}} props The repository of shared
  *   lists and the list.

@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "../ui/Icon.jsx";
 import {
   AisleVegetables,
-  Download,
   NotebookPen,
   Save,
   Settings,
@@ -21,7 +20,6 @@ const PARTS = [
   ["prices", "#/prices", TrendingDown, "recipes", "shopping"],
   ["foods", "#/ingredients", AisleVegetables, "menus", "ingredients"],
   ["stores", "#/household/stores", Store, "shopping", "shopping"],
-  ["receive", "#/receive", Download, "shopping", "shopping"],
   ["backup", "#/household/backup", Save, "household", "backup"],
   ["settings", "#/household/settings", Settings, "settings"],
 ];

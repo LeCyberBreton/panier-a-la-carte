@@ -87,7 +87,12 @@ export function ShoppingPage({
     return <Prices shopping={shopping} {...prices} />;
   }
   if (receive) {
-    return <ReceiveScreen backup={shopping.backup} />;
+    return (
+      <ReceiveScreen
+        backup={shopping.backup}
+        openList={(props) => <ListScreen {...props} shopping={shopping} />}
+      />
+    );
   }
   const entries = { list: tourEntryProps, lists: listsTourEntryProps };
   return (

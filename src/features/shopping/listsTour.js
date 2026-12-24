@@ -4,12 +4,15 @@
  * runs. Raise `version` after an important change, so that the tour is
  * offered again (VIS-10). The texts are under "tours.shoppingLists" in the
  * translations. A step without a `target` describes what may not be on the
- * screen: the lists themselves, which are not there at first, and what
- * is under "More".
+ * screen: the lists themselves, which are not there at first.
  */
 export const LISTS_TOUR = {
   id: "shopping-lists",
-  version: 2,
+  version: 3,
   textKey: "tours.shoppingLists",
-  steps: [{ target: "lists-new" }, { target: null }, { target: null }],
+  steps: [
+    { target: "lists-new" },
+    { target: null },
+    { target: "lists-receive" },
+  ],
 };

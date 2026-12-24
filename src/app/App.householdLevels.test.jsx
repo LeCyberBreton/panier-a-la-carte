@@ -50,7 +50,6 @@ describe("the household screen in two levels (LIS-01)", () => {
       [/^Journal/, "#/journal"],
       [/^Prices and spending/, "#/prices"],
       [/^Foods/, "#/ingredients"],
-      [/^Receive a list/, "#/receive"],
       [/^Settings/, "#/household/settings"],
       [/^Stores/, "#/household/stores"],
       [/^Backup/, "#/household/backup"],

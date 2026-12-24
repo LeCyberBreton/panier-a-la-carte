@@ -42,7 +42,8 @@ more tap, and the shopping list is made. All that is left is to tick.
 - 🧾 **The receipt checked**: point out an item counted twice or another price, and the
   app works out the difference.
 - 🚗 **A drive mode** for click and collect, from the order to the pick-up.
-- 📲 **A list for two**: send it to another phone, which chooses the lines to merge.
+- 📲 **A list for two**: show a code to the other phone and the list arrives, even without a network.
+  Already there? Only the changes are added.
 - 🥗 **To each their plate**: allergies, foods to avoid, vegetarian, vegan or low-FODMAP
   diets. A short diary is also there to note how you feel.
 - 🌗 **Light or dark, in French or English**, with a guided tour on the main pages.

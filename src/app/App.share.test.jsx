@@ -120,4 +120,11 @@ describe("sending a list", () => {
     await click("Copy the text");
     expect(await screen.findByText(/could not be sent/)).toBeVisible();
   });
+
+  it("shows the code of the list at once (JSN-50)", async () => {
+    await openSheet();
+    expect(
+      await screen.findByRole("img", { name: "Code of the list" }),
+    ).toBeVisible();
+  });
 });

@@ -83,3 +83,32 @@
   gap: var(--space-1);
   margin: var(--space-1) 0;
 }
+
+/* A change in few words, beside the drawing of the item. */
+.change {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  align-items: center;
+  padding: var(--space-1) 0;
+}
+
+.words {
+  display: flex;
+  flex: 1 1 5rem;
+  flex-direction: column;
+  min-width: 0;
+  line-height: var(--line-height-tight);
+  overflow-wrap: anywhere;
+}
+
+.words strong::first-letter {
+  text-transform: uppercase;
+}
+
+.effect {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+  color: var(--color-text-muted);
+}

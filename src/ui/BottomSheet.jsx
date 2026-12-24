@@ -1,8 +1,9 @@
-import { useId, useLayoutEffect, useRef } from "react";
+import { useId } from "react";
 import { useTranslation } from "react-i18next";
 
 import { IconAction } from "./components/IconAction.jsx";
 import styles from "./BottomSheet.module.css";
+import { useModal } from "./useModal.js";
 
 /**
  * A panel at the bottom of the screen, above everything else. The browser keeps
@@ -14,20 +15,8 @@ import styles from "./BottomSheet.module.css";
  */
 export function BottomSheet({ title, onClose, closable = false, children }) {
   const { t } = useTranslation();
-  const ref = useRef(null);
+  const ref = useModal();
   const headingId = useId();
-
-  // Closed while still on the page, so that the focus goes back where it was.
-  useLayoutEffect(() => {
-    const dialog = ref.current;
-    if (dialog.showModal) {
-      dialog.showModal();
-    } else {
-      // Test environments without modal dialogs still show the content.
-      dialog.setAttribute("open", "");
-    }
-    return () => dialog.close?.();
-  }, []);
 
   return (
     <dialog

@@ -293,8 +293,8 @@
         "body": "Each list says how many items it holds. Tap its name to open it, or “Start shopping” to go to the store. Finished lists are kept lower down."
       },
       "step3": {
-        "title": "Prices and lists received",
-        "body": "The prices noted in store and “Receive a list” are under “More”, at the bottom right."
+        "title": "Receive a list",
+        "body": "The other phone shows a code: aim at it and the list arrives, even without a network. The prices noted in store are under “More”, at the bottom right."
       }
     },
     "home": {
@@ -348,7 +348,6 @@
     "prices": "Prices and spending",
     "foods": "Foods",
     "stores": "Stores",
-    "receive": "Receive a list",
     "backup": "Backup",
     "settings": "Settings"
   },
@@ -836,6 +835,14 @@
       "share": "List sent: {{name}}.",
       "copy": "Text copied. Paste it in a message.",
       "failed": "The list could not be sent. Nothing was changed."
+    },
+    "otherwise": "Send another way",
+    "code": {
+      "show": "Show this code to the other phone.",
+      "name": "Code of the list",
+      "where": "On the other phone: <b>Shopping</b>, then <b>Receive a list</b>.",
+      "tooLong": "This list is too long for a code. Send it another way.",
+      "failed": "The code could not be made. Send the list another way."
     }
   },
   "receive": {
@@ -890,7 +897,8 @@
       "invalidStructure": "The list is damaged here: {{detail}}.",
       "readFailed": "The file could not be read. Choose it again.",
       "applyFailed": "The merge failed. Try again, or choose another file.",
-      "undoFailed": "The undo failed. Try again."
+      "undoFailed": "The undo failed. Try again.",
+      "codeDamaged": "The list could not be read. Scan the code again."
     },
     "choice": {
       "legend": "What to do with “{{label}}”?",
@@ -906,6 +914,37 @@
     "applyAll": {
       "add": "Add up all",
       "max": "Merge all"
+    },
+    "scan": {
+      "title": "Aim at the code",
+      "start": "Scan a code",
+      "waiting": "On the other phone, tap “Send the list”.",
+      "partial": "Just a moment…",
+      "complete": "List read.",
+      "foreign": "This code is not a shopping list.",
+      "newer": "This code comes from a newer version. Update the application."
+    },
+    "refused": {
+      "title": "The camera is blocked",
+      "help": "Allow the camera for this site in the settings of the browser.",
+      "retry": "Try again",
+      "otherwise": "Or without a camera:"
+    },
+    "brief": {
+      "ready": "List received!",
+      "have": "You already have “{{name}}”",
+      "changes_one": "{{count}} change",
+      "changes_other": "{{count}} changes",
+      "none": "Your list is already up to date.",
+      "apart_one": "{{count}} other line needs your say: choose line by line.",
+      "apart_other": "{{count}} other lines need your say: choose line by line.",
+      "update": "Update my list",
+      "lines": "Choose line by line",
+      "new": "New",
+      "instead": "{{after}} instead of {{before}}",
+      "changed": "Changed",
+      "taken": "Already taken",
+      "undo": "Undo"
     }
   },
   "ingredients": {
@@ -1887,6 +1926,7 @@
         "text": [
           "Data only leaves the device if you decide so. Once out, it depends on the person or the service you entrust it to.",
           "A shared shopping list holds its items, even deleted ones, with the stores and prices linked to them. It holds neither the people of the household nor the journal.",
+          "To receive a list, the camera reads the code shown by the other phone, if you allow it. No picture is saved or sent.",
           "A full backup holds all your data, including diets and allergies. You can leave the journal out of it. A backup of the recipes only holds the recipes and the ingredients you added.",
           "The recipe request to copy for an AI assistant only holds your choices for that recipe, including the ingredients to leave out. The site does not send it itself."
         ]
@@ -1934,7 +1974,7 @@
       },
       "updated": {
         "title": "Last update",
-        "text": ["Page updated on 23 December 2026."]
+        "text": ["Page updated on 24 December 2026."]
       }
     }
   }
