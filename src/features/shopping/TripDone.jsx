@@ -7,6 +7,7 @@ import { Icon } from "../../ui/Icon.jsx";
 import { Check } from "../../ui/icons/index.js";
 import { NoteTotal } from "../checkout/NoteTotal.jsx";
 import { usePriceTexts } from "../prices/usePriceTexts.js";
+import { PathNews } from "./PathNews.jsx";
 import styles from "./TripDone.module.css";
 
 // What the amount paid says: only a difference is worth a word (C4).
@@ -27,13 +28,14 @@ function Difference({ verdict }) {
  * kept for next time, and the way back (UX-02). The total paid can be noted,
  * and its receipt checked, or left alone.
  * @param {{done: {listId: string, storeId: string|null, count: number,
- *   created: object|null, checkout: object|null, verdict: object|null},
+ *   created: object|null, checkout: object|null, verdict: object|null,
+ *   pathNews?: boolean},
  *   shopping: object, onUndo?: (() => void)|null}} props The trip that has ended, the
  *   repositories, and what undoes its end, for as long as it can be.
  */
 export function TripDone({ done, shopping, onUndo }) {
   const { t } = useTranslation();
-  const { listId, storeId, count, created, checkout, verdict } = done;
+  const { listId, storeId, count, created, checkout, verdict, pathNews } = done;
   return (
     <Card>
       <div className={styles.head} role="status">
@@ -48,6 +50,7 @@ export function TripDone({ done, shopping, onUndo }) {
           )}
         </div>
       </div>
+      {pathNews && <PathNews stores={shopping.stores} storeId={storeId} />}
       <Difference verdict={verdict} />
       <div className={styles.actions}>
         {checkout ? (

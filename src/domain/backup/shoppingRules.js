@@ -3,6 +3,7 @@ import { MEALS } from "../recipes/recipeRules.js";
 import { BASE_UNITS } from "../shopping/quantity.js";
 import { AISLES } from "../shopping/aisles.js";
 import { ITEM_STATUSES, LIST_STATES } from "../shopping/states.js";
+import { ORDER_SOURCES } from "../shopping/storePath.js";
 
 const isText = (value) => typeof value === "string" && value.trim() !== "";
 const isOneOf = (values) => (value) => values.includes(value);
@@ -99,3 +100,13 @@ export const SHOPPING_ITEM_DEFAULTS = {
   priceRecordIds: [],
   contributions: [],
 };
+
+/** A store in a backup, its aisle order and who sets it (CRS-21, CRS-27). */
+export const STORE_RULES = {
+  name: isText,
+  aisleOrder: (value) => Array.isArray(value) && value.every(isAisle),
+  orderBy: orNull(isOneOf(ORDER_SOURCES)),
+};
+
+/** Fields added to the stores after their first release (DAT-10). */
+export const STORE_DEFAULTS = { orderBy: null };

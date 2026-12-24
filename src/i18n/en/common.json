@@ -578,6 +578,12 @@
       "note": "The keyboard of your phone does the listening. The application does not use the microphone."
     },
     "tripDone": "Shopping done!",
+    "pathDiffers": "You walk in another order.",
+    "pathQuestion": "Put the aisles in the order you walk?",
+    "pathYes": "Yes, change",
+    "pathNo": "No, keep",
+    "pathLearned": "Next time, the aisles will follow your path.",
+    "pathSee": "See",
     "tripKept": "Kept for next time: “{{name}}”",
     "paidMore": "Paid {{amount}} more than expected: check the receipt.",
     "paidLess": "Paid {{amount}} less than expected: check the receipt.",
@@ -629,6 +635,11 @@
     "order": "Aisles",
     "orderNamed": "Aisles of {{name}}",
     "orderOf": "Aisle order of {{name}}",
+    "orderBy": "Aisle order",
+    "by": {
+      "path": "The way I walk",
+      "hand": "Set by me"
+    },
     "rename": "Rename",
     "renameNamed": "Rename {{name}}",
     "remove": "Delete",

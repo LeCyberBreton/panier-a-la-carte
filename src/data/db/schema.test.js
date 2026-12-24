@@ -52,7 +52,13 @@ describe("schema", () => {
       "checkout",
       "journalEntry",
     ]);
-    expect(INTERNAL_TABLES).toEqual(["undo", "tours", "recipeDraft"]);
+    expect(INTERNAL_TABLES).toEqual([
+      "undo",
+      "tours",
+      "recipeDraft",
+      "tick",
+      "storePath",
+    ]);
     for (const name of INTERNAL_TABLES) {
       expect(exportedTableNames()).not.toContain(name);
     }
