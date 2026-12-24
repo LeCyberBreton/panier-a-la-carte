@@ -1,0 +1,108 @@
+/* Short enough to stay on one line beside "Help". */
+.title {
+  font-size: var(--font-size-xl);
+}
+
+/* The three steps of the week in one card, a line between them (A13). */
+.steps {
+  margin: var(--space-4) 0;
+  padding: 0 var(--space-4);
+  list-style: none;
+}
+
+.step {
+  padding: var(--space-3) 0;
+}
+
+.step + .step {
+  border-top: 1px solid var(--color-line);
+}
+
+.step > :last-child {
+  margin-bottom: 0;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: var(--target-min);
+}
+
+/* Under the number when the text is enlarged (ACC-04). */
+.words {
+  flex: 1 1 5rem;
+  min-width: 0;
+}
+
+.words h2 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size-l);
+  font-weight: 700;
+}
+
+.words .waiting,
+.detail,
+.above {
+  color: var(--color-text-muted);
+}
+
+.detail,
+.above {
+  display: block;
+  font-size: var(--font-size-s);
+}
+
+.above {
+  font-weight: 400;
+}
+
+.dish {
+  display: block;
+}
+
+.mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--icon-box);
+  height: var(--icon-box);
+  font-weight: 700;
+  border-radius: var(--radius-pill);
+}
+
+.done {
+  color: var(--color-surface);
+  background: var(--color-ok);
+}
+
+.now {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+}
+
+.later {
+  color: var(--color-text-muted);
+  border: var(--border) solid var(--color-line-strong);
+}
+
+/* The way to what is done, large enough for the thumb. */
+.see {
+  display: inline-flex;
+  flex: none;
+  gap: var(--space-1);
+  align-items: center;
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* The shopping is over: its card, apart from the next one. */
+.over {
+  margin: var(--space-4) 0 var(--space-3);
+}

@@ -22,6 +22,7 @@ export {
   Euro,
   House,
   Info,
+  LayoutGrid,
   Minus,
   Mic,
   Moon,

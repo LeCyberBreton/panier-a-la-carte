@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import { About } from "./About.jsx";
 import { LegalPage } from "./LegalPage.jsx";
-import { SectionLinks, SectionPage } from "./HouseholdSections.jsx";
+import { SectionPage } from "./HouseholdSections.jsx";
 import { BackupScreen } from "../features/backup/BackupScreen.jsx";
 import { StoredPriceEntry } from "../features/prices/StoredPriceEntry.jsx";
 import { ThresholdSetting } from "../features/prices/ThresholdSetting.jsx";
@@ -15,6 +15,7 @@ import { ThemeSetting } from "../features/household/ThemeSetting.jsx";
 import { BudgetSetting } from "../features/household/BudgetSetting.jsx";
 import { LandmarksSetting } from "../features/household/LandmarksSetting.jsx";
 import { TourEntry } from "../features/tours/TourEntry.jsx";
+import { BackLink } from "../ui/components/BackLink.jsx";
 import { Card } from "../ui/components/Card.jsx";
 import { Fold } from "../ui/components/Fold.jsx";
 import { LanguageSelect } from "../ui/LanguageSelect.jsx";
@@ -86,12 +87,13 @@ const sectionsOf = ({ stores, backup }) =>
     (name) => (name !== "stores" || stores) && (name !== "backup" || backup),
   );
 
-// The people first, then a line for each other screen.
+// The people who eat here; the other screens are under "More".
 function Overview(props) {
   const { t } = useTranslation();
   const { people, dataVersion } = props;
   return (
     <>
+      <BackLink href="#/more">{t("nav.more")}</BackLink>
       <h1>{t("household.title")}</h1>
       <Lead>{t("household.lead")}</Lead>
       {people && (
@@ -99,7 +101,6 @@ function Overview(props) {
           <PeopleSection key={dataVersion} people={people} />
         </Card>
       )}
-      <SectionLinks sections={sectionsOf(props)} />
     </>
   );
 }

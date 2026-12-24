@@ -95,12 +95,6 @@
   text-decoration: none;
 }
 
-/* Removing a list is rare: a quiet word at the end of its card. */
-.listRemove {
-  align-self: flex-end;
-  padding: 0 var(--space-2);
-}
-
 /* A store: its name on its own line, its buttons under it. */
 .storeName {
   flex-basis: 100%;

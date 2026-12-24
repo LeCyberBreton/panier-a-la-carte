@@ -17,7 +17,7 @@ let mode;
 let storage;
 
 beforeEach(async () => {
-  window.location.hash = "";
+  window.location.hash = "#/shopping";
   mode = `test-${randomId()}`;
   storage = await startStorage({ mode });
 });
@@ -37,10 +37,8 @@ const type = (label, value) =>
   fireEvent.change(screen.getByLabelText(label), { target: { value } });
 const click = (name) => fireEvent.click(screen.getByRole("button", { name }));
 // A new list opens at once (P12).
-async function openNewList(name) {
+async function openNewList() {
   click("New list");
-  type("Name of the new list", name);
-  click("Create the list");
   await screen.findByLabelText("Write or dictate");
 }
 
@@ -54,7 +52,7 @@ const value = (label) => screen.getByLabelText(label).value;
 describe("suggestions while typing (CRS-15)", () => {
   it("fills the name with the food that is touched", async () => {
     mount();
-    await openNewList("Week");
+    await openNewList();
     type("Write or dictate", "bell");
     click("bell pepper");
     expect(value("Write or dictate")).toBe("bell pepper");
@@ -67,7 +65,7 @@ describe("suggestions while typing (CRS-15)", () => {
 
   it("adds a name that the catalogue does not know", async () => {
     mount();
-    await openNewList("Week");
+    await openNewList();
     type("Write or dictate", "Lamp");
     expect(screen.queryByRole("list", { name: "Suggested foods" })).toBeNull();
     click("OK");
@@ -77,7 +75,7 @@ describe("suggestions while typing (CRS-15)", () => {
 
   it("offers them in the store too", async () => {
     mount();
-    await openNewList("Week");
+    await openNewList();
     type("Write or dictate", "Lamp");
     click("OK");
     await seeList();

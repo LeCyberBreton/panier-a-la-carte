@@ -1,0 +1,68 @@
+/* Two tiles a line, one with enlarged text (ACC-04). */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--space-3);
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+  text-shadow: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-box);
+  height: var(--icon-box);
+  border-radius: var(--radius-small);
+}
+
+/* The colours of the pages, as in the bar (C6). */
+.household {
+  color: var(--color-tab-household-ink);
+  background: var(--color-tab-household);
+}
+
+.journal {
+  color: var(--color-tab-journal-ink);
+  background: var(--color-tab-journal);
+}
+
+.recipes {
+  color: var(--color-tab-recipes-ink);
+  background: var(--color-tab-recipes);
+}
+
+.menus {
+  color: var(--color-tab-menus-ink);
+  background: var(--color-tab-menus);
+}
+
+.shopping {
+  color: var(--color-tab-shopping-ink);
+  background: var(--color-tab-shopping);
+}
+
+.settings {
+  color: var(--color-aisle-household-ink);
+  background: var(--color-aisle-household);
+}

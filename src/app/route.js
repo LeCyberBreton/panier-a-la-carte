@@ -1,9 +1,9 @@
 /**
  * Reads the screen to show from the address (ARC-04). Anything unknown leads
- * to the shopping lists.
+ * to the home page.
  * @param {string} hash The anchor, for example "#/shopping/abc/store/xyz" or
  *   "#/prices/all/abc".
- * @returns {{page: "shopping"|"household"|"recipes"|"menus"|"journal",
+ * @returns {{page: "home"|"shopping"|"household"|"recipes"|"menus"|"journal"|"more",
  *   listId: string|null,
  *   inStore: boolean, adding: boolean, drive: boolean, receive: boolean, storeId: string|null,
  *   receiptId: string|null, prices: {storeId: string|null,
@@ -26,8 +26,7 @@ export function parseRoute(hash) {
   const receiptId = (listId && mode === "receipt" && store) || null;
   const drive = Boolean(listId) && mode === "drive";
   return {
-    // Receiving a list is a part of shopping.
-    page: PAGES.includes(page) ? page : "shopping",
+    page: pageOf(page),
     listId,
     inStore,
     adding,
@@ -68,8 +67,32 @@ const journalRoute = (id) => ({
   entryId: id && !["new", "landmarks"].includes(id) ? id : null,
 });
 
-// The pages of the navigation bar; the others belong to shopping.
-const PAGES = ["household", "recipes", "menus", "journal"];
+const PAGES = ["shopping", "household", "recipes", "menus", "journal", "more"];
+// Receiving a list, the prices and the foods are parts of shopping.
+const IN_SHOPPING = ["receive", "prices", "ingredients", "trial"];
+const pageOf = (page) => {
+  if (IN_SHOPPING.includes(page)) {
+    return "shopping";
+  }
+  return PAGES.includes(page) ? page : "home";
+};
+
+/** The pages of the navigation bar, from left to right. */
+export const TABS = ["home", "menus", "shopping", "recipes", "more"];
+
+/**
+ * The entry of the navigation bar a screen belongs to: what "More" leads to
+ * is under it (P13).
+ * @param {ReturnType<typeof parseRoute>} route The screen in the address.
+ * @returns {string} One of TABS.
+ */
+export function tabOf(route) {
+  const { page, prices, ingredients, trial, receive } = route;
+  if (prices || ingredients || trial || receive || !TABS.includes(page)) {
+    return "more";
+  }
+  return page;
+}
 
 // A week by its Monday, one of its 28 slots, one of its dates, its shopping
 // list, or the time limits of each day. A slot may come with a recipe to

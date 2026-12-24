@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { ButtonLink } from "../../ui/components/Button.jsx";
 import { BackLink } from "../../ui/components/BackLink.jsx";
 import { Dock } from "../../ui/components/Dock.jsx";
 import { Lead } from "../../ui/components/Lead.jsx";
-import { ShoppingCart } from "../../ui/icons/index.js";
 import { NoteTotal } from "../checkout/NoteTotal.jsx";
 import { ClosedItems } from "./ClosedItems.jsx";
 import { ListBar } from "./ListBar.jsx";
@@ -13,29 +11,16 @@ import { ListItems } from "./ListItems.jsx";
 import { ListProgress } from "./ListProgress.jsx";
 import { ListTitle } from "./ListTitle.jsx";
 import styles from "./Shopping.module.css";
+import { StartLink } from "./StartLink.jsx";
 import { StoreFilter } from "./StoreFilter.jsx";
 import { useList } from "./useList.js";
 
-// The way to the store: for an open list with something to buy (I5).
-function StoreModeLink({ listId, store, items, closed }) {
-  const { t } = useTranslation();
-  if (closed || items.length === 0) {
-    return null;
-  }
-  const place = store ? `/${store.id}` : "";
-  return (
-    <Dock>
-      <ButtonLink
-        variant="primary"
-        icon={ShoppingCart}
-        data-tour="shopping-store-mode"
-        href={`#/shopping/${listId}/store${place}`}
-      >
-        {t("inStore.enter")}
-      </ButtonLink>
-    </Dock>
-  );
-}
+// The way to the store, for an open list with something to buy (I5).
+const Start = (props) => (
+  <Dock>
+    <StartLink {...props} data-tour="shopping-store-mode" />
+  </Dock>
+);
 
 // Where the list stands: closed, empty, or what is left to get.
 function Standing({ closed, items }) {
@@ -112,7 +97,7 @@ function OneList(props) {
           storeId={storeId}
         />
       )}
-      <StoreModeLink {...{ listId, store, items, closed }} />
+      {!closed && items.length > 0 && <Start {...{ listId, store }} />}
     </>
   );
 }

@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import Dexie from "dexie";
 import { I18nextProvider } from "react-i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -33,10 +39,18 @@ const mount = (hash) => {
 };
 
 describe("the household screen in two levels (LIS-01)", () => {
-  it("keeps the household short: the people, then a line per screen (P13)", async () => {
-    mount("#/household");
+  it("has the household for the people, and the rest under More (P13)", async () => {
+    const people = mount("#/household");
     await screen.findByRole("heading", { name: "Who eats at home?" });
+    expect(screen.queryByRole("link", { name: /^Settings/ })).toBeNull();
+    people.unmount();
+    mount("#/more");
     for (const [name, href] of [
+      [/^Household/, "#/household"],
+      [/^Journal/, "#/journal"],
+      [/^Prices and spending/, "#/prices"],
+      [/^Foods/, "#/ingredients"],
+      [/^Receive a list/, "#/receive"],
       [/^Settings/, "#/household/settings"],
       [/^Stores/, "#/household/stores"],
       [/^Backup/, "#/household/backup"],
@@ -52,8 +66,8 @@ describe("the household screen in two levels (LIS-01)", () => {
     await screen.findByText("Prices and budget settings");
     expect(screen.getByLabelText("Language")).toBeVisible();
     expect(
-      screen.getByRole("link", { name: "Back to the household" }),
-    ).toHaveAttribute("href", "#/household");
+      within(screen.getByRole("main")).getByRole("link", { name: "More" }),
+    ).toHaveAttribute("href", "#/more");
     expect(
       screen.getByLabelText(/Price change threshold|Budget/i),
     ).not.toBeVisible();

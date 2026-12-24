@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { parseRoute } from "./route.js";
+import { parseRoute, tabOf } from "./route.js";
 
 const screen = (page, listId = null, inStore = false, storeId = null) => ({
   page,
@@ -161,9 +161,9 @@ describe("parseRoute", () => {
     });
   });
 
-  it("leads anything else to the shopping lists", () => {
-    for (const hash of ["", "#", "#/shopping", "#/unknown/abc/store"]) {
-      expect(parseRoute(hash), hash).toEqual(screen("shopping"));
+  it("leads anything else to the home page", () => {
+    for (const hash of ["", "#", "#/home", "#/unknown/abc/store"]) {
+      expect(parseRoute(hash), hash).toEqual(screen("home"));
     }
   });
 
@@ -183,5 +183,23 @@ describe("parseRoute", () => {
     });
     expect(parseRoute("#/trial")).toEqual(route(null));
     expect(parseRoute("#/trial/carrot")).toEqual(route("carrot"));
+  });
+});
+
+describe("tabOf", () => {
+  it.each([
+    ["", "home"],
+    ["#/menus/2026-12-07/5", "menus"],
+    ["#/shopping/abc/store", "shopping"],
+    ["#/recipes/soup", "recipes"],
+    ["#/more", "more"],
+    ["#/household/legal", "more"],
+    ["#/journal/new", "more"],
+    ["#/prices/all/abc", "more"],
+    ["#/ingredients", "more"],
+    ["#/trial", "more"],
+    ["#/receive", "more"],
+  ])("puts %s under %s", (hash, tab) => {
+    expect(tabOf(parseRoute(hash))).toBe(tab);
   });
 });

@@ -115,9 +115,7 @@ describe("two taps on a button of the menus", () => {
 describe("two taps on a button of the shopping", () => {
   it("create one list (CRS-09)", async () => {
     mount("#/shopping");
-    await click("New list");
-    await type("Name of the new list", "Market");
-    await tapTwice("Create the list");
+    await tapTwice("New list");
     await expectOne(() => shopping.lists.all());
   });
 

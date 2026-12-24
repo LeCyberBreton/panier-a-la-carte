@@ -60,6 +60,17 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ### Changed
 
+- The application opens on a home page: the week in three steps, menus, list and shopping,
+  where only the next one has a button. Under it, tonight's dinner opens its recipe, and
+  "Make a list without menus" opens a list in one tap, with no name to type. Once the menus
+  of the week after have begun and nothing of this week is left to buy, the page looks at
+  that week. "Shopping done!" shows there, and stays until the week is over.
+- The bottom bar is now Home, Menus, Shopping, Recipes and More. "More" gathers what is used
+  now and then, one tile each: household, journal, prices and spending, foods, stores,
+  receiving a list, backup and settings; "About" is at its end. Swiping follows the new order.
+  Old addresses still work.
+- "New list" creates a list at once, called "My list"; it can be renamed. Each list has its
+  own "Start shopping". The tour of the lists is offered again, and the home page has its own.
 - The end of the shopping is plain (CRS-52). After the last tick, "All done!" fills the
   screen, with "I have paid" and "I forgot something". When items are left, "Finish" lists
   them once: keep them for next time, in a list of their own, forget them, or say what

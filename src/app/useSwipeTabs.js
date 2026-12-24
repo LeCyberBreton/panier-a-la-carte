@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
-import { isTabRoot, swipeTarget, TABS } from "./swipe.js";
+import { TABS } from "./route.js";
+import { isTabRoot, swipeTarget } from "./swipe.js";
 
 // Where a swipe is not ours: fields, sheets, and anything marked to keep it.
 const KEEP =
@@ -29,7 +30,7 @@ const ours = (event) =>
  * Changing page by swiping across the first screen of a page, as well as by
  * the bottom bar (UX-08): towards the left, the next page; towards the
  * right, the one before. The bar stays the way that always works.
- * @param {{page: string, enabled: boolean}} options The page on show, and
+ * @param {{page: string, enabled: boolean}} options The entry of the bar on show, and
  *   whether swiping is allowed: not during a tour nor in the store.
  * @returns {{direction: "next"|"previous"|null, count: number}} Which way
  *   the last swipe went, for the screen to slide in from that side, and how

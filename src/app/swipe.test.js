@@ -6,13 +6,13 @@ const gesture = (dx, dy = 0) => ({ startX: 200, dx, dy, width: 390 });
 
 describe("changing page by swiping", () => {
   it("goes to the next page towards the left, the one before towards the right", () => {
-    expect(swipeTarget(gesture(-120), "menus")).toBe("recipes");
-    expect(swipeTarget(gesture(120), "menus")).toBe("shopping");
+    expect(swipeTarget(gesture(-120), "menus")).toBe("shopping");
+    expect(swipeTarget(gesture(120), "menus")).toBe("home");
   });
 
   it("stops at the first and the last page", () => {
-    expect(swipeTarget(gesture(120), "shopping")).toBeNull();
-    expect(swipeTarget(gesture(-120), "household")).toBeNull();
+    expect(swipeTarget(gesture(120), "home")).toBeNull();
+    expect(swipeTarget(gesture(-120), "more")).toBeNull();
   });
 
   it("ignores a short or slanted gesture", () => {
@@ -32,7 +32,7 @@ describe("changing page by swiping", () => {
 
 describe("the screens where a swipe changes page", () => {
   it("is the first screen of each page, a week of menus included", () => {
-    for (const hash of ["", "#/", "#/shopping", "#/menus", "#/recipes"]) {
+    for (const hash of ["", "#/home", "#/shopping", "#/menus", "#/more"]) {
       expect(isTabRoot(hash)).toBe(true);
     }
     expect(isTabRoot("#/menus/2026-12-07")).toBe(true);
@@ -44,6 +44,7 @@ describe("the screens where a swipe changes page", () => {
       "#/menus/2026-12-07/5",
       "#/menus/times",
       "#/recipes/soup",
+      "#/household",
       "#/household/p1",
       "#/ingredients",
     ]) {

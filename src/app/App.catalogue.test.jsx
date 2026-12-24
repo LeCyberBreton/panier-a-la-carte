@@ -19,7 +19,7 @@ let north;
 let south;
 
 beforeEach(() => {
-  window.location.hash = "#/shopping";
+  window.location.hash = "#/more";
 });
 
 afterEach(() => Dexie.delete(`pac-${mode}`));
@@ -74,7 +74,7 @@ const mount = () =>
 const open = async () => {
   mount();
   fireEvent.click(
-    await screen.findByRole("link", { name: "Products and prices" }),
+    await screen.findByRole("link", { name: "Prices and spending" }),
   );
 };
 const product = () => screen.findByRole("link", { name: /Meadow · 12 pieces/ });
@@ -87,17 +87,16 @@ const lines = () => screen.getAllByRole("listitem");
 const history = () => screen.findByRole("heading", { level: 1, name: "Eggs" });
 
 describe("products and prices", () => {
-  it("opens from the shopping screen and shows the last price (REF-30)", async () => {
+  it("opens from More and shows the last price (REF-30)", async () => {
     await prepare();
     await open();
     const row = await product();
     expect(row).toHaveTextContent("€2.15");
     expect(row).toHaveTextContent("€0.179 each · South shop");
     expect(row).toHaveTextContent("First price here");
-    expect(screen.getByRole("link", { name: "Shopping" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    expect(
+      screen.getByText("More", { selector: "nav a span" }).closest("a"),
+    ).toHaveAttribute("aria-current", "page");
   });
 
   it("filters the products by store (REF-32)", async () => {

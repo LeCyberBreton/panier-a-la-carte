@@ -286,29 +286,71 @@
       "name": "the shopping lists",
       "step1": {
         "title": "Create a list",
-        "body": "“New list” asks for a name, then opens the list, ready for its first items. One list a week, or one per store: as you prefer."
+        "body": "“New list” opens a list, ready for its first items. To give it a name, open it, then tap “⋯”."
       },
       "step2": {
         "title": "Open a list",
-        "body": "Each list says in words what is left to buy. Tap it to open it. Finished lists are kept lower down, apart."
+        "body": "Each list says how many items it holds. Tap its name to open it, or “Start shopping” to go to the store. Finished lists are kept lower down."
       },
       "step3": {
-        "title": "The prices",
-        "body": "Here are the prices noted in store, product by product, and how they change. Nothing is sent: they stay on this device."
+        "title": "Prices and lists received",
+        "body": "The prices noted in store and “Receive a list” are under “More”, at the bottom right."
+      }
+    },
+    "home": {
+      "name": "the home page",
+      "step1": {
+        "title": "Your week in three steps",
+        "body": "First the menus, then the list, then the shopping. The red button always shows the next step. A green tick says what is done."
       },
-      "step4": {
-        "title": "Receive a list",
-        "body": "Did someone send you a list? Open it here, then choose the lines to merge with yours."
+      "step2": {
+        "title": "A list without menus",
+        "body": "No need for menus? Tap this button, then add your items: a list opens at once."
+      },
+      "step3": {
+        "title": "The rest is under “More”",
+        "body": "At the bottom right, “More” holds what is used now and then: the household, the journal, the prices, the stores, the backup and the settings."
       }
     }
   },
   "nav": {
     "label": "Main navigation",
-    "shopping": "Shopping",
-    "household": "Household",
-    "recipes": "Recipes",
+    "home": "Home",
     "menus": "Menus",
-    "journal": "Journal"
+    "shopping": "Shopping",
+    "recipes": "Recipes",
+    "more": "More"
+  },
+  "home": {
+    "thisWeek": "This week",
+    "nextWeek": "Next week",
+    "done": "Done",
+    "menus": "Menus",
+    "list": "List",
+    "trip": "Shopping",
+    "chooseMenus": "Choose my menus",
+    "meals_one": "{{count}} meal chosen",
+    "meals_other": "{{count}} meals chosen",
+    "see": "See",
+    "seeMenus": "See the menus",
+    "seeList": "See the list",
+    "update": "Update",
+    "updateList": "Update the list",
+    "nothingToBuy": "Nothing to buy",
+    "afterList": "After the list",
+    "tonight": "Tonight",
+    "nextMenus": "The week after",
+    "freeList": "Make a list without menus"
+  },
+  "more": {
+    "household": "Household",
+    "journal": "Journal",
+    "prices": "Prices and spending",
+    "foods": "Foods",
+    "stores": "Stores",
+    "receive": "Receive a list",
+    "backup": "Backup",
+    "settings": "Settings"
   },
   "household": {
     "title": "Household",
@@ -410,37 +452,29 @@
     },
     "priceSettings": "Prices and budget settings",
     "lead": "The people who eat here, and the settings.",
-    "back": "Back to the household",
-    "sectionsLabel": "Other screens of the household",
     "sections": {
       "settings": {
         "title": "Settings",
-        "summary": "Language, theme, background, prices",
         "lead": "Choose how the app looks and works."
       },
       "stores": {
         "title": "Stores",
-        "summary": "The order of the aisles in each store",
         "lead": "Put the aisles in the order of your shopping."
       },
       "backup": {
         "title": "Backup",
-        "summary": "Save or restore your data",
         "lead": "Keep a copy of your data in a file."
       },
       "about": {
         "title": "About",
-        "summary": "Version, licences and sources",
         "lead": "What the app is, and where its data comes from."
       },
       "legal": {
         "title": "Legal notice",
-        "summary": "Publisher, host and contact",
         "lead": "Who publishes this site, and who hosts it."
       },
       "privacy": {
         "title": "Privacy",
-        "summary": "Your data and your rights",
         "lead": "What you save stays on your device. The publisher has no access to it."
       }
     }
@@ -449,12 +483,10 @@
     "title": "Shopping",
     "lists": "My lists",
     "empty": "No list yet. Touch \"New list\" to start.",
-    "newList": "Name of the new list",
     "newListButton": "New list",
     "addTitle": "Add an item",
     "lessOf": "Less {{name}}",
     "moreOf": "More {{name}}",
-    "create": "Create the list",
     "listName": "Name of the list",
     "rename": "Rename the list",
     "back": "My lists",
@@ -548,7 +580,9 @@
     "tripDone": "Shopping done!",
     "tripKept": "Kept for next time: “{{name}}”",
     "paidMore": "Paid {{amount}} more than expected: check the receipt.",
-    "paidLess": "Paid {{amount}} less than expected: check the receipt."
+    "paidLess": "Paid {{amount}} less than expected: check the receipt.",
+    "quickName": "My list",
+    "startNamed": "Start shopping: {{name}}"
   },
   "units": {
     "g": "g",
@@ -721,8 +755,7 @@
     "addFor": "Add the price of {{name}}"
   },
   "catalogue": {
-    "title": "Products and prices",
-    "back": "Back to shopping",
+    "title": "Prices and spending",
     "backToProducts": "Back to products",
     "shownStore": "Store shown",
     "empty": "No price yet. Tick an item in store mode to note one.",
@@ -792,9 +825,7 @@
     }
   },
   "receive": {
-    "enter": "Receive a list",
     "title": "Receive a list",
-    "back": "Back to shopping",
     "file": "Choose the file received",
     "paste": "Or paste the text received here",
     "check": "Check",
@@ -864,8 +895,7 @@
     }
   },
   "ingredients": {
-    "title": "Ingredient catalogue",
-    "back": "Back to shopping",
+    "title": "Foods",
     "backToList": "Back to the catalogue",
     "search": "Search for an ingredient",
     "count_one": "{{count}} ingredient",
@@ -1427,7 +1457,7 @@
     "slotNotFound": "Meal not found",
     "backToWeek": "Back to the week",
     "guestsLegend": "Who is eating?",
-    "nobody": "Nobody in the household: add people from the household page.",
+    "nobody": "Nobody in the household: add people under “More”, then “Household”.",
     "picnicLabel": "Picnic (to take away, cold)",
     "noMealLabel": "No meal",
     "freeText": "Free meal, without a recipe (in words)",
@@ -1669,7 +1699,7 @@
       "link": "What comes up often",
       "rule": "A landmark counts the meals eaten in the 24 hours before an entry where a symptom is noted at 1 or more (the transit is not counted). “Without symptom” counts the meals before an entry where every symptom noted is 0. Spices, oils and other pantry foods are not counted. These rules are fixed.",
       "notDiagnosis": "A landmark is not a diagnosis.",
-      "off": "Landmarks are turned off in Household. Your entries are kept.",
+      "off": "Landmarks are turned off under “More”, then “Settings”. Your entries are kept.",
       "empty": "No landmark yet. They appear when meals linked to your entries come before a symptom noted.",
       "before_one": "in {{count}} meal before a symptom (mean intensity {{mean}}/10)",
       "before_other": "in {{count}} meals before a symptom (mean intensity {{mean}}/10)",
