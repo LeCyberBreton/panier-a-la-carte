@@ -115,7 +115,7 @@ pas lui-même les mots qu'il interdit.
 | Contrôle | Déclencheur | Vérifie |
 | --- | --- | --- |
 | `privacy / files` | PR et `main` | Tests des règles et analyse de tous les fichiers |
-| `privacy / commits` | PR | Chaque commit de la PR |
+| `privacy / commits` | PR encore ouverte | Chaque commit de la PR |
 | `privacy / pull request text` | PR ouverte ou modifiée | Titre et description de la PR ([PR-013](7_pull_requests.md#contenu-dune-pr)) |
 | `docs / check` | PR et `main` | Tests des règles de documentation et de réglages, analyse de la documentation |
 | `workflows / lint` | PR et `main` | Syntaxe (`actionlint`) et sécurité (`zizmor`) des workflows ([CHA-023](9_dependances.md#actions-github)) |
