@@ -1,6 +1,6 @@
 {
   "name": "panier-a-la-carte",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "description": "Installable web app to plan meals and shopping, special diets included",
   "license": "AGPL-3.0-only",
