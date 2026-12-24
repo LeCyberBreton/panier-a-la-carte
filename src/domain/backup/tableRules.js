@@ -16,6 +16,8 @@ import {
   SHOPPING_ITEM_RULES,
   SHOPPING_LIST_DEFAULTS,
   SHOPPING_LIST_RULES,
+  STORE_DEFAULTS,
+  STORE_RULES,
 } from "./shoppingRules.js";
 import { WEEK_DEFAULTS, WEEK_RULES, isDayLimits } from "./weekRules.js";
 
@@ -27,7 +29,6 @@ const isCents = (value) => Number.isInteger(value) && value >= 0;
 const isFlag = (value) => typeof value === "boolean";
 const isTextList = (value) => Array.isArray(value) && value.every(isText);
 const isAisle = isOneOf(AISLES);
-const isAisleOrder = (value) => Array.isArray(value) && value.every(isAisle);
 const isTime = (value) =>
   typeof value === "string" && !Number.isNaN(Date.parse(value));
 /**
@@ -54,7 +55,7 @@ export const TABLE_RULES = {
   },
   shoppingList: SHOPPING_LIST_RULES,
   shoppingItem: SHOPPING_ITEM_RULES,
-  store: { name: isText, aisleOrder: isAisleOrder },
+  store: STORE_RULES,
   person: PERSON_RULES,
   week: WEEK_RULES,
   checkout: CHECKOUT_RULES,
@@ -133,6 +134,7 @@ export const TABLE_DEFAULTS = {
   checkout: CHECKOUT_DEFAULTS,
   journalEntry: JOURNAL_ENTRY_DEFAULTS,
   shoppingItem: SHOPPING_ITEM_DEFAULTS,
+  store: STORE_DEFAULTS,
 };
 
 /**

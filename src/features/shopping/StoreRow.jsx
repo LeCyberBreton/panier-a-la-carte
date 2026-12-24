@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { ORDER_SOURCES, orderSource } from "../../domain/shopping/storePath.js";
+import { Choices } from "../../ui/components/Choices.jsx";
 import { AisleOrder } from "./AisleOrder.jsx";
 import { NameForm } from "./NameForm.jsx";
 import parts from "./Parts.module.css";
@@ -21,13 +23,33 @@ function StoreButton({ name, store, onClick, expanded }) {
   );
 }
 
+// Who sets the order, then the order itself, which can always be corrected.
+function Order({ store, onOrderBy, onMove }) {
+  const { t } = useTranslation();
+  return (
+    <div className={parts.order}>
+      <Choices
+        label={t("stores.orderBy")}
+        options={ORDER_SOURCES.map((value) => ({
+          value,
+          label: t(`stores.by.${value}`),
+        }))}
+        value={orderSource(store)}
+        onChange={onOrderBy}
+      />
+      <AisleOrder store={store} onMove={onMove} />
+    </div>
+  );
+}
+
 /**
  * One store: its name, its aisle order and its removal.
  * @param {{store: object, onRename: (name: string) => void,
  *   onMove: (aisle: string, step: -1|1) => void,
+ *   onOrderBy: (source: "path"|"hand") => void,
  *   onRemove: () => void}} props The store and what can be done with it.
  */
-export function StoreRow({ store, onRename, onMove, onRemove }) {
+export function StoreRow({ store, onRename, onMove, onOrderBy, onRemove }) {
   const { t } = useTranslation();
   // At most one of the two panels is open: "order", "rename" or none.
   const [panel, setPanel] = useState(null);
@@ -61,7 +83,7 @@ export function StoreRow({ store, onRename, onMove, onRemove }) {
           }}
         />
       )}
-      {panel === "order" && <AisleOrder store={store} onMove={onMove} />}
+      {panel === "order" && <Order {...{ store, onOrderBy, onMove }} />}
     </li>
   );
 }

@@ -104,10 +104,29 @@ export const SCHEMA_VERSIONS = [
   { version: 16, stores: { checkout: "id, listId" } },
   // The journal of symptoms, found by their moment (2.9).
   { version: 17, stores: { journalEntry: "id, at" } },
+  // When the items of a trip were ticked, and the last trips of each store,
+  // from which its aisle order is learned (CRS-26).
+  {
+    version: 18,
+    stores: { tick: "id", storePath: "id" },
+    upgrade: (transaction) =>
+      transaction
+        .table("store")
+        .toCollection()
+        .modify((store) => {
+          store.orderBy ??= null;
+        }),
+  },
 ];
 
 /** Stores that belong to the application and never leave the device. */
-export const INTERNAL_TABLES = ["undo", "tours", "recipeDraft"];
+export const INTERNAL_TABLES = [
+  "undo",
+  "tours",
+  "recipeDraft",
+  "tick",
+  "storePath",
+];
 
 /**
  * The stores whose records go into a backup: all of them but the internal ones.

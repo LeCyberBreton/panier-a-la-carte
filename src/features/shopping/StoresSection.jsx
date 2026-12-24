@@ -8,6 +8,13 @@ import { StoreRow } from "./StoreRow.jsx";
 import { useRemoval } from "./useRemoval.js";
 import { useResource } from "./useResource.js";
 
+// What each row does to its store, by the name of the change.
+const changesOf =
+  (stores, run) =>
+  (store, action) =>
+  (...values) =>
+    run(() => stores[action](store.id, ...values));
+
 /**
  * The stores, and the order of the aisles in each of them (CRS-20, CRS-21).
  * @param {{stores: object, titled?: boolean}} props The store repository,
@@ -18,6 +25,7 @@ export function StoresSection({ stores, titled = true }) {
   const resource = useResource(useCallback(() => stores.all(), [stores]));
   const { value: all, loaded, error, run } = resource;
   const { removed, remove, undo } = useRemoval(stores, run);
+  const change = changesOf(stores, run);
 
   return (
     <section>
@@ -35,10 +43,9 @@ export function StoresSection({ stores, titled = true }) {
           <StoreRow
             key={store.id}
             store={store}
-            onRename={(name) => run(() => stores.rename(store.id, name))}
-            onMove={(aisle, step) =>
-              run(() => stores.moveAisle(store.id, aisle, step))
-            }
+            onRename={change(store, "rename")}
+            onMove={change(store, "moveAisle")}
+            onOrderBy={change(store, "setOrderBy")}
             onRemove={() => remove(store)}
           />
         ))}

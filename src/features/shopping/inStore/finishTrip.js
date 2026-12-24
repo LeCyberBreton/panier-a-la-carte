@@ -34,6 +34,21 @@ async function end({ reception }, { listId, left, keep, name }, steps) {
   return created;
 }
 
+// The order of the ticks teaches the path in the store (CRS-26). Missing one
+// trip is no reason to refuse the end of the shopping.
+async function learn({ stores }, { storeId, split }, steps) {
+  if (!storeId) {
+    return false;
+  }
+  try {
+    const { news, undo } = await stores.learnTrip(storeId, split.taken);
+    steps.push(undo);
+    return news;
+  } catch {
+    return false;
+  }
+}
+
 const undoAll = async (steps) => {
   while (steps.length > 0) {
     await steps.at(-1)();
@@ -52,8 +67,9 @@ const undoAll = async (steps) => {
  *   store, the items of the trip, whether what is left is kept, the name of
  *   the list that would hold it, and what was paid.
  * @returns {Promise<{created: object|null, checkout: object|null,
- *   undo: () => Promise<void>}>} The list made of what is left, the checkout
- *   kept, and how to undo all of it.
+ *   pathNews: boolean, undo: () => Promise<void>}>} The list made of what is
+ *   left, the checkout kept, whether the trip says something new about the
+ *   aisle order, and how to undo all of it.
  */
 export async function finishTrip(shopping, trip) {
   const { listId, storeId, split, keep, name } = trip;
@@ -71,7 +87,8 @@ export async function finishTrip(shopping, trip) {
     const created = stays
       ? await goOn(shopping, left, keep, steps)
       : await end(shopping, { listId, left, keep, name }, steps);
-    return { created, checkout, undo: () => undoAll(steps) };
+    const pathNews = await learn(shopping, trip, steps);
+    return { created, checkout, pathNews, undo: () => undoAll(steps) };
   } catch (error) {
     await undoAll(steps);
     throw error;

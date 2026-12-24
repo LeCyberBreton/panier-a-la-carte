@@ -578,6 +578,12 @@
       "note": "C’est le clavier de votre téléphone qui écoute. L’application n’utilise pas le micro."
     },
     "tripDone": "Courses faites !",
+    "pathDiffers": "Vous marchez dans un autre ordre.",
+    "pathQuestion": "Ranger les rayons comme votre trajet ?",
+    "pathYes": "Oui, ranger",
+    "pathNo": "Non, garder",
+    "pathLearned": "La prochaine fois, les rayons suivront votre trajet.",
+    "pathSee": "Voir",
     "tripKept": "Gardé pour la prochaine fois : « {{name}} »",
     "paidMore": "Payé {{amount}} de plus que prévu : vérifiez le ticket.",
     "paidLess": "Payé {{amount}} de moins que prévu : vérifiez le ticket.",
@@ -629,6 +635,11 @@
     "order": "Rayons",
     "orderNamed": "Rayons de {{name}}",
     "orderOf": "Ordre des rayons de {{name}}",
+    "orderBy": "Ordre des rayons",
+    "by": {
+      "path": "Selon mon trajet",
+      "hand": "Réglé par moi"
+    },
     "rename": "Renommer",
     "renameNamed": "Renommer {{name}}",
     "remove": "Supprimer",
