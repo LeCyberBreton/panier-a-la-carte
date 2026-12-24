@@ -10,6 +10,8 @@
 **“What’s for dinner?”** Say how many you are and which meals to plan: the week fills up. One
 more tap, and the shopping list is made. All that is left is to tick.
 
+**[🥕 Try the app](https://panier-a-la-carte-prod.lecyberbreton.workers.dev/)**
+
 [Français](README.md) · **English**
 
 > [!NOTE]

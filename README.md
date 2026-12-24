@@ -10,6 +10,8 @@
 **« On mange quoi ce soir ? »** Dites combien vous êtes et quels repas prévoir : la semaine
 se remplit. Un toucher de plus, et la liste de courses est faite. Il ne reste qu’à cocher.
 
+**[🥕 Essayer l’application](https://panier-a-la-carte-prod.lecyberbreton.workers.dev/)**
+
 **Français** · [English](README.en.md)
 
 > [!NOTE]
