@@ -5,6 +5,8 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-24
+
 ### Added
 
 - "Meals to plan", behind "Meals planned" on the menus and before a week is prepared: an
