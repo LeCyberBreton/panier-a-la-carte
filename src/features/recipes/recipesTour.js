@@ -10,7 +10,7 @@ import { RecipeSheetPreview } from "./RecipeSheetPreview.jsx";
  */
 export const RECIPES_TOUR = {
   id: "recipes",
-  version: 3,
+  version: 4,
   textKey: "tours.recipes",
   steps: [
     { target: "recipes-search", example: true },

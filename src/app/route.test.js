@@ -47,6 +47,8 @@ describe("parseRoute", () => {
       backingUp: false,
       recipeId: null,
       editing: false,
+      cooking: false,
+      people: null,
     });
     expect(recipes("#/recipes/new")).toMatchObject({
       creating: true,
@@ -65,7 +67,16 @@ describe("parseRoute", () => {
       backingUp: false,
       recipeId: "r1",
       editing: false,
+      cooking: false,
+      people: null,
     });
+    expect(recipes("#/recipes/r1/cook/6")).toMatchObject({
+      recipeId: "r1",
+      cooking: true,
+      people: 6,
+      editing: false,
+    });
+    expect(recipes("#/recipes/r1/cook")).toMatchObject({ people: null });
     expect(recipes("#/recipes/r1/edit")).toMatchObject({
       recipeId: "r1",
       editing: true,

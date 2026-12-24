@@ -20,7 +20,7 @@ export function TextField({ label, value, onChange, numeric = false }) {
 }
 
 /** A labelled text of several lines. */
-export function TextArea({ label, value, onChange }) {
+export function TextArea({ label, hint, value, onChange }) {
   const id = useId();
   return (
     <>
@@ -28,10 +28,12 @@ export function TextArea({ label, value, onChange }) {
       <textarea
         id={id}
         className={styles.field}
+        aria-describedby={hint ? `${id}-hint` : undefined}
         rows={6}
         value={value}
         onChange={(event) => onChange(event.target.value)}
       />
+      {hint && <small id={`${id}-hint`}>{hint}</small>}
     </>
   );
 }

@@ -195,7 +195,7 @@
       },
       "step3": {
         "title": "The sheet of a recipe",
-        "body": "Each recipe has its sheet: ingredients, steps, markers worked out for you, and what a serving brings toward the balance of the week. Here is an example."
+        "body": "Each recipe has its sheet: ingredients, steps, markers worked out for you, and what a serving brings toward the balance of the week. Here is an example. “Cook” follows it step by step, with the timers."
       },
       "step4": {
         "title": "Add your own",
@@ -1223,6 +1223,58 @@
     "detail": "{{role}} · {{origin}}"
   },
   "recipes": {
+    "cooking": {
+      "start": "Cook",
+      "back": "Back to the recipe",
+      "noSteps": "This recipe has no steps to follow.",
+      "quit": "Close the cooking mode",
+      "menu": "Cooking mode",
+      "awake": {
+        "label": "Keep the screen on",
+        "note": "For the whole recipe"
+      },
+      "aloud": {
+        "label": "Read each step aloud",
+        "note": "As soon as it shows"
+      },
+      "ready": "Take everything out",
+      "forPeople_one": "For {{count}} person",
+      "forPeople_other": "For {{count}} people",
+      "begin": "Start",
+      "step": "Step {{step}} of {{total}}",
+      "previous": "Previous step",
+      "next": "Next step",
+      "done": "It is ready",
+      "hear": "Listen",
+      "hush": "Stop reading",
+      "launch": "Start {{time}}",
+      "timer": "Timer of {{time}}",
+      "timerOf": "Timer, step {{step}}",
+      "stopTimer": "Stop",
+      "keepOpen": "Keep this screen open to hear it ring.",
+      "hours_one": "{{count}} hour",
+      "hours_other": "{{count}} hours",
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes",
+      "seconds_one": "{{count}} second",
+      "seconds_other": "{{count}} seconds",
+      "over": "Time is up!",
+      "overSince_one": "Over for {{count}} minute",
+      "overSince_other": "Over for {{count}} minutes",
+      "about": "Step {{step}}: {{text}}",
+      "stopRinging": "Stop the ringing",
+      "moreTime_one": "{{count}} more minute",
+      "moreTime_other": "{{count}} more minutes",
+      "enjoy": "Enjoy your meal!",
+      "finish": "Finish",
+      "lastStep": "See the last step again",
+      "leave": {
+        "title": "A timer is running",
+        "note": "It will not ring if you close.",
+        "stay": "Keep cooking",
+        "go": "Close anyway"
+      }
+    },
     "toMenu": {
       "button": "Add to the menu",
       "day": "Which day?",
@@ -1340,6 +1392,7 @@
       "main": "Main food",
       "chooseMain": "Choose among the ingredients",
       "steps": "Steps",
+      "stepsHint": "One step per line: the cooking mode shows them one at a time.",
       "portable": "Portable: eaten cold away from home",
       "equipment": "Equipment needed",
       "seasons": "Seasons",

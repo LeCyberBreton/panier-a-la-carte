@@ -33,6 +33,14 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 - Drawings for more foods, on the lists too: courgette, pepper, squash, parsnip, cabbage,
   pak choi, spinach, chicory, radish, sweet potato, green beans, chicken, ham, pulses and
   tins.
+- Cooking mode: "Cook", now the main action of a recipe, shows what to take out for the people
+  chosen, then one step at a time in large letters. The times written in a step ("20 minutes")
+  become timers to start with a touch, several at once; one that is over rings on the whole
+  screen until it is stopped. The screen stays on, and a step can be read aloud, only with a
+  voice of the device that works offline. The place in the recipe and its timers are found
+  again if the phone closes the page. The phone may hold the bell back while the screen is off
+  or another application is open: the screen then says since when the timer is over. The two
+  choices of the mode are in the backups; older backups still open. No database change.
 
 ### Changed
 

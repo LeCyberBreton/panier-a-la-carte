@@ -1,0 +1,43 @@
+/* A timer that rings, or the end: the whole screen. */
+.whole {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5) var(--space-page);
+  text-align: center;
+}
+
+.disc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 9rem;
+  max-width: 50vw;
+  aspect-ratio: 1;
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+}
+
+.disc svg {
+  width: 50%;
+  height: 50%;
+}
+
+.ok {
+  background: var(--color-ok);
+}
+
+.late {
+  margin: 0;
+  font-size: var(--font-size-l);
+  font-weight: 700;
+}
+
+.about {
+  margin: 0;
+  font-size: var(--font-size-h2);
+}

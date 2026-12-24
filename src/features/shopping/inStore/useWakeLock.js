@@ -1,15 +1,17 @@
 import { useEffect, useState } from "react";
 
 /**
- * Keeps the screen on while shopping, where the browser allows it (CRS-35). The
+ * Keeps the screen on while shopping or cooking, where the browser allows it
+ * (CRS-35). The
  * browser lets go of the lock when the page is hidden: it is asked again.
+ * @param {boolean} [wanted] The choice to start from.
  * @returns {{supported: boolean, on: boolean,
  *   setOn: (on: boolean) => void}} Whether it can be done, and the choice. The
  *   choice turns itself off when the browser refuses.
  */
-export function useWakeLock() {
+export function useWakeLock(wanted = true) {
   const supported = "wakeLock" in navigator;
-  const [on, setOn] = useState(true);
+  const [on, setOn] = useState(wanted);
 
   useEffect(() => {
     if (!supported || !on) {

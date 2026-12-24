@@ -61,11 +61,17 @@ function useTrip() {
   return { done, setDone, cooked, setCooked };
 }
 
+// The in-store mode and the cooking mode take the whole screen, and have their
+// own way out.
+const isFullScreen = ({ inStore, recipes }, storage) =>
+  (inStore && Boolean(storage.shopping)) ||
+  Boolean(recipes?.cooking && storage.recipes);
+
 // The offer to install the app, and what to know about the storage.
-function Notices({ inStore, install, storage, saveFailed }) {
+function Notices({ fullScreen, install, storage, saveFailed }) {
   return (
     <>
-      {!inStore && <InstallButton install={install} />}
+      {!fullScreen && <InstallButton install={install} />}
       <StorageNotice
         unavailable={Boolean(storage.issue)}
         nearlyFull={storage.nearlyFull}
@@ -88,10 +94,9 @@ export function App({ storage = NO_STORAGE, install = NO_INSTALL }) {
   const route = useRoute();
   const trip = useTrip();
   const tab = tabOf(route);
-  // The in-store mode takes the whole screen and has its own way out.
-  const inStore = route.inStore && Boolean(storage.shopping);
+  const fullScreen = isFullScreen(route, storage);
   const tour = useTours(storage.tours, route);
-  const swipe = useSwipeTabs({ page: tab, enabled: !inStore && !tour.open });
+  const swipe = useSwipeTabs({ page: tab, enabled: !fullScreen && !tour.open });
   useDocumentLanguage(language, t("app.name"));
 
   return (
@@ -101,16 +106,16 @@ export function App({ storage = NO_STORAGE, install = NO_INSTALL }) {
       {/* Inert while a tour runs: only its card can be used, so nothing real is touched. */}
       <main
         inert={tour.open}
-        className={`${inStore ? styles.full : styles.screen} ${tour.open ? styles.touring : ""}`}
+        className={`${fullScreen ? styles.full : styles.screen} ${tour.open ? styles.touring : ""}`}
       >
-        <Notices {...{ inStore, install, storage, saveFailed }} />
+        <Notices {...{ fullScreen, install, storage, saveFailed }} />
         {/* A new key at each swipe slides the page in from its side. */}
         <div key={swipe.count} className={styles[swipe.direction]}>
           <Screen {...{ route, storage, restore, trip }} tours={tour} />
         </div>
-        {!inStore && <LegalLinks about={route.page === "more"} />}
+        {!fullScreen && <LegalLinks about={route.page === "more"} />}
       </main>
-      {!inStore && <NavBar tab={tab} inert={tour.open} />}
+      {!fullScreen && <NavBar tab={tab} inert={tour.open} />}
       <TourCard {...tour.cardProps} />
     </FoldMemoryContext>
   );

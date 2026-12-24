@@ -52,7 +52,7 @@ describe("the tour of the recipes (VIS)", () => {
     await waitFor(async () =>
       expect(await storage.tours.get("recipes")).toMatchObject({
         state: "seen",
-        version: 3,
+        version: 4,
       }),
     );
     unmount();
