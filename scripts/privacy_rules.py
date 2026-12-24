@@ -3,6 +3,8 @@
 import re
 from pathlib import PurePosixPath
 
+from readme_images import is_readme_image
+
 OWNER = "LeCyberBreton"
 NOREPLY = re.compile(rf"(\d+\+)?{OWNER}@users\.noreply\.github\.com")
 # The masked address as the documentation writes it: "<id>" stands for the
@@ -78,6 +80,8 @@ def scan_file(path, content, private_terms=()):
     """Return (line, rule) findings for a file; line 0 means the file."""
     findings = [(0, rule) for rule in scan_path(path)]
     findings += [(0, rule) for rule in scan_line(path, private_terms)]
+    if is_readme_image(path, content):
+        return findings
     try:
         if b"\0" in content:
             raise ValueError("binary content")
