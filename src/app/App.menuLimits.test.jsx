@@ -43,10 +43,7 @@ const week = () => storage.weeks.forMonday("2026-12-07");
 
 describe("the time limits of a date or a meal (MEN-04, MEN-05)", () => {
   it("make a date a free day, with the times of Sunday", async () => {
-    mount("#/menus/2026-12-07");
-    fireEvent.click(
-      await screen.findByRole("link", { name: "Tuesday, December 8" }),
-    );
+    mount("#/menus/2026-12-07/2026-12-08");
     fireEvent.click(
       await screen.findByRole("checkbox", {
         name: "Free day: the times of Sunday",
@@ -63,14 +60,15 @@ describe("the time limits of a date or a meal (MEN-04, MEN-05)", () => {
       name: "Tuesday, December 8",
     });
     expect(
-      within(tuesday).getByText(
-        /Free day · Preparation 60 minutes · cooking no limit/,
-      ),
-    ).toBeVisible();
+      within(tuesday).getByRole("link", {
+        name: "Free day · Preparation 60 minutes · cooking no limit",
+      }),
+    ).toHaveAttribute("href", "#/menus/2026-12-07/2026-12-08");
   });
 
   it("force the times of a meal, over those of its date", async () => {
     mount("#/menus/2026-12-07/5");
+    fireEvent.click(await screen.findByText("More choices"));
     const own = await screen.findByRole("group", {
       name: "Times of this meal",
     });

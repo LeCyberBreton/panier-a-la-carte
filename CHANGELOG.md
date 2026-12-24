@@ -7,7 +7,7 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ### Added
 
-- "Meals to plan", under "More actions" on the menus and before a week is prepared: an
+- "Meals to plan", behind "Meals planned" on the menus and before a week is prepared: an
   unticked meal, such as the breakfasts or the snacks, no longer shows in any week, is not
   filled and buys nothing. Its dishes are kept and come back when it is ticked again; a meal
   that was to eat its leftovers cooks the dish itself (MEN-32). The choice is in the backups;
@@ -60,6 +60,14 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ### Changed
 
+- The menus are shorter to read (A15). Each day is a card, each meal one line: "Lunch" or
+  "Dinner", and the dish. "Check for: Lou" shows only when there is something to check, and
+  "Choose a dish" marks an empty meal. "Meals planned: lunch, dinner" opens the meals to
+  plan; another week, the times and the leftovers are behind "⋯".
+- The screen of a meal starts with its dish, "Recipe" and "Take out", then three other ideas
+  to choose in one touch, who is eating, and "No meal", which keeps the dish for "Put this
+  meal back". The rest is under "More choices": search a dish, keep it, picnic, free meal,
+  leftovers, side items, times. The tour of the menus is offered again.
 - The first day asks two questions, with nothing to write: "How many are you?", with "−" and
   "+", and "Which meals?". "An allergy?" keeps what is ticked out of the menus, for everyone.
   "See my menus" then gives the week, "Menus ready!", and one more tap its list, "List
@@ -101,8 +109,8 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 - "Start shopping" shows once the list has an item.
 - On the recipes, the search comes first; "Ask an AI assistant" and "Save or restore" are
   under "More actions".
-- On the menus, the times of a day are read in its detail: the name of the day leads there,
-  and a line stays under a day only when it has its own times or is a free day.
+- On the menus, the times of a day are read in its detail, reached from "More choices" on
+  any of its meals, and a line stays under a day only when it has its own times or is a free day.
 - The look follows the "Simplified" mockups: a bottom bar that floats, with the current page
   on a chip; the "Help" button beside the title; cards for lists, days, recipes, people,
   ingredients and settings; folded sections in a card with the word "Show" and an arrow;

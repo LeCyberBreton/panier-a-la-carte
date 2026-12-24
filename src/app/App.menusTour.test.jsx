@@ -84,8 +84,8 @@ describe("the tour of the menus (VIS)", () => {
     );
     expect(main()).toHaveAttribute("inert");
     expect(screen.getByText("Step 1 of 6")).toBeVisible();
-    active("menus-times");
-    for (const target of ["menus-days", "menus-generate", null, "menus-list"]) {
+    active("menus-planned");
+    for (const target of ["menus-days", "menus-more", null, "menus-list"]) {
       fireEvent.click(button("Next"));
       if (target) {
         active(target);

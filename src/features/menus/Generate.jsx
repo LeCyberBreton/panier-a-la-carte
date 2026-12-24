@@ -10,8 +10,12 @@ import { useMenuTexts } from "./useMenuTexts.js";
 
 const COUNTS = Array.from({ length: MAX_LEFTOVERS + 1 }, (_v, n) => n);
 
-// How many meals of leftovers the generation proposes (MEN-24).
-function LeftoversWanted({ planning, weeks }) {
+/**
+ * How many meals of leftovers the generation proposes (MEN-24).
+ * @param {{planning: object, weeks: object}} props The planning of the week
+ *   and the repository of the weeks.
+ */
+export function LeftoversWanted({ planning, weeks }) {
   const { t } = useMenuTexts();
   const id = useId();
   const { week } = planning.value;
@@ -61,8 +65,8 @@ export function Generated({ current, onUndo }) {
 }
 
 /**
- * "Pick the missing meals" (MEN-20): the main action of a week while it has
- * some, else a button beside the others.
+ * "Pick the missing meals" (MEN-20): the main action of a week while there is
+ * nothing to buy, else a button above its days.
  * @param {{planning: object, generated: object, primary?: boolean}} props
  *   The planning of the week, its last generation, and whether it is the
  *   main action.
@@ -72,39 +76,12 @@ export function FillButton({ planning, generated, primary = false }) {
   return (
     <Button
       variant={primary ? "primary" : "secondary"}
-      wide={primary}
+      wide
       icon={Sparkles}
       disabled={planning.context === null}
       onClick={() => generated.generate({ onlyEmpty: true })}
     >
       {t("menus.fillEmpty")}
     </Button>
-  );
-}
-
-/**
- * Fills the empty slots, or proposes another week (MEN-20, MEN-21), with
- * the meals of leftovers wanted (MEN-24), among the other actions of the
- * week. Filling is the main action of the week while meals are missing: it
- * is then at the bottom of the screen.
- * @param {{planning: object, weeks: object, generated: object,
- *   withFill: boolean}} props The planning of the week, the repository of
- *   the weeks, its last generation, and whether the button to fill is here.
- */
-export function Generate({ planning, weeks, generated, withFill }) {
-  const { t } = useMenuTexts();
-  return (
-    <div data-tour="menus-generate">
-      <LeftoversWanted planning={planning} weeks={weeks} />
-      <div className={styles.actions}>
-        {withFill && <FillButton planning={planning} generated={generated} />}
-        <Button
-          disabled={planning.context === null}
-          onClick={() => generated.generate({ another: true })}
-        >
-          {t("menus.another")}
-        </Button>
-      </div>
-    </div>
   );
 }

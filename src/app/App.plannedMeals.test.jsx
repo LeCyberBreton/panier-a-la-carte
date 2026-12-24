@@ -45,7 +45,14 @@ const mount = (hash) => {
 };
 
 const week = () => storage.weeks.forMonday("2026-12-07");
-const box = (name) => screen.findByRole("checkbox", { name });
+const box = async (name) => {
+  if (!screen.queryByRole("dialog")) {
+    fireEvent.click(
+      await screen.findByRole("button", { name: /^Meals planned: / }),
+    );
+  }
+  return screen.findByRole("checkbox", { name });
+};
 const monday = () =>
   screen.findByRole("region", { name: "Monday, December 7" });
 
@@ -129,7 +136,9 @@ describe("the meals to plan (MEN-32)", () => {
     fireEvent.click(
       await screen.findByRole("button", { name: "Plan this meal" }),
     );
-    expect(await box("No meal")).not.toBeChecked();
+    expect(
+      await screen.findByRole("button", { name: "No meal" }),
+    ).toBeVisible();
     expect(await storage.settings.getPlannedMeals()).toContain("snack");
   });
 });

@@ -227,22 +227,22 @@
     "menus": {
       "name": "les menus",
       "step1": {
-        "title": "Les temps de chaque jour",
-        "body": "Réglez pour chaque jour le temps de préparation et de cuisson. Un jour libre prend les temps du dimanche, et un repas peut avoir ses propres temps."
+        "title": "Les repas prévus",
+        "body": "« Repas prévus » choisit les repas de toutes vos semaines. Un repas décoché est masqué, pas effacé."
       },
       "step2": {
-        "title": "Les repas et qui mange",
-        "body": "« Plus d’actions » choisit les repas à prévoir. Touchez-en un pour choisir qui mange, le passer en pique-nique, en repas libre ou sans repas, ou y servir les restes d’un repas d’avant. Les jours passés se replient sous « Jours passés ».",
-        "example": "Mardi · Dîner : Alex, Sam · Pique-nique"
+        "title": "Vos repas",
+        "body": "Touchez un repas pour changer de plat, dire qui mange ou le supprimer. « Choisir un plat » marque un repas encore vide. Les jours passés se replient.",
+        "example": "Mardi 8 · Midi : Omelette aux fines herbes · À vérifier : Lou"
       },
       "step3": {
-        "title": "Générer la semaine",
-        "body": "« Choisir les repas qui manquent » ou « Proposer une autre semaine » choisit des recettes qui conviennent à ceux qui mangent et aux temps du jour, variées et équilibrées sur 7 jours, avec des compléments à décocher et les restes voulus. Un message dit ce qui a changé, et « Annuler » remet la semaine comme avant."
+        "title": "Autres actions",
+        "body": "« Proposer une autre semaine » change les plats, sauf ceux que vous gardez. Vous y réglez aussi le temps de cuisine de chaque jour et les repas de restes. « Annuler » remet la semaine comme avant."
       },
       "step4": {
-        "title": "Garder ou changer un repas",
-        "body": "Sur l’écran d’un repas, verrouillez la recette pour que la génération la garde, prenez l’un des trois autres choix, ou choisissez-en une à la main : une allergie la refuse, une intolérance demande confirmation.",
-        "example": "Gardé · Trois autres choix · Choisir un autre plat"
+        "title": "Changer un repas",
+        "body": "« Retirer » enlève le plat, « Choisir » en prend un autre, « Pas de repas » supprime le repas. « Plus de choix » permet de garder un plat, d’en chercher un, de prévoir un pique-nique ou des restes.",
+        "example": "Autres idées : Velouté de carottes · Choisir"
       },
       "step5": {
         "title": "La liste de courses",
@@ -1429,7 +1429,7 @@
     "copyWeek": "Ou copier une semaine passée",
     "copyWeekFrom": "Semaine à copier",
     "copyThisWeek": "Copier cette semaine",
-    "weekCopied": "Copiée de la semaine du {{date}} : revoyez les repas marqués « À revoir » ou « Hors saison ».",
+    "weekCopied": "Copiée de la semaine du {{date}} : revoyez les repas marqués « À vérifier » ou « Hors saison ».",
     "makeList": "Faire la liste de courses",
     "listTitle": "Liste de courses de la semaine du {{date}}",
     "listName": "Courses, semaine du {{date}}",
@@ -1448,19 +1448,15 @@
     "updateList": "Mettre à jour la liste",
     "seeList": "Voir la liste de courses",
     "toUpdateList": "Mettre à jour la liste de courses",
-    "toFill": "À remplir",
     "noMeal": "Pas de repas",
     "picnic": "Pique-nique",
-    "guests_one": "{{count}} personne",
-    "guests_other": "{{count}} personnes",
     "openSlot": "{{meal}} du {{day}}",
-    "slotTitle": "{{meal}} du {{day}}",
+    "slotTitle": "{{day}} {{meal}}",
     "slotNotFound": "Repas introuvable",
     "backToWeek": "Retour à la semaine",
     "guestsLegend": "Qui mange ?",
     "nobody": "Personne dans le foyer : ajoutez-en dans « Plus », puis « Foyer ».",
     "picnicLabel": "Pique-nique (à emporter, froid)",
-    "noMealLabel": "Pas de repas",
     "freeText": "Repas libre, sans recette (en clair)",
     "limits": "Préparation {{prep}} · cuisson {{cook}}",
     "minutes_one": "{{count}} minute",
@@ -1489,20 +1485,16 @@
     "dateLimits": "Temps de cette date",
     "slotLimits": "Temps de ce repas",
     "dayNotFound": "Jour introuvable",
-    "ownLimits": "Temps forcés",
-    "fillEmpty": "Choisir les repas qui manquent",
+    "fillEmpty": "Compléter la semaine",
     "another": "Proposer une autre semaine",
     "recipeGone": "Recette introuvable",
-    "locked": "Gardé",
-    "toTry": "À essayer",
     "tooLong": "Trop long",
     "toTryNote": "Recette à essayer : elle n’a pas encore été validée.",
-    "lock": "Garder ce plat : la génération ne le change pas",
-    "takeOut": "Retirer la recette",
-    "others": "Autres choix",
+    "lock": "Garder ce plat",
+    "takeOut": "Retirer",
+    "others": "Autres idées",
     "choose": "Choisir : {{title}}",
     "recipe": "Recette",
-    "pick": "Pas encore de recette : choisissez-en une, ou remplissez la semaine.",
     "causes": "Aucune recette ne convient à ce repas :",
     "noRecipe": "Aucune recette de ce repas pour l’instant.",
     "causesActions": "Vous pouvez changer les temps de ce repas, retirer une personne, ou écrire un repas libre.",
@@ -1513,7 +1505,6 @@
     "leftoversOf": "Restes : {{meal}} du {{day}}",
     "leftoversNoRecipe": "Le repas d’origine n’a pas encore de recette.",
     "leftoversProposed": "Proposés par la génération.",
-    "stopLeftovers": "Ne plus servir de restes",
     "serveLeftovers": "Servir les restes d’un repas",
     "noLeftovers": "Aucun",
     "cookedFor": "À cuisiner aussi pour : {{meals}}",
@@ -1532,7 +1523,6 @@
     "confirmChoose": "Choisir quand même",
     "cancel": "Annuler",
     "refusedNote": "Refusée tant que cette personne est au repas.",
-    "suitsAll": "Convient à tous",
     "checkFor": "À vérifier : {{names}}",
     "recheckTitle": "À vérifier pour ce repas :",
     "pickedLocked": "Une recette choisie à la main est verrouillée : la génération ne la change pas.",
@@ -1586,21 +1576,13 @@
     "generated_other": "{{count}} repas proposés",
     "generatedNone": "Aucun repas n’a changé.",
     "undo": "Annuler",
-    "lead": "Touchez un repas pour le voir ou le changer.",
-    "more": "Plus d’actions",
-    "moreSummary": "Repas, temps, restes, autre semaine",
+    "more": "Autres actions",
     "first": {
       "title": "Mes menus",
       "howMany": "Vous êtes combien ?",
       "less": "Une personne de moins",
       "more": "Une personne de plus",
       "whichMeals": "Quels repas ?",
-      "meal": {
-        "breakfast": "Matin",
-        "lunch": "Midi",
-        "snack": "Goûter",
-        "dinner": "Soir"
-      },
       "allergy": "Une allergie ?",
       "allergyHelp": "Cochez ce qu’il faut éviter : les menus proposés l’écartent, pour tout le monde. Vous pourrez dire qui est concerné dans « Plus », puis « Foyer ».",
       "allergyDone": "C’est noté",
@@ -1609,7 +1591,20 @@
       "ready": "Menus prêts !",
       "readyFor_one": "Pour {{count}} personne, {{meals}}",
       "readyFor_other": "Pour {{count}} personnes, {{meals}}"
-    }
+    },
+    "mealShort": {
+      "breakfast": "Matin",
+      "lunch": "Midi",
+      "snack": "Goûter",
+      "dinner": "Soir"
+    },
+    "plannedShort": "Repas prévus : {{meals}}",
+    "chooseDish": "Choisir un plat",
+    "chooseShort": "Choisir",
+    "mealBack": "Remettre ce repas",
+    "moreChoices": "Plus de choix",
+    "moreChoicesSummary": "Temps, pique-nique, autre plat",
+    "dayTimes": "Temps de ce jour"
   },
   "checkout": {
     "title": "Total payé",

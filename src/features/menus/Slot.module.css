@@ -1,0 +1,131 @@
+/* The screen of a meal (A15). */
+.card {
+  margin: var(--space-3) 0;
+}
+
+.dish,
+.title {
+  margin: 0;
+}
+
+.dish {
+  font-family: var(--font-body);
+  font-size: var(--font-size-h2);
+  font-weight: 700;
+}
+
+.title {
+  font-size: var(--font-size-l);
+}
+
+.with {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-s);
+}
+
+/* Two actions side by side, one under the other with enlarged text. */
+.actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.actions > * {
+  margin: 0;
+}
+
+.ideas {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The whole line chooses the dish (ACC-01). */
+.idea {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  align-items: center;
+  width: 100%;
+  min-height: var(--action-height);
+  padding: var(--space-1) 0;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+  border-radius: 0;
+}
+
+/* "Choose" goes under the name rather than cutting it, with enlarged text. */
+.idea > :first-child {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+.choose {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.guests {
+  margin: var(--space-4) 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.name {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--target-min);
+  padding: 0 var(--space-3);
+  font-weight: 600;
+  background: var(--color-surface);
+  border: var(--border) solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+/* A thicker frame with the tick, not colour alone (ACC-03). */
+.name:has(input:checked) {
+  border-color: var(--color-ok);
+  box-shadow: inset 0 0 0 var(--border) var(--color-ok);
+}
+
+.name input {
+  margin: 0;
+  accent-color: var(--color-ok);
+}
+
+/* The rarer choices, one under the other in their fold (LIS-02): a group of
+   fields is a part of this card, not another card. */
+.rare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.rare > *,
+.rare fieldset {
+  margin: 0;
+}
+
+.rare fieldset {
+  padding: var(--space-3) 0 0;
+  border-width: 1px 0 0;
+  border-radius: 0;
+  box-shadow: none;
+}

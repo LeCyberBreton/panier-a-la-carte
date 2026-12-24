@@ -36,6 +36,7 @@ const mount = (hash) => {
 };
 const week = () => storage.weeks.forMonday("2026-12-07");
 const openPicker = async () => {
+  fireEvent.click(await screen.findByText("More choices"));
   fireEvent.click(
     await screen.findByRole("button", { name: "Choose another dish" }),
   );

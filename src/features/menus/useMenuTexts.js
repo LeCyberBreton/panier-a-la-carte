@@ -19,6 +19,12 @@ export function useMenuTexts() {
       dateFormat({ weekday: "long", day: "numeric", month: "long" }).format(
         at(iso),
       ),
+    /** "Monday" and "7", for the title of a day and that of a meal. */
+    weekday: (iso) => {
+      const name = dateFormat({ weekday: "long" }).format(at(iso));
+      return name.charAt(0).toLocaleUpperCase(language) + name.slice(1);
+    },
+    number: (iso) => at(iso).getUTCDate(),
     short: (iso) =>
       dateFormat({ day: "numeric", month: "long" }).format(at(iso)),
     // "7–13 December": the days of a week, short enough for one line.
@@ -31,6 +37,8 @@ export function useMenuTexts() {
     list: (names) =>
       new Intl.ListFormat(language, { type: "conjunction" }).format(names),
     meal: (code) => t(`recipes.meal.${code}`),
+    /** "Midi", "Soir": the meal in one short word. */
+    mealShort: (code) => t(`menus.mealShort.${code}`),
     minutes,
     limits: ({ prep, cook }) =>
       t("menus.limits", { prep: minutes(prep), cook: minutes(cook) }),
