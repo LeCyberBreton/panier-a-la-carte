@@ -1,5 +1,6 @@
 .head {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-3);
   align-items: center;
   margin: var(--space-2) 0;
@@ -17,7 +18,9 @@
   border-radius: var(--radius-pill);
 }
 
+/* Under the disc with enlarged text (ACC-04). */
 .words {
+  flex: 1 1 8rem;
   min-width: 0;
 }
 
@@ -30,4 +33,11 @@
 
 .detail {
   color: var(--color-text-muted);
+}
+
+/* Enlarged text: under "Help", which floats at the right. */
+@media (max-width: 16em) {
+  .head {
+    clear: both;
+  }
 }

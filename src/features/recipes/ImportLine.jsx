@@ -15,7 +15,7 @@ function Found({ line }) {
       ? ""
       : ` · ${t("recipes.import.quantity", {
           quantity: line.quantity,
-          unit: t(`units.${line.entry.unit}`),
+          unit: t(`units.${line.entry.unit}`, { count: line.quantity }),
         })}`;
   return (
     <strong>

@@ -11,16 +11,16 @@ import { useRecipeTexts } from "./useRecipeTexts.js";
 function Lines({ recipe, entries, people }) {
   const { t, ingredient, language } = useRecipeTexts(entries);
   const number = new Intl.NumberFormat(language, { maximumFractionDigits: 2 });
+  const quantityOf = ({ quantity }) =>
+    scaledQuantity(quantity, recipe.servings, people);
   return (
     <ul className={styles.list} aria-label={t("recipes.sheet.ingredients")}>
       {recipe.lines.map((line) => (
         <li key={line.ingredientId} className={styles.line}>
           <span className={styles.name}>{ingredient(line.ingredientId)}</span>
           <span>
-            {number.format(
-              scaledQuantity(line.quantity, recipe.servings, people),
-            )}{" "}
-            {t(`units.${line.unit}`)}
+            {number.format(quantityOf(line))}{" "}
+            {t(`units.${line.unit}`, { count: quantityOf(line) })}
             {line.optional && ` (${t("recipes.sheet.optional")})`}
           </span>
         </li>

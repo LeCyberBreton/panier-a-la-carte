@@ -13,7 +13,7 @@ function Option({ from, option, onApply }) {
         {t("trial.suggest.item", {
           ...names,
           quantity: format.format(quantity),
-          unit: t(`units.${entry.unit}`),
+          unit: t(`units.${entry.unit}`, { count: quantity }),
         })}
         <span className={styles.detail}>
           {t(`substitutions.role.${substitution.role}`)}

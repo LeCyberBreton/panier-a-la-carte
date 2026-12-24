@@ -24,6 +24,17 @@
   text-decoration: none;
 }
 
+/* Enlarged text: the words keep the whole width (ACC-04). */
+@media (max-width: 16em) {
+  .wide {
+    padding: 0 var(--space-2);
+  }
+
+  .wide svg {
+    display: none;
+  }
+}
+
 /* A pill that leads to a nearby screen, such as the week after: secondary
    text, 15 px (SIM-14), so that two fit side by side on a phone. */
 .compact {

@@ -23,6 +23,10 @@
   min-width: 0;
 }
 
+.name::first-letter {
+  text-transform: uppercase;
+}
+
 .link {
   display: flex;
   align-items: center;

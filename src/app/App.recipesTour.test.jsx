@@ -113,7 +113,7 @@ describe("the tour of the recipes (VIS)", () => {
     mount("#/recipes", "fr");
     expect(
       await screen.findByRole("button", {
-        name: "Aide, visite guidée : les recettes",
+        name: "Aide, visite guidée\u00a0: les recettes",
       }),
     ).toBeVisible();
   });

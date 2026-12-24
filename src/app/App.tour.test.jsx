@@ -207,7 +207,7 @@ describe("the guided tour in the application", () => {
     window.location.hash = "#/household/backup";
     expect(
       await screen.findByRole("button", {
-        name: "Aide, visite guidée : la sauvegarde",
+        name: "Aide, visite guidée\u00a0: la sauvegarde",
       }),
     ).toBeInTheDocument();
   });

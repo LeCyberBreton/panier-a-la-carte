@@ -1,0 +1,85 @@
+/* A row keeps to itself the order of its layers: its buttons sit above its
+   box, yet never over the header nor the footer when they slide under. */
+.item {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.box,
+.done {
+  flex: none;
+  width: var(--box-size);
+  height: var(--box-size);
+  font-size: var(--font-size-xl);
+  color: inherit;
+  background: transparent;
+  border: var(--border) solid var(--color-line-strong);
+  border-radius: var(--radius-small);
+}
+
+.box {
+  background: var(--color-surface);
+  border-width: calc(2 * var(--border));
+}
+
+/* One tap anywhere on the row ticks (I7); its other buttons stay above. */
+.box::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+/* A taken item: a green box with a tick, and the words of its section. */
+.done {
+  color: var(--color-on-accent);
+  background: var(--color-ok);
+  border-color: var(--color-ok);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  line-height: var(--line-height-tight);
+}
+
+.detail {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-m);
+  font-weight: 400;
+}
+
+.struck {
+  text-decoration: line-through;
+}
+
+/* A word is cut between two syllables rather than anywhere. */
+.name {
+  hyphens: auto;
+}
+
+.name::first-letter {
+  text-transform: uppercase;
+}
+
+/* Enlarged text: the name takes the whole width, under its drawing and its
+   box (ACC-04). */
+@media (max-width: 16em) {
+  .item {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .name {
+    flex-basis: 100%;
+    order: 1;
+  }
+}

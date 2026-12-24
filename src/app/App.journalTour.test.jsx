@@ -99,7 +99,7 @@ describe("the tour of the journal (VIS)", () => {
     mount("#/journal", "fr");
     expect(
       await screen.findByRole("button", {
-        name: "Aide, visite guidée : le journal",
+        name: "Aide, visite guidée\u00a0: le journal",
       }),
     ).toBeVisible();
   });

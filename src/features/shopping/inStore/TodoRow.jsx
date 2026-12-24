@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ItemImage } from "../ItemImage.jsx";
 import { Quantity } from "../Quantity.jsx";
 import { buzz } from "./buzz.js";
-import styles from "./InStore.module.css";
+import row from "./Row.module.css";
 
 /**
  * An item to take (SIM-05): its drawing, its name in large letters, its
@@ -15,17 +15,17 @@ import styles from "./InStore.module.css";
 export function TodoRow({ item, onTake }) {
   const { t } = useTranslation();
   return (
-    <li className={styles.item}>
+    <li className={row.item}>
       <ItemImage item={item} size="l" />
-      <span className={styles.name}>
+      <span className={row.name}>
         {item.label}
-        <span className={styles.detail}>
+        <span className={row.detail}>
           <Quantity item={item} />
         </span>
       </span>
       <button
         type="button"
-        className={styles.box}
+        className={row.box}
         aria-label={t("inStore.check", { name: item.label })}
         onClick={() => {
           buzz();

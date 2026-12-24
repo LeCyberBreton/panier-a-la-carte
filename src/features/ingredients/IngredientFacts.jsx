@@ -52,7 +52,7 @@ export function IngredientFacts({ entry }) {
         {t(`aisle.${entry.aisle}`)}
       </Fact>
       <Fact label={t("ingredients.facts.unit")}>
-        {t(`units.${entry.unit}`)}
+        {t(`unitNames.${entry.unit}`)}
       </Fact>
       {weighed && <Fact label={t("ingredients.facts.weighed")}>{weighed}</Fact>}
       <Fact label={t("ingredients.facts.allergens")}>

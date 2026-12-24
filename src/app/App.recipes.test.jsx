@@ -85,7 +85,7 @@ describe("the recipes (2.7)", () => {
     type("Preparation (min, cooking aside)", "15");
     fireEvent.click(screen.getByLabelText("Lunch"));
     await addIngredient("carrot", "carrot");
-    type("Quantity of carrot in g", "300");
+    type("Quantity of carrot in grams", "300");
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     expect(
       await screen.findByRole("heading", { name: "Carrot soup" }),
@@ -116,7 +116,7 @@ describe("the recipes (2.7)", () => {
     await screen.findByLabelText("Title");
     await addIngredient("rice", "white rice");
     expect(
-      screen.getByLabelText("Quantity of white rice in g"),
+      screen.getByLabelText("Quantity of white rice in grams"),
     ).toHaveAccessibleDescription("Dry weight, before cooking");
   });
 

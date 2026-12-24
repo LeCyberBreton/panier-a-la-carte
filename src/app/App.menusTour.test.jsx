@@ -113,7 +113,7 @@ describe("the tour of the menus (VIS)", () => {
     mount("#/menus/2026-12-07", "fr");
     expect(
       await screen.findByRole("button", {
-        name: "Aide, visite guidée : les menus",
+        name: "Aide, visite guidée\u00a0: les menus",
       }),
     ).toBeVisible();
   });

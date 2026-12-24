@@ -77,7 +77,7 @@ describe("the needs of a person (FOY-10 to FOY-14, FOY-17)", () => {
     fireEvent.click(
       screen.getByRole("checkbox", { name: "Prefer less saturated fat" }),
     );
-    const other = screen.getByLabelText("Other allergy (in words)");
+    const other = screen.getByLabelText("Other allergy");
     fireEvent.change(other, { target: { value: " kiwi " } });
     fireEvent.blur(other);
     await waitFor(async () =>

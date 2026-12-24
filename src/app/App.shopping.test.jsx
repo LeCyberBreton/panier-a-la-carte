@@ -265,8 +265,8 @@ describe("closed lists (CRS-50)", () => {
     await openNewList("Week");
     await addItem("Apples", "2 kg");
     click("More options");
-    click("Close the list");
-    expect(await screen.findByText(/Closed list/)).toBeVisible();
+    click("Mark the list as finished");
+    expect(await screen.findByText(/Finished list/)).toBeVisible();
     expect(screen.getByText("Apples")).toBeVisible();
     click("More options");
     expect(
@@ -277,7 +277,7 @@ describe("closed lists (CRS-50)", () => {
     expect(screen.queryByRole("link", { name: "Start shopping" })).toBeNull();
 
     fireEvent.click(screen.getByRole("link", { name: "My lists" }));
-    const closed = await screen.findByRole("list", { name: "Closed lists" });
+    const closed = await screen.findByRole("list", { name: "Finished lists" });
     expect(within(closed).getByRole("link", { name: "Week" })).toBeVisible();
     expect(
       screen.queryByRole("list", { name: "My lists" })?.children,

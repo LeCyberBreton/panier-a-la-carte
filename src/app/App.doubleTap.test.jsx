@@ -211,7 +211,7 @@ describe("two taps on a button of the recipes and ingredients", () => {
     fireEvent.click(screen.getByLabelText("Lunch"));
     await type("Add an ingredient", "carrot");
     await click("Add carrot");
-    await type("Quantity of carrot in g", "300");
+    await type("Quantity of carrot in grams", "300");
     await tapTwice("Save");
     await expectOne(() => storage.recipes.all());
   });

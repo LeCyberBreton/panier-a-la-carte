@@ -60,6 +60,13 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ### Changed
 
+- Text enlarged to 200 % is easier to read on a phone: names and dishes take the whole
+  width, a long word is cut between two syllables, and no French line starts with "?" or ":"
+  (ACC-04). The list in store, the home page, the household and the sheets of the foods no
+  longer break words or run out of the screen.
+- Plainer words: "4 pieces" instead of "4 piece(s)", "Finished lists", "Choose other times",
+  "Another dish, without a recipe". Names start with a capital in store, in the drive mode
+  and in titles. In store, the bar shows once a first item is taken.
 - The menus are shorter to read (A15). Each day is a card, each meal one line: "Lunch" or
   "Dinner", and the dish. "Check for: Lou" shows only when there is something to check, and
   "Choose a dish" marks an empty meal. "Meals planned: lunch, dinner" opens the meals to

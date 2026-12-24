@@ -25,6 +25,19 @@
   min-width: 0;
 }
 
+/* Enlarged text: the words under the icon and the arrow (ACC-04). */
+@media (max-width: 16em) {
+  .link {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .text {
+    flex-basis: 100%;
+    order: 1;
+  }
+}
+
 .icon {
   display: inline-flex;
   flex: none;

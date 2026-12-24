@@ -102,3 +102,10 @@
   font-size: var(--font-size-s);
   font-weight: 400;
 }
+
+/* Enlarged text: the arrow gives way to the words (ACC-04). */
+@media (max-width: 16em) {
+  .allergy > svg:last-child {
+    display: none;
+  }
+}

@@ -132,7 +132,7 @@ describe("drawings to touch (SIM-03)", () => {
     window.location.hash = "#/shopping";
     await screen.findByRole("heading", { name: "Shopping" });
     window.location.hash = `#/shopping/${list.id}/add`;
-    expect(await screen.findByText(/^Closed list:/)).toBeVisible();
+    expect(await screen.findByText(/^Finished list:/)).toBeVisible();
     expect(screen.queryByLabelText("Write or dictate")).toBeNull();
   });
 });
