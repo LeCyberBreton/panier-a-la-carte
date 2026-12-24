@@ -76,6 +76,7 @@ export function householdSettings(table, write) {
         return { pantry: on ? [...others, ingredientId] : others };
       }),
 
+    ...fridgeSettings(table, write),
     ...landmarkSettings(table, write),
   };
 }
@@ -105,6 +106,19 @@ function plannedMealSettings(table, write) {
         const kept = left.length > 0 ? left : planned;
         return { skippedMeals: MEALS.filter((m) => !kept.includes(m)) };
       }),
+  };
+}
+
+// The foods last ticked to cook with what is left (DIS-01).
+function fridgeSettings(table, write) {
+  return {
+    /** @returns {Promise<string[]>} The foods ticked last time. */
+    async getFridgeFoods() {
+      return (await table.get(SETTINGS_ID))?.fridgeFoods ?? [];
+    },
+
+    /** @param {string[]} fridgeFoods The foods ticked. */
+    setFridgeFoods: (fridgeFoods) => write({ fridgeFoods }),
   };
 }
 

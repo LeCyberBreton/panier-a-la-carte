@@ -46,6 +46,15 @@ describe("what a week needs to be bought (CRS-01, REC-30)", () => {
     expect(of(needs, "nut")).toBeUndefined();
   });
 
+  it("buys nothing for a dish cooked with what is left, unless it changes", () => {
+    const made = base();
+    made.slots[3] = { ...made.slots[3], atHand: "salad" };
+    // Only the soup is left: 200 g × 1.5 / 4.
+    expect(of(weekNeeds(made, context), "rice").quantity).toBe(75);
+    made.slots[3] = { ...made.slots[3], recipeId: "soup" };
+    expect(of(weekNeeds(made, context), "rice").quantity).toBe(125);
+  });
+
   it("buys a recipe once for its leftovers, and the complements ticked", () => {
     const made = base();
     made.slots[5] = {

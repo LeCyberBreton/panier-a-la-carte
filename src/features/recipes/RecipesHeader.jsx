@@ -1,8 +1,9 @@
 import { ButtonLink } from "../../ui/components/Button.jsx";
+import { LinkCard } from "../../ui/components/Card.jsx";
 import { Dock } from "../../ui/components/Dock.jsx";
 import { Fold } from "../../ui/components/Fold.jsx";
 import { Lead } from "../../ui/components/Lead.jsx";
-import { Plus, Sparkles } from "../../ui/icons/index.js";
+import { Plus, Sparkles, UtensilsCrossed } from "../../ui/icons/index.js";
 import styles from "./RecipeList.module.css";
 import { useRecipeTexts } from "./useRecipeTexts.js";
 
@@ -20,6 +21,16 @@ export function RecipesHeader({ tourEntry }) {
       <h1>{t("recipes.title")}</h1>
       <Lead>{t("recipes.lead")}</Lead>
     </>
+  );
+}
+
+/** The way to the dishes made with what is left at home (2.8). */
+export function FridgeLink() {
+  const { t } = useRecipeTexts();
+  return (
+    <LinkCard href="#/fridge" icon={UtensilsCrossed}>
+      {t("fridge.entry")}
+    </LinkCard>
   );
 }
 

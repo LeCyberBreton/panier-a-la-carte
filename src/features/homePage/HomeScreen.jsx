@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { addDays } from "../../domain/menus/dates.js";
@@ -9,6 +10,7 @@ import { CalendarDays } from "../../ui/icons/index.js";
 import { useMenuPlanning } from "../menus/useMenuPlanning.js";
 import { useWeekList } from "../menus/useWeekList.js";
 import { TripDone } from "../shopping/TripDone.jsx";
+import { Cooked } from "./Cooked.jsx";
 import { FreeList } from "./FreeList.jsx";
 import styles from "./Home.module.css";
 import { HomeTitle } from "./HomeTitle.jsx";
@@ -104,22 +106,28 @@ function Week({ monday, repositories, trip, stores }) {
  * The home page (A13): the week in three steps, menus, list, shopping, with
  * one button for the next; then tonight's dinner, and a list without menus.
  * @param {{repositories: object, shopping: object, trip: {done: object|null,
- *   setDone: (done: object|null) => void},
+ *   setDone: (done: object|null) => void, cooked: object|null,
+ *   setCooked: (cooked: object|null) => void},
  *   tourEntry: import("react").ReactNode}} props The repositories of the
- *   menus, those of the shopping, the trip that has just ended if any, and
- *   the entry of the tour.
+ *   menus, those of the shopping, the trip that has just ended if any, the
+ *   dish just chosen for tonight, and the entry of the tour.
  */
 export function HomeScreen({ repositories, shopping, trip, tourEntry }) {
   const { t } = useTranslation();
   const { monday, ahead, error } = useHomeWeek(repositories);
+  const [failed, setFailed] = useState(false);
+  const { cooked, setCooked } = trip;
   return (
     <>
       {tourEntry}
       <HomeTitle monday={monday} ahead={ahead} />
       {error && <p role="alert">{t(`shopping.error.${error}`)}</p>}
+      {failed && <p role="alert">{t("shopping.error.save")}</p>}
+      <Cooked {...{ cooked, setCooked }} onFailed={() => setFailed(true)} />
+      {/* Read again once the dinner is taken back. */}
       {monday && (
         <Week
-          key={monday}
+          key={`${monday}|${Boolean(cooked)}`}
           {...{ monday, repositories, trip }}
           stores={shopping}
         />

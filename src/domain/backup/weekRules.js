@@ -47,6 +47,10 @@ const isExtras = (value) =>
         typeof extra.off === "boolean",
     ));
 
+// The recipe cooked with what was at home (DIS), if any.
+const isAtHand = (value) =>
+  value === undefined || value === null || isText(value);
+
 const isSlot = (slot) =>
   isObject(slot) &&
   isMealDate(slot.date) &&
@@ -59,6 +63,7 @@ const isSlot = (slot) =>
   isForced(slot.limits) &&
   isLeftovers(slot.leftovers) &&
   isExtras(slot.extras) &&
+  isAtHand(slot.atHand) &&
   (slot.recipeId === undefined ||
     slot.recipeId === null ||
     isText(slot.recipeId));

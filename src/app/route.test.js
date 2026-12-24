@@ -19,6 +19,7 @@ const screen = (page, listId = null, inStore = false, storeId = null) => ({
   household: null,
   menus: null,
   journal: null,
+  fridge: null,
 });
 
 describe("parseRoute", () => {
@@ -209,5 +210,16 @@ describe("tabOf", () => {
     ["#/receive", "shopping"],
   ])("puts %s under %s", (hash, tab) => {
     expect(tabOf(parseRoute(hash))).toBe(tab);
+  });
+
+  it("reads the screens to cook with what is left, under the home page", () => {
+    const fridge = (step, recipeId = null) => ({ step, recipeId });
+    expect(parseRoute("#/fridge").fridge).toEqual(fridge("foods"));
+    expect(parseRoute("#/fridge/ideas").fridge).toEqual(fridge("ideas"));
+    expect(parseRoute("#/fridge/dish").fridge).toEqual(fridge("foods"));
+    expect(parseRoute("#/fridge/dish/abc").fridge).toEqual(
+      fridge("dish", "abc"),
+    );
+    expect(tabOf(parseRoute("#/fridge/ideas"))).toBe("home");
   });
 });

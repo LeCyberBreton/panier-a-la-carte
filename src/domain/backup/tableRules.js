@@ -1,8 +1,4 @@
-import { BACKDROP_LEVELS, DEFAULT_BACKDROP } from "../appearance/backdrop.js";
-import { DEFAULT_THRESHOLD } from "../prices/alerts.js";
-import { DEFAULT_TOLERANCE } from "../prices/checkout.js";
 import { PRICE_ORIGINS } from "../prices/origins.js";
-import { isSkippedMeals } from "../menus/plannedMeals.js";
 import { AISLES } from "../shopping/aisles.js";
 import { BASE_UNITS } from "../shopping/quantity.js";
 import { isRole } from "../substitutions/roles.js";
@@ -11,6 +7,7 @@ import { RECIPE_RULES } from "../recipes/recipeRules.js";
 import { CHECKOUT_DEFAULTS, CHECKOUT_RULES } from "./checkoutRules.js";
 import { JOURNAL_ENTRY_DEFAULTS, JOURNAL_ENTRY_RULES } from "./journalRules.js";
 import { PERSON_DEFAULTS, PERSON_RULES } from "./personRules.js";
+import { SETTINGS_DEFAULTS, SETTINGS_RULES } from "./settingsRules.js";
 import {
   SHOPPING_ITEM_DEFAULTS,
   SHOPPING_ITEM_RULES,
@@ -19,7 +16,7 @@ import {
   STORE_DEFAULTS,
   STORE_RULES,
 } from "./shoppingRules.js";
-import { WEEK_DEFAULTS, WEEK_RULES, isDayLimits } from "./weekRules.js";
+import { WEEK_DEFAULTS, WEEK_RULES } from "./weekRules.js";
 
 const isText = (value) => typeof value === "string" && value.trim() !== "";
 const isOneOf = (values) => (value) => values.includes(value);
@@ -27,7 +24,6 @@ const orNull = (isValid) => (value) => value === null || isValid(value);
 const isAmount = (value) => Number.isFinite(value) && value > 0;
 const isCents = (value) => Number.isInteger(value) && value >= 0;
 const isFlag = (value) => typeof value === "boolean";
-const isTextList = (value) => Array.isArray(value) && value.every(isText);
 const isAisle = isOneOf(AISLES);
 const isTime = (value) =>
   typeof value === "string" && !Number.isNaN(Date.parse(value));
@@ -37,22 +33,7 @@ const isTime = (value) =>
  * when its store is added to the database schema.
  */
 export const TABLE_RULES = {
-  settings: {
-    language: isText,
-    priceThreshold: isAmount,
-    recipeBackupAt: orNull(isTime),
-    recipeReminder: isFlag,
-    suspendedProjectRecipes: isTextList,
-    householdBudget: orNull(isOneOf([1, 2, 3])),
-    dayLimits: isDayLimits,
-    skippedMeals: isSkippedMeals,
-    pantry: orNull(isTextList),
-    backdrop: isOneOf(BACKDROP_LEVELS),
-    checkoutTolerance: isCents,
-    landmarks: isFlag,
-    priceEntry: isFlag,
-    openFolds: isTextList,
-  },
+  settings: SETTINGS_RULES,
   shoppingList: SHOPPING_LIST_RULES,
   shoppingItem: SHOPPING_ITEM_RULES,
   store: STORE_RULES,
@@ -115,21 +96,7 @@ export const TABLE_RULES = {
 export const TABLE_DEFAULTS = {
   person: PERSON_DEFAULTS,
   week: WEEK_DEFAULTS,
-  settings: {
-    priceThreshold: DEFAULT_THRESHOLD,
-    recipeBackupAt: null,
-    recipeReminder: true,
-    suspendedProjectRecipes: [],
-    householdBudget: null,
-    dayLimits: null,
-    skippedMeals: [],
-    pantry: null,
-    backdrop: DEFAULT_BACKDROP,
-    checkoutTolerance: DEFAULT_TOLERANCE,
-    landmarks: true,
-    priceEntry: true,
-    openFolds: [],
-  },
+  settings: SETTINGS_DEFAULTS,
   shoppingList: SHOPPING_LIST_DEFAULTS,
   checkout: CHECKOUT_DEFAULTS,
   journalEntry: JOURNAL_ENTRY_DEFAULTS,
