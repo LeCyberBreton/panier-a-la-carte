@@ -915,7 +915,7 @@
         "moving": "<b>The code keeps changing.</b> A long list does not fit in one code: the other phone reads them all in turn.",
         "latest": "<b>An item changed on both sides.</b> The latest change is kept.",
         "deleted": "<b>An item deleted.</b> It stays on the other phone. To remove it there too, tap “Choose line by line”, then tick it.",
-        "twice": "<b>An item added on both sides.</b> Its quantities add up at each exchange. To avoid it, tap “Choose line by line”, then untick it.",
+        "twice": "<b>An item added on both sides.</b> Its quantities add up. If you do not want that, tap “Choose line by line”, then untick it.",
         "far": "<b>From afar.</b> “Send another way” gives a file or a text to attach to a message."
       }
     }

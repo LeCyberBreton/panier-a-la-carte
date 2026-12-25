@@ -915,7 +915,7 @@
         "moving": "<b>Le code change sans arrêt.</b> Une longue liste ne tient pas dans un seul code : l’autre téléphone les lit tous à la suite.",
         "latest": "<b>Un article changé des deux côtés.</b> Le changement le plus récent est gardé.",
         "deleted": "<b>Un article supprimé.</b> Il reste sur l’autre téléphone. Pour l’enlever aussi, touchez « Choisir ligne par ligne », puis cochez-le.",
-        "twice": "<b>Un article ajouté des deux côtés.</b> Ses quantités s’additionnent à chaque échange. Pour l’éviter, touchez « Choisir ligne par ligne », puis décochez-le.",
+        "twice": "<b>Un article ajouté des deux côtés.</b> Ses quantités s’additionnent. Si vous ne le voulez pas, touchez « Choisir ligne par ligne », puis décochez-le.",
         "far": "<b>À distance.</b> « Envoyer autrement » donne un fichier ou un texte à joindre à un message."
       }
     }
