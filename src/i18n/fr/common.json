@@ -150,7 +150,7 @@
       },
       "step5": {
         "title": "Partager la liste",
-        "body": "Le bouton de partage, sous le titre, envoie la liste par fichier ou par texte. L’autre personne la reçoit depuis « Recevoir une liste » et choisit les lignes à fusionner."
+        "body": "Le bouton de partage, sous le titre, montre un code, que l’autre téléphone lit depuis « Recevoir une liste ». Vous y trouvez aussi comment garder la même liste sur deux téléphones."
       }
     },
     "ingredients": {
@@ -898,7 +898,26 @@
       "name": "Code de la liste",
       "where": "Sur l’autre téléphone : <b>Courses</b>, puis <b>Recevoir une liste</b>.",
       "tooLong": "Cette liste est trop longue pour un code. Envoyez-la autrement.",
-      "failed": "Le code n’a pas pu être fait. Envoyez la liste autrement."
+      "failed": "Le code n’a pas pu être fait. Envoyez la liste autrement.",
+      "moving": "Le code change sans arrêt, c’est normal : gardez l’autre téléphone face à l’écran."
+    },
+    "sync": {
+      "title": "Garder la même liste sur deux téléphones",
+      "intro": "Les téléphones ne se mettent pas à jour tout seuls. Quand vous êtes côte à côte, faites passer la liste de l’un à l’autre, même sans réseau.",
+      "steps": {
+        "send": "<b>Envoyer.</b> Sur le premier téléphone, ouvrez la liste et touchez « Envoyer la liste ». Un code s’affiche.",
+        "receive": "<b>Recevoir.</b> Sur le second, touchez « Courses », puis « Recevoir une liste ». Gardez-le face au code jusqu’à ce que la liste arrive.",
+        "change": "<b>Modifier.</b> Chacun peut ensuite ajouter, changer ou cocher des articles de son côté.",
+        "back": "<b>Se remettre à jour.</b> Envoyez la liste dans un sens et touchez « Mettre à jour ma liste », puis faites de même dans l’autre sens."
+      },
+      "notesTitle": "Bon à savoir",
+      "notes": {
+        "moving": "<b>Le code change sans arrêt.</b> Une longue liste ne tient pas dans un seul code : l’autre téléphone les lit tous à la suite.",
+        "latest": "<b>Un article changé des deux côtés.</b> Le changement le plus récent est gardé.",
+        "deleted": "<b>Un article supprimé.</b> Il reste sur l’autre téléphone. Pour l’enlever aussi, touchez « Choisir ligne par ligne », puis cochez-le.",
+        "twice": "<b>Un article ajouté des deux côtés.</b> Ses quantités s’additionnent à chaque échange. Pour l’éviter, touchez « Choisir ligne par ligne », puis décochez-le.",
+        "far": "<b>À distance.</b> « Envoyer autrement » donne un fichier ou un texte à joindre à un message."
+      }
     }
   },
   "receive": {

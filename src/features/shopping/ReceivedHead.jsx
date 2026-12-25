@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "../../ui/components/Button.jsx";
 import { ReadyHead } from "../../ui/components/ReadyHead.jsx";
 import { Undo2 } from "../../ui/icons/index.js";
+import { SyncHelp } from "../sharing/SyncHelp.jsx";
 
 // What tells whether the list was touched since.
 const stampOf = (list, items) =>
@@ -14,7 +15,8 @@ const stampOf = (list, items) =>
 
 /**
  * "List received!", with the way to undo it for as long as nothing was
- * changed: undoing would otherwise lose that change (FUS-41).
+ * changed: undoing would otherwise lose that change (FUS-41). Below, how to send the
+ * changes back (JSN-52).
  * @param {{list: object, items: object[], onUndo: () => void}} props
  */
 export function ReceivedHead({ list, items, onUndo }) {
@@ -29,6 +31,7 @@ export function ReceivedHead({ list, items, onUndo }) {
           {t("receive.brief.undo")}
         </Button>
       )}
+      <SyncHelp />
     </>
   );
 }

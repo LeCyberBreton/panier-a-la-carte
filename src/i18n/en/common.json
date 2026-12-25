@@ -150,7 +150,7 @@
       },
       "step5": {
         "title": "Share the list",
-        "body": "The share button, under the title, sends the list as a file or as text. The other person receives it from “Receive a list” and picks the lines to merge."
+        "body": "The share button, under the title, shows a code, which the other phone reads from “Receive a list”. It also explains how to keep the same list on two phones."
       }
     },
     "ingredients": {
@@ -898,7 +898,26 @@
       "name": "Code of the list",
       "where": "On the other phone: <b>Shopping</b>, then <b>Receive a list</b>.",
       "tooLong": "This list is too long for a code. Send it another way.",
-      "failed": "The code could not be made. Send the list another way."
+      "failed": "The code could not be made. Send the list another way.",
+      "moving": "The code keeps changing, that is normal: hold the other phone in front of the screen."
+    },
+    "sync": {
+      "title": "Keep the same list on two phones",
+      "intro": "The phones do not update by themselves. When you are side by side, pass the list from one to the other, even without a network.",
+      "steps": {
+        "send": "<b>Send.</b> On the first phone, open the list and tap “Send the list”. A code appears.",
+        "receive": "<b>Receive.</b> On the second, tap “Shopping”, then “Receive a list”. Hold it in front of the code until the list arrives.",
+        "change": "<b>Change.</b> Each of you can then add, change or tick items on your side.",
+        "back": "<b>Catch up.</b> Send the list one way and tap “Update my list”, then do the same the other way."
+      },
+      "notesTitle": "Good to know",
+      "notes": {
+        "moving": "<b>The code keeps changing.</b> A long list does not fit in one code: the other phone reads them all in turn.",
+        "latest": "<b>An item changed on both sides.</b> The latest change is kept.",
+        "deleted": "<b>An item deleted.</b> It stays on the other phone. To remove it there too, tap “Choose line by line”, then tick it.",
+        "twice": "<b>An item added on both sides.</b> Its quantities add up at each exchange. To avoid it, tap “Choose line by line”, then untick it.",
+        "far": "<b>From afar.</b> “Send another way” gives a file or a text to attach to a message."
+      }
     }
   },
   "receive": {

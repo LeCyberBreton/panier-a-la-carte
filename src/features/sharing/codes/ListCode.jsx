@@ -12,7 +12,7 @@ import { useListCode } from "./useListCode.js";
  */
 export function ListCode({ sharing, listId }) {
   const { t } = useTranslation();
-  const { state, code } = useListCode(sharing, listId);
+  const { state, code, several } = useListCode(sharing, listId);
   useWakeLock();
   if (state === "tooLong" || state === "failed") {
     return <p role="status">{t(`share.code.${state}`)}</p>;
@@ -32,6 +32,7 @@ export function ListCode({ sharing, listId }) {
           </svg>
         )}
       </div>
+      {several && <p>{t("share.code.moving")}</p>}
       <p className={styles.where}>
         <Trans i18nKey="share.code.where" components={{ b: <strong /> }} />
       </p>

@@ -27,7 +27,8 @@ async function makeCodes(sharing, listId) {
  *   repository of shared lists.
  * @param {string} listId The list to send.
  * @returns {{state: "loading"|"ready"|"tooLong"|"failed",
- *   code?: {size: number, path: string}}} The code to show now.
+ *   code?: {size: number, path: string}, several: boolean}} The code to show
+ *   now, and whether others follow it.
  */
 export function useListCode(sharing, listId) {
   const [made, setMade] = useState({ state: "loading" });
@@ -53,5 +54,9 @@ export function useListCode(sharing, listId) {
     return () => clearInterval(timer);
   }, [total]);
 
-  return { state: made.state, code: made.codes?.[turn % total] };
+  return {
+    state: made.state,
+    code: made.codes?.[turn % total],
+    several: total > 1,
+  };
 }
