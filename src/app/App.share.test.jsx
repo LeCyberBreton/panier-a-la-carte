@@ -54,6 +54,32 @@ const openSheet = async () => {
 };
 
 describe("sending a list", () => {
+  it("explains how to keep two phones the same (JSN-52)", async () => {
+    await openSheet();
+    fireEvent.click(
+      await screen.findByText("Keep the same list on two phones"),
+    );
+    expect(screen.getByText(/do not update by themselves/)).toBeVisible();
+    expect(screen.getByText("Catch up.")).toBeVisible();
+    expect(screen.getByText("The code keeps changing.")).toBeVisible();
+  });
+
+  it("says that the code changes only when it does", async () => {
+    await openSheet();
+    await screen.findByRole("img", { name: "Code of the list" });
+    expect(screen.queryByText(/that is normal/)).toBeNull();
+  });
+
+  it("says that it is normal for the code to change", async () => {
+    for (let index = 0; index < 40; index += 1) {
+      await storage.shopping.items.add(list.id, {
+        label: `Item ${randomId()}`,
+      });
+    }
+    await openSheet();
+    expect(await screen.findByText(/that is normal/)).toBeVisible();
+  });
+
   it("copies the list as a text to paste (JSN-07)", async () => {
     const writeText = vi.fn().mockResolvedValue();
     define("clipboard", { writeText });

@@ -94,6 +94,7 @@ describe("receiving a list with the camera", () => {
     ).toBeVisible();
     expect(await storage.shopping.lists.all()).toHaveLength(2);
     expect(track.stop).toHaveBeenCalled();
+    expect(screen.getByText("Keep the same list on two phones")).toBeVisible();
     await click("Undo");
     expect(await screen.findByText("Last merge undone.")).toBeVisible();
     expect(await storage.shopping.lists.all()).toHaveLength(1);

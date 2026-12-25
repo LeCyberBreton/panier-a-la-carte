@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { shareCapabilities } from "./capabilities.js";
 import { ListCode } from "./codes/ListCode.jsx";
 import { createSender } from "./sendList.js";
+import { SyncHelp } from "./SyncHelp.jsx";
 import { BottomSheet } from "../../ui/BottomSheet.jsx";
 import { Fold } from "../../ui/components/Fold.jsx";
 import { IconAction } from "../../ui/components/IconAction.jsx";
@@ -55,6 +56,7 @@ function ShareSheet({ sharing, listId, onClose }) {
   return (
     <BottomSheet closable title={t("share.title")} onClose={onClose}>
       <ListCode {...{ sharing, listId }} />
+      <SyncHelp />
       <OtherWays onSend={send} />
       <div role="status">
         {result && (
