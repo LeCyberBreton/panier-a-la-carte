@@ -1,4 +1,6 @@
+import { today } from "../../domain/menus/today.js";
 import { Card } from "../../ui/components/Card.jsx";
+import { Fold } from "../../ui/components/Fold.jsx";
 import { Icon } from "../../ui/Icon.jsx";
 import { MEAL_ICONS } from "./mealIcons.js";
 import styles from "./RemoveMeals.module.css";
@@ -58,17 +60,65 @@ function MealTick({ place, planning, ticks }) {
   );
 }
 
+// The meals of a day, to tick one by one or together.
+function DayTicks({ date, level = 2, planning, ticks }) {
+  const { t, day, weekday, number } = useMenuTexts();
+  const { slots } = planning.value.week;
+  const Heading = `h${level}`;
+  const places = ticks.all.filter((place) => slots[place].date === date);
+  return (
+    <Card as="section" className={week.day} aria-label={day(date)}>
+      <Heading>
+        {weekday(date)} {number(date)}
+      </Heading>
+      <GroupTick
+        {...{ places, ticks }}
+        aria-label={t("menus.removeDayOf", { day: day(date) })}
+      >
+        {t("menus.removeDay")}
+      </GroupTick>
+      <ul className={week.slots}>
+        {places.map((place) => (
+          <MealTick key={place} {...{ place, planning, ticks }} />
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+// The days past, folded so that today comes first. How many of their meals are
+// ticked stays in sight, as "The whole week" ticks them too.
+function PastDays({ dates, planning, ticks }) {
+  const { t } = useMenuTexts();
+  const { slots } = planning.value.week;
+  const count = ticks.ticked.filter((p) =>
+    dates.includes(slots[p].date),
+  ).length;
+  return (
+    <Fold
+      title={t("menus.pastDays", { count: dates.length })}
+      summary={count > 0 ? t("menus.pastTicked", { count }) : undefined}
+    >
+      {dates.map((date) => (
+        <DayTicks key={date} level={3} {...{ date, planning, ticks }} />
+      ))}
+    </Fold>
+  );
+}
+
 /**
  * The meals to delete, to tick one by one, by day, or the whole week. Only
- * those that hold a dish are shown; the days past are not folded, so that all
- * that is ticked is in sight.
+ * those that hold a dish are shown. The days past are folded, unless no other
+ * day is left.
  * @param {{planning: object, ticks: object}} props The planning of the week
  *   and what useMealTicks gives.
  */
 export function RemoveTicks({ planning, ticks }) {
-  const { t, day, weekday, number } = useMenuTexts();
+  const { t } = useMenuTexts();
   const { slots } = planning.value.week;
   const dates = [...new Set(ticks.all.map((place) => slots[place].date))];
+  const past = dates.filter((date) => date < today());
+  const folded = past.length < dates.length ? past : [];
   return (
     <>
       <Card className={week.day}>
@@ -76,32 +126,14 @@ export function RemoveTicks({ planning, ticks }) {
           {t("menus.removeWeek")}
         </GroupTick>
       </Card>
-      {dates.map((date) => {
-        const places = ticks.all.filter((place) => slots[place].date === date);
-        return (
-          <Card
-            as="section"
-            key={date}
-            className={week.day}
-            aria-label={day(date)}
-          >
-            <h2>
-              {weekday(date)} {number(date)}
-            </h2>
-            <GroupTick
-              {...{ places, ticks }}
-              aria-label={t("menus.removeDayOf", { day: day(date) })}
-            >
-              {t("menus.removeDay")}
-            </GroupTick>
-            <ul className={week.slots}>
-              {places.map((place) => (
-                <MealTick key={place} {...{ place, planning, ticks }} />
-              ))}
-            </ul>
-          </Card>
-        );
-      })}
+      {folded.length > 0 && (
+        <PastDays dates={folded} {...{ planning, ticks }} />
+      )}
+      {dates
+        .filter((date) => !folded.includes(date))
+        .map((date) => (
+          <DayTicks key={date} {...{ date, planning, ticks }} />
+        ))}
     </>
   );
 }

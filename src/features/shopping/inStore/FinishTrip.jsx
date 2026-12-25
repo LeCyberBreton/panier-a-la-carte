@@ -22,15 +22,17 @@ function NotTaken({ items, onReplace }) {
         {items.map((item) => (
           <li key={item.id} className={styles.row}>
             <ItemImage item={item} />
-            <span className={styles.name}>{item.label}</span>
-            <Button
-              variant="quiet"
-              aria-label={t("inStore.replacedNamed", { name: item.label })}
-              aria-haspopup="dialog"
-              onClick={() => onReplace(item)}
-            >
-              {t("inStore.replaced")}
-            </Button>
+            <div className={styles.name}>
+              {item.label}
+              <Button
+                variant="quiet"
+                aria-label={t("inStore.replacedNamed", { name: item.label })}
+                aria-haspopup="dialog"
+                onClick={() => onReplace(item)}
+              >
+                {t("inStore.replaced")}
+              </Button>
+            </div>
           </li>
         ))}
       </ul>

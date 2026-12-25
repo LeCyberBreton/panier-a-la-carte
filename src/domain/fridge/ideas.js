@@ -4,6 +4,9 @@ import { slotBlocks } from "../menus/slotBlocks.js";
 const HERBS = new Set(["chives", "parsley", "thyme", "basil"]);
 // Beyond this, a dish is too far from what is left to say why it is hidden.
 const MOST_LACKING = 3;
+// Longer than this, in minutes, a dish comes after those one can still cook
+// tonight.
+const LONG = 90;
 const NO_LIMITS = { prep: null, cook: null };
 
 /**
@@ -29,9 +32,11 @@ export function splitLines(recipe, foods, pantry) {
   return parts;
 }
 
-// What is to finish first, then the fewest missing, then the most used.
+// What is to finish first, then the dishes not too long for tonight, then the
+// fewest missing, then the most used.
 const compare = (a, b) =>
   b.urgent - a.urgent ||
+  a.long - b.long ||
   a.lacking - b.lacking ||
   a.missing.length - b.missing.length ||
   b.foods.length - a.foods.length ||
@@ -48,6 +53,7 @@ function ideaOf(recipe, { foods, first, pantry }) {
     missing: parts.missing,
     foods: uses,
     urgent: uses.filter(({ key }) => first.includes(key)).length,
+    long: recipe.prepMinutes + recipe.cookMinutes > LONG,
     lacking: parts.missing.filter((l) => !HERBS.has(l.ingredientId)).length,
   };
 }
@@ -55,7 +61,7 @@ function ideaOf(recipe, { foods, first, pantry }) {
 /**
  * The dishes to cook for dinner with what is left (DIS-03, DIS-05): of the
  * season, not suspended, and that suit everyone who eats. Their time is
- * shown, never a reason to leave them out.
+ * shown, never a reason to leave them out: the long ones only come later.
  * @param {{recipes: object[], foods: object[], first: string[],
  *   pantry: string[], date: string, guests: string[],
  *   byId: Map<string, object>, people: Map<string, object>}} input The

@@ -52,7 +52,7 @@ function Fields({ form, set }) {
         value={form.unit}
         options={UNITS}
         onChange={set("unit")}
-        text={text("units")}
+        text={text("unitNames")}
       />
       {form.unit !== "g" && (
         <TextField
