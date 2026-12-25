@@ -6,6 +6,7 @@ apple,sorbitol,0.5,raw,afcd-r3-f000086,2026-12-06,
 apple,sorbitol,0.2,raw,afcd-r3-f000098,2026-12-06,
 apple,sorbitol,0.5,raw,afcd-r3-f000105,2026-12-06,
 apple,sorbitol,0.4,raw,afcd-r3-f000110,2026-12-06,
+apple-compote,fructose,4.31,as-sold,ciqual-2020-13151,2026-12-25,"fructose 7.32, glucose 3.01"
 apricot,fructose,0,raw,ciqual-2020-13000,2026-12-11,"fructose 1.3, glucose 2"
 avocado,fructose,0,raw,ciqual-2020-13004,2026-12-11,"fructose 0.16, glucose 0.16"
 banana,fructans,0.11,unspecified,ferjancic-2024-banana,2026-12-06,
@@ -60,6 +61,7 @@ fennel,fructose,0,raw,ciqual-2020-20028,2026-12-11,"fructose 1, glucose 1.2"
 firm-tofu,fructose,0,as-sold,ciqual-2020-20904,2026-12-08,"fructose < 0.1, glucose 0.18"
 fresh-sardines,fructose,0,raw,ciqual-2020-26065,2026-12-08,"fructose 0, glucose 0"
 fresh-sardines,lactose,0,raw,ciqual-2020-26065,2026-12-08,
+fromage-blanc,lactose,2.8,as-sold,ciqual-2020-19646,2026-12-25,
 garlic,fructose,0.1,raw,ciqual-2020-11000,2026-12-06,"fructose 0.3, glucose 0.2"
 ginger,fructose,0.28,raw,ciqual-2020-11074,2026-12-08,"fructose 0.64, glucose 0.36"
 goat-milk,lactose,4.35,as-sold,ciqual-2020-19200,2026-12-11,

@@ -105,6 +105,7 @@ def write_catalogue(
     recipes=(),
     fat=(),
     substitutions=(),
+    courses=(),
     retired="",
 ):
     """Write a whole catalogue folder; each table can be replaced."""
@@ -122,5 +123,6 @@ def write_catalogue(
         )
     write_table(directory, "saturated_fat", fat)
     write_table(directory, "substitutions", substitutions)
+    write_table(directory, "courses", courses)
     (directory / "VERSION").write_text("1.2.3\n", encoding="utf-8")
     (directory / "retired-ids.txt").write_text(retired, encoding="utf-8")

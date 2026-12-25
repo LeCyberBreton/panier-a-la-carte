@@ -4,6 +4,7 @@ import { I18nextProvider } from "react-i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { randomId } from "../data/records.js";
+import { isCourse } from "../domain/menus/courses.js";
 import { createI18n } from "../i18n/createI18n.js";
 import { App } from "./App.jsx";
 import { startStorage } from "./startStorage.js";
@@ -49,7 +50,9 @@ describe("the complements of the balance (M2)", () => {
       expect(extras((await week()).slots).length).toBeGreaterThan(0),
     );
     const { slots } = await week();
-    const index = slots.findIndex((slot) => slot.extras.length > 0);
+    const index = slots.findIndex((slot) =>
+      slot.extras.some((extra) => !isCourse(extra)),
+    );
     window.location.hash = `#/menus/2026-12-07/${index}`;
     const boxes = await screen.findAllByRole("checkbox", {
       name: /, \d+ (g|ml)$/,
@@ -58,7 +61,9 @@ describe("the complements of the balance (M2)", () => {
     expect(screen.getByText(/^\+ /)).toBeVisible();
     fireEvent.click(boxes[0]);
     await waitFor(async () =>
-      expect((await week()).slots[index].extras[0].off).toBe(true),
+      expect(
+        (await week()).slots[index].extras.some((extra) => extra.off),
+      ).toBe(true),
     );
   });
 });

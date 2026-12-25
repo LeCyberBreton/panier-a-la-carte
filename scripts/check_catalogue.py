@@ -13,6 +13,7 @@ from catalogue_content_checks import (
     check_cutoffs,
     check_descriptions,
 )
+from catalogue_course_checks import check_courses
 from catalogue_reader import read_catalogue
 from catalogue_recipe_checks import check_recipes
 from catalogue_recipe_fodmap import check_low_in
@@ -51,6 +52,7 @@ def check_catalogue(data, with_output=True):
         + check_content(data)
         + check_cutoffs(data)
         + check_saturated_fat(data)
+        + check_courses(data)
         + check_substitutions(data)
         + check_recipes(data)
         + check_mix(data)

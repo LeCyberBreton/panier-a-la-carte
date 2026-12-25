@@ -57,9 +57,25 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
   again if the phone closes the page. The phone may hold the bell back while the screen is off
   or another application is open: the screen then says since when the timer is over. The two
   choices of the mode are in the backups; older backups still open. No database change.
+- A cheese and a dessert, a fruit, a yoghurt or a compote, with the dish of every lunch and
+  dinner (MEN-34), also when the dish is chosen by hand. They follow the season and the needs
+  of each guest, and a week uses few different ones. The week names them, the shopping list
+  buys them, and each can be changed or taken out in "More choices". Weeks already filled
+  only change when their meals are proposed again.
+- "Settings" chooses the cheeses: soft, hard or blue; cow, goat or sheep, each to untick
+  (MEN-35), or no cheese at all (MEN-36). An ingredient of one's own has a category, cheese,
+  yoghurt, fruit or other dessert, so that the menus can propose it (CAT-08). All this is in
+  the backups; older backups still open, but an older version of the application refuses a
+  backup whose menus hold a cheese or a dessert. No database change.
+- Nine foods in the catalogue, version 0.6.0: brie, munster, cantal, beaufort, ossau-iraty,
+  roquefort, bleu d'Auvergne, fromage blanc and apple compote. Their saturated
+  fat comes from the Ciqual table (Anses, 2020); most of their FODMAP limits are not known, and
+  the application says so.
 
 ### Changed
 
+- The complements of the balance (fruit, dairy products, nuts) go to breakfast and snack time
+  only: lunch and dinner have their dessert.
 - "Receive a list" moved from "More" to the shopping lists.
 - The site may now ask for the camera, for itself only (`Permissions-Policy`).
 

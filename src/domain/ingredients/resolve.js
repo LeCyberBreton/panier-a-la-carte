@@ -1,3 +1,4 @@
+import { ownCourse } from "./courses.js";
 import { SUBGROUPS } from "./subgroups.js";
 
 /** What an entry of a personal correction is worth: typed by the user. */
@@ -59,7 +60,9 @@ function ownEntry(record) {
     densityGPerMl: record.densityGPerMl ?? null,
     allergens: null,
     diets: [],
-    foodGroup: null,
+    ...ownCourse(record),
+    category: record.category ?? null,
+    cheeseTypes: record.cheeseTypes ?? [],
     saturatedFat: null,
     thresholds,
     confidence: confidenceOf(thresholds),

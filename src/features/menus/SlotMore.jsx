@@ -7,6 +7,7 @@ import { ForcedLimits } from "./LimitFields.jsx";
 import styles from "./Menus.module.css";
 import { RecipePicker } from "./RecipePicker.jsx";
 import slotStyles from "./Slot.module.css";
+import { SlotCourses } from "./SlotCourses.jsx";
 import { SlotExtras } from "./SlotExtras.jsx";
 import { SlotLeftovers } from "./SlotLeftovers.jsx";
 import { useMenuTexts } from "./useMenuTexts.js";
@@ -57,7 +58,7 @@ function Times({ slot, value, set }) {
 /**
  * All that is rarer about a meal, folded (LIS-01, A15): another dish chosen by
  * hand, a dish kept, a picnic (MEN-10), a free meal typed in words (MEN-27),
- * leftovers (MEN-24), complements (M2) and times of its own (MEN-05).
+ * leftovers (MEN-24), its cheese and dessert (MEN-34), complements (M2) and times of its own (MEN-05).
  * @param {{planning: object, index: number, set: (changes: object) => void,
  *   picking?: boolean}} props The planning of the week, the slot, how to
  *   change it, and whether the choice by hand is already on the screen.
@@ -91,6 +92,7 @@ export function SlotMore({ planning, index, set, picking }) {
           />
         </div>
         <SlotLeftovers slots={week.slots} index={index} set={set} />
+        <SlotCourses {...{ week, index, context, set }} />
         <SlotExtras slot={slot} byId={context?.byId} set={set} />
         <Times slot={slot} value={value} set={set} />
       </div>{" "}

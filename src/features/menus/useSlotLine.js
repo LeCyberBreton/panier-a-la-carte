@@ -2,6 +2,8 @@ import { servedRecipeId } from "../../domain/menus/leftovers.js";
 import { guestsToCheck, manualCheck } from "../../domain/menus/manualCheck.js";
 import { slotLimits } from "../../domain/menus/limits.js";
 import { tooLong } from "../../domain/menus/slotBlocks.js";
+import { isCourse, takesCourses } from "../../domain/menus/courses.js";
+import { useExtraName } from "./SlotExtras.jsx";
 import { useMenuTexts } from "./useMenuTexts.js";
 import { useWatchPart } from "./useWatchPart.js";
 
@@ -20,6 +22,15 @@ function reviewOf(found, slot, week, index, context) {
   };
 }
 
+// The cheese and the dessert after the dish, by name (MEN-34).
+function coursesText(t, week, index, name) {
+  const { extras } = week.slots[index];
+  const eaten = (extras ?? []).filter((extra) => isCourse(extra) && !extra.off);
+  return eaten.length > 0 && takesCourses(week.slots, index)
+    ? t("menus.extrasShort", { names: eaten.map(name).join(", ") })
+    : null;
+}
+
 // The dish in a few words; null when there is one to choose.
 function dishOf(t, slot, recipe) {
   if (slot.freeText) {
@@ -34,13 +45,13 @@ function dishOf(t, slot, recipe) {
 }
 
 /**
- * What the line of a meal says (A15): its dish, or that there is none; then,
- * only when there is something to know, a picnic, a dish now too long
+ * What the line of a meal says (A15): its dish, or that there is none, its
+ * cheese and dessert (MEN-34); then, only when there is something to know, a picnic, a dish now too long
  * (MEN-07) or out of season, a food to watch (JRN-36), and who to check for
  * (SIM-19). The rest is on the screen of the meal.
  * @param {{slot: object, week: object, planning: object}} props The slot, its
  *   week, and what the planning knows.
- * @returns {{dish: string|null, none: boolean, notes: string[],
+ * @returns {{dish: string|null, courses?: string|null, none: boolean, notes: string[],
  *   toCheck: string[]}} The dish, null when there is one to choose, whether
  *   there is no meal, the notes, and the names of the guests to check for.
  */
@@ -49,6 +60,7 @@ export function useSlotLine({ slot, week, planning }) {
   const { value, recipeOf, context } = planning;
   const index = week.slots.indexOf(slot);
   const recipe = recipeOf(servedRecipeId(week.slots, index));
+  const name = useExtraName(context?.byId);
   const watch = useWatchPart(slot, recipe, planning);
   if (slot.state === "noMeal") {
     return { dish: t("menus.noMeal"), none: true, notes: [], toCheck: [] };
@@ -65,6 +77,7 @@ export function useSlotLine({ slot, week, planning }) {
   ];
   return {
     dish: dishOf(t, slot, cooked),
+    courses: coursesText(t, week, index, name),
     none: false,
     notes: notes.filter(Boolean),
     toCheck: review.toCheck,

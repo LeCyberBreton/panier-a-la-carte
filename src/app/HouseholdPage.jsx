@@ -13,6 +13,7 @@ import { PersonScreen } from "../features/household/PersonScreen.jsx";
 import { BackdropSetting } from "../features/household/BackdropSetting.jsx";
 import { ThemeSetting } from "../features/household/ThemeSetting.jsx";
 import { BudgetSetting } from "../features/household/BudgetSetting.jsx";
+import { CheeseSetting } from "../features/household/CheeseSetting.jsx";
 import { LandmarksSetting } from "../features/household/LandmarksSetting.jsx";
 import { TourEntry } from "../features/tours/TourEntry.jsx";
 import { BackLink } from "../ui/components/BackLink.jsx";
@@ -45,7 +46,7 @@ function PriceSettings({ settings, version }) {
 }
 
 // The language, the theme, the background and the landmarks, then the
-// prices and the budget.
+// cheeses, the prices and the budget.
 function Settings({ settings, dataVersion, backdrop, theme }) {
   return (
     <>
@@ -57,6 +58,11 @@ function Settings({ settings, dataVersion, backdrop, theme }) {
           <LandmarksSetting key={dataVersion} settings={settings} />
         )}
       </Card>
+      {settings?.getCheese && (
+        <Card className={styles.block}>
+          <CheeseSetting key={dataVersion} settings={settings} />
+        </Card>
+      )}
       {settings && <PriceSettings settings={settings} version={dataVersion} />}
     </>
   );

@@ -3,6 +3,7 @@ import { themeOf } from "../../domain/appearance/theme.js";
 import { DEFAULT_THRESHOLD } from "../../domain/prices/alerts.js";
 import { DEFAULT_TOLERANCE } from "../../domain/prices/checkout.js";
 import { changeRecord, currentTime, newRecord } from "../records.js";
+import { cheeseSettings } from "./cheeseSettings.js";
 import { cookingSettings } from "./cookingSettings.js";
 import { foldSettings } from "./foldSettings.js";
 import { SETTINGS_ID, householdSettings } from "./householdSettings.js";
@@ -140,6 +141,7 @@ export function createSettingsRepository(database, { now = currentTime } = {}) {
     ...householdSettings(table, write),
     ...recipeBackupSettings(table, write),
     ...projectRecipeSettings(table, write),
+    ...cheeseSettings(table, write),
     ...cookingSettings(table, write),
   };
 }

@@ -2,6 +2,7 @@ import { PRICE_ORIGINS } from "../prices/origins.js";
 import { AISLES } from "../shopping/aisles.js";
 import { BASE_UNITS } from "../shopping/quantity.js";
 import { isRole } from "../substitutions/roles.js";
+import { CHEESE_TYPES, OWN_CATEGORIES } from "../ingredients/courses.js";
 import { isLimitMap } from "../ingredients/subgroups.js";
 import { RECIPE_RULES } from "../recipes/recipeRules.js";
 import { CHECKOUT_DEFAULTS, CHECKOUT_RULES } from "./checkoutRules.js";
@@ -56,6 +57,9 @@ export const TABLE_RULES = {
     pieceWeightG: orNull(isAmount),
     densityGPerMl: orNull(isAmount),
     thresholds: isLimitMap,
+    category: orNull(isOneOf(OWN_CATEGORIES)),
+    cheeseTypes: (value) =>
+      Array.isArray(value) && value.every(isOneOf(CHEESE_TYPES)),
   },
   customSubstitution: {
     fromId: isText,
@@ -102,6 +106,7 @@ export const TABLE_DEFAULTS = {
   journalEntry: JOURNAL_ENTRY_DEFAULTS,
   shoppingItem: SHOPPING_ITEM_DEFAULTS,
   store: STORE_DEFAULTS,
+  customIngredient: { category: null, cheeseTypes: [] },
 };
 
 /**

@@ -11,7 +11,10 @@ const CHANGES = {
     state: "locked",
     picnic: true,
     limits: { prep: 45, cook: null },
-    extras: [{ ingredientId: "bread", quantity: 50 }],
+    extras: [
+      { kind: "cheese", ingredientId: "brie", quantity: 30, off: false },
+      { kind: "dessert", ingredientId: "pear", quantity: 80, off: false },
+    ],
   },
   5: { leftovers: { from: 3, proposed: true }, state: "leftovers" },
   7: { freeText: "Restaurant" },

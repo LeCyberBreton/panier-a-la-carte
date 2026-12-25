@@ -2,6 +2,7 @@ import { useState } from "react";
 
 import { UndoNotice } from "../../ui/UndoNotice.jsx";
 import { Replacements } from "../substitutions/Replacements.jsx";
+import { CategoryFields } from "./CategoryFields.jsx";
 import { ConfidenceLabel } from "./ConfidenceLabel.jsx";
 import { IngredientFacts } from "./IngredientFacts.jsx";
 import { useIngredientTexts } from "./ingredientTexts.js";
@@ -69,6 +70,14 @@ function Sheet({ entry, repository, run, error, onRemoved, replacements }) {
       <h1>{texts.name(entry)}</h1>
       <ConfidenceLabel confidence={entry.confidence} />
       {entry.origin === "own" && <p>{t("ingredients.ownNote")}</p>}
+      {entry.origin === "own" && (
+        <CategoryFields
+          value={entry}
+          onChange={(category) =>
+            run(() => repository.updateOwn(entry.customId, category))
+          }
+        />
+      )}
       <IngredientFacts entry={entry} />
       <a className={styles.back} href={`#/trial/${entry.id}`}>
         {t("ingredients.tryPortion")}

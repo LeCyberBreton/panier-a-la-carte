@@ -1,4 +1,4 @@
-import { dependents } from "./leftovers.js";
+import { dependents, servedRecipeId } from "./leftovers.js";
 
 const eaten = (slot) => slot.state !== "noMeal" && !slot.freeText;
 
@@ -82,6 +82,10 @@ export function weekNeeds(week, context) {
     }
     if (!slot.leftovers) {
       addRecipe(add, week, index, context);
+    }
+    // Without a dish, what went with it shows no more and is not bought.
+    if (!servedRecipeId(week.slots, index)) {
+      return;
     }
     const count = portions(slot.guests, context.people);
     for (const extra of (slot.extras ?? []).filter((e) => !e.off)) {

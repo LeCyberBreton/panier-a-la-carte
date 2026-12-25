@@ -1,4 +1,5 @@
 import { changeShown } from "../../domain/menus/plannedMeals.js";
+import { withCourses } from "../../domain/menus/withCourses.js";
 import { BackLink } from "../../ui/components/BackLink.jsx";
 import { Button } from "../../ui/components/Button.jsx";
 import { Card } from "../../ui/components/Card.jsx";
@@ -87,8 +88,12 @@ export function SlotScreen(props) {
   const planning = useMenuPlanning(props);
   const { value, error, run } = planning;
   const slot = value?.week?.slots[index];
-  const set = (changes) =>
-    run(() => weeks.setSlot(value.week.id, index, changeShown(slot, changes)));
+  // A dish chosen by hand comes with its cheese and its dessert (MEN-34).
+  const set = (changes) => {
+    const change = changeShown(slot, changes);
+    const full = withCourses(value.week, index, change, planning.context);
+    return run(() => weeks.setSlot(value.week.id, index, full));
+  };
   const leave = async (changes) => {
     if (await set(changes)) {
       window.location.hash = `#/menus/${monday}`;

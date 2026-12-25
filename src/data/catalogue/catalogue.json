@@ -1,5 +1,5 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "sources": [
     {
       "id": "afcd-r3-f000086",
@@ -242,12 +242,36 @@
       "retrieved": "2026-12-08"
     },
     {
+      "id": "ciqual-2020-12020",
+      "kind": "table",
+      "citation": "Anses. 2020. Ciqual French food composition table, food 12020 (Brie, sans précision).",
+      "licence": "CC BY 4.0",
+      "link": "https://doi.org/10.5281/zenodo.4770202",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "id": "ciqual-2020-12039",
+      "kind": "table",
+      "citation": "Anses. 2020. Ciqual French food composition table, food 12039 (Munster).",
+      "licence": "CC BY 4.0",
+      "link": "https://doi.org/10.5281/zenodo.4770202",
+      "retrieved": "2026-12-25"
+    },
+    {
       "id": "ciqual-2020-12066",
       "kind": "table",
       "citation": "Anses. 2020. Ciqual French food composition table, food 12066 (Feta AOP).",
       "licence": "CC BY 4.0",
       "link": "https://doi.org/10.5281/zenodo.4770202",
       "retrieved": "2026-12-08"
+    },
+    {
+      "id": "ciqual-2020-12105",
+      "kind": "table",
+      "citation": "Anses. 2020. Ciqual French food composition table, food 12105 (Beaufort).",
+      "licence": "CC BY 4.0",
+      "link": "https://doi.org/10.5281/zenodo.4770202",
+      "retrieved": "2026-12-25"
     },
     {
       "id": "ciqual-2020-12110",
@@ -266,12 +290,44 @@
       "retrieved": "2026-12-06"
     },
     {
+      "id": "ciqual-2020-12119",
+      "kind": "table",
+      "citation": "Anses. 2020. Ciqual French food composition table, food 12119 (Ossau-Iraty).",
+      "licence": "CC BY 4.0",
+      "link": "https://doi.org/10.5281/zenodo.4770202",
+      "retrieved": "2026-12-25"
+    },
+    {
       "id": "ciqual-2020-12120",
       "kind": "table",
       "citation": "Anses. 2020. Ciqual French food composition table, food 12120 (Parmesan).",
       "licence": "CC BY 4.0",
       "link": "https://doi.org/10.5281/zenodo.4770202",
       "retrieved": "2026-12-08"
+    },
+    {
+      "id": "ciqual-2020-12500",
+      "kind": "table",
+      "citation": "Anses. 2020. Ciqual French food composition table, food 12500 (Roquefort).",
+      "licence": "CC BY 4.0",
+      "link": "https://doi.org/10.5281/zenodo.4770202",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "id": "ciqual-2020-12521",
+      "kind": "table",
+      "citation": "Anses. 2020. Ciqual French food composition table, food 12521 (Bleu d'Auvergne).",
+      "licence": "CC BY 4.0",
+      "link": "https://doi.org/10.5281/zenodo.4770202",
+      "retrieved": "2026-12-25"
+    },
+    {
+      "id": "ciqual-2020-12723",
+      "kind": "table",
+      "citation": "Anses. 2020. Ciqual French food composition table, food 12723 (Cantal, Salers ou Laguiole).",
+      "licence": "CC BY 4.0",
+      "link": "https://doi.org/10.5281/zenodo.4770202",
+      "retrieved": "2026-12-25"
     },
     {
       "id": "ciqual-2020-12803",
@@ -490,6 +546,14 @@
       "retrieved": "2026-12-11"
     },
     {
+      "id": "ciqual-2020-13151",
+      "kind": "table",
+      "citation": "Anses. 2020. Ciqual French food composition table, food 13151 (Compote de pomme, allégée en sucres).",
+      "licence": "CC BY 4.0",
+      "link": "https://doi.org/10.5281/zenodo.4770202",
+      "retrieved": "2026-12-25"
+    },
+    {
       "id": "ciqual-2020-15000",
       "kind": "table",
       "citation": "Anses. 2020. Ciqual French food composition table, food 15000 (Amande (avec peau)).",
@@ -608,6 +672,14 @@
       "licence": "CC BY 4.0",
       "link": "https://doi.org/10.5281/zenodo.4770202",
       "retrieved": "2026-12-06"
+    },
+    {
+      "id": "ciqual-2020-19646",
+      "kind": "table",
+      "citation": "Anses. 2020. Ciqual French food composition table, food 19646 (Fromage blanc nature, 3% MG environ).",
+      "licence": "CC BY 4.0",
+      "link": "https://doi.org/10.5281/zenodo.4770202",
+      "retrieved": "2026-12-25"
     },
     {
       "id": "ciqual-2020-20009",
@@ -1282,6 +1354,14 @@
       "retrieved": "2026-12-08"
     },
     {
+      "id": "computed-apple-compote-fructose",
+      "kind": "estimate",
+      "citation": "Computed: the cutoff per serve for fructose in excess of glucose (0.15 g, any food; Varney J, Barrett J, Scarlata K, Catsos P, Gibson PR, Muir JG. FODMAPs: food composition, defining cutoff values and international application. J Gastroenterol Hepatol 2017;32(S1):53-61, Table 1 (low-FODMAP cutoff values per serve)) divided by the highest content found, 4.31 g per 100 g (Anses. 2020. Ciqual French food composition table, food 13151 (Compote de pomme, allégée en sucres); fructose 7.32, glucose 3.01).",
+      "licence": "CC BY 4.0",
+      "link": "https://doi.org/10.5281/zenodo.4770202",
+      "retrieved": "2026-12-25"
+    },
+    {
       "id": "computed-apple-fructans",
       "kind": "estimate",
       "citation": "Computed: the cutoff per serve for oligosaccharides (0.20 g, vegetables, fruit and other foods; Varney J, Barrett J, Scarlata K, Catsos P, Gibson PR, Muir JG. FODMAPs: food composition, defining cutoff values and international application. J Gastroenterol Hepatol 2017;32(S1):53-61, Table 1 (low-FODMAP cutoff values per serve)) divided by the highest content found, 0.09 g per 100 g (Ferjancic B, Korosec M, Kocevar Baloh A, Bertoncelj J. Fructan content in most commonly consumed Slovenian foods and estimation of daily fructan consumption. Front Nutr 2024;11:1446771, Table 1: Apple, g per 100 g fresh weight. The paper does not say which foods were raw or cooked). The cutoff holds for fructans and GOS together; only fructans are counted here.",
@@ -1744,6 +1824,14 @@
       "licence": "CC BY 4.0",
       "link": "https://doi.org/10.5281/zenodo.4770202",
       "retrieved": "2026-12-08"
+    },
+    {
+      "id": "computed-fromage-blanc-lactose",
+      "kind": "estimate",
+      "citation": "Computed: the cutoff per serve for lactose (1.00 g, any food; Varney J, Barrett J, Scarlata K, Catsos P, Gibson PR, Muir JG. FODMAPs: food composition, defining cutoff values and international application. J Gastroenterol Hepatol 2017;32(S1):53-61, Table 1 (low-FODMAP cutoff values per serve)) divided by the highest content found, 2.8 g per 100 g (Anses. 2020. Ciqual French food composition table, food 19646 (Fromage blanc nature, 3% MG environ)).",
+      "licence": "CC BY 4.0",
+      "link": "https://doi.org/10.5281/zenodo.4770202",
+      "retrieved": "2026-12-25"
     },
     {
       "id": "computed-garlic-fructose",
@@ -2727,6 +2815,19 @@
         "animal"
       ],
       "foodGroup": "cheese",
+      "course": {
+        "kind": "cheese",
+        "types": [
+          "soft",
+          "goat"
+        ],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 18,
         "source": "ciqual-2020-12803",
@@ -2760,6 +2861,7 @@
       ],
       "diets": [],
       "foodGroup": "nuts",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 4.11,
         "source": "ciqual-2020-15000",
@@ -2787,6 +2889,16 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 0.052,
         "source": "ciqual-2020-13039",
@@ -2822,6 +2934,56 @@
       "confidence": "unevaluated"
     },
     {
+      "id": "apple-compote",
+      "names": {
+        "fr": "compote de pommes",
+        "en": "apple compote"
+      },
+      "synonyms": {
+        "fr": [
+          "compote sans sucres ajoutés"
+        ],
+        "en": [
+          "applesauce"
+        ]
+      },
+      "aisle": "sweet",
+      "unit": "g",
+      "state": "as-sold",
+      "pieceWeightG": null,
+      "densityGPerMl": null,
+      "allergens": [],
+      "diets": [
+        "processed"
+      ],
+      "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
+      "saturatedFat": {
+        "gPer100g": 0.064,
+        "source": "ciqual-2020-13151",
+        "date": "2026-12-25",
+        "confidence": "sourced"
+      },
+      "thresholds": {
+        "fructose": {
+          "limitG": 3.4,
+          "source": "computed-apple-compote-fructose",
+          "date": "2026-12-25",
+          "confidence": "estimated"
+        }
+      },
+      "confidence": "unevaluated"
+    },
+    {
       "id": "apricot",
       "names": {
         "fr": "abricot",
@@ -2839,6 +3001,13 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "summer"
+        ]
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -2870,6 +3039,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.036,
         "source": "ciqual-2020-20052",
@@ -2897,6 +3067,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 4.51,
         "source": "ciqual-2020-13004",
@@ -2931,6 +3102,16 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 0.01,
         "source": "ciqual-2020-13005",
@@ -2975,6 +3156,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.13,
         "source": "ciqual-2020-11033",
@@ -2995,6 +3177,52 @@
           "confidence": "estimated"
         }
       },
+      "confidence": "unevaluated"
+    },
+    {
+      "id": "beaufort",
+      "names": {
+        "fr": "beaufort",
+        "en": "Beaufort cheese"
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [
+          "beaufort"
+        ]
+      },
+      "aisle": "chilled",
+      "unit": "g",
+      "state": "as-sold",
+      "pieceWeightG": null,
+      "densityGPerMl": null,
+      "allergens": [
+        "milk"
+      ],
+      "diets": [
+        "animal"
+      ],
+      "foodGroup": "cheese",
+      "course": {
+        "kind": "cheese",
+        "types": [
+          "hard",
+          "cow"
+        ],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
+      "saturatedFat": {
+        "gPer100g": 19.2,
+        "source": "ciqual-2020-12105",
+        "date": "2026-12-25",
+        "confidence": "sourced"
+      },
+      "thresholds": {},
       "confidence": "unevaluated"
     },
     {
@@ -3025,6 +3253,7 @@
         "animal"
       ],
       "foodGroup": "redMeat",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 6.75,
         "source": "ciqual-2020-6201",
@@ -3069,6 +3298,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.038,
         "source": "ciqual-2020-20091",
@@ -3114,6 +3344,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -3146,6 +3377,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.071,
         "source": "ciqual-2020-20041",
@@ -3185,6 +3417,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "other",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -3211,6 +3444,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 2.9,
         "source": "ciqual-2020-11015",
@@ -3253,6 +3487,13 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "summer"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 0.14,
         "source": "ciqual-2020-13007",
@@ -3273,6 +3514,54 @@
           "confidence": "estimated"
         }
       },
+      "confidence": "unevaluated"
+    },
+    {
+      "id": "bleu-d-auvergne",
+      "names": {
+        "fr": "bleu d'Auvergne",
+        "en": "Bleu d'Auvergne cheese"
+      },
+      "synonyms": {
+        "fr": [
+          "fromage bleu"
+        ],
+        "en": [
+          "blue cheese"
+        ]
+      },
+      "aisle": "chilled",
+      "unit": "g",
+      "state": "as-sold",
+      "pieceWeightG": null,
+      "densityGPerMl": null,
+      "allergens": [
+        "milk"
+      ],
+      "diets": [
+        "animal"
+      ],
+      "foodGroup": "cheese",
+      "course": {
+        "kind": "cheese",
+        "types": [
+          "blue",
+          "cow"
+        ],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
+      "saturatedFat": {
+        "gPer100g": 19,
+        "source": "ciqual-2020-12521",
+        "date": "2026-12-25",
+        "confidence": "sourced"
+      },
+      "thresholds": {},
       "confidence": "unevaluated"
     },
     {
@@ -3297,6 +3586,13 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "summer"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 0.028,
         "source": "ciqual-2020-13028",
@@ -3342,6 +3638,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.031,
         "source": "ciqual-2020-20167",
@@ -3378,10 +3675,57 @@
         "animal"
       ],
       "foodGroup": "redMeat",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 2.59,
         "source": "ciqual-2020-6270",
         "date": "2026-12-08",
+        "confidence": "sourced"
+      },
+      "thresholds": {},
+      "confidence": "unevaluated"
+    },
+    {
+      "id": "brie",
+      "names": {
+        "fr": "brie",
+        "en": "brie"
+      },
+      "synonyms": {
+        "fr": [
+          "coulommiers"
+        ],
+        "en": []
+      },
+      "aisle": "chilled",
+      "unit": "g",
+      "state": "as-sold",
+      "pieceWeightG": null,
+      "densityGPerMl": null,
+      "allergens": [
+        "milk"
+      ],
+      "diets": [
+        "animal"
+      ],
+      "foodGroup": "cheese",
+      "course": {
+        "kind": "cheese",
+        "types": [
+          "soft",
+          "cow"
+        ],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
+      "saturatedFat": {
+        "gPer100g": 16.3,
+        "source": "ciqual-2020-12020",
+        "date": "2026-12-25",
         "confidence": "sourced"
       },
       "thresholds": {},
@@ -3405,6 +3749,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.061,
         "source": "ciqual-2020-20057",
@@ -3447,6 +3792,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "wholegrain",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.61,
         "source": "ciqual-2020-9102",
@@ -3474,6 +3820,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.07,
         "source": "ciqual-2020-20058",
@@ -3519,6 +3866,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "wholegrain",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.74,
         "source": "ciqual-2020-9380",
@@ -3548,6 +3896,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "wholegrain",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.33,
         "source": "ciqual-2020-9540",
@@ -3579,6 +3928,7 @@
         "animal"
       ],
       "foodGroup": "otherFat",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 55.4,
         "source": "ciqual-2020-16400",
@@ -3617,6 +3967,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.021,
         "source": "ciqual-2020-20138",
@@ -3663,6 +4014,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.067,
         "source": "ciqual-2020-20056",
@@ -3708,6 +4060,7 @@
         "animal"
       ],
       "foodGroup": "redMeat",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 1.31,
         "source": "ciqual-2020-40106",
@@ -3739,6 +4092,19 @@
         "animal"
       ],
       "foodGroup": "cheese",
+      "course": {
+        "kind": "cheese",
+        "types": [
+          "soft",
+          "cow"
+        ],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 15.8,
         "source": "ciqual-2020-12001",
@@ -3771,6 +4137,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "legumes",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.3,
         "source": "ciqual-2020-20532",
@@ -3802,6 +4169,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "legumes",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.11,
         "source": "ciqual-2020-20510",
@@ -3838,6 +4206,7 @@
         "animal"
       ],
       "foodGroup": "oilyFish",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 3.13,
         "source": "ciqual-2020-26040",
@@ -3888,7 +4257,54 @@
         "animal"
       ],
       "foodGroup": "leanFish",
+      "course": null,
       "saturatedFat": null,
+      "thresholds": {},
+      "confidence": "unevaluated"
+    },
+    {
+      "id": "cantal",
+      "names": {
+        "fr": "cantal",
+        "en": "Cantal cheese"
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [
+          "cantal"
+        ]
+      },
+      "aisle": "chilled",
+      "unit": "g",
+      "state": "as-sold",
+      "pieceWeightG": null,
+      "densityGPerMl": null,
+      "allergens": [
+        "milk"
+      ],
+      "diets": [
+        "animal"
+      ],
+      "foodGroup": "cheese",
+      "course": {
+        "kind": "cheese",
+        "types": [
+          "hard",
+          "cow"
+        ],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
+      "saturatedFat": {
+        "gPer100g": 24.2,
+        "source": "ciqual-2020-12723",
+        "date": "2026-12-25",
+        "confidence": "sourced"
+      },
       "thresholds": {},
       "confidence": "unevaluated"
     },
@@ -3910,6 +4326,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.01,
         "source": "ciqual-2020-20009",
@@ -3950,6 +4367,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.24,
         "source": "ciqual-2020-20016",
@@ -3990,6 +4408,7 @@
       ],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -4016,6 +4435,7 @@
       ],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -4051,6 +4471,14 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "spring",
+          "summer"
+        ]
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -4087,6 +4515,7 @@
         "animal"
       ],
       "foodGroup": "poultry",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.44,
         "source": "ciqual-2020-36017",
@@ -4121,6 +4550,7 @@
         "animal"
       ],
       "foodGroup": "poultry",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 1.46,
         "source": "ciqual-2020-40111",
@@ -4164,6 +4594,7 @@
         "animal"
       ],
       "foodGroup": "poultry",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 3.85,
         "source": "ciqual-2020-36002",
@@ -4191,6 +4622,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.15,
         "source": "ciqual-2020-11003",
@@ -4222,6 +4654,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.44,
         "source": "ciqual-2020-11025",
@@ -4267,6 +4700,14 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "autumn",
+          "winter"
+        ]
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -4300,6 +4741,7 @@
         "processed"
       ],
       "foodGroup": "otherFat",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 16.5,
         "source": "ciqual-2020-18041",
@@ -4335,6 +4777,16 @@
         "processed"
       ],
       "foodGroup": "other",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -4366,6 +4818,7 @@
         "animal"
       ],
       "foodGroup": "leanFish",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.1,
         "source": "ciqual-2020-26043",
@@ -4408,6 +4861,19 @@
         "animal"
       ],
       "foodGroup": "cheese",
+      "course": {
+        "kind": "cheese",
+        "types": [
+          "hard",
+          "cow"
+        ],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 22.5,
         "source": "ciqual-2020-12110",
@@ -4445,6 +4911,7 @@
         "processed"
       ],
       "foodGroup": "processedMeat",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 1.58,
         "source": "ciqual-2020-28900",
@@ -4477,6 +4944,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "other",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.009,
         "source": "ciqual-2020-9510",
@@ -4525,6 +4993,7 @@
         "animal"
       ],
       "foodGroup": "milk",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 2.4,
         "source": "ciqual-2020-19023",
@@ -4569,6 +5038,7 @@
         "animal"
       ],
       "foodGroup": "otherFat",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 20.8,
         "source": "ciqual-2020-19410",
@@ -4603,6 +5073,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.035,
         "source": "ciqual-2020-20019",
@@ -4649,6 +5120,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "other",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 1.5,
         "source": "ciqual-2020-11045",
@@ -4694,6 +5166,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "legumes",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.55,
         "source": "ciqual-2020-20516",
@@ -4734,6 +5207,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "legumes",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.24,
         "source": "ciqual-2020-20585",
@@ -4772,6 +5246,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "legumes",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.15,
         "source": "ciqual-2020-20525",
@@ -4806,6 +5281,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "legumes",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.22,
         "source": "ciqual-2020-20501",
@@ -4840,6 +5316,7 @@
         "animal"
       ],
       "foodGroup": "poultry",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 8.95,
         "source": "ciqual-2020-36206",
@@ -4875,6 +5352,7 @@
         "animal"
       ],
       "foodGroup": "eggs",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -4899,6 +5377,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.034,
         "source": "ciqual-2020-20053",
@@ -4933,6 +5412,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -4968,6 +5448,7 @@
         "animal"
       ],
       "foodGroup": "cheese",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 16.8,
         "source": "ciqual-2020-12066",
@@ -5001,6 +5482,7 @@
       ],
       "diets": [],
       "foodGroup": "plantProtein",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 1.35,
         "source": "ciqual-2020-20904",
@@ -5044,6 +5526,7 @@
         "animal"
       ],
       "foodGroup": "oilyFish",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 2.4,
         "source": "ciqual-2020-26065",
@@ -5061,6 +5544,58 @@
           "free": true,
           "source": "computed-fresh-sardines-lactose",
           "date": "2026-12-08",
+          "confidence": "estimated"
+        }
+      },
+      "confidence": "unevaluated"
+    },
+    {
+      "id": "fromage-blanc",
+      "names": {
+        "fr": "fromage blanc",
+        "en": "fromage blanc"
+      },
+      "synonyms": {
+        "fr": [
+          "faisselle"
+        ],
+        "en": [
+          "fresh white cheese"
+        ]
+      },
+      "aisle": "chilled",
+      "unit": "g",
+      "state": "as-sold",
+      "pieceWeightG": null,
+      "densityGPerMl": null,
+      "allergens": [
+        "milk"
+      ],
+      "diets": [
+        "animal"
+      ],
+      "foodGroup": "yoghurt",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
+      "saturatedFat": {
+        "gPer100g": 2.12,
+        "source": "ciqual-2020-19646",
+        "date": "2026-12-25",
+        "confidence": "sourced"
+      },
+      "thresholds": {
+        "lactose": {
+          "limitG": 35.7,
+          "source": "computed-fromage-blanc-lactose",
+          "date": "2026-12-25",
           "confidence": "estimated"
         }
       },
@@ -5088,6 +5623,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.01,
         "source": "ciqual-2020-11000",
@@ -5126,6 +5662,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.09,
         "source": "ciqual-2020-11074",
@@ -5167,6 +5704,7 @@
         "processed"
       ],
       "foodGroup": "starch",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -5193,6 +5731,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "starch",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.24,
         "source": "ciqual-2020-9874",
@@ -5226,6 +5765,7 @@
         "animal"
       ],
       "foodGroup": "milk",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 1.8,
         "source": "ciqual-2020-19200",
@@ -5264,6 +5804,14 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "winter",
+          "spring"
+        ]
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -5298,6 +5846,14 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "summer",
+          "autumn"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 0.054,
         "source": "ciqual-2020-13112",
@@ -5340,6 +5896,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.06,
         "source": "ciqual-2020-20061",
@@ -5384,6 +5941,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.054,
         "source": "ciqual-2020-20069",
@@ -5427,6 +5985,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.1,
         "source": "ciqual-2020-20072",
@@ -5471,6 +6030,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 1.54,
         "source": "ciqual-2020-11042",
@@ -5505,6 +6065,7 @@
         "animal"
       ],
       "foodGroup": "leanFish",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.22,
         "source": "ciqual-2020-26044",
@@ -5550,6 +6111,7 @@
         "animal"
       ],
       "foodGroup": "cheese",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 19.7,
         "source": "ciqual-2020-12115",
@@ -5586,6 +6148,7 @@
         "animal"
       ],
       "foodGroup": "oilyFish",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 2.82,
         "source": "ciqual-2020-26011",
@@ -5628,6 +6191,7 @@
         "animal"
       ],
       "foodGroup": "sweet",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0,
         "source": "ciqual-2020-31008",
@@ -5664,6 +6228,15 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "autumn",
+          "winter",
+          "spring"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 0.13,
         "source": "ciqual-2020-13021",
@@ -5707,6 +6280,7 @@
         "animal"
       ],
       "foodGroup": "milk",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.86,
         "source": "ciqual-2020-19060",
@@ -5748,6 +6322,7 @@
         "animal"
       ],
       "foodGroup": "redMeat",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 1.97,
         "source": "ciqual-2020-21502",
@@ -5788,6 +6363,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.05,
         "source": "ciqual-2020-20039",
@@ -5838,6 +6414,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -5864,6 +6441,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.01,
         "source": "ciqual-2020-13009",
@@ -5904,6 +6482,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.021,
         "source": "ciqual-2020-20031",
@@ -5944,6 +6523,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -5982,6 +6562,7 @@
         "animal"
       ],
       "foodGroup": "oilyFish",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 3.22,
         "source": "ciqual-2020-26051",
@@ -6022,6 +6603,16 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -6051,6 +6642,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "sweet",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.007,
         "source": "ciqual-2020-31034",
@@ -6096,6 +6688,13 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "summer"
+        ]
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -6134,6 +6733,7 @@
         "animal"
       ],
       "foodGroup": "redMeat",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 5.71,
         "source": "ciqual-2020-6254",
@@ -6182,6 +6782,7 @@
         "animal"
       ],
       "foodGroup": "cheese",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 11.7,
         "source": "ciqual-2020-19590",
@@ -6196,6 +6797,54 @@
           "confidence": "estimated"
         }
       },
+      "confidence": "unevaluated"
+    },
+    {
+      "id": "munster",
+      "names": {
+        "fr": "munster",
+        "en": "Munster cheese"
+      },
+      "synonyms": {
+        "fr": [
+          "munster-géromé"
+        ],
+        "en": [
+          "munster"
+        ]
+      },
+      "aisle": "chilled",
+      "unit": "g",
+      "state": "as-sold",
+      "pieceWeightG": null,
+      "densityGPerMl": null,
+      "allergens": [
+        "milk"
+      ],
+      "diets": [
+        "animal"
+      ],
+      "foodGroup": "cheese",
+      "course": {
+        "kind": "cheese",
+        "types": [
+          "soft",
+          "cow"
+        ],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
+      "saturatedFat": {
+        "gPer100g": 18.8,
+        "source": "ciqual-2020-12039",
+        "date": "2026-12-25",
+        "confidence": "sourced"
+      },
+      "thresholds": {},
       "confidence": "unevaluated"
     },
     {
@@ -6225,6 +6874,7 @@
         "animal"
       ],
       "foodGroup": "leanFish",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.45,
         "source": "ciqual-2020-10014",
@@ -6273,6 +6923,7 @@
       ],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -6297,6 +6948,13 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "summer"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 0.025,
         "source": "ciqual-2020-13030",
@@ -6339,6 +6997,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 25.9,
         "source": "ciqual-2020-11048",
@@ -6373,6 +7032,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "plantOil",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 15.2,
         "source": "ciqual-2020-17270",
@@ -6413,6 +7073,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.2,
         "source": "ciqual-2020-20034",
@@ -6453,6 +7114,14 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "winter",
+          "spring"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 0.01,
         "source": "ciqual-2020-13034",
@@ -6473,6 +7142,55 @@
           "confidence": "estimated"
         }
       },
+      "confidence": "unevaluated"
+    },
+    {
+      "id": "ossau-iraty",
+      "names": {
+        "fr": "ossau-iraty",
+        "en": "Ossau-Iraty cheese"
+      },
+      "synonyms": {
+        "fr": [
+          "fromage de brebis",
+          "tomme de brebis"
+        ],
+        "en": [
+          "sheep's cheese"
+        ]
+      },
+      "aisle": "chilled",
+      "unit": "g",
+      "state": "as-sold",
+      "pieceWeightG": null,
+      "densityGPerMl": null,
+      "allergens": [
+        "milk"
+      ],
+      "diets": [
+        "animal"
+      ],
+      "foodGroup": "cheese",
+      "course": {
+        "kind": "cheese",
+        "types": [
+          "hard",
+          "sheep"
+        ],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
+      "saturatedFat": {
+        "gPer100g": 24.4,
+        "source": "ciqual-2020-12119",
+        "date": "2026-12-25",
+        "confidence": "sourced"
+      },
+      "thresholds": {},
       "confidence": "unevaluated"
     },
     {
@@ -6501,6 +7219,7 @@
         "animal"
       ],
       "foodGroup": "cheese",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 20.6,
         "source": "ciqual-2020-12120",
@@ -6534,6 +7253,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.1,
         "source": "ciqual-2020-11014",
@@ -6574,6 +7294,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.063,
         "source": "ciqual-2020-20181",
@@ -6601,6 +7322,13 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "summer"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 0.027,
         "source": "ciqual-2020-13043",
@@ -6649,6 +7377,7 @@
       ],
       "diets": [],
       "foodGroup": "nuts",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 8.4,
         "source": "ciqual-2020-15001",
@@ -6676,6 +7405,14 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "autumn",
+          "winter"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 0.067,
         "source": "ciqual-2020-13037",
@@ -6722,6 +7459,7 @@
       ],
       "diets": [],
       "foodGroup": "starch",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.24,
         "source": "ciqual-2020-9321",
@@ -6753,6 +7491,14 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "autumn",
+          "winter"
+        ]
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -6782,6 +7528,16 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -6820,6 +7576,16 @@
         "animal"
       ],
       "foodGroup": "yoghurt",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 1,
         "source": "ciqual-2020-19593",
@@ -6858,6 +7624,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "starch",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.14,
         "source": "ciqual-2020-53100",
@@ -6890,6 +7657,14 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "summer",
+          "autumn"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 0.038,
         "source": "ciqual-2020-13100",
@@ -6935,6 +7710,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "starch",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -6967,6 +7743,7 @@
         "animal"
       ],
       "foodGroup": "leanFish",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.15,
         "source": "ciqual-2020-26134",
@@ -6998,6 +7775,7 @@
         "pork"
       ],
       "foodGroup": "redMeat",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 3.75,
         "source": "ciqual-2020-28100",
@@ -7044,6 +7822,7 @@
         "pork"
       ],
       "foodGroup": "redMeat",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 1.66,
         "source": "ciqual-2020-40119",
@@ -7079,6 +7858,7 @@
         "pork"
       ],
       "foodGroup": "redMeat",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 3.51,
         "source": "ciqual-2020-28003",
@@ -7125,6 +7905,7 @@
         "pork"
       ],
       "foodGroup": "redMeat",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 4.41,
         "source": "ciqual-2020-28001",
@@ -7169,6 +7950,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "starch",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.038,
         "source": "ciqual-2020-4008",
@@ -7209,6 +7991,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "wholegrain",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.71,
         "source": "ciqual-2020-9340",
@@ -7240,6 +8023,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -7271,6 +8055,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "plantOil",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 7.26,
         "source": "ciqual-2020-17130",
@@ -7315,6 +8100,14 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "summer",
+          "autumn"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 0.13,
         "source": "ciqual-2020-13015",
@@ -7349,6 +8142,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -7382,6 +8176,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.027,
         "source": "ciqual-2020-20132",
@@ -7424,6 +8219,7 @@
         "alcohol"
       ],
       "foodGroup": "drink",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0,
         "source": "ciqual-2020-5214",
@@ -7455,6 +8251,13 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "summer"
+        ]
+      },
       "saturatedFat": {
         "gPer100g": 0.21,
         "source": "ciqual-2020-13019",
@@ -7493,6 +8296,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "starch",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.3,
         "source": "ciqual-2020-9900",
@@ -7524,6 +8328,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "starch",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -7553,6 +8358,7 @@
       ],
       "diets": [],
       "foodGroup": "wholegrain",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 1.13,
         "source": "ciqual-2020-9311",
@@ -7582,6 +8388,52 @@
       "confidence": "unevaluated"
     },
     {
+      "id": "roquefort",
+      "names": {
+        "fr": "roquefort",
+        "en": "Roquefort cheese"
+      },
+      "synonyms": {
+        "fr": [],
+        "en": [
+          "roquefort"
+        ]
+      },
+      "aisle": "chilled",
+      "unit": "g",
+      "state": "as-sold",
+      "pieceWeightG": null,
+      "densityGPerMl": null,
+      "allergens": [
+        "milk"
+      ],
+      "diets": [
+        "animal"
+      ],
+      "foodGroup": "cheese",
+      "course": {
+        "kind": "cheese",
+        "types": [
+          "blue",
+          "sheep"
+        ],
+        "seasons": [
+          "spring",
+          "summer",
+          "autumn",
+          "winter"
+        ]
+      },
+      "saturatedFat": {
+        "gPer100g": 24.9,
+        "source": "ciqual-2020-12500",
+        "date": "2026-12-25",
+        "confidence": "sourced"
+      },
+      "thresholds": {},
+      "confidence": "unevaluated"
+    },
+    {
       "id": "salmon-fillet",
       "names": {
         "fr": "filet de saumon",
@@ -7608,6 +8460,7 @@
         "animal"
       ],
       "foodGroup": "oilyFish",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 2.15,
         "source": "ciqual-2020-26036",
@@ -7641,6 +8494,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0,
         "source": "ciqual-2020-11017",
@@ -7668,6 +8522,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -7703,6 +8558,7 @@
         "animal"
       ],
       "foodGroup": "milk",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 4.8,
         "source": "ciqual-2020-19250",
@@ -7748,6 +8604,7 @@
         "animal"
       ],
       "foodGroup": "leanFish",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.19,
         "source": "ciqual-2020-10021",
@@ -7788,6 +8645,7 @@
         "processed"
       ],
       "foodGroup": "processedMeat",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -7815,6 +8673,7 @@
       ],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.0085,
         "source": "ciqual-2020-11104",
@@ -7851,6 +8710,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.064,
         "source": "ciqual-2020-20059",
@@ -7895,6 +8755,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "legumes",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.23,
         "source": "ciqual-2020-20515",
@@ -7927,6 +8788,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -7960,6 +8822,7 @@
         "animal"
       ],
       "foodGroup": "leanFish",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.28,
         "source": "ciqual-2020-10001",
@@ -8004,6 +8867,14 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "spring",
+          "summer"
+        ]
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -8035,6 +8906,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "other",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 6.23,
         "source": "ciqual-2020-15011",
@@ -8062,6 +8934,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "starch",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.064,
         "source": "ciqual-2020-4101",
@@ -8106,6 +8979,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.47,
         "source": "ciqual-2020-11070",
@@ -8133,6 +9007,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.056,
         "source": "ciqual-2020-20047",
@@ -8188,6 +9063,7 @@
         "animal"
       ],
       "foodGroup": "leanFish",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 1.15,
         "source": "ciqual-2020-27009",
@@ -8237,6 +9113,7 @@
         "animal"
       ],
       "foodGroup": "leanFish",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 1.19,
         "source": "ciqual-2020-26053",
@@ -8284,6 +9161,7 @@
         "animal"
       ],
       "foodGroup": "poultry",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.29,
         "source": "ciqual-2020-36304",
@@ -8328,6 +9206,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 1.84,
         "source": "ciqual-2020-11089",
@@ -8368,6 +9247,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.011,
         "source": "ciqual-2020-20064",
@@ -8404,6 +9284,7 @@
         "animal"
       ],
       "foodGroup": "redMeat",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -8432,6 +9313,7 @@
       ],
       "diets": [],
       "foodGroup": "nuts",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 6.45,
         "source": "ciqual-2020-15005",
@@ -8466,6 +9348,13 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "fruit",
+      "course": {
+        "kind": "dessert",
+        "types": [],
+        "seasons": [
+          "summer"
+        ]
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -8503,6 +9392,7 @@
       ],
       "diets": [],
       "foodGroup": "starch",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.37,
         "source": "ciqual-2020-7000",
@@ -8550,6 +9440,7 @@
       ],
       "diets": [],
       "foodGroup": "starch",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -8580,6 +9471,7 @@
       ],
       "diets": [],
       "foodGroup": "starch",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.37,
         "source": "ciqual-2020-9810",
@@ -8616,6 +9508,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.27,
         "source": "ciqual-2020-20116",
@@ -8654,6 +9547,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "starch",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.2,
         "source": "ciqual-2020-9100",
@@ -8696,6 +9590,7 @@
         "alcohol"
       ],
       "foodGroup": "drink",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -8724,6 +9619,7 @@
       ],
       "diets": [],
       "foodGroup": "seasoning",
+      "course": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -8748,6 +9644,7 @@
       "allergens": [],
       "diets": [],
       "foodGroup": "vegetables",
+      "course": null,
       "saturatedFat": {
         "gPer100g": 0.061,
         "source": "ciqual-2020-20020",

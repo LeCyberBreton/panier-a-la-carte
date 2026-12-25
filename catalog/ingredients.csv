@@ -2,11 +2,13 @@ id,aisle,unit,piece_weight_g,density_g_per_ml,allergens,diets,name_fr,name_en,sy
 aged-goat-cheese,chilled,g,,,milk,animal,fromage de chèvre affiné,aged goat's cheese,crottin|bûchette de chèvre|sainte-maure,goat cheese,as-sold,other,12803,cheese
 almonds,savoury,g,,,nuts,,amandes,almonds,amande,almond,as-sold,grains,15000,nuts
 apple,vegetables,g,,,none,,pomme,apple,,,raw,other,13039,fruit
+apple-compote,sweet,g,,,none,processed,compote de pommes,apple compote,compote sans sucres ajoutés,applesauce,as-sold,other,13151,fruit
 apricot,vegetables,g,,,none,,abricot,apricot,,,raw,other,13000,fruit
 artichoke,vegetables,g,,,none,,artichaut,globe artichoke,,artichoke,raw,other,20052,vegetables
 avocado,vegetables,g,,,none,,avocat,avocado,,,raw,other,13004,vegetables
 banana,vegetables,g,,,none,,banane,banana,,,raw,other,13005,fruit
 basil,vegetables,g,,,none,,basilic frais,fresh basil,basilic,basil,raw,other,11033,seasoning
+beaufort,chilled,g,,,milk,animal,beaufort,Beaufort cheese,,beaufort,as-sold,other,12105,cheese
 beef-steak,meatFish,g,,,none,meat|animal,steak de bœuf,beef steak,bifteck|rumsteck|entrecôte,sirloin|rump steak,raw,other,6201,redMeat
 beetroot,vegetables,g,,,none,,betterave rouge,beetroot,betterave,beet,raw,other,20091,vegetables
 belgian-endive,vegetables,g,,,none,,endive,Belgian endive,chicon,chicory|witloof,raw,other,20026,vegetables
@@ -14,9 +16,11 @@ bell-pepper,vegetables,g,,,none,,poivron,bell pepper,,pepper|capsicum,raw,other,
 black-olives,savoury,g,,,none,,olives noires,black olives,olive noire|olives,olives,as-sold,other,,other
 black-pepper,savoury,g,,,none,,poivre noir moulu,ground black pepper,poivre,pepper,as-sold,other,11015,seasoning
 blackcurrants,vegetables,g,,,none,,cassis,blackcurrants,,blackcurrant,raw,other,13007,fruit
+bleu-d-auvergne,chilled,g,,,milk,animal,bleu d'Auvergne,Bleu d'Auvergne cheese,fromage bleu,blue cheese,as-sold,other,12521,cheese
 blueberries,vegetables,g,,,none,,myrtilles,blueberries,bleuets,bilberries,raw,other,13028,fruit
 bok-choy,vegetables,g,,,none,,pak-choï,bok choy,chou chinois|pak choi,pak choi,raw,other,20167,vegetables
 braising-beef,meatFish,g,,,none,meat|animal,bœuf à braiser (paleron),braising beef (chuck),paleron|bœuf bourguignon,chuck steak|stewing beef,raw,other,6270,redMeat
+brie,chilled,g,,,milk,animal,brie,brie,coulommiers,,as-sold,other,12020,cheese
 broccoli,vegetables,g,,,none,,brocoli,broccoli,,,raw,other,20057,vegetables
 brown-rice,savoury,g,,,none,,riz complet,brown rice,,wholegrain rice,dry,grains,9102,wholegrain
 brussels-sprouts,vegetables,g,,,none,,choux de Bruxelles,Brussels sprouts,,,raw,other,20058,vegetables
@@ -31,6 +35,7 @@ canned-chickpeas,savoury,g,,,none,,pois chiches en conserve,canned chickpeas,poi
 canned-lentils,savoury,g,,,none,,lentilles en conserve,canned lentils,lentilles en boîte,tinned lentils,canned,grains,20510,legumes
 canned-sardines,savoury,g,,,fish,fish|animal,sardines à l'huile d'olive en conserve,"sardines in olive oil, tinned",sardines en boîte,canned sardines,canned,other,26040,oilyFish
 canned-tuna,savoury,g,,,fish,fish|animal,thon au naturel en conserve,"tuna in spring water, tinned",thon en boîte,canned tuna|tinned tuna,canned,other,,leanFish
+cantal,chilled,g,,,milk,animal,cantal,Cantal cheese,,cantal,as-sold,other,12723,cheese
 carrot,vegetables,g,,,none,,carotte,carrot,,,raw,other,20009,vegetables
 cauliflower,vegetables,g,,,none,,chou-fleur,cauliflower,,,raw,other,20016,vegetables
 celeriac,vegetables,g,,,celery,,céleri-rave,celeriac,céleri boule,celery root,raw,other,20055,vegetables
@@ -63,6 +68,7 @@ fennel,vegetables,g,,,none,,fenouil,fennel,,,raw,other,20028,vegetables
 feta,chilled,g,,,milk,animal,feta,feta,,feta cheese,as-sold,other,12066,cheese
 firm-tofu,chilled,g,,,soy,,tofu ferme,firm tofu,tofu nature,plain tofu,as-sold,grains,20904,plantProtein
 fresh-sardines,meatFish,g,,,fish,fish|animal,sardines fraîches,fresh sardines,sardines,sardines,raw,other,26065,oilyFish
+fromage-blanc,chilled,g,,,milk,animal,fromage blanc,fromage blanc,faisselle,fresh white cheese,as-sold,other,19646,yoghurt
 garlic,vegetables,g,,,none,,ail,garlic,gousse d'ail,garlic clove,raw,other,11000,seasoning
 ginger,vegetables,g,,,none,,gingembre frais,fresh ginger,gingembre,ginger root,raw,other,11074,seasoning
 gluten-free-bread-mix,savoury,g,,,unknown,processed,préparation pour pain sans gluten,gluten-free bread mix,farine pour pain sans gluten|mix pain sans gluten,gluten-free bread flour,as-sold,grains,,starch
@@ -92,6 +98,7 @@ maple-syrup,sweet,g,,,none,,sirop d'érable,maple syrup,,,as-sold,other,31034,sw
 melon,vegetables,g,,,none,,melon,melon,cantaloup|charentais,cantaloupe,raw,other,13026,fruit
 minced-beef,meatFish,g,,,none,meat|animal,bœuf haché,minced beef,steak haché|boeuf haché,ground beef|beef mince,raw,other,6254,redMeat
 mozzarella,chilled,g,,,milk,animal,mozzarella au lait de vache,cow's milk mozzarella,mozzarella,mozzarella,as-sold,other,19590,cheese
+munster,chilled,g,,,milk,animal,munster,Munster cheese,munster-géromé,munster,as-sold,other,12039,cheese
 mussels,meatFish,g,,,molluscs,fish|animal,moules,mussels,moule,mussel,raw,other,10014,leanFish
 mustard,savoury,g,,,mustard|sulphites,,moutarde de Dijon,Dijon mustard,moutarde|moutarde forte,mustard,as-sold,other,,seasoning
 nectarine,vegetables,g,,,none,,nectarine,nectarine,brugnon,,raw,other,13030,fruit
@@ -99,6 +106,7 @@ nutmeg,savoury,g,,,none,,noix de muscade,nutmeg,muscade,,as-sold,other,11048,sea
 olive-oil,savoury,ml,,0.91,none,,huile d'olive,olive oil,,,as-sold,other,17270,plantOil
 onion,vegetables,g,,,none,,oignon,onion,,,raw,other,20034,vegetables
 orange,vegetables,g,,,none,,orange,orange,,,raw,other,13034,fruit
+ossau-iraty,chilled,g,,,milk,animal,ossau-iraty,Ossau-Iraty cheese,fromage de brebis|tomme de brebis,sheep's cheese,as-sold,other,12119,cheese
 parmesan,chilled,g,,,milk,animal,parmesan,parmesan,parmigiano reggiano,parmigiano,as-sold,other,12120,cheese
 parsley,vegetables,g,,,none,,persil,parsley,persil plat|persil frisé,flat-leaf parsley|curly parsley,raw,other,11014,seasoning
 parsnip,vegetables,g,,,none,,panais,parsnip,,,raw,other,20181,vegetables
@@ -129,6 +137,7 @@ redcurrants,vegetables,g,,,none,,groseilles,redcurrants,groseille,redcurrant,raw
 rice-vermicelli,savoury,g,,,none,,vermicelles de riz,rice vermicelli,nouilles de riz,rice noodles,dry,grains,9900,starch
 risotto-rice,savoury,g,,,none,,riz rond pour risotto,risotto rice,riz arborio,arborio rice,dry,grains,,starch
 rolled-oats,savoury,g,,,gluten,,flocons d'avoine,rolled oats,avoine,oats|porridge oats,dry,grains,9311,wholegrain
+roquefort,chilled,g,,,milk,animal,roquefort,Roquefort cheese,,roquefort,as-sold,other,12500,cheese
 salmon-fillet,meatFish,g,,,fish,fish|animal,filet de saumon,salmon fillet,saumon,salmon,raw,other,26036,oilyFish
 salt,savoury,g,,,none,,sel,salt,sel fin|sel de mer,table salt|sea salt,as-sold,other,11017,seasoning
 shallot,vegetables,g,,,none,,échalote,shallot,,,raw,other,20097,vegetables

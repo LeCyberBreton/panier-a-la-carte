@@ -10,6 +10,8 @@ const NO_OWN_FIELDS = {
   unit: null,
   pieceWeightG: null,
   densityGPerMl: null,
+  category: null,
+  cheeseTypes: [],
 };
 
 // The newest record that corrects a catalogue ingredient, deleted ones too.
@@ -60,15 +62,16 @@ async function dropLimit(table, now, entry, subgroup) {
 }
 
 async function addOwn(table, now, input) {
-  const { name, aisle, unit, pieceWeightG, densityGPerMl } = input;
   const record = newRecord(
     {
       baseId: null,
-      name,
-      aisle,
-      unit,
-      pieceWeightG: pieceWeightG ?? null,
-      densityGPerMl: densityGPerMl ?? null,
+      name: input.name,
+      aisle: input.aisle,
+      unit: input.unit,
+      pieceWeightG: input.pieceWeightG ?? null,
+      densityGPerMl: input.densityGPerMl ?? null,
+      category: input.category ?? null,
+      cheeseTypes: input.cheeseTypes ?? [],
       thresholds: {},
     },
     { now },
@@ -123,7 +126,7 @@ export function createCustomIngredientRepository(
     resetLimit: (entry, subgroup) =>
       inTransaction(() => dropLimit(table, now, entry, subgroup)),
 
-    /** Changes the text fields of an ingredient of the user's own. */
+    /** Changes the fields, such as the category (CAT-08), of an ingredient of the user's own. */
     updateOwn: (id, fields) => change(id, () => fields),
     remove,
     restore,

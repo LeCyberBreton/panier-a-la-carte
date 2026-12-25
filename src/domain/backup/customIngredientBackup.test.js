@@ -13,6 +13,8 @@ const record = (extra = {}) => ({
   pieceWeightG: null,
   densityGPerMl: null,
   thresholds: { gos: { limitG: 4 }, lactose: { free: true } },
+  category: "cheese",
+  cheeseTypes: ["soft"],
   createdAt: time,
   updatedAt: time,
   deletedAt: null,
@@ -38,6 +40,14 @@ describe("the personal ingredients in a backup (CAT-07)", () => {
     ]);
   });
 
+  it("reads one saved before the categories (CAT-08)", () => {
+    const { category, cheeseTypes, ...older } = record();
+    expect([category, cheeseTypes]).toEqual(["cheese", ["soft"]]);
+    expect(read(older).backup.tables.customIngredient).toEqual([
+      record({ category: null, cheeseTypes: [] }),
+    ]);
+  });
+
   it("points at a limit that is not valid", () => {
     const cases = [
       { thresholds: { sugar: { limitG: 1 } } },
@@ -46,6 +56,8 @@ describe("the personal ingredients in a backup (CAT-07)", () => {
       { thresholds: [] },
       { unit: "cup" },
       { aisle: "garage" },
+      { category: "starter" },
+      { cheeseTypes: ["moon"] },
     ];
     for (const change of cases) {
       const result = read(record(change));

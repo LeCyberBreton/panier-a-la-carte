@@ -67,8 +67,7 @@ ROLES = (
     "protein",
     "other",
 )
-# Where a value comes from decides its confidence: an estimate is never
-# "sourced".
+# The kind of source decides the confidence: an estimate is not "sourced".
 SOURCE_KINDS = {
     "publication": "sourced",
     "table": "sourced",
@@ -139,6 +138,10 @@ FILES = {
     "saturated_fat": (
         "saturated-fat.csv",
         ("ingredient", "g_per_100g", "source", "date"),
+    ),
+    "courses": (
+        "courses.csv",
+        ("ingredient", "course", "cheese_types", "seasons"),
     ),
     "substitutions": (
         "substitutions.csv",

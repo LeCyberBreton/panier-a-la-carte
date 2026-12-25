@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 import { entryName } from "../../domain/ingredients/resolve.js";
+import { isCourse } from "../../domain/menus/courses.js";
 import styles from "./Menus.module.css";
 
 /**
@@ -19,7 +20,8 @@ export function useExtraName(byId) {
 }
 
 /**
- * The complements of the balance proposed to a slot, each to untick (M2).
+ * The complements of the balance proposed to a slot, each to untick (M2). The
+ * cheese and the dessert are chosen apart (SlotCourses).
  * @param {{slot: object, byId: Map<string, object>,
  *   set: (changes: object) => void}} props The slot, the ingredients and
  *   how to change the slot.
@@ -27,7 +29,7 @@ export function useExtraName(byId) {
 export function SlotExtras({ slot, byId, set }) {
   const { t } = useTranslation();
   const name = useExtraName(byId);
-  const extras = slot.extras ?? [];
+  const extras = (slot.extras ?? []).filter((extra) => !isCourse(extra));
   if (extras.length === 0 || slot.state === "noMeal" || slot.freeText) {
     return null;
   }

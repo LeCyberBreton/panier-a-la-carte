@@ -78,6 +78,17 @@ describe("what a week needs to be bought (CRS-01, REC-30)", () => {
     expect(of(needs, "bean").quantity).toBe(37.5);
   });
 
+  it("buys no cheese or dessert for a meal whose dish was taken out", () => {
+    const made = base();
+    const extras = [
+      { kind: "cheese", ingredientId: "nut", quantity: 30, off: false },
+    ];
+    made.slots[3] = { ...made.slots[3], extras };
+    expect(of(weekNeeds(made, context), "nut").quantity).toBe(30);
+    made.slots[3] = { ...made.slots[3], recipeId: null, state: "toFill" };
+    expect(of(weekNeeds(made, context), "nut")).toBeUndefined();
+  });
+
   it("leaves out the days before the first one that counts", () => {
     const later = base();
     later.slots[5] = { ...later.slots[5], recipeId: "salad", guests: ["lou"] };

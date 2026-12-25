@@ -532,6 +532,12 @@
         "title": "Vie privée",
         "lead": "Ce que vous enregistrez reste sur votre appareil. L’éditeur n’y a pas accès."
       }
+    },
+    "cheese": {
+      "label": "Proposer du fromage au déjeuner et au dîner",
+      "note": "Vaut pour les prochains repas proposés. Les repas déjà choisis gardent leur fromage.",
+      "paste": "Pâtes proposées",
+      "milk": "Laits proposés"
     }
   },
   "shopping": {
@@ -1145,7 +1151,27 @@
       "cooked": "Poids cuit et égoutté",
       "canned": "Poids égoutté, sorti de la boîte"
     },
-    "lead": "Ce que contient chaque aliment, et d’où vient l’information."
+    "lead": "Ce que contient chaque aliment, et d’où vient l’information.",
+    "cheese": {
+      "soft": "Pâte molle",
+      "hard": "Pâte dure",
+      "blue": "Bleu",
+      "cow": "Vache",
+      "goat": "Chèvre",
+      "sheep": "Brebis"
+    },
+    "category": {
+      "label": "Catégorie",
+      "none": "Aucune",
+      "cheese": "Fromage",
+      "yoghurt": "Yaourt",
+      "fruit": "Fruit",
+      "dessert": "Autre dessert",
+      "paste": "Pâte",
+      "milk": "Lait",
+      "unknown": "Je ne sais pas",
+      "note": "Les menus pourront le proposer après le plat, sauf à une personne qui a une allergie, un régime ou des FODMAP à limiter : ses allergènes et ses limites ne sont pas tous connus."
+    }
   },
   "trial": {
     "title": "Essai de portion",
@@ -1783,8 +1809,14 @@
     "chooseShort": "Choisir",
     "mealBack": "Remettre ce repas",
     "moreChoices": "Plus de choix",
-    "moreChoicesSummary": "Temps, pique-nique, autre plat",
+    "moreChoicesSummary": "Fromage, dessert, temps, autre plat",
     "dayTimes": "Temps de ce jour",
+    "course": {
+      "cheese": "Fromage",
+      "dessert": "Dessert",
+      "none": "Aucun",
+      "settings": "Choisir les fromages proposés"
+    },
     "removeMeals": "Supprimer des repas",
     "removeHelp": "Cochez les repas à supprimer.",
     "removeWeek": "Toute la semaine",

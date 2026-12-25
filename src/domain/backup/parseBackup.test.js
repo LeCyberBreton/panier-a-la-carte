@@ -25,6 +25,8 @@ const setting = (extra = {}) => ({
   priceEntry: true,
   openFolds: [],
   fridgeFoods: [],
+  cheeseInMenus: true,
+  skippedCheeses: [],
   cookingAwake: true,
   cookingAloud: false,
   createdAt: time,
@@ -102,6 +104,8 @@ describe("parseBackup", () => {
       suspendedProjectRecipes,
       backdrop,
       skippedMeals,
+      cheeseInMenus,
+      skippedCheeses,
       ...older
     } = setting();
     const result = parse(file({ tables: { settings: [older] } }));
@@ -112,7 +116,16 @@ describe("parseBackup", () => {
       suspendedProjectRecipes,
       backdrop,
       skippedMeals,
-    ]).toEqual([null, true, [], "subtle", []]);
+      cheeseInMenus,
+      skippedCheeses,
+    ]).toEqual([null, true, [], "subtle", [], true, []]);
+  });
+
+  it("reads the cheeses unticked, and refuses unknown ones (MEN-35)", () => {
+    const read = (skippedCheeses) =>
+      parse(file({ tables: { settings: [setting({ skippedCheeses })] } }));
+    expect(read(["goat"]).ok).toBe(true);
+    expect(read(["moon"]).ok).toBe(false);
   });
 
   it("reads the meals skipped, and refuses unknown ones (MEN-32)", () => {
