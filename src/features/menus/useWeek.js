@@ -12,11 +12,11 @@ import { useResource } from "../shopping/useResource.js";
  * @param {{weeks: object, people: object, settings: object,
  *   monday: string}} props The repositories and the Monday.
  * @returns {object} As useResource: value {week, savedSlots, planned,
- *   everyone, limits, budget, landmarks, cheese, past}, run…
+ *   everyone, eaters, limits, budget, landmarks, cheese, past}, run…
  */
 export function useWeek({ weeks, people, settings, monday }) {
   const load = useCallback(async () => {
-    const [saved, everyone, limits, planned, budget, landmarks, cheese] =
+    const [saved, everyone, limits, planned, budget, landmarks, cheese, told] =
       await Promise.all([
         weeks.forMonday(monday),
         people.all(),
@@ -26,6 +26,8 @@ export function useWeek({ weeks, people, settings, monday }) {
         // The signs of the foods to watch go with the landmarks (J10).
         settings.getLandmarks?.() ?? true,
         settings.getCheese?.(),
+        // How many eat, when nobody is in the household yet (DIS-06).
+        settings.getFridgePeople?.(),
       ]);
     const past = saved ? [] : await weeks.before(monday);
     const savedSlots = saved?.slots;
@@ -34,7 +36,7 @@ export function useWeek({ weeks, people, settings, monday }) {
       slots: plannedSlots(savedSlots, planned),
     };
     const read = { everyone, limits, planned, budget, landmarks, cheese, past };
-    return { week, savedSlots, ...read };
+    return { week, savedSlots, eaters: told ?? null, ...read };
   }, [weeks, people, settings, monday]);
   return useResource(load);
 }

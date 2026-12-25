@@ -1,7 +1,7 @@
 /* The parts of the shopping screens drawn for simplicity (SIM). */
 
-/* The line under the title of a list: where it stands, then its actions as
-   icons, which go under it with enlarged text. */
+/* The line under the title of a list: where it stands, then its actions, which
+   go together under it when they do not fit beside it. */
 .bar {
   display: flex;
   flex-wrap: wrap;
@@ -14,7 +14,21 @@
   min-width: 0;
 }
 
-.state > * {
+/* Beside a button with words: a long sentence takes its own line. */
+.whole {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.state > *,
+.whole > * {
   margin: 0;
 }
 

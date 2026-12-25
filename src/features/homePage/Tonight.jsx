@@ -5,16 +5,21 @@ import { servedRecipeId } from "../../domain/menus/leftovers.js";
 import { mealAmount } from "../../domain/menus/mealAmount.js";
 import { today } from "../../domain/menus/today.js";
 import { slotOf } from "../../domain/menus/week.js";
-import { recipeAddress } from "../../domain/recipes/recipeAddress.js";
+import {
+  amountFor,
+  recipeAddress,
+} from "../../domain/recipes/recipeAddress.js";
 import { LinkCard } from "../../ui/components/Card.jsx";
 import { Moon } from "../../ui/icons/index.js";
 import { useWeek } from "../menus/useWeek.js";
 import styles from "./Home.module.css";
 
 // The dinner of today: its name and where it leads, the recipe to cook for
-// those who eat, or the meal when it has none; "free" when nothing is chosen yet.
-function dinnerOf({ week, everyone, planned }, monday, recipeOf) {
-  const free = everyone.length > 0 && planned.includes("dinner");
+// those who eat, or the meal when it has none; "free" when nothing is chosen
+// yet. With nobody in the household, it is for the number told with the
+// leftovers (DIS-06).
+function dinnerOf({ week, everyone, planned, eaters }, monday, recipeOf) {
+  const free = planned.includes("dinner");
   if (!week) {
     return { free };
   }
@@ -25,7 +30,8 @@ function dinnerOf({ week, everyone, planned }, monday, recipeOf) {
   }
   const recipe = recipeOf(servedRecipeId(week.slots, index));
   if (recipe) {
-    const amount = mealAmount(week.slots, index, everyone);
+    const told = eaters ? amountFor(eaters) : null;
+    const amount = mealAmount(week.slots, index, everyone) ?? told;
     return { title: recipe.title, href: recipeAddress(recipe.id, amount) };
   }
   return slot.freeText
@@ -35,8 +41,8 @@ function dinnerOf({ week, everyone, planned }, monday, recipeOf) {
 
 /**
  * What is for dinner today, if a dish is chosen: one tap opens its recipe
- * (A13). Else the way to cook with what is left (2.8), once someone is in the
- * household and dinners are planned.
+ * (A13). Else the way to cook with what is left (2.8), from the first day, as
+ * long as dinners are planned.
  * @param {{weeks: object, people: object, settings: object,
  *   recipeOf: (id: string|null) => object|undefined}} props The repositories,
  *   and the recipe of an identifier.

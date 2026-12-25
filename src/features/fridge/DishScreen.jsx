@@ -3,20 +3,20 @@ import { useTranslation } from "react-i18next";
 import { dishNeeds } from "../../domain/fridge/needs.js";
 import { splitLines } from "../../domain/fridge/ideas.js";
 import { mealAmount } from "../../domain/menus/mealAmount.js";
-import { recipeAddress } from "../../domain/recipes/recipeAddress.js";
+import {
+  amountFor,
+  recipeAddress,
+} from "../../domain/recipes/recipeAddress.js";
 import { BackLink } from "../../ui/components/BackLink.jsx";
 import { Button, ButtonLink } from "../../ui/components/Button.jsx";
 import { Card } from "../../ui/components/Card.jsx";
 import { Dock } from "../../ui/components/Dock.jsx";
-import { Lead } from "../../ui/components/Lead.jsx";
 import { BookOpen, Moon, Plus } from "../../ui/icons/index.js";
+import { DishFacts } from "./DishFacts.jsx";
 import { DishLines } from "./DishLines.jsx";
 import styles from "./Fridge.module.css";
 import { Told } from "./Told.jsx";
 import { useDishActions } from "./useDishActions.js";
-
-// Between the parts of a summary, in every language.
-const SEPARATOR = " · ";
 
 // What to buy, and the way to put it on a list (DIS-04).
 function Missing({ needs, added, onAdd, onUndo }) {
@@ -61,7 +61,8 @@ function AtHome({ parts, complete, needsOf, nameOf }) {
 function Cook({ recipe, fridge, onCook }) {
   const { t } = useTranslation();
   const { dinner, context } = fridge;
-  const amount = mealAmount([dinner], 0, [...context.people.values()]);
+  const everyone = [...context.people.values()];
+  const amount = mealAmount([dinner], 0, everyone) ?? amountFor(fridge.eaters);
   return (
     <Dock>
       {dinner.planned ? (
@@ -91,27 +92,23 @@ function Cook({ recipe, fridge, onCook }) {
  */
 export function DishScreen({ fridge, foods, recipe, ...rest }) {
   const { t } = useTranslation();
-  const { context, dinner, pantry, nameOf, labelOf } = fridge;
+  const { context, dinner, pantry, nameOf, labelOf, eaters } = fridge;
   const parts = splitLines(recipe, foods, pantry);
   const needsOf = (lines) =>
-    dishNeeds(lines, recipe, dinner.guests, context.people).map((need) => ({
-      ...need,
-      label: labelOf(need.ingredientId),
-      aisle: context.byId.get(need.ingredientId)?.aisle ?? null,
-    }));
+    dishNeeds(lines, recipe, dinner.guests, context.people, eaters).map(
+      (need) => ({
+        ...need,
+        label: labelOf(need.ingredientId),
+        aisle: context.byId.get(need.ingredientId)?.aisle ?? null,
+      }),
+    );
   const missing = needsOf(parts.missing);
   const actions = useDishActions({ fridge, recipe, missing, ...rest });
-  const people = dinner.guests.length || recipe.servings;
-  const times = { prep: recipe.prepMinutes, cook: recipe.cookMinutes };
-  const facts = [
-    t("fridge.people", { count: people }),
-    t("recipes.sheet.times", times),
-  ];
   return (
     <>
       <BackLink href="#/fridge/ideas">{t("fridge.ideas")}</BackLink>
       <h1 className={styles.title}>{recipe.title}</h1>
-      <Lead>{facts.join(SEPARATOR)}</Lead>
+      <DishFacts {...{ recipe, fridge, actions }} />
       {actions.error && <p role="alert">{t("shopping.error.save")}</p>}
       {missing.length > 0 && (
         <Missing
