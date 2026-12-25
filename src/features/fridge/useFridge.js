@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { fridgeFoods } from "../../domain/fridge/foods.js";
@@ -32,6 +32,22 @@ function useNames(byId) {
   }, [byId, t, i18n.resolvedLanguage]);
 }
 
+// How many eat until it is told, as on the first day (A14).
+const FIRST_PEOPLE = 2;
+
+// How many eat when nobody is in the household (DIS-06): what was just told,
+// else what was told last time.
+function useEaters(settings, saved, dinner) {
+  const [told, setTold] = useState(null);
+  const eaters = told ?? saved ?? FIRST_PEOPLE;
+  const keepEaters = async () => {
+    if (dinner.guests.length === 0) {
+      await settings.setFridgePeople(eaters);
+    }
+  };
+  return { eaters, setEaters: setTold, keepEaters };
+}
+
 // The dinner of today: who eats, and the dish it would replace.
 function dinnerOf({ value, recipeOf }, index) {
   const { week, everyone, planned } = value;
@@ -55,10 +71,12 @@ function dinnerOf({ value, recipeOf }, index) {
  * @param {object} repositories The repositories of the menus.
  * @returns {{ready: boolean, error: string|null, foods: object[],
  *   saved: string[], pantry: string[], context: object|null,
- *   week: object|null, dinner: object|null, day: string, monday: string,
+ *   week: object|null, dinner: object|null, eaters: number,
+ *   setEaters: (people: number) => void, keepEaters: () => Promise<void>, day: string, monday: string,
  *   index: number, nameOf: (id: string) => string,
  *   labelOf: (id: string) => string, run: Function}} `ready`
- *   once everything is read; labelOf is nameOf with a capital.
+ *   once everything is read; `eaters` is how many eat when nobody is in the
+ *   household, kept once the dish is chosen (DIS-06); labelOf is nameOf with a capital.
  */
 export function useFridge(repositories) {
   const { settings } = repositories;
@@ -82,14 +100,16 @@ export function useFridge(repositories) {
     alone.sort((a, b) => a.name.localeCompare(b.name, language));
     return [...all.filter(({ grouped }) => grouped), ...alone];
   }, [context, kept.value, named, language]);
+  const dinner = context ? dinnerOf(planning, index) : null;
+  const eaters = useEaters(settings, value?.eaters, dinner);
   return {
-    ...{ day, monday, index, context, foods, nameOf, labelOf },
+    ...{ day, monday, index, context, foods, nameOf, labelOf, dinner },
+    ...eaters,
     ready: Boolean(context && kept.value),
     error: planning.error ?? kept.error,
     saved: kept.value?.saved ?? [],
     pantry: kept.value?.pantry ?? [],
     week: value?.week ?? null,
-    dinner: context ? dinnerOf(planning, index) : null,
     run: planning.run,
   };
 }

@@ -109,7 +109,8 @@ function plannedMealSettings(table, write) {
   };
 }
 
-// The foods last ticked to cook with what is left (DIS-01).
+// The foods last ticked to cook with what is left (DIS-01), and for how many
+// when nobody is in the household yet (DIS-06).
 function fridgeSettings(table, write) {
   return {
     /** @returns {Promise<string[]>} The foods ticked last time. */
@@ -119,6 +120,14 @@ function fridgeSettings(table, write) {
 
     /** @param {string[]} fridgeFoods The foods ticked. */
     setFridgeFoods: (fridgeFoods) => write({ fridgeFoods }),
+
+    /** @returns {Promise<number|null>} How many eat, or null if never told. */
+    async getFridgePeople() {
+      return (await table.get(SETTINGS_ID))?.fridgePeople ?? null;
+    },
+
+    /** @param {number} fridgePeople How many eat. */
+    setFridgePeople: (fridgePeople) => write({ fridgePeople }),
   };
 }
 

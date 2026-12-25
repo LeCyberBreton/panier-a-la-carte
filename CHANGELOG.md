@@ -5,6 +5,19 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+### Added
+
+- "Cook what I have left" is on the home page from the first day, before anyone is in the
+  household, as long as dinners are planned.
+- With nobody in the household, a dish chosen from the foods left asks for how many people, with
+  "−" and "+" (DIS-06): what is missing, the recipe opened from "Tonight" and its cooking follow.
+  Two at first, then the number of last time, which is in the backups; older backups still open.
+  The first day still asks its questions. No database change.
+
+### Changed
+
+- "Send the list" shows its words next to its icon, the ones the other phone asks to tap.
+
 ## [0.11.0] - 2026-12-25
 
 ### Added

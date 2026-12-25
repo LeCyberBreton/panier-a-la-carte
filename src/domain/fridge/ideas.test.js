@@ -145,9 +145,14 @@ describe("the lines of a dish", () => {
       ["lou", person("lou")],
       ["kim", person("kim", { coefficient: 0.6 })],
     ]);
-    const amounts = (guests) =>
-      dishNeeds(lines, { servings: 4 }, guests, people).map((n) => n.quantity);
+    const amounts = (guests, eaters) =>
+      dishNeeds(lines, { servings: 4 }, guests, people, eaters).map(
+        (n) => n.quantity,
+      );
     expect(amounts(["lou", "kim"])).toEqual([160, 2]);
     expect(amounts([])).toEqual([400, 4]);
+    // With nobody known, for the number told (DIS-06).
+    expect(amounts([], 1)).toEqual([100, 1]);
+    expect(amounts(["lou", "kim"], 1)).toEqual([160, 2]);
   });
 });

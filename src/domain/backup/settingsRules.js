@@ -3,6 +3,7 @@ import { DEFAULT_THRESHOLD } from "../prices/alerts.js";
 import { DEFAULT_TOLERANCE } from "../prices/checkout.js";
 import { CHEESE_TYPES } from "../ingredients/courses.js";
 import { isSkippedMeals } from "../menus/plannedMeals.js";
+import { PEOPLE } from "../recipes/portions.js";
 import { isDayLimits } from "./weekRules.js";
 
 const isText = (value) => typeof value === "string" && value.trim() !== "";
@@ -10,6 +11,8 @@ const isOneOf = (values) => (value) => values.includes(value);
 const orNull = (isValid) => (value) => value === null || isValid(value);
 const isAmount = (value) => Number.isFinite(value) && value > 0;
 const isCents = (value) => Number.isInteger(value) && value >= 0;
+const isPeople = (value) =>
+  Number.isInteger(value) && value >= PEOPLE.least && value <= PEOPLE.most;
 const isFlag = (value) => typeof value === "boolean";
 const isTextList = (value) => Array.isArray(value) && value.every(isText);
 const isTime = (value) =>
@@ -35,6 +38,7 @@ export const SETTINGS_RULES = {
   priceEntry: isFlag,
   openFolds: isTextList,
   fridgeFoods: isTextList,
+  fridgePeople: orNull(isPeople),
   cookingAwake: isFlag,
   cookingAloud: isFlag,
 };
@@ -57,6 +61,7 @@ export const SETTINGS_DEFAULTS = {
   priceEntry: true,
   openFolds: [],
   fridgeFoods: [],
+  fridgePeople: null,
   cookingAwake: true,
   cookingAloud: false,
 };

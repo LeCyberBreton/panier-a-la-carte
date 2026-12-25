@@ -150,6 +150,14 @@ describe("the foods ticked to cook with what is left (DIS-01)", () => {
     await settings.setFridgeFoods(["carrot", "cheese"]);
     expect(await settings.getFridgeFoods()).toEqual(["carrot", "cheese"]);
   });
+
+  it("remember for how many, once told (DIS-06)", async () => {
+    const { database } = await open();
+    const settings = createSettingsRepository(database);
+    expect(await settings.getFridgePeople()).toBeNull();
+    await settings.setFridgePeople(1);
+    expect(await settings.getFridgePeople()).toBe(1);
+  });
 });
 
 describe("the meals planned (MEN-32)", () => {

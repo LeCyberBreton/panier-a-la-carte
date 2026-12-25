@@ -1,7 +1,6 @@
-import { PEOPLE } from "../../domain/recipes/portions.js";
 import { Card } from "../../ui/components/Card.jsx";
-import { Stepper } from "../../ui/components/Stepper.jsx";
 import { ForMeals } from "./ForMeals.jsx";
+import { HowManyEat } from "./HowManyEat.jsx";
 import cards from "./RecipeList.module.css";
 import { LineQuantity } from "./LineQuantity.jsx";
 import styles from "./Recipes.module.css";
@@ -34,20 +33,9 @@ export function Portions({ recipe, entries, amount, onPeople }) {
   const { people, portions, meals } = amount;
   return (
     <>
-      <Card as="section" className={cards.block}>
-        <h2>{t("recipes.sheet.forHowMany")}</h2>
-        <Stepper
-          lessLabel={t("recipes.sheet.lessPeople")}
-          moreLabel={t("recipes.sheet.morePeople")}
-          onLess={() => onPeople(people - 1)}
-          onMore={() => onPeople(people + 1)}
-          atLeast={people <= PEOPLE.least}
-          atMost={people >= PEOPLE.most}
-        >
-          {t("recipes.sheet.people", { count: people })}
-        </Stepper>
+      <HowManyEat people={people} onPeople={onPeople}>
         <ForMeals meals={meals} />
-      </Card>
+      </HowManyEat>
       <Card as="section" className={cards.block}>
         <h2>{t("recipes.sheet.ingredients")}</h2>
         <Lines recipe={recipe} entries={entries} people={portions} />

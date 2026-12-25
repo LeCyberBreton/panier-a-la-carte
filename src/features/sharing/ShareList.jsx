@@ -6,8 +6,9 @@ import { ListCode } from "./codes/ListCode.jsx";
 import { createSender } from "./sendList.js";
 import { SyncHelp } from "./SyncHelp.jsx";
 import { BottomSheet } from "../../ui/BottomSheet.jsx";
+import { Button } from "../../ui/components/Button.jsx";
 import { Fold } from "../../ui/components/Fold.jsx";
-import { IconAction } from "../../ui/components/IconAction.jsx";
+import { Share2 } from "../../ui/icons/index.js";
 import styles from "./Sharing.module.css";
 
 const WAYS = [
@@ -68,7 +69,8 @@ function ShareSheet({ sharing, listId, onClose }) {
 }
 
 /**
- * The button that sends a list to another phone: with a code to scan (JSN-50),
+ * The button that sends a list to another phone. Its words show, as the other
+ * phone asks to tap them (SIM-13). It sends with a code to scan (JSN-50),
  * or as a file, through the share
  * menu or as a text to paste (JSN-01, JSN-02, JSN-07), chosen in a sheet.
  * @param {{sharing: object, listId: string}} props The repository of shared
@@ -79,13 +81,15 @@ export function ShareList({ sharing, listId }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <IconAction
-        kind="share"
-        label={t("share.title")}
+      <Button
+        compact
+        icon={Share2}
         aria-haspopup="dialog"
         data-tour="shopping-share"
         onClick={() => setOpen(true)}
-      />
+      >
+        {t("share.title")}
+      </Button>
       {open && (
         <ShareSheet
           sharing={sharing}

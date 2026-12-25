@@ -25,6 +25,7 @@ const setting = (extra = {}) => ({
   priceEntry: true,
   openFolds: [],
   fridgeFoods: [],
+  fridgePeople: null,
   cheeseInMenus: true,
   skippedCheeses: [],
   cookingAwake: true,

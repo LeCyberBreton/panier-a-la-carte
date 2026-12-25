@@ -201,3 +201,57 @@ describe("a dish made with what is left", () => {
     );
   });
 });
+
+describe("with nobody in the household yet (DIS-06)", () => {
+  const eggs = () =>
+    screen.getByText("Egg").closest("li").textContent.replace("Egg", "");
+
+  beforeEach(() => storage.people.remove(alex.id));
+
+  it("is offered on the home page from the first day", async () => {
+    mount("#/home");
+    expect(
+      await screen.findByRole("link", { name: /^Nothing planned tonight/ }),
+    ).toHaveAttribute("href", "#/fridge");
+  });
+
+  it("asks for how many, and opens tonight's recipe for them", async () => {
+    mount();
+    await open(/omelette/i, "Eggs");
+    expect(screen.getByText("2 people")).toBeVisible();
+    expect(eggs()).toMatch(/^4/);
+    await click("One person less");
+    expect(await screen.findByText("1 person")).toBeVisible();
+    expect(eggs()).toMatch(/^2/);
+    await click("Cook tonight");
+    expect(
+      await screen.findByRole("link", { name: /^Tonight/ }),
+    ).toHaveAttribute("href", "#/recipes/herb-omelette/for/1");
+    // The first day still asks its questions.
+    expect(await storage.people.all()).toEqual([]);
+  });
+
+  it("takes back what was on the list for another number", async () => {
+    mount();
+    await open(/omelette/i, "Eggs");
+    await click("Add to my list");
+    await screen.findByText("Added to “My list”");
+    await click("One person more");
+    await screen.findByText("3 people");
+    const [list] = await storage.shopping.lists.all();
+    expect(await storage.shopping.items.ofList(list.id)).toEqual([]);
+    expect(
+      screen.getByRole("button", { name: "Add to my list" }),
+    ).toBeVisible();
+  });
+
+  it("asks nothing once the household is known", async () => {
+    await storage.people.create({ name: "Kim" });
+    mount();
+    await open(/omelette/i, "Eggs");
+    expect(screen.getByText(/^For 1 person/)).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: "One person more" }),
+    ).toBeNull();
+  });
+});

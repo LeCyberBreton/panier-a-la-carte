@@ -38,4 +38,18 @@ describe("cooking with what is left, in a backup (DIS)", () => {
     expect(settings(["carrot"])).toMatchObject({ ok: true });
     expect(settings([{ key: "carrot" }]).ok).toBe(false);
   });
+
+  it("keeps how many eat, and refuses a damaged number (DIS-06)", () => {
+    const settings = (fridgePeople) =>
+      read({
+        settings: [{ id: "settings", language: "fr", fridgePeople, ...dates }],
+      });
+    const [kept] = settings(3).backup.tables.settings;
+    expect(kept.fridgePeople).toBe(3);
+    const [older] = settings(undefined).backup.tables.settings;
+    expect(older.fridgePeople).toBeNull();
+    for (const damaged of [0, 21, 1.5, "2"]) {
+      expect(settings(damaged).ok).toBe(false);
+    }
+  });
 });

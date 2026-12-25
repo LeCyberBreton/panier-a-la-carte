@@ -19,9 +19,11 @@ export function ListBar(props) {
     run(() => (closed ? lists.reopen(listId) : lists.close(listId)));
   return (
     <div className={parts.bar}>
-      <div className={parts.state}>{children}</div>
-      <ShareList sharing={sharing} listId={listId} />
-      <ListOptions {...{ closed, listId, onRename, onSwitch }} />
+      <div className={parts.whole}>{children}</div>
+      <div className={parts.tools}>
+        <ShareList sharing={sharing} listId={listId} />
+        <ListOptions {...{ closed, listId, onRename, onSwitch }} />
+      </div>
     </div>
   );
 }
