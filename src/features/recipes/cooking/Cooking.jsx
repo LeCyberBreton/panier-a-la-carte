@@ -42,7 +42,7 @@ function useCooking({ recipe, steps, choices, settings }) {
 }
 
 // What to take out, then one step, then the end.
-function Stage({ recipe, steps, entries, people, cooking, onFinish }) {
+function Stage({ recipe, steps, entries, amount, cooking, onFinish }) {
   const { session, timers, voice, finished, goTo } = cooking;
   if (finished) {
     return (
@@ -55,13 +55,13 @@ function Stage({ recipe, steps, entries, people, cooking, onFinish }) {
   }
   if (session.step === 0) {
     return (
-      <GetReady {...{ recipe, entries, people }} onStart={() => goTo(1)} />
+      <GetReady {...{ recipe, entries, amount }} onStart={() => goTo(1)} />
     );
   }
   return (
     <StepView
       key={session.step}
-      {...{ recipe, steps, entries, people, timers, voice, goTo }}
+      {...{ recipe, steps, entries, amount, timers, voice, goTo }}
       step={session.step}
       running={session.timers.filter(({ step }) => step === session.step)}
     />
@@ -69,13 +69,13 @@ function Stage({ recipe, steps, entries, people, cooking, onFinish }) {
 }
 
 // The way out: a timer still running would not ring, so it is asked first.
-function useLeave({ recipe, cooking }) {
+function useLeave({ back, cooking }) {
   const { session, voice, finished } = cooking;
   const [asking, setAsking] = useState(false);
   const leave = () => {
     voice.stop();
     if (finished) session.clear();
-    window.location.hash = `#/recipes/${recipe.id}`;
+    window.location.hash = back;
   };
   return {
     ask: () => (session.timers.length > 0 ? setAsking(true) : leave()),
@@ -89,14 +89,15 @@ function useLeave({ recipe, cooking }) {
  * The cooking of a recipe, from what to take out to "Enjoy your meal!". A
  * timer that is over takes the whole screen, whatever was shown.
  * @param {{recipe: object, steps: string[], entries: object[],
- *   people: number, choices: {awake: boolean, aloud: boolean},
+ *   amount: object, back: string, choices: {awake: boolean, aloud: boolean},
  *   settings: object|null}} props The recipe, its steps, the ingredients that
- *   name its lines, for how many it is made, and the choices kept.
+ *   name its lines, for how many it is made, the address of its sheet, and the
+ *   choices kept.
  */
-export function Cooking({ recipe, steps, entries, people, ...rest }) {
+export function Cooking({ recipe, steps, entries, amount, back, ...rest }) {
   const cooking = useCooking({ recipe, steps, ...rest });
   const { session, timers, finished } = cooking;
-  const leaving = useLeave({ recipe, cooking });
+  const leaving = useLeave({ back, cooking });
   if (timers.over) {
     return <Ringing timers={timers} steps={steps} />;
   }
@@ -114,7 +115,7 @@ export function Cooking({ recipe, steps, entries, people, ...rest }) {
         onOpen={cooking.goTo}
       />
       <Stage
-        {...{ recipe, steps, entries, people, cooking }}
+        {...{ recipe, steps, entries, amount, cooking }}
         onFinish={leaving.ask}
       />
       {leaving.sheet}

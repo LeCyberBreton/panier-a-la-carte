@@ -3,12 +3,13 @@ import { useState } from "react";
 import { BottomSheet } from "../../../ui/BottomSheet.jsx";
 import { Button } from "../../../ui/components/Button.jsx";
 import { Carrot, Volume2 } from "../../../ui/icons/index.js";
+import { ForMeals } from "../ForMeals.jsx";
 import { LineQuantity } from "../LineQuantity.jsx";
 import { useRecipeTexts } from "../useRecipeTexts.js";
 import partsStyles from "./Parts.module.css";
 import stepStyles from "./Step.module.css";
 
-function Ingredients({ recipe, entries, people, onClose }) {
+function Ingredients({ recipe, entries, amount, onClose }) {
   const { t, ingredient } = useRecipeTexts(entries);
   return (
     <BottomSheet
@@ -16,12 +17,17 @@ function Ingredients({ recipe, entries, people, onClose }) {
       closable
       onClose={onClose}
     >
-      <p>{t("recipes.cooking.forPeople", { count: people })}</p>
+      <p>{t("recipes.cooking.forPeople", { count: amount.people })}</p>
+      <ForMeals meals={amount.meals} />
       <ul className={partsStyles.list}>
         {recipe.lines.map((line) => (
           <li key={line.ingredientId} className={partsStyles.line}>
             <strong>{ingredient(line.ingredientId)}</strong>
-            <LineQuantity {...{ line, people }} servings={recipe.servings} />
+            <LineQuantity
+              line={line}
+              people={amount.portions}
+              servings={recipe.servings}
+            />
           </li>
         ))}
       </ul>
@@ -32,11 +38,11 @@ function Ingredients({ recipe, entries, people, onClose }) {
 /**
  * Beside a step: hear it, where the phone has a voice that works offline,
  * and see the ingredients again.
- * @param {{recipe: object, entries: object[], people: number, text: string,
+ * @param {{recipe: object, entries: object[], amount: object, text: string,
  *   voice: object}} props The recipe, the ingredients that name its lines,
  *   for how many it is made, the step on show, and the voice.
  */
-export function StepTools({ recipe, entries, people, text, voice }) {
+export function StepTools({ recipe, entries, amount, text, voice }) {
   const { t } = useRecipeTexts();
   const [open, setOpen] = useState(false);
   return (
@@ -54,7 +60,7 @@ export function StepTools({ recipe, entries, people, text, voice }) {
       </Button>
       {open && (
         <Ingredients
-          {...{ recipe, entries, people }}
+          {...{ recipe, entries, amount }}
           onClose={() => setOpen(false)}
         />
       )}

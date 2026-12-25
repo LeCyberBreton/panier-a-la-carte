@@ -80,6 +80,11 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ### Changed
 
+- The recipe opened from "Tonight" or from a meal of the menus comes for those who eat it, each
+  with their portion and the leftovers counted, like the shopping list; so does its cooking
+  (REC-30). It used to come for the servings it is written for.
+- The sheet of a recipe shows its allergens, then the ingredients and the steps; its other
+  labels and their explanation come after.
 - The complements of the balance (fruit, dairy products, nuts) go to breakfast and snack time
   only: lunch and dinner have their dessert.
 - "Receive a list" moved from "More" to the shopping lists.

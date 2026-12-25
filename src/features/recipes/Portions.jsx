@@ -1,6 +1,7 @@
 import { PEOPLE } from "../../domain/recipes/portions.js";
 import { Card } from "../../ui/components/Card.jsx";
 import { Stepper } from "../../ui/components/Stepper.jsx";
+import { ForMeals } from "./ForMeals.jsx";
 import cards from "./RecipeList.module.css";
 import { LineQuantity } from "./LineQuantity.jsx";
 import styles from "./Recipes.module.css";
@@ -24,12 +25,13 @@ function Lines({ recipe, entries, people }) {
 /**
  * For how many people, with "−" and "+" (SIM-03), then what the recipe takes
  * for them: the quantities follow, from the servings it is written for.
- * @param {{recipe: object, entries: object[], people: number,
+ * @param {{recipe: object, entries: object[], amount: object,
  *   onPeople: (people: number) => void}} props The recipe, the ingredients
  *   that name its lines, for how many it is made, and how to change it.
  */
-export function Portions({ recipe, entries, people, onPeople }) {
+export function Portions({ recipe, entries, amount, onPeople }) {
   const { t } = useRecipeTexts();
+  const { people, portions, meals } = amount;
   return (
     <>
       <Card as="section" className={cards.block}>
@@ -44,10 +46,11 @@ export function Portions({ recipe, entries, people, onPeople }) {
         >
           {t("recipes.sheet.people", { count: people })}
         </Stepper>
+        <ForMeals meals={meals} />
       </Card>
       <Card as="section" className={cards.block}>
         <h2>{t("recipes.sheet.ingredients")}</h2>
-        <Lines recipe={recipe} entries={entries} people={people} />
+        <Lines recipe={recipe} entries={entries} people={portions} />
       </Card>
     </>
   );

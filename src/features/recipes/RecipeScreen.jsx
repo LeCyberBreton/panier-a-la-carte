@@ -1,11 +1,12 @@
 import { useCallback, useState } from "react";
 
+import { amountFor, withPeople } from "../../domain/recipes/recipeAddress.js";
 import { useIngredients } from "../ingredients/useIngredients.js";
 import { useResource } from "../shopping/useResource.js";
 import { MainActions } from "./MainActions.jsx";
 import { RecipeBalance } from "./RecipeBalance.jsx";
 import { RecipeDetails } from "./RecipeDetails.jsx";
-import { RecipeLabels } from "./RecipeLabels.jsx";
+import { RecipeAllergens, RecipeLabels } from "./RecipeLabels.jsx";
 import styles from "./Recipes.module.css";
 import { readRecipe } from "./readRecipe.js";
 import { useRecipeActions } from "./useRecipeActions.js";
@@ -56,6 +57,9 @@ function Actions({ recipe, recipes, settings, run }) {
   const suspended = recipe.state === "suspended";
   return (
     <>
+      {recipe.origin === "project" && (
+        <p className={styles.notice}>{t("recipes.projectNotice")}</p>
+      )}
       <div className={styles.actions}>
         <CopyActions recipe={recipe} onDuplicate={actions.duplicate} />
         <Button onClick={actions.toggle}>
@@ -76,11 +80,10 @@ function Actions({ recipe, recipes, settings, run }) {
   );
 }
 
-// Says that a recipe is the project's, suspended, or still to try.
+// Says that a recipe is suspended, or still to try.
 function Notices({ recipe }) {
   const { t } = useRecipeTexts();
   const texts = [
-    recipe.origin === "project" && t("recipes.projectNotice"),
     recipe.state === "suspended" && t("recipes.suspended"),
     recipe.state === "toTry" && t("recipes.toTryNotice"),
   ].filter(Boolean);
@@ -96,9 +99,11 @@ function Notices({ recipe }) {
  * duplicate, suspend or reactivate (REC-03, SUS-01), cook it step by step, its
  * main action, and add it to the menu. A recipe of the project is read only.
  * @param {{recipes: object, ingredients: object, settings: object|null,
- *   recipeId: string}} props The repositories, and the recipe to show.
+ *   recipeId: string, amount?: object|null}} props The repositories, the
+ *   recipe to show, and for how many when a meal of the menus leads here.
  */
-export function RecipeScreen({ recipes, ingredients, settings, recipeId }) {
+export function RecipeScreen(props) {
+  const { recipes, ingredients, settings, recipeId } = props;
   const { t, language } = useRecipeTexts();
   const load = useCallback(
     () => readRecipe(recipes, settings, recipeId, language),
@@ -106,8 +111,8 @@ export function RecipeScreen({ recipes, ingredients, settings, recipeId }) {
   );
   const { value: recipe, loaded, error, run } = useResource(load);
   const { entries } = useIngredients(ingredients);
-  const [chosen, setChosen] = useState(null);
-  const people = chosen ?? recipe?.servings;
+  const [chosen, setChosen] = useState(props.amount ?? null);
+  const amount = chosen ?? amountFor(recipe?.servings);
   return (
     <>
       <BackLink href="#/recipes">{t("recipes.back")}</BackLink>
@@ -117,14 +122,16 @@ export function RecipeScreen({ recipes, ingredients, settings, recipeId }) {
         <>
           <h1>{recipe.title}</h1>
           <Notices recipe={recipe} />
-          <RecipeLabels recipe={recipe} entries={entries} />
+          <RecipeAllergens recipe={recipe} entries={entries} />
           <RecipeDetails
-            {...{ recipe, entries, people }}
-            onPeople={setChosen}
-          />
+            {...{ recipe, entries, amount }}
+            onPeople={(people) => setChosen(withPeople(amount, people))}
+          >
+            <RecipeLabels recipe={recipe} entries={entries} />
+          </RecipeDetails>
           <RecipeBalance recipe={recipe} entries={entries} />
           <Actions {...{ recipe, recipes, settings, run }} />
-          <MainActions recipe={recipe} people={people} />
+          <MainActions recipe={recipe} amount={amount} />
         </>
       )}
     </>

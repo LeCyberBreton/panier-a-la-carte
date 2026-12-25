@@ -2,15 +2,17 @@ import { useTranslation } from "react-i18next";
 
 import { mondayOf } from "../../domain/menus/dates.js";
 import { servedRecipeId } from "../../domain/menus/leftovers.js";
+import { mealAmount } from "../../domain/menus/mealAmount.js";
 import { today } from "../../domain/menus/today.js";
 import { slotOf } from "../../domain/menus/week.js";
+import { recipeAddress } from "../../domain/recipes/recipeAddress.js";
 import { LinkCard } from "../../ui/components/Card.jsx";
 import { Moon } from "../../ui/icons/index.js";
 import { useWeek } from "../menus/useWeek.js";
 import styles from "./Home.module.css";
 
-// The dinner of today: its name and where it leads, the recipe to cook, or
-// the meal when it has none; "free" when nothing is chosen yet.
+// The dinner of today: its name and where it leads, the recipe to cook for
+// those who eat, or the meal when it has none; "free" when nothing is chosen yet.
 function dinnerOf({ week, everyone, planned }, monday, recipeOf) {
   const free = everyone.length > 0 && planned.includes("dinner");
   if (!week) {
@@ -23,7 +25,8 @@ function dinnerOf({ week, everyone, planned }, monday, recipeOf) {
   }
   const recipe = recipeOf(servedRecipeId(week.slots, index));
   if (recipe) {
-    return { title: recipe.title, href: `#/recipes/${recipe.id}` };
+    const amount = mealAmount(week.slots, index, everyone);
+    return { title: recipe.title, href: recipeAddress(recipe.id, amount) };
   }
   return slot.freeText
     ? { title: slot.freeText, href: `#/menus/${monday}/${index}` }

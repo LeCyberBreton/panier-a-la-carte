@@ -92,7 +92,7 @@ describe("leftovers (MEN-24)", () => {
     ).toBeVisible();
     expect(screen.getByRole("link", { name: "Recipe" })).toHaveAttribute(
       "href",
-      "#/recipes/herb-omelette",
+      "#/recipes/herb-omelette/for/1/2/2",
     );
     fireEvent.click(screen.getByRole("button", { name: "Take out" }));
     await waitFor(async () =>

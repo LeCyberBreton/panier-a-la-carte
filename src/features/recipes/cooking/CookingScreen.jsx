@@ -1,7 +1,10 @@
 import { useCallback } from "react";
 
 import { stepsOf } from "../../../domain/recipes/cookingSteps.js";
-import { PEOPLE } from "../../../domain/recipes/portions.js";
+import {
+  amountFor,
+  recipeAddress,
+} from "../../../domain/recipes/recipeAddress.js";
 import { BackLink } from "../../../ui/components/BackLink.jsx";
 import { useIngredients } from "../../ingredients/useIngredients.js";
 import { useResource } from "../../shopping/useResource.js";
@@ -12,17 +15,14 @@ import styles from "./Cooking.module.css";
 
 const DEFAULTS = { awake: true, aloud: false };
 
-const isPeople = (people) =>
-  people !== null && people >= PEOPLE.least && people <= PEOPLE.most;
-
 /**
  * A recipe cooked one step at a time, on the whole screen, with its timers.
  * @param {{recipes: object, ingredients: object, settings: object|null,
- *   recipeId: string, people: number|null}} props The repositories, the
- *   recipe, and for how many people: its servings when the address says none.
+ *   recipeId: string, amount: object|null}} props The repositories, the
+ *   recipe, and for how many: its servings when the address says none.
  */
 export function CookingScreen(props) {
-  const { recipes, ingredients, settings, recipeId, people } = props;
+  const { recipes, ingredients, settings, recipeId, amount } = props;
   const { t, language } = useRecipeTexts();
   const load = useCallback(async () => {
     const [recipe, choices] = await Promise.all([
@@ -42,13 +42,14 @@ export function CookingScreen(props) {
         key={language}
         {...{ recipe, steps, entries, settings }}
         choices={value.choices}
-        people={isPeople(people) ? people : recipe.servings}
+        amount={amount ?? amountFor(recipe.servings)}
+        back={recipeAddress(recipeId, amount)}
       />
     );
   }
   return (
     <div className={styles.nothing}>
-      <BackLink href={recipe ? `#/recipes/${recipeId}` : "#/recipes"}>
+      <BackLink href={recipe ? recipeAddress(recipeId, amount) : "#/recipes"}>
         {t(recipe ? "recipes.cooking.back" : "recipes.back")}
       </BackLink>
       {error && <p role="alert">{t(`recipes.error.${error}`)}</p>}
