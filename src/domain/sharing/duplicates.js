@@ -1,8 +1,14 @@
 import { itemKey } from "../shopping/itemKey.js";
 import { isCompatible } from "./contributions.js";
+import { partOf } from "./linkedLines.js";
 
 const contributionOf = (host, incoming) =>
   host.contributions.find(({ sourceId }) => sourceId === incoming.id);
+// The sender bought theirs already, and keeps ours on a line of its own.
+const boughtApart = (host, incoming) =>
+  incoming.contributions?.some(
+    ({ sourceId, separate }) => sourceId === host.id && separate,
+  );
 
 const at = (value) => Date.parse(value);
 
@@ -16,7 +22,10 @@ const at = (value) => Date.parse(value);
  *   compatible: boolean}|null} Null when the line is a new article.
  */
 export function findDuplicate(incoming, candidates) {
-  const merged = candidates.find((host) => contributionOf(host, incoming));
+  // The line that holds it, before one already taken that only remembers it.
+  const merged =
+    candidates.find((host) => partOf(host, incoming.id)) ??
+    candidates.find((host) => contributionOf(host, incoming));
   if (merged) {
     const { choice, sourceUpdatedAt } = contributionOf(merged, incoming);
     if (at(incoming.updatedAt) <= at(sourceUpdatedAt)) {
@@ -33,7 +42,7 @@ export function findDuplicate(incoming, candidates) {
   }
   const key = itemKey(incoming.label);
   const host = candidates.find((one) => itemKey(one.label) === key);
-  if (!host) {
+  if (!host || boughtApart(host, incoming)) {
     return null;
   }
   const compatible = isCompatible(host, incoming);

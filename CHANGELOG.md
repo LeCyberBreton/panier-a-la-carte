@@ -50,6 +50,12 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 - "Receive a list" moved from "More" to the shopping lists.
 - The site may now ask for the camera, for itself only (`Permissions-Policy`).
 
+### Fixed
+
+- The same item added on two phones no longer grows each time the list is passed from one to
+  the other: each quantity is counted once. From then on the two lines are one: the latest
+  change wins, and ticking it on a phone ticks it on the other (FUS-42, FUS-43).
+
 ## [0.10.0] - 2026-12-24
 
 ### Added

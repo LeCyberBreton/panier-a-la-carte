@@ -26,13 +26,12 @@ export function openLists(local) {
   );
 }
 
-// Where a received line may be a duplicate: the lines of the list that receives.
+// Where a received line may be a duplicate: the lines of the list that receives,
+// removed ones too.
 function candidatesOf(local, targetKey) {
   return targetKey === NEW_LIST
     ? []
-    : local.shoppingItem.filter(
-        (item) => item.listId === targetKey && !item.deletedAt,
-      );
+    : local.shoppingItem.filter((item) => item.listId === targetKey);
 }
 
 function compare(shared, local, targetKey) {

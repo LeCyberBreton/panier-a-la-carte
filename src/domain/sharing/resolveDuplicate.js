@@ -12,18 +12,20 @@ function withContribution(host, contribution) {
   return [...others, contribution];
 }
 
-/** The line to buy for what a line already taken does not hold (FUS-14). */
-function complement(host, quantity, unit, now, id) {
+/**
+ * The line to buy for what a line already taken does not hold (FUS-14). It
+ * remembers what it comes from: the next exchange changes this line.
+ */
+function complement(host, part, contribution, now, id) {
   return {
     ...host,
     id,
-    quantity,
-    unit,
+    ...part,
     status: "todo",
     replacement: null,
     priceRecordIds: [],
     purchaseUpdatedAt: null,
-    contributions: [],
+    contributions: [{ ...contribution, separate: false }],
     createdAt: now,
     updatedAt: now,
     deletedAt: null,
@@ -51,6 +53,38 @@ function replaceWhole(host, incoming, choice, now) {
   };
 }
 
+// What the received line brings to the line held, compared to what it brought
+// the time before when it replaces that part.
+function contributionTo(host, { incoming }, mode, choice, previous) {
+  const replacing = Boolean(previous) && previous.choice !== "set";
+  const before = replacing ? previous.before : host.quantity;
+  return makeContribution({
+    line: incoming,
+    choice: mode,
+    before,
+    delta: deltaOf(mode, before, incoming.quantity, choice.quantity),
+    separate: TAKEN.includes(host.status) || (replacing && previous.separate),
+  });
+}
+
+// The line held is already taken: what is still to buy goes on a line of its
+// own (FUS-14). With nothing more to buy, the line taken covers both.
+function besides({ host, next, contribution, removed, unit, now, newId }) {
+  const quantity = round(contribution.delta - removed);
+  if (quantity > 0) {
+    const part = { quantity, unit };
+    return {
+      host: next,
+      extra: [complement(host, part, contribution, now, newId())],
+    };
+  }
+  const covered = { ...contribution, delta: removed, separate: false };
+  return {
+    host: { ...next, contributions: withContribution(host, covered) },
+    extra: [],
+  };
+}
+
 /**
  * Puts a received line with the line already held (FUS-11 to FUS-17). A line
  * already merged, received again in a newer version, is changed the way it was
@@ -70,16 +104,8 @@ export function resolveDuplicate({ line, choice, host, now, newId }) {
   if (mode === "set" && host.quantity !== null && choice.unit !== host.unit) {
     return replaceWhole(host, incoming, choice, now);
   }
-  const before = replacing ? previous.before : host.quantity;
-  const delta = deltaOf(mode, before, incoming.quantity, choice.quantity);
-  const separate = replacing ? previous.separate : TAKEN.includes(host.status);
-  const contribution = makeContribution({
-    line: incoming,
-    choice: mode,
-    before,
-    delta,
-    separate,
-  });
+  const contribution = contributionTo(host, line, mode, choice, previous);
+  const { delta, separate } = contribution;
   const removed = replacing ? previous.delta : 0;
   const unit = mode === "set" ? choice.unit : (host.unit ?? incoming.unit);
   const next = {
@@ -88,10 +114,7 @@ export function resolveDuplicate({ line, choice, host, now, newId }) {
     updatedAt: now,
   };
   if (separate) {
-    const amount = round(delta - removed);
-    const extra =
-      amount > 0 ? [complement(host, amount, unit, now, newId())] : [];
-    return { host: next, extra };
+    return besides({ host, next, contribution, removed, unit, now, newId });
   }
   const quantity = changeQuantity(host.quantity, removed, delta);
   return {
