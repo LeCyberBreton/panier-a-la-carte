@@ -1,0 +1,96 @@
+{
+  "id": "ratatouille-brown-rice",
+  "title": {
+    "fr": "Ratatouille et riz complet",
+    "en": "Ratatouille with brown rice"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 25,
+  "cookMinutes": 50,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "eggplant",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "zucchini",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "bell-pepper",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "tomato",
+      "quantity": 500,
+      "optional": false
+    },
+    {
+      "ingredient": "onion",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "garlic",
+      "quantity": 6,
+      "optional": false
+    },
+    {
+      "ingredient": "brown-rice",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 50,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "basil",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Coupez tous les légumes en dés de 2 cm. Faites revenir les aubergines 8 minutes dans la moitié de l’huile, puis réservez-les.",
+      "Dans la même cocotte, faites revenir l’oignon et les poivrons 10 minutes dans le reste de l’huile.",
+      "Ajoutez l’ail écrasé, les courgettes, les tomates, les aubergines, le thym et le sel. Laissez mijoter 30 minutes à feu doux, à moitié couvert.",
+      "Pendant ce temps, faites cuire le riz complet à l’eau salée, le temps indiqué sur le paquet.",
+      "Poivrez, ajoutez le basilic ciselé et servez avec le riz. La ratatouille est aussi bonne froide."
+    ],
+    "en": [
+      "Cut all the vegetables into 2 cm dice. Fry the aubergines for 8 minutes in half of the oil, then set them aside.",
+      "In the same casserole, fry the onion and the peppers for 10 minutes in the rest of the oil.",
+      "Add the crushed garlic, the courgettes, the tomatoes, the aubergines, the thyme and the salt. Simmer for 30 minutes over a low heat, half covered.",
+      "Meanwhile, boil the brown rice in salted water for the time given on the packet.",
+      "Season with pepper, add the shredded basil and serve with the rice. Ratatouille is just as good cold."
+    ]
+  },
+  "portable": true,
+  "equipment": [],
+  "main": "eggplant",
+  "seasons": ["summer", "autumn"],
+  "cost": 2,
+  "lowIn": ["lactose", "mannitol"]
+}

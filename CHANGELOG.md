@@ -12,6 +12,14 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
   before they are deleted, and the deletion can be undone. The people, the times and the picnics
   of these meals stay; a meal that was to eat the leftovers of a deleted dish cooks it itself.
   No database change.
+- 20 recipes, which makes 74. Ten French classics: pot-au-feu, beef bourguignon, veal
+  blanquette, Basque chicken, spring lamb navarin, quiche lorraine, ratatouille, onion soup,
+  Niçoise-style salad and green lentils with lardons. Ten quick dishes, prepared and cooked in
+  under 20 minutes with fresh food and everyday condiments, such as steak in mustard sauce,
+  trout with almonds or warm goat's cheese toasts.
+- 7 foods in the catalogue (0.5.0): mustard, wheat flour, white wine, veal, smoked lardons,
+  tinned tuna and black olives. Lists also draw veal, lamb, trout, mackerel, lardons and
+  tinned tuna.
 - A list goes from one phone to another with a code on the screen, without a network, a server
   or an account, prices included. "Send the list" shows the code at once; a long list takes
   several, shown in turn. The other ways are under "Send another way" (JSN-50).

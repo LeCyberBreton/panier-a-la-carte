@@ -1,0 +1,101 @@
+{
+  "id": "nicoise-style-salad",
+  "title": {
+    "fr": "Salade façon niçoise",
+    "en": "Niçoise-style salad"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 20,
+  "cookMinutes": 20,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "canned-tuna",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "egg",
+      "quantity": 4,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 500,
+      "optional": false
+    },
+    {
+      "ingredient": "green-beans",
+      "quantity": 280,
+      "optional": false
+    },
+    {
+      "ingredient": "tomato",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "lettuce",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "black-olives",
+      "quantity": 60,
+      "optional": false
+    },
+    {
+      "ingredient": "basil",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "wine-vinegar",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "mustard",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites cuire les pommes de terre en gros morceaux 20 minutes à l’eau salée. Ajoutez les haricots verts après 10 minutes.",
+      "Dans une autre casserole, faites cuire les œufs 10 minutes à l’eau bouillante. Passez-les sous l’eau froide et écalez-les.",
+      "Passez les pommes de terre et les haricots verts sous l’eau froide, puis égouttez-les bien.",
+      "Mélangez l’huile, le vinaigre, la moutarde, le sel et le poivre dans un grand saladier.",
+      "Ajoutez la laitue, les pommes de terre, les haricots verts, les tomates en quartiers et le thon égoutté. Terminez par les œufs, les olives et le basilic."
+    ],
+    "en": [
+      "Boil the potatoes in large pieces in salted water for 20 minutes. Add the green beans after 10 minutes.",
+      "In another pan, cook the eggs in boiling water for 10 minutes. Cool them under cold water and peel them.",
+      "Cool the potatoes and the green beans under cold water, then drain them well.",
+      "Mix the oil, the vinegar, the mustard, the salt and the pepper in a large salad bowl.",
+      "Add the lettuce, the potatoes, the green beans, the tomatoes in wedges and the drained tuna. Finish with the eggs, the olives and the basil."
+    ]
+  },
+  "portable": true,
+  "equipment": [],
+  "main": "canned-tuna",
+  "seasons": ["summer"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "sorbitol", "mannitol"]
+}

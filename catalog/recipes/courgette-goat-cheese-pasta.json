@@ -1,0 +1,76 @@
+{
+  "id": "courgette-goat-cheese-pasta",
+  "title": {
+    "fr": "Pâtes aux courgettes, chèvre et citron",
+    "en": "Pasta with courgettes, goat’s cheese and lemon"
+  },
+  "servings": 2,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 6,
+  "cookMinutes": 12,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "wheat-pasta",
+      "quantity": 180,
+      "optional": false
+    },
+    {
+      "ingredient": "zucchini",
+      "quantity": 350,
+      "optional": false
+    },
+    {
+      "ingredient": "aged-goat-cheese",
+      "quantity": 80,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "basil",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 2,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites bouillir de l’eau salée pour les pâtes. Coupez les courgettes en fines demi-rondelles.",
+      "Faites cuire les pâtes, le temps indiqué sur le paquet. Gardez un petit verre de leur eau.",
+      "Pendant ce temps, faites dorer les courgettes 8 minutes dans l’huile, à feu vif. Salez.",
+      "Hors du feu, ajoutez les pâtes, le chèvre en morceaux, le jus de citron et un peu d’eau des pâtes. Mélangez pour lier la sauce.",
+      "Poivrez, ajoutez le basilic ciselé et servez."
+    ],
+    "en": [
+      "Bring salted water to the boil for the pasta. Cut the courgettes into thin half-slices.",
+      "Cook the pasta for the time given on the packet. Keep a small glass of its water.",
+      "Meanwhile, brown the courgettes in the oil for 8 minutes over a high heat. Add the salt.",
+      "Off the heat, add the pasta, the goat’s cheese in pieces, the lemon juice and a little of the pasta water. Stir to bind the sauce.",
+      "Season with pepper, add the shredded basil and serve."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "zucchini",
+  "seasons": ["spring", "summer", "autumn"],
+  "cost": 2,
+  "lowIn": ["lactose", "sorbitol", "mannitol"]
+}

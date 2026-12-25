@@ -71,4 +71,13 @@ describe("embedded catalogue", () => {
       expect(ids.has(recipe.mainIngredientId)).toBe(true);
     }
   });
+
+  it("offers quick lunches and dinners, ready in under 20 minutes", () => {
+    const quick = catalogue.recipes.filter(
+      ({ meals, prepMinutes, cookMinutes, restMinutes }) =>
+        meals.includes("dinner") &&
+        prepMinutes + cookMinutes + (restMinutes ?? 0) < 20,
+    );
+    expect(quick.length).toBeGreaterThanOrEqual(10);
+  });
 });

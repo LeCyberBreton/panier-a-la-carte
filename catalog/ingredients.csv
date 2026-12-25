@@ -11,6 +11,7 @@ beef-steak,meatFish,g,,,none,meat|animal,steak de bœuf,beef steak,bifteck|rumst
 beetroot,vegetables,g,,,none,,betterave rouge,beetroot,betterave,beet,raw,other,20091,vegetables
 belgian-endive,vegetables,g,,,none,,endive,Belgian endive,chicon,chicory|witloof,raw,other,20026,vegetables
 bell-pepper,vegetables,g,,,none,,poivron,bell pepper,,pepper|capsicum,raw,other,20041,vegetables
+black-olives,savoury,g,,,none,,olives noires,black olives,olive noire|olives,olives,as-sold,other,,other
 black-pepper,savoury,g,,,none,,poivre noir moulu,ground black pepper,poivre,pepper,as-sold,other,11015,seasoning
 blackcurrants,vegetables,g,,,none,,cassis,blackcurrants,,blackcurrant,raw,other,13007,fruit
 blueberries,vegetables,g,,,none,,myrtilles,blueberries,bleuets,bilberries,raw,other,13028,fruit
@@ -29,6 +30,7 @@ camembert,chilled,g,,,milk,animal,camembert,camembert,,,as-sold,other,12001,chee
 canned-chickpeas,savoury,g,,,none,,pois chiches en conserve,canned chickpeas,pois chiches en boîte,tinned chickpeas|canned garbanzo beans,canned,grains,20532,legumes
 canned-lentils,savoury,g,,,none,,lentilles en conserve,canned lentils,lentilles en boîte,tinned lentils,canned,grains,20510,legumes
 canned-sardines,savoury,g,,,fish,fish|animal,sardines à l'huile d'olive en conserve,"sardines in olive oil, tinned",sardines en boîte,canned sardines,canned,other,26040,oilyFish
+canned-tuna,savoury,g,,,fish,fish|animal,thon au naturel en conserve,"tuna in spring water, tinned",thon en boîte,canned tuna|tinned tuna,canned,other,,leanFish
 carrot,vegetables,g,,,none,,carotte,carrot,,,raw,other,20009,vegetables
 cauliflower,vegetables,g,,,none,,chou-fleur,cauliflower,,,raw,other,20016,vegetables
 celeriac,vegetables,g,,,celery,,céleri-rave,celeriac,céleri boule,celery root,raw,other,20055,vegetables
@@ -91,6 +93,7 @@ melon,vegetables,g,,,none,,melon,melon,cantaloup|charentais,cantaloupe,raw,other
 minced-beef,meatFish,g,,,none,meat|animal,bœuf haché,minced beef,steak haché|boeuf haché,ground beef|beef mince,raw,other,6254,redMeat
 mozzarella,chilled,g,,,milk,animal,mozzarella au lait de vache,cow's milk mozzarella,mozzarella,mozzarella,as-sold,other,19590,cheese
 mussels,meatFish,g,,,molluscs,fish|animal,moules,mussels,moule,mussel,raw,other,10014,leanFish
+mustard,savoury,g,,,mustard|sulphites,,moutarde de Dijon,Dijon mustard,moutarde|moutarde forte,mustard,as-sold,other,,seasoning
 nectarine,vegetables,g,,,none,,nectarine,nectarine,brugnon,,raw,other,13030,fruit
 nutmeg,savoury,g,,,none,,noix de muscade,nutmeg,muscade,,as-sold,other,11048,seasoning
 olive-oil,savoury,ml,,0.91,none,,huile d'olive,olive oil,,,as-sold,other,17270,plantOil
@@ -131,6 +134,7 @@ salt,savoury,g,,,none,,sel,salt,sel fin|sel de mer,table salt|sea salt,as-sold,o
 shallot,vegetables,g,,,none,,échalote,shallot,,,raw,other,20097,vegetables
 sheep-milk,chilled,ml,,1.03,milk,animal,lait de brebis,sheep's milk,,ewe milk,as-sold,other,19250,milk
 shrimp,meatFish,g,,,crustaceans,fish|animal,crevettes crues,raw prawns,crevette|gambas,shrimp|prawn,raw,other,10021,leanFish
+smoked-lardons,chilled,g,,,unknown,meat|animal|pork|processed,lardons fumés,smoked bacon lardons,lardons|poitrine fumée|allumettes,lardons|bacon lardons|bacon,as-sold,other,,processedMeat
 soy-sauce,savoury,ml,,1.15,soy|gluten,,sauce soja,soy sauce,sauce soja salée,,as-sold,other,11104,seasoning
 spinach,vegetables,g,,,none,,épinards,spinach,épinard,,raw,other,20059,vegetables
 split-peas,savoury,g,,,none,,pois cassés secs,dried split peas,pois cassés,split peas,dry,grains,20515,legumes
@@ -146,11 +150,14 @@ tuna,meatFish,g,,,fish,fish|animal,thon frais,fresh tuna,thon,tuna steak,raw,oth
 turkey-escalope,meatFish,g,,,none,meat|animal,escalope de dinde,turkey escalope,dinde,turkey breast,raw,other,36304,poultry
 turmeric,savoury,g,,,none,,curcuma en poudre,ground turmeric,curcuma,turmeric,as-sold,other,11089,seasoning
 turnip,vegetables,g,,,none,,navet,turnip,,,raw,other,20064,vegetables
+veal-shoulder,meatFish,g,,,none,meat|animal,épaule de veau,shoulder of veal,veau|blanquette,veal|stewing veal,raw,other,,redMeat
 walnuts,savoury,g,,,nuts,,cerneaux de noix,walnuts,noix,walnut halves,as-sold,grains,15005,nuts
 watermelon,vegetables,g,,,none,,pastèque,watermelon,,,raw,other,13036,fruit
 wheat-bread,bakery,g,,,gluten,,pain de blé,wheat bread,pain|baguette,bread|baguette,as-sold,grains,7000,starch
+wheat-flour,savoury,g,,,gluten,,farine de blé,wheat flour,farine,flour|plain flour,as-sold,grains,,starch
 wheat-pasta,savoury,g,,,gluten,,pâtes de blé,wheat pasta,pâtes|spaghetti,pasta|spaghetti,dry,grains,9810,starch
 white-cabbage,vegetables,g,,,none,,chou blanc,white cabbage,chou pommé,,raw,other,20116,vegetables
 white-rice,savoury,g,,,none,,riz blanc,white rice,riz,rice,dry,grains,9100,starch
+white-wine,drinks,ml,,0.99,sulphites,alcohol,vin blanc sec,dry white wine,vin blanc,white wine,as-sold,other,,drink
 wine-vinegar,savoury,ml,,1.01,sulphites,,vinaigre de vin,wine vinegar,vinaigre,vinegar,as-sold,other,11220,seasoning
 zucchini,vegetables,g,,,none,,courgette,zucchini,,courgette,raw,other,20020,vegetables

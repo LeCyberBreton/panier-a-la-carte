@@ -1,0 +1,96 @@
+{
+  "id": "spring-lamb-navarin",
+  "title": {
+    "fr": "Navarin d’agneau printanier",
+    "en": "Spring lamb navarin"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 25,
+  "cookMinutes": 90,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "lamb-leg",
+      "quantity": 500,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "turnip",
+      "quantity": 250,
+      "optional": false
+    },
+    {
+      "ingredient": "green-beans",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 500,
+      "optional": false
+    },
+    {
+      "ingredient": "tomato",
+      "quantity": 100,
+      "optional": false
+    },
+    {
+      "ingredient": "wheat-flour",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "parsley",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Coupez l’agneau en gros cubes et faites-le dorer dans l’huile, dans une cocotte.",
+      "Saupoudrez de farine et remuez 1 minute. Ajoutez la tomate en morceaux, le thym, le sel et 60 cl d’eau chaude.",
+      "Couvrez et laissez mijoter 45 minutes à feu doux.",
+      "Ajoutez les carottes, les navets et les pommes de terre en morceaux. Laissez cuire 20 minutes.",
+      "Ajoutez les haricots verts et laissez cuire encore 12 minutes. Poivrez, parsemez de persil et servez."
+    ],
+    "en": [
+      "Cut the lamb into large cubes and brown it in the oil, in a casserole.",
+      "Sprinkle with the flour and stir for 1 minute. Add the chopped tomato, the thyme, the salt and 600 ml of hot water.",
+      "Cover and simmer for 45 minutes over a low heat.",
+      "Add the carrots, the turnips and the potatoes in pieces. Cook for 20 minutes.",
+      "Add the green beans and cook for 12 more minutes. Season with pepper, scatter the parsley and serve."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "lamb-leg",
+  "seasons": ["spring"],
+  "cost": 3,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

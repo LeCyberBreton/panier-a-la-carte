@@ -1,0 +1,81 @@
+{
+  "id": "mustard-mackerel-leek-greens",
+  "title": {
+    "fr": "Maquereau à la moutarde, fondue de vert de poireau et polenta",
+    "en": "Mackerel with mustard, soft leek greens and polenta"
+  },
+  "servings": 2,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 7,
+  "cookMinutes": 12,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "mackerel-fillet",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "mustard",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "leek-greens",
+      "quantity": 180,
+      "optional": false
+    },
+    {
+      "ingredient": "polenta",
+      "quantity": 100,
+      "optional": false
+    },
+    {
+      "ingredient": "cream",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 2,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Lavez le vert de poireau et émincez-le très finement. Badigeonnez les filets de maquereau de moutarde, côté chair.",
+      "Faites fondre le vert de poireau 10 minutes dans le beurre, à couvert, avec 5 cl d’eau. Ajoutez la crème et la moitié du sel.",
+      "Pendant ce temps, faites cuire le maquereau dans une poêle antiadhésive chaude, 4 minutes côté peau, puis 2 minutes côté chair.",
+      "Versez la polenta en pluie dans 40 cl d’eau bouillante avec le reste du sel et remuez, le temps indiqué sur le paquet.",
+      "Arrosez le poisson de jus de citron, poivrez et servez avec les poireaux et la polenta."
+    ],
+    "en": [
+      "Wash the leek greens and slice them very finely. Brush the flesh side of the mackerel fillets with the mustard.",
+      "Soften the leek greens in the butter for 10 minutes, covered, with 50 ml of water. Add the cream and half of the salt.",
+      "Meanwhile, cook the mackerel in a hot non-stick frying pan, 4 minutes on the skin side, then 2 minutes on the flesh side.",
+      "Sprinkle the polenta into 400 ml of boiling water with the rest of the salt and stir for the time given on the packet.",
+      "Sprinkle the fish with the lemon juice, season with pepper and serve with the leeks and the polenta."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "mackerel-fillet",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

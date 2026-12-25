@@ -17,7 +17,12 @@
       "chickpea",
       "sardines en boite",
       "sardines a l huile",
-      "canned sardine"
+      "canned sardine",
+      "thon en boite",
+      "thon au naturel",
+      "canned tuna",
+      "tinned tuna",
+      "tuna in spring water"
     ]
   },
   {
@@ -111,7 +116,7 @@
   {
     "picture": "ham",
     "aisle": "chilled",
-    "words": ["jambon", "ham"]
+    "words": ["jambon", "lardon", "ham", "bacon"]
   },
   {
     "picture": "bowl",
@@ -196,10 +201,14 @@
       "cabillaud",
       "thon",
       "sardine",
+      "truite",
+      "maquereau",
       "fish",
       "salmon",
       "cod",
-      "tuna"
+      "tuna",
+      "trout",
+      "mackerel"
     ]
   },
   {
@@ -212,10 +221,14 @@
       "steak",
       "dinde",
       "porc",
+      "veau",
+      "agneau",
       "meat",
       "beef",
       "turkey",
-      "pork"
+      "pork",
+      "veal",
+      "lamb"
     ]
   },
   {

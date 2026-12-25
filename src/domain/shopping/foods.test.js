@@ -20,6 +20,8 @@ describe("foodOf", () => {
     expect(foodOf("Patate douce")?.picture).toBe("sweetPotato");
     expect(foodOf("Sardines à l'huile d'olive")?.picture).toBe("can");
     expect(foodOf("Sardines")?.picture).toBe("fish");
+    expect(foodOf("Thon en boîte")?.picture).toBe("can");
+    expect(foodOf("Thon frais")?.picture).toBe("fish");
     expect(foodOf("Pak-choï")?.picture).toBe("bokChoy");
   });
 

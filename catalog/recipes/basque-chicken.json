@@ -1,0 +1,86 @@
+{
+  "id": "basque-chicken",
+  "title": {
+    "fr": "Poulet basquaise et riz complet",
+    "en": "Basque chicken with brown rice"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 20,
+  "cookMinutes": 55,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "chicken-thigh",
+      "quantity": 800,
+      "optional": false
+    },
+    {
+      "ingredient": "bell-pepper",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "tomato",
+      "quantity": 500,
+      "optional": false
+    },
+    {
+      "ingredient": "onion",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "garlic",
+      "quantity": 6,
+      "optional": false
+    },
+    {
+      "ingredient": "brown-rice",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Salez les cuisses de poulet et faites-les dorer dans l’huile, 5 minutes de chaque côté, dans une cocotte. Réservez-les.",
+      "Dans la même cocotte, faites revenir l’oignon et les poivrons en lanières 10 minutes. Ajoutez l’ail écrasé.",
+      "Ajoutez les tomates en morceaux et le thym, remettez le poulet, couvrez et laissez mijoter 35 minutes à feu doux.",
+      "Pendant ce temps, faites cuire le riz complet à l’eau salée, le temps indiqué sur le paquet.",
+      "Vérifiez que le poulet est cuit à cœur : son jus doit être clair. Poivrez et servez avec le riz."
+    ],
+    "en": [
+      "Salt the chicken legs and brown them in the oil, 5 minutes on each side, in a casserole. Set them aside.",
+      "In the same casserole, fry the onion and the peppers in strips for 10 minutes. Add the crushed garlic.",
+      "Add the chopped tomatoes and the thyme, put the chicken back, cover and simmer for 35 minutes over a low heat.",
+      "Meanwhile, boil the brown rice in salted water for the time given on the packet.",
+      "Check that the chicken is cooked through: its juices must run clear. Season with pepper and serve with the rice."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "chicken-thigh",
+  "seasons": ["summer", "autumn"],
+  "cost": 2,
+  "lowIn": ["lactose", "mannitol"]
+}

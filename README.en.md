@@ -37,7 +37,7 @@ more tap, and the shopping list is made. All that is left is to tick.
 
 ## What’s in the basket
 
-- 🍲 **54 recipes included**, plus your own, with quantities for any number of guests.
+- 🍲 **74 recipes included**, plus your own, with quantities for any number of guests.
 - 🏷️ **An eye on your prices**: history, an alert when one goes up, spending by week.
 - 🧾 **The receipt checked**: point out an item counted twice or another price, and the
   app works out the difference.
@@ -69,7 +69,7 @@ for Android phones, with Brave or Firefox.
 
 ## Under the hood
 
-React, Vite and IndexedDB (Dexie), with no application server. A catalogue of 155 foods, whose
+React, Vite and IndexedDB (Dexie), with no application server. A catalogue of 162 foods, whose
 sources are cited in the app, is built and checked by Python scripts.
 
 Requirements: Git, Node.js 26 (26.2 or later) and [uv](https://docs.astral.sh/uv/).
