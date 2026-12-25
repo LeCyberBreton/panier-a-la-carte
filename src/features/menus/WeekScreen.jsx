@@ -8,6 +8,7 @@ import { FillButton, Generated } from "./Generate.jsx";
 import { ListAction } from "./ListAction.jsx";
 import { NoWeek } from "./NoWeek.jsx";
 import { PlannedMeals } from "./PlannedMeals.jsx";
+import { RemoveMeals } from "./RemoveMeals.jsx";
 import { useGenerated } from "./useGenerated.js";
 import { useMenuPlanning } from "./useMenuPlanning.js";
 import { useWeekList } from "./useWeekList.js";
@@ -64,41 +65,20 @@ function Week({ planning, generated, props }) {
   );
 }
 
-/**
- * A week of menus, from Monday (S09): 28 slots, each with its recipe or free
- * meal and its guests, and the time limits of each day (2.2). A week is
- * prepared when asked, with the members of the household at every meal, then
- * filled by the generation; locked slots stay as they are. A past week can
- * be copied instead, then checked again (MEN-26). While nobody is in the
- * household, two questions come first (A14).
- * @param {{weeks: object, people: object, settings: object, recipes: object,
- *   ingredients: object, monday: string, tourEntry: object|null,
- *   touring?: boolean}} props The repositories, the Monday of the week, the
- *   entry of its tour and whether it runs, which keeps the folds open.
- */
-export function WeekScreen(props) {
+// A week as it stands: its rarer actions, its title and arrows, then its days
+// or the ways to prepare it.
+function WeekView({ planning, generated, ready, props, onRemove }) {
   const { monday, tourEntry } = props;
   const { t, short } = useMenuTexts();
-  const planning = useMenuPlanning(props);
-  const generated = useGenerated(planning, props.weeks);
-  const [ready, setReady] = useState(false);
   const { value, error } = planning;
-  if (value?.everyone.length === 0) {
-    return (
-      <>
-        <FirstMenus
-          {...props}
-          planning={planning}
-          onReady={() => setReady(true)}
-        />
-        {error && <p role="alert">{t(`shopping.error.${error}`)}</p>}
-      </>
-    );
-  }
   return (
     <>
       {!ready && value?.week && (
-        <WeekOptions {...{ planning, generated }} weeks={props.weeks} />
+        <WeekOptions
+          {...{ planning, generated }}
+          weeks={props.weeks}
+          onRemove={onRemove}
+        />
       )}
       {!ready && tourEntry}
       <WeekTitle planning={planning} ready={ready} />
@@ -114,5 +94,52 @@ export function WeekScreen(props) {
         <Week planning={planning} generated={generated} props={props} />
       )}
     </>
+  );
+}
+
+/**
+ * A week of menus, from Monday (S09): 28 slots, each with its recipe or free
+ * meal and its guests, and the time limits of each day (2.2). A week is
+ * prepared when asked, with the members of the household at every meal, then
+ * filled by the generation; locked slots stay as they are. A past week can
+ * be copied instead, then checked again (MEN-26). While nobody is in the
+ * household, two questions come first (A14). Several meals can be deleted at
+ * once, on a screen that takes its place.
+ * @param {{weeks: object, people: object, settings: object, recipes: object,
+ *   ingredients: object, monday: string, tourEntry: object|null,
+ *   touring?: boolean}} props The repositories, the Monday of the week, the
+ *   entry of its tour and whether it runs, which keeps the folds open.
+ */
+export function WeekScreen(props) {
+  const { t } = useMenuTexts();
+  const planning = useMenuPlanning(props);
+  const generated = useGenerated(planning, props.weeks);
+  const [ready, setReady] = useState(false);
+  const [removing, setRemoving] = useState(false);
+  const { value, error } = planning;
+  if (value?.everyone.length === 0) {
+    return (
+      <>
+        <FirstMenus
+          {...props}
+          planning={planning}
+          onReady={() => setReady(true)}
+        />
+        {error && <p role="alert">{t(`shopping.error.${error}`)}</p>}
+      </>
+    );
+  }
+  if (removing && value?.week) {
+    return (
+      <RemoveMeals
+        planning={planning}
+        onRemove={generated.remove}
+        onClose={() => setRemoving(false)}
+      />
+    );
+  }
+  const view = { planning, generated, ready };
+  return (
+    <WeekView {...view} props={props} onRemove={() => setRemoving(true)} />
   );
 }

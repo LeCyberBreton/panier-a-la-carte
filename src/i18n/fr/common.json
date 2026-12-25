@@ -237,7 +237,7 @@
       },
       "step3": {
         "title": "Autres actions",
-        "body": "« Proposer une autre semaine » change les plats, sauf ceux que vous gardez. Vous y réglez aussi le temps de cuisine de chaque jour et les repas de restes. « Annuler » remet la semaine comme avant."
+        "body": "« Proposer une autre semaine » change les plats, sauf ceux que vous gardez. Vous y réglez aussi le temps de cuisine de chaque jour et les repas de restes. « Supprimer des repas » en enlève plusieurs à la fois. « Annuler » remet la semaine comme avant."
       },
       "step4": {
         "title": "Changer un repas",
@@ -1784,7 +1784,25 @@
     "mealBack": "Remettre ce repas",
     "moreChoices": "Plus de choix",
     "moreChoicesSummary": "Temps, pique-nique, autre plat",
-    "dayTimes": "Temps de ce jour"
+    "dayTimes": "Temps de ce jour",
+    "removeMeals": "Supprimer des repas",
+    "removeHelp": "Cochez les repas à supprimer.",
+    "removeWeek": "Toute la semaine",
+    "removeDay": "Toute la journée",
+    "removeDayOf": "Toute la journée : {{day}}",
+    "removeTicked": "Supprimer les repas cochés",
+    "removeCount_one": "Supprimer {{count}} repas",
+    "removeCount_other": "Supprimer {{count}} repas",
+    "removeTitle_one": "Supprimer {{count}} repas ?",
+    "removeTitle_other": "Supprimer {{count}} repas ?",
+    "removeLine": "{{day}} : {{meals}}",
+    "removePast_one": "Dont {{count}} repas d’un jour passé.",
+    "removePast_other": "Dont {{count}} repas de jours passés.",
+    "removeCooking_one": "{{count}} repas devait manger des restes : son plat sera cuisiné ce jour-là.",
+    "removeCooking_other": "{{count}} repas devaient manger des restes : leurs plats seront cuisinés ces jours-là.",
+    "removeKept": "Vous pourrez choisir d’autres plats. Les personnes et les temps prévus ne changent pas.",
+    "removed_one": "{{count}} repas supprimé",
+    "removed_other": "{{count}} repas supprimés"
   },
   "checkout": {
     "title": "Total payé",

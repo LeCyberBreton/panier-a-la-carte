@@ -42,9 +42,9 @@ export function LeftoversWanted({ planning, weeks }) {
 }
 
 /**
- * Tells how many meals were proposed, with a way back (ERG-03).
- * @param {{current: {changed: number}|null, onUndo: () => void}} props The
- *   last generation, and how to undo it.
+ * Tells how many meals were proposed, or deleted, with a way back (ERG-03).
+ * @param {{current: {changed: number, removed?: boolean}|null,
+ *   onUndo: () => void}} props The last change, and how to undo it.
  */
 export function Generated({ current, onUndo }) {
   const { t } = useMenuTexts();
@@ -55,9 +55,10 @@ export function Generated({ current, onUndo }) {
       </div>
     );
   }
+  const said = current?.removed ? "menus.removed" : "menus.generated";
   return (
     <UndoNotice
-      message={current && t("menus.generated", { count: current.changed })}
+      message={current && t(said, { count: current.changed })}
       action={t("menus.undo")}
       onUndo={onUndo}
     />

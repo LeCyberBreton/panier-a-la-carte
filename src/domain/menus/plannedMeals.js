@@ -28,9 +28,14 @@ const asSkipped = (slot) => ({
   extras: [],
 });
 
-// Leftovers of a meal no longer cooked: the slot cooks the dish itself, kept
-// from the generation if it was chosen by hand or kept there.
-function asCooked(slot, source) {
+/**
+ * Leftovers of a meal no longer cooked: the slot cooks the dish itself, kept
+ * from the generation if it was chosen by hand or kept there.
+ * @param {object} slot The slot that ate the leftovers.
+ * @param {object} source The slot they came from.
+ * @returns {object} The slot, which cooks.
+ */
+export function asCooked(slot, source) {
   const recipeId = source.state === "noMeal" ? null : (source.recipeId ?? null);
   const kept = source.state === "locked" || !slot.leftovers.proposed;
   const state = kept ? "locked" : "proposed";

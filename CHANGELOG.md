@@ -7,6 +7,11 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ### Added
 
+- Several meals of a week can be deleted at once: "Delete meals", behind "More actions" on the
+  menus, ticks them one by one, by day or for the whole week. The meals are listed and confirmed
+  before they are deleted, and the deletion can be undone. The people, the times and the picnics
+  of these meals stay; a meal that was to eat the leftovers of a deleted dish cooks it itself.
+  No database change.
 - A list goes from one phone to another with a code on the screen, without a network, a server
   or an account, prices included. "Send the list" shows the code at once; a long list takes
   several, shown in turn. The other ways are under "Send another way" (JSN-50).

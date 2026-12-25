@@ -237,7 +237,7 @@
       },
       "step3": {
         "title": "More actions",
-        "body": "“Propose another week” changes the dishes, except those you keep. You also set there the cooking time of each day and the meals of leftovers. “Undo” puts the week back as it was."
+        "body": "“Propose another week” changes the dishes, except those you keep. You also set there the cooking time of each day and the meals of leftovers. “Delete meals” takes several out at once. “Undo” puts the week back as it was."
       },
       "step4": {
         "title": "Change a meal",
@@ -1784,7 +1784,25 @@
     "mealBack": "Put this meal back",
     "moreChoices": "More choices",
     "moreChoicesSummary": "Times, picnic, another dish",
-    "dayTimes": "Times of this day"
+    "dayTimes": "Times of this day",
+    "removeMeals": "Delete meals",
+    "removeHelp": "Tick the meals to delete.",
+    "removeWeek": "The whole week",
+    "removeDay": "The whole day",
+    "removeDayOf": "The whole day: {{day}}",
+    "removeTicked": "Delete the ticked meals",
+    "removeCount_one": "Delete {{count}} meal",
+    "removeCount_other": "Delete {{count}} meals",
+    "removeTitle_one": "Delete {{count}} meal?",
+    "removeTitle_other": "Delete {{count}} meals?",
+    "removeLine": "{{day}}: {{meals}}",
+    "removePast_one": "Including {{count}} meal of a past day.",
+    "removePast_other": "Including {{count}} meals of past days.",
+    "removeCooking_one": "{{count}} meal was to eat leftovers: its dish will be cooked that day.",
+    "removeCooking_other": "{{count}} meals were to eat leftovers: their dishes will be cooked on those days.",
+    "removeKept": "You can choose other dishes. The people and the times planned do not change.",
+    "removed_one": "{{count}} meal deleted",
+    "removed_other": "{{count}} meals deleted"
   },
   "checkout": {
     "title": "Total paid",
