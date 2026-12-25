@@ -1,0 +1,91 @@
+{
+  "id": "green-lentils-lardons",
+  "title": {
+    "fr": "Lentilles vertes aux lardons et aux carottes",
+    "en": "Green lentils with lardons and carrots"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 45,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "dry-green-lentils",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "smoked-lardons",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "onion",
+      "quantity": 100,
+      "optional": false
+    },
+    {
+      "ingredient": "mustard",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "parsley",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "wine-vinegar",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 2,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Rincez les lentilles. Coupez les carottes en petits dés et émincez l’oignon.",
+      "Dans une cocotte, faites dorer les lardons et l’oignon 5 minutes dans l’huile.",
+      "Ajoutez les lentilles, les carottes, le thym et 1 litre d’eau froide. Portez à ébullition, puis laissez mijoter 30 minutes à feu doux.",
+      "Goûtez : les lentilles doivent être tendres. Salez à ce moment-là, car les lardons sont déjà salés, puis égouttez s’il reste trop d’eau.",
+      "Mélangez la moutarde et le vinaigre, ajoutez-les aux lentilles, poivrez et parsemez de persil."
+    ],
+    "en": [
+      "Rinse the lentils. Cut the carrots into small dice and slice the onion.",
+      "In a casserole, brown the lardons and the onion in the oil for 5 minutes.",
+      "Add the lentils, the carrots, the thyme and 1 litre of cold water. Bring to the boil, then simmer for 30 minutes over a low heat.",
+      "Taste: the lentils must be tender. Add the salt now, as the lardons are already salty, then drain if too much water is left.",
+      "Mix the mustard and the vinegar, stir them into the lentils, season with pepper and scatter the parsley."
+    ]
+  },
+  "portable": false,
+  "equipment": ["pressureCooker"],
+  "main": "dry-green-lentils",
+  "seasons": ["autumn", "winter", "spring"],
+  "cost": 1,
+  "lowIn": ["lactose", "fructose", "sorbitol", "mannitol"]
+}

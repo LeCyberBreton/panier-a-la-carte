@@ -1,0 +1,84 @@
+{
+  "id": "croque-monsieur-salad",
+  "title": {
+    "fr": "Croque-monsieur et salade verte",
+    "en": "Croque-monsieur with green salad"
+  },
+  "servings": 2,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 8,
+  "cookMinutes": 10,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "wheat-bread",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "cooked-ham",
+      "quantity": 80,
+      "optional": false
+    },
+    {
+      "ingredient": "comte",
+      "quantity": 80,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "mustard",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "lettuce",
+      "quantity": 80,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "wine-vinegar",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 0.5,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Préchauffez le four à 220 °C. Beurrez une face de chaque tranche de pain et tartinez l’autre face de moutarde.",
+      "Garnissez côté moutarde avec le jambon et la moitié du comté râpé, puis refermez, le beurre à l’extérieur.",
+      "Parsemez du reste de comté et enfournez 10 minutes, jusqu’à ce que le dessus soit doré.",
+      "Pendant ce temps, assaisonnez la laitue avec l’huile, le vinaigre, le sel et le poivre. Servez aussitôt."
+    ],
+    "en": [
+      "Heat the oven to 220 °C. Butter one side of each slice of bread and spread the other side with mustard.",
+      "Fill the mustard side with the ham and half of the grated comté, then close, with the butter on the outside.",
+      "Scatter the rest of the comté and bake for 10 minutes, until the top is golden.",
+      "Meanwhile, dress the lettuce with the oil, the vinegar, the salt and the pepper. Serve at once."
+    ]
+  },
+  "portable": false,
+  "equipment": ["oven"],
+  "main": "cooked-ham",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["lactose", "fructose", "sorbitol", "mannitol"]
+}

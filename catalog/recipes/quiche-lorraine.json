@@ -1,0 +1,96 @@
+{
+  "id": "quiche-lorraine",
+  "title": {
+    "fr": "Quiche lorraine et salade verte",
+    "en": "Quiche lorraine with green salad"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 25,
+  "cookMinutes": 40,
+  "restMinutes": 30,
+  "lines": [
+    {
+      "ingredient": "wheat-flour",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 100,
+      "optional": false
+    },
+    {
+      "ingredient": "smoked-lardons",
+      "quantity": 150,
+      "optional": false
+    },
+    {
+      "ingredient": "egg",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "cream",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "cow-milk",
+      "quantity": 100,
+      "optional": false
+    },
+    {
+      "ingredient": "nutmeg",
+      "quantity": 0.5,
+      "optional": false
+    },
+    {
+      "ingredient": "lettuce",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "wine-vinegar",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Du bout des doigts, mélangez la farine, le beurre froid en dés et une pincée de sel. Ajoutez 5 cl d’eau froide, formez une boule et laissez reposer 30 minutes au frais.",
+      "Préchauffez le four à 190 °C. Faites dorer les lardons à la poêle, sans matière grasse, puis égouttez-les.",
+      "Étalez la pâte, garnissez-en un moule à tarte et piquez le fond à la fourchette. Répartissez les lardons.",
+      "Battez les œufs avec la crème, le lait, la muscade et le poivre. Versez sur les lardons ; ne salez pas, les lardons le sont déjà.",
+      "Enfournez 35 minutes, jusqu’à ce que la quiche soit dorée. Servez avec la laitue, l’huile, le vinaigre et le reste du sel."
+    ],
+    "en": [
+      "With your fingertips, mix the flour, the cold diced butter and a pinch of salt. Add 50 ml of cold water, shape into a ball and leave in the fridge for 30 minutes.",
+      "Heat the oven to 190 °C. Brown the lardons in a frying pan with no added fat, then drain them.",
+      "Roll out the pastry, line a tart tin with it and prick the base with a fork. Spread the lardons over it.",
+      "Beat the eggs with the cream, the milk, the nutmeg and the pepper. Pour over the lardons; add no salt, the lardons are salty enough.",
+      "Bake for 35 minutes, until the quiche is golden. Serve with the lettuce, the oil, the vinegar and the rest of the salt."
+    ]
+  },
+  "portable": true,
+  "equipment": ["oven"],
+  "main": "egg",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["gos", "fructose", "sorbitol", "mannitol"]
+}

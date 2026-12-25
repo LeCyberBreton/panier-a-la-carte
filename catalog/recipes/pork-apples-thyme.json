@@ -1,0 +1,76 @@
+{
+  "id": "pork-apples-thyme",
+  "title": {
+    "fr": "Porc poêlé aux pommes et au thym, riz",
+    "en": "Pan-fried pork with apples and thyme, with rice"
+  },
+  "servings": 2,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 7,
+  "cookMinutes": 12,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "pork-loin",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "apple",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "white-rice",
+      "quantity": 130,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "mustard",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 2,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 2,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites cuire le riz à l’eau bouillante salée, le temps indiqué sur le paquet.",
+      "Pendant ce temps, coupez le porc en tranches de 1 cm et les pommes en fins quartiers, sans les éplucher.",
+      "Faites dorer le porc dans la moitié du beurre, 3 minutes de chaque côté. Il doit être cuit à cœur. Réservez-le.",
+      "Dans la même poêle, faites dorer les pommes 5 minutes avec le thym et le reste du beurre.",
+      "Ajoutez la moutarde et 5 cl d’eau, remettez le porc, salez, poivrez et réchauffez 1 minute. Servez avec le riz."
+    ],
+    "en": [
+      "Boil the rice in salted water for the time given on the packet.",
+      "Meanwhile, cut the pork into 1 cm slices and the apples into thin wedges, with their skin on.",
+      "Brown the pork in half of the butter, 3 minutes on each side. It must be cooked through. Set it aside.",
+      "In the same pan, brown the apples for 5 minutes with the thyme and the rest of the butter.",
+      "Add the mustard and 50 ml of water, put the pork back, season and warm for 1 minute. Serve with the rice."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "pork-loin",
+  "seasons": ["autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "lactose", "mannitol"]
+}

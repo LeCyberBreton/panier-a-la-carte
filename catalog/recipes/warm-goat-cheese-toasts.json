@@ -1,0 +1,89 @@
+{
+  "id": "warm-goat-cheese-toasts",
+  "title": {
+    "fr": "Tartines de chèvre chaud, salade et noix",
+    "en": "Warm goat’s cheese toasts with salad and walnuts"
+  },
+  "servings": 2,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 8,
+  "cookMinutes": 8,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "wheat-bread",
+      "quantity": 140,
+      "optional": false
+    },
+    {
+      "ingredient": "aged-goat-cheese",
+      "quantity": 100,
+      "optional": false
+    },
+    {
+      "ingredient": "lettuce",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "radish",
+      "quantity": 100,
+      "optional": false
+    },
+    {
+      "ingredient": "walnuts",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "wine-vinegar",
+      "quantity": 8,
+      "optional": false
+    },
+    {
+      "ingredient": "mustard",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 1,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 0.5,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Préchauffez le four à 220 °C. Coupez le chèvre en rondelles et posez-les sur les tranches de pain, avec le thym.",
+      "Enfournez 8 minutes, jusqu’à ce que le fromage soit fondant et le pain croustillant.",
+      "Pendant ce temps, mélangez l’huile, le vinaigre, la moutarde, le sel et le poivre dans un saladier. Ajoutez la laitue et les radis en rondelles.",
+      "Posez les tartines chaudes sur la salade, parsemez de noix et servez aussitôt."
+    ],
+    "en": [
+      "Heat the oven to 220 °C. Slice the goat’s cheese and lay it on the slices of bread, with the thyme.",
+      "Bake for 8 minutes, until the cheese is soft and the bread is crisp.",
+      "Meanwhile, mix the oil, the vinegar, the mustard, the salt and the pepper in a salad bowl. Add the lettuce and the sliced radishes.",
+      "Lay the warm toasts on the salad, scatter the walnuts and serve at once."
+    ]
+  },
+  "portable": false,
+  "equipment": ["oven"],
+  "main": "aged-goat-cheese",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["lactose", "fructose", "sorbitol", "mannitol"]
+}

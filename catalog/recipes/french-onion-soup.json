@@ -1,0 +1,81 @@
+{
+  "id": "french-onion-soup",
+  "title": {
+    "fr": "Soupe à l’oignon gratinée",
+    "en": "French onion soup"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 15,
+  "cookMinutes": 60,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "onion",
+      "quantity": 800,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "wheat-flour",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "white-wine",
+      "quantity": 100,
+      "optional": false
+    },
+    {
+      "ingredient": "wheat-bread",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "comte",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 6,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Émincez finement les oignons. Faites-les fondre 30 minutes dans le beurre, à feu doux, en remuant souvent : ils doivent être bien dorés.",
+      "Saupoudrez de farine et remuez 1 minute. Versez le vin blanc et laissez-le s’évaporer.",
+      "Ajoutez 1,2 litre d’eau chaude, le thym et le sel. Laissez frémir 20 minutes, puis poivrez.",
+      "Faites griller les tranches de pain. Allumez le gril du four.",
+      "Versez la soupe dans des bols qui vont au four, posez le pain et le comté râpé dessus. Faites gratiner 5 minutes en surveillant."
+    ],
+    "en": [
+      "Slice the onions finely. Soften them in the butter for 30 minutes over a low heat, stirring often: they must be golden brown.",
+      "Sprinkle with the flour and stir for 1 minute. Pour in the white wine and let it bubble away.",
+      "Add 1.2 litres of hot water, the thyme and the salt. Simmer for 20 minutes, then season with pepper.",
+      "Toast the slices of bread. Turn on the grill of the oven.",
+      "Pour the soup into ovenproof bowls and top with the bread and the grated comté. Brown under the grill for 5 minutes, keeping an eye on it."
+    ]
+  },
+  "portable": false,
+  "equipment": ["oven"],
+  "main": "onion",
+  "seasons": ["autumn", "winter"],
+  "cost": 1,
+  "lowIn": ["lactose", "sorbitol", "mannitol"]
+}

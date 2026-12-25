@@ -1,0 +1,81 @@
+{
+  "id": "turkey-mushroom-cream-pasta",
+  "title": {
+    "fr": "Dinde à la crème et aux champignons, pâtes",
+    "en": "Turkey in mushroom cream sauce with pasta"
+  },
+  "servings": 2,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 6,
+  "cookMinutes": 12,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "turkey-escalope",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "button-mushrooms",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "wheat-pasta",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "cream",
+      "quantity": 60,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "parsley",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 2,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites bouillir de l’eau salée pour les pâtes. Coupez la dinde en lanières et les champignons en lamelles.",
+      "Faites cuire les pâtes, le temps indiqué sur le paquet.",
+      "Pendant ce temps, faites dorer la dinde 4 minutes dans le beurre, à feu vif. Ajoutez les champignons et laissez cuire 5 minutes.",
+      "Ajoutez la crème et le jus de citron, salez, poivrez et laissez épaissir 2 minutes. La dinde doit être cuite à cœur.",
+      "Mélangez avec les pâtes égouttées, parsemez de persil et servez."
+    ],
+    "en": [
+      "Bring salted water to the boil for the pasta. Cut the turkey into strips and slice the mushrooms.",
+      "Cook the pasta for the time given on the packet.",
+      "Meanwhile, brown the turkey in the butter for 4 minutes over a high heat. Add the mushrooms and cook for 5 minutes.",
+      "Add the cream and the lemon juice, season and let it thicken for 2 minutes. The turkey must be cooked through.",
+      "Mix with the drained pasta, scatter the parsley and serve."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "turkey-escalope",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["lactose", "fructose", "sorbitol"]
+}

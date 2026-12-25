@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "sources": [
     {
       "id": "afcd-r3-f000086",
@@ -3163,6 +3163,33 @@
       "confidence": "unevaluated"
     },
     {
+      "id": "black-olives",
+      "names": {
+        "fr": "olives noires",
+        "en": "black olives"
+      },
+      "synonyms": {
+        "fr": [
+          "olive noire",
+          "olives"
+        ],
+        "en": [
+          "olives"
+        ]
+      },
+      "aisle": "savoury",
+      "unit": "g",
+      "state": "as-sold",
+      "pieceWeightG": null,
+      "densityGPerMl": null,
+      "allergens": [],
+      "diets": [],
+      "foodGroup": "other",
+      "saturatedFat": null,
+      "thresholds": {},
+      "confidence": "unevaluated"
+    },
+    {
       "id": "black-pepper",
       "names": {
         "fr": "poivre noir moulu",
@@ -3831,6 +3858,38 @@
           "confidence": "estimated"
         }
       },
+      "confidence": "unevaluated"
+    },
+    {
+      "id": "canned-tuna",
+      "names": {
+        "fr": "thon au naturel en conserve",
+        "en": "tuna in spring water, tinned"
+      },
+      "synonyms": {
+        "fr": [
+          "thon en boîte"
+        ],
+        "en": [
+          "canned tuna",
+          "tinned tuna"
+        ]
+      },
+      "aisle": "savoury",
+      "unit": "g",
+      "state": "canned",
+      "pieceWeightG": null,
+      "densityGPerMl": null,
+      "allergens": [
+        "fish"
+      ],
+      "diets": [
+        "fish",
+        "animal"
+      ],
+      "foodGroup": "leanFish",
+      "saturatedFat": null,
+      "thresholds": {},
       "confidence": "unevaluated"
     },
     {
@@ -6189,6 +6248,36 @@
       "confidence": "unevaluated"
     },
     {
+      "id": "mustard",
+      "names": {
+        "fr": "moutarde de Dijon",
+        "en": "Dijon mustard"
+      },
+      "synonyms": {
+        "fr": [
+          "moutarde",
+          "moutarde forte"
+        ],
+        "en": [
+          "mustard"
+        ]
+      },
+      "aisle": "savoury",
+      "unit": "g",
+      "state": "as-sold",
+      "pieceWeightG": null,
+      "densityGPerMl": null,
+      "allergens": [
+        "mustard",
+        "sulphites"
+      ],
+      "diets": [],
+      "foodGroup": "seasoning",
+      "saturatedFat": null,
+      "thresholds": {},
+      "confidence": "unevaluated"
+    },
+    {
       "id": "nectarine",
       "names": {
         "fr": "nectarine",
@@ -7669,6 +7758,41 @@
       "confidence": "unevaluated"
     },
     {
+      "id": "smoked-lardons",
+      "names": {
+        "fr": "lardons fumés",
+        "en": "smoked bacon lardons"
+      },
+      "synonyms": {
+        "fr": [
+          "lardons",
+          "poitrine fumée",
+          "allumettes"
+        ],
+        "en": [
+          "lardons",
+          "bacon lardons",
+          "bacon"
+        ]
+      },
+      "aisle": "chilled",
+      "unit": "g",
+      "state": "as-sold",
+      "pieceWeightG": null,
+      "densityGPerMl": null,
+      "allergens": null,
+      "diets": [
+        "meat",
+        "animal",
+        "pork",
+        "processed"
+      ],
+      "foodGroup": "processedMeat",
+      "saturatedFat": null,
+      "thresholds": {},
+      "confidence": "unevaluated"
+    },
+    {
       "id": "soy-sauce",
       "names": {
         "fr": "sauce soja",
@@ -8254,6 +8378,37 @@
       "confidence": "unevaluated"
     },
     {
+      "id": "veal-shoulder",
+      "names": {
+        "fr": "épaule de veau",
+        "en": "shoulder of veal"
+      },
+      "synonyms": {
+        "fr": [
+          "veau",
+          "blanquette"
+        ],
+        "en": [
+          "veal",
+          "stewing veal"
+        ]
+      },
+      "aisle": "meatFish",
+      "unit": "g",
+      "state": "raw",
+      "pieceWeightG": null,
+      "densityGPerMl": null,
+      "allergens": [],
+      "diets": [
+        "meat",
+        "animal"
+      ],
+      "foodGroup": "redMeat",
+      "saturatedFat": null,
+      "thresholds": {},
+      "confidence": "unevaluated"
+    },
+    {
       "id": "walnuts",
       "names": {
         "fr": "cerneaux de noix",
@@ -8371,6 +8526,35 @@
       "confidence": "unevaluated"
     },
     {
+      "id": "wheat-flour",
+      "names": {
+        "fr": "farine de blé",
+        "en": "wheat flour"
+      },
+      "synonyms": {
+        "fr": [
+          "farine"
+        ],
+        "en": [
+          "flour",
+          "plain flour"
+        ]
+      },
+      "aisle": "savoury",
+      "unit": "g",
+      "state": "as-sold",
+      "pieceWeightG": null,
+      "densityGPerMl": null,
+      "allergens": [
+        "gluten"
+      ],
+      "diets": [],
+      "foodGroup": "starch",
+      "saturatedFat": null,
+      "thresholds": {},
+      "confidence": "unevaluated"
+    },
+    {
       "id": "wheat-pasta",
       "names": {
         "fr": "pâtes de blé",
@@ -8484,6 +8668,36 @@
           "confidence": "estimated"
         }
       },
+      "confidence": "unevaluated"
+    },
+    {
+      "id": "white-wine",
+      "names": {
+        "fr": "vin blanc sec",
+        "en": "dry white wine"
+      },
+      "synonyms": {
+        "fr": [
+          "vin blanc"
+        ],
+        "en": [
+          "white wine"
+        ]
+      },
+      "aisle": "drinks",
+      "unit": "ml",
+      "state": "as-sold",
+      "pieceWeightG": null,
+      "densityGPerMl": 0.99,
+      "allergens": [
+        "sulphites"
+      ],
+      "diets": [
+        "alcohol"
+      ],
+      "foodGroup": "drink",
+      "saturatedFat": null,
+      "thresholds": {},
       "confidence": "unevaluated"
     },
     {
@@ -8814,6 +9028,230 @@
         "fructose",
         "sorbitol",
         "mannitol"
+      ]
+    },
+    {
+      "id": "basque-chicken",
+      "title": {
+        "fr": "Poulet basquaise et riz complet",
+        "en": "Basque chicken with brown rice"
+      },
+      "servings": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 20,
+      "cookMinutes": 55,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "chicken-thigh",
+          "quantity": 800,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "bell-pepper",
+          "quantity": 400,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "tomato",
+          "quantity": 500,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 120,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 6,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "brown-rice",
+          "quantity": 240,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "olive-oil",
+          "quantity": 20,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "thyme",
+          "quantity": 3,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Salez les cuisses de poulet et faites-les dorer dans l’huile, 5 minutes de chaque côté, dans une cocotte. Réservez-les.",
+          "Dans la même cocotte, faites revenir l’oignon et les poivrons en lanières 10 minutes. Ajoutez l’ail écrasé.",
+          "Ajoutez les tomates en morceaux et le thym, remettez le poulet, couvrez et laissez mijoter 35 minutes à feu doux.",
+          "Pendant ce temps, faites cuire le riz complet à l’eau salée, le temps indiqué sur le paquet.",
+          "Vérifiez que le poulet est cuit à cœur : son jus doit être clair. Poivrez et servez avec le riz."
+        ],
+        "en": [
+          "Salt the chicken legs and brown them in the oil, 5 minutes on each side, in a casserole. Set them aside.",
+          "In the same casserole, fry the onion and the peppers in strips for 10 minutes. Add the crushed garlic.",
+          "Add the chopped tomatoes and the thyme, put the chicken back, cover and simmer for 35 minutes over a low heat.",
+          "Meanwhile, boil the brown rice in salted water for the time given on the packet.",
+          "Check that the chicken is cooked through: its juices must run clear. Season with pepper and serve with the rice."
+        ]
+      },
+      "portable": false,
+      "equipment": [],
+      "mainIngredientId": "chicken-thigh",
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "cost": 2,
+      "lowIn": [
+        "lactose",
+        "mannitol"
+      ]
+    },
+    {
+      "id": "beef-bourguignon",
+      "title": {
+        "fr": "Bœuf bourguignon",
+        "en": "Beef bourguignon"
+      },
+      "servings": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 25,
+      "cookMinutes": 165,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "braising-beef",
+          "quantity": 520,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "smoked-lardons",
+          "quantity": 80,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "red-wine",
+          "quantity": 500,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "carrot",
+          "quantity": 400,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 150,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "button-mushrooms",
+          "quantity": 200,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "potato",
+          "quantity": 600,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "wheat-flour",
+          "quantity": 20,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "olive-oil",
+          "quantity": 20,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "thyme",
+          "quantity": 3,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Coupez le bœuf en gros cubes. Faites-le dorer dans l’huile avec les lardons, dans une cocotte, puis ajoutez l’oignon émincé.",
+          "Saupoudrez de farine et remuez 1 minute. Versez le vin et 20 cl d’eau, portez à ébullition en grattant le fond.",
+          "Ajoutez les carottes en rondelles épaisses, le thym et le sel. Couvrez et laissez mijoter 2 heures à feu très doux.",
+          "Ajoutez les champignons en quartiers et laissez mijoter encore 30 minutes, sans couvercle si la sauce est trop claire.",
+          "Pendant ce temps, faites cuire les pommes de terre 25 minutes à l’eau salée. Poivrez la viande et servez."
+        ],
+        "en": [
+          "Cut the beef into large cubes. Brown it in the oil with the lardons, in a casserole, then add the sliced onion.",
+          "Sprinkle with the flour and stir for 1 minute. Pour in the wine and 200 ml of water, and bring to the boil, scraping the bottom.",
+          "Add the carrots in thick slices, the thyme and the salt. Cover and simmer very gently for 2 hours.",
+          "Add the quartered mushrooms and simmer for 30 more minutes, with the lid off if the sauce is too thin.",
+          "Meanwhile, boil the potatoes in salted water for 25 minutes. Season the meat with pepper and serve."
+        ]
+      },
+      "portable": false,
+      "equipment": [
+        "pressureCooker"
+      ],
+      "mainIngredientId": "braising-beef",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "cost": 3,
+      "lowIn": [
+        "lactose",
+        "sorbitol"
       ]
     },
     {
@@ -10031,6 +10469,101 @@
       ]
     },
     {
+      "id": "courgette-goat-cheese-pasta",
+      "title": {
+        "fr": "Pâtes aux courgettes, chèvre et citron",
+        "en": "Pasta with courgettes, goat’s cheese and lemon"
+      },
+      "servings": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 6,
+      "cookMinutes": 12,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "wheat-pasta",
+          "quantity": 180,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "zucchini",
+          "quantity": 350,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "aged-goat-cheese",
+          "quantity": 80,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "olive-oil",
+          "quantity": 20,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "lemon",
+          "quantity": 30,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "basil",
+          "quantity": 5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Faites bouillir de l’eau salée pour les pâtes. Coupez les courgettes en fines demi-rondelles.",
+          "Faites cuire les pâtes, le temps indiqué sur le paquet. Gardez un petit verre de leur eau.",
+          "Pendant ce temps, faites dorer les courgettes 8 minutes dans l’huile, à feu vif. Salez.",
+          "Hors du feu, ajoutez les pâtes, le chèvre en morceaux, le jus de citron et un peu d’eau des pâtes. Mélangez pour lier la sauce.",
+          "Poivrez, ajoutez le basilic ciselé et servez."
+        ],
+        "en": [
+          "Bring salted water to the boil for the pasta. Cut the courgettes into thin half-slices.",
+          "Cook the pasta for the time given on the packet. Keep a small glass of its water.",
+          "Meanwhile, brown the courgettes in the oil for 8 minutes over a high heat. Add the salt.",
+          "Off the heat, add the pasta, the goat’s cheese in pieces, the lemon juice and a little of the pasta water. Stir to bind the sauce.",
+          "Season with pepper, add the shredded basil and serve."
+        ]
+      },
+      "portable": false,
+      "equipment": [],
+      "mainIngredientId": "zucchini",
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "cost": 2,
+      "lowIn": [
+        "lactose",
+        "sorbitol",
+        "mannitol"
+      ]
+    },
+    {
       "id": "courgette-spinach-frittata",
       "title": {
         "fr": "Frittata aux courgettes, épinards et pommes de terre",
@@ -10252,6 +10785,115 @@
       ]
     },
     {
+      "id": "croque-monsieur-salad",
+      "title": {
+        "fr": "Croque-monsieur et salade verte",
+        "en": "Croque-monsieur with green salad"
+      },
+      "servings": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 8,
+      "cookMinutes": 10,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "wheat-bread",
+          "quantity": 160,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "cooked-ham",
+          "quantity": 80,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "comte",
+          "quantity": 80,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 15,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "mustard",
+          "quantity": 10,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "lettuce",
+          "quantity": 80,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "olive-oil",
+          "quantity": 10,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "wine-vinegar",
+          "quantity": 5,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Préchauffez le four à 220 °C. Beurrez une face de chaque tranche de pain et tartinez l’autre face de moutarde.",
+          "Garnissez côté moutarde avec le jambon et la moitié du comté râpé, puis refermez, le beurre à l’extérieur.",
+          "Parsemez du reste de comté et enfournez 10 minutes, jusqu’à ce que le dessus soit doré.",
+          "Pendant ce temps, assaisonnez la laitue avec l’huile, le vinaigre, le sel et le poivre. Servez aussitôt."
+        ],
+        "en": [
+          "Heat the oven to 220 °C. Butter one side of each slice of bread and spread the other side with mustard.",
+          "Fill the mustard side with the ham and half of the grated comté, then close, with the butter on the outside.",
+          "Scatter the rest of the comté and bake for 10 minutes, until the top is golden.",
+          "Meanwhile, dress the lettuce with the oil, the vinegar, the salt and the pepper. Serve at once."
+        ]
+      },
+      "portable": false,
+      "equipment": [
+        "oven"
+      ],
+      "mainIngredientId": "cooked-ham",
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "cost": 2,
+      "lowIn": [
+        "lactose",
+        "fructose",
+        "sorbitol",
+        "mannitol"
+      ]
+    },
+    {
       "id": "egg-fried-brown-rice",
       "title": {
         "fr": "Riz complet sauté aux œufs et aux légumes",
@@ -10459,6 +11101,108 @@
         "gos",
         "lactose",
         "fructose",
+        "sorbitol",
+        "mannitol"
+      ]
+    },
+    {
+      "id": "french-onion-soup",
+      "title": {
+        "fr": "Soupe à l’oignon gratinée",
+        "en": "French onion soup"
+      },
+      "servings": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 15,
+      "cookMinutes": 60,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "onion",
+          "quantity": 800,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 40,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "wheat-flour",
+          "quantity": 20,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "white-wine",
+          "quantity": 100,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "wheat-bread",
+          "quantity": 160,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "comte",
+          "quantity": 120,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "thyme",
+          "quantity": 3,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 6,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Émincez finement les oignons. Faites-les fondre 30 minutes dans le beurre, à feu doux, en remuant souvent : ils doivent être bien dorés.",
+          "Saupoudrez de farine et remuez 1 minute. Versez le vin blanc et laissez-le s’évaporer.",
+          "Ajoutez 1,2 litre d’eau chaude, le thym et le sel. Laissez frémir 20 minutes, puis poivrez.",
+          "Faites griller les tranches de pain. Allumez le gril du four.",
+          "Versez la soupe dans des bols qui vont au four, posez le pain et le comté râpé dessus. Faites gratiner 5 minutes en surveillant."
+        ],
+        "en": [
+          "Slice the onions finely. Soften them in the butter for 30 minutes over a low heat, stirring often: they must be golden brown.",
+          "Sprinkle with the flour and stir for 1 minute. Pour in the white wine and let it bubble away.",
+          "Add 1.2 litres of hot water, the thyme and the salt. Simmer for 20 minutes, then season with pepper.",
+          "Toast the slices of bread. Turn on the grill of the oven.",
+          "Pour the soup into ovenproof bowls and top with the bread and the grated comté. Brown under the grill for 5 minutes, keeping an eye on it."
+        ]
+      },
+      "portable": false,
+      "equipment": [
+        "oven"
+      ],
+      "mainIngredientId": "onion",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "cost": 1,
+      "lowIn": [
+        "lactose",
         "sorbitol",
         "mannitol"
       ]
@@ -10843,6 +11587,122 @@
       ]
     },
     {
+      "id": "green-lentils-lardons",
+      "title": {
+        "fr": "Lentilles vertes aux lardons et aux carottes",
+        "en": "Green lentils with lardons and carrots"
+      },
+      "servings": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 15,
+      "cookMinutes": 45,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "dry-green-lentils",
+          "quantity": 240,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "smoked-lardons",
+          "quantity": 120,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "carrot",
+          "quantity": 400,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 100,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "mustard",
+          "quantity": 20,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "parsley",
+          "quantity": 10,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "thyme",
+          "quantity": 3,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "olive-oil",
+          "quantity": 10,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "wine-vinegar",
+          "quantity": 10,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Rincez les lentilles. Coupez les carottes en petits dés et émincez l’oignon.",
+          "Dans une cocotte, faites dorer les lardons et l’oignon 5 minutes dans l’huile.",
+          "Ajoutez les lentilles, les carottes, le thym et 1 litre d’eau froide. Portez à ébullition, puis laissez mijoter 30 minutes à feu doux.",
+          "Goûtez : les lentilles doivent être tendres. Salez à ce moment-là, car les lardons sont déjà salés, puis égouttez s’il reste trop d’eau.",
+          "Mélangez la moutarde et le vinaigre, ajoutez-les aux lentilles, poivrez et parsemez de persil."
+        ],
+        "en": [
+          "Rinse the lentils. Cut the carrots into small dice and slice the onion.",
+          "In a casserole, brown the lardons and the onion in the oil for 5 minutes.",
+          "Add the lentils, the carrots, the thyme and 1 litre of cold water. Bring to the boil, then simmer for 30 minutes over a low heat.",
+          "Taste: the lentils must be tender. Add the salt now, as the lardons are already salty, then drain if too much water is left.",
+          "Mix the mustard and the vinegar, stir them into the lentils, season with pepper and scatter the parsley."
+        ]
+      },
+      "portable": false,
+      "equipment": [
+        "pressureCooker"
+      ],
+      "mainIngredientId": "dry-green-lentils",
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "cost": 1,
+      "lowIn": [
+        "lactose",
+        "fructose",
+        "sorbitol",
+        "mannitol"
+      ]
+    },
+    {
       "id": "grilled-sardines-potatoes",
       "title": {
         "fr": "Sardines grillées, pommes de terre et salade de tomates",
@@ -11195,6 +12055,111 @@
         "spring"
       ],
       "cost": 1,
+      "lowIn": [
+        "fructans",
+        "gos",
+        "lactose",
+        "fructose",
+        "sorbitol",
+        "mannitol"
+      ]
+    },
+    {
+      "id": "lemon-parsley-prawns",
+      "title": {
+        "fr": "Crevettes au citron et au persil, épinards et riz",
+        "en": "Prawns with lemon and parsley, spinach and rice"
+      },
+      "servings": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 7,
+      "cookMinutes": 12,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "shrimp",
+          "quantity": 260,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "spinach",
+          "quantity": 300,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "white-rice",
+          "quantity": 130,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "olive-oil",
+          "quantity": 20,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "lemon",
+          "quantity": 40,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "parsley",
+          "quantity": 10,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "chives",
+          "quantity": 5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Faites cuire le riz à l’eau bouillante salée, le temps indiqué sur le paquet.",
+          "Pendant ce temps, décortiquez les crevettes si besoin et essuyez-les. Ciselez le persil et la ciboulette.",
+          "Faites tomber les épinards 3 minutes dans une poêle avec la moitié de l’huile. Salez et réservez-les.",
+          "Dans la même poêle, faites cuire les crevettes 4 minutes dans le reste de l’huile, à feu vif, en les retournant : elles doivent être roses et opaques.",
+          "Ajoutez le jus de citron, le persil, la ciboulette et le poivre. Servez avec le riz et les épinards."
+        ],
+        "en": [
+          "Boil the rice in salted water for the time given on the packet.",
+          "Meanwhile, peel the prawns if needed and pat them dry. Finely chop the parsley and the chives.",
+          "Wilt the spinach for 3 minutes in a frying pan with half of the oil. Salt it and set it aside.",
+          "In the same pan, cook the prawns in the rest of the oil for 4 minutes over a high heat, turning them: they must be pink and opaque.",
+          "Add the lemon juice, the parsley, the chives and the pepper. Serve with the rice and the spinach."
+        ]
+      },
+      "portable": false,
+      "equipment": [],
+      "mainIngredientId": "shrimp",
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "cost": 3,
       "lowIn": [
         "fructans",
         "gos",
@@ -11654,6 +12619,352 @@
         "gos",
         "lactose",
         "fructose",
+        "sorbitol",
+        "mannitol"
+      ]
+    },
+    {
+      "id": "mushroom-comte-omelette",
+      "title": {
+        "fr": "Omelette aux champignons et au comté, salade verte",
+        "en": "Mushroom and comté omelette with green salad"
+      },
+      "servings": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 8,
+      "cookMinutes": 10,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "egg",
+          "quantity": 5,
+          "unit": "piece",
+          "optional": false
+        },
+        {
+          "ingredientId": "button-mushrooms",
+          "quantity": 200,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "comte",
+          "quantity": 40,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 15,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "parsley",
+          "quantity": 5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "lettuce",
+          "quantity": 80,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "olive-oil",
+          "quantity": 10,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "wine-vinegar",
+          "quantity": 5,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "mustard",
+          "quantity": 5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 1.5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Coupez les champignons en lamelles et râpez le comté. Battez les œufs avec le sel et le poivre.",
+          "Faites dorer les champignons 5 minutes dans le beurre, à feu vif, jusqu’à ce que leur eau soit évaporée.",
+          "Versez les œufs, baissez le feu et laissez prendre 4 minutes en ramenant les bords vers le centre.",
+          "Parsemez de comté et de persil, puis pliez l’omelette en deux.",
+          "Mélangez l’huile, le vinaigre et la moutarde, assaisonnez la laitue et servez."
+        ],
+        "en": [
+          "Slice the mushrooms and grate the comté. Beat the eggs with the salt and the pepper.",
+          "Brown the mushrooms in the butter for 5 minutes over a high heat, until their water has gone.",
+          "Pour in the eggs, turn down the heat and let them set for 4 minutes, drawing the edges to the centre.",
+          "Scatter the comté and the parsley, then fold the omelette in two.",
+          "Mix the oil, the vinegar and the mustard, dress the lettuce and serve."
+        ]
+      },
+      "portable": false,
+      "equipment": [],
+      "mainIngredientId": "egg",
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "cost": 1,
+      "lowIn": [
+        "fructans",
+        "gos",
+        "lactose",
+        "fructose",
+        "sorbitol"
+      ]
+    },
+    {
+      "id": "mustard-mackerel-leek-greens",
+      "title": {
+        "fr": "Maquereau à la moutarde, fondue de vert de poireau et polenta",
+        "en": "Mackerel with mustard, soft leek greens and polenta"
+      },
+      "servings": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 7,
+      "cookMinutes": 12,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "mackerel-fillet",
+          "quantity": 240,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "mustard",
+          "quantity": 20,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "leek-greens",
+          "quantity": 180,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "polenta",
+          "quantity": 100,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "cream",
+          "quantity": 40,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 10,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "lemon",
+          "quantity": 15,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Lavez le vert de poireau et émincez-le très finement. Badigeonnez les filets de maquereau de moutarde, côté chair.",
+          "Faites fondre le vert de poireau 10 minutes dans le beurre, à couvert, avec 5 cl d’eau. Ajoutez la crème et la moitié du sel.",
+          "Pendant ce temps, faites cuire le maquereau dans une poêle antiadhésive chaude, 4 minutes côté peau, puis 2 minutes côté chair.",
+          "Versez la polenta en pluie dans 40 cl d’eau bouillante avec le reste du sel et remuez, le temps indiqué sur le paquet.",
+          "Arrosez le poisson de jus de citron, poivrez et servez avec les poireaux et la polenta."
+        ],
+        "en": [
+          "Wash the leek greens and slice them very finely. Brush the flesh side of the mackerel fillets with the mustard.",
+          "Soften the leek greens in the butter for 10 minutes, covered, with 50 ml of water. Add the cream and half of the salt.",
+          "Meanwhile, cook the mackerel in a hot non-stick frying pan, 4 minutes on the skin side, then 2 minutes on the flesh side.",
+          "Sprinkle the polenta into 400 ml of boiling water with the rest of the salt and stir for the time given on the packet.",
+          "Sprinkle the fish with the lemon juice, season with pepper and serve with the leeks and the polenta."
+        ]
+      },
+      "portable": false,
+      "equipment": [],
+      "mainIngredientId": "mackerel-fillet",
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "cost": 2,
+      "lowIn": [
+        "fructans",
+        "gos",
+        "lactose",
+        "fructose",
+        "sorbitol",
+        "mannitol"
+      ]
+    },
+    {
+      "id": "nicoise-style-salad",
+      "title": {
+        "fr": "Salade façon niçoise",
+        "en": "Niçoise-style salad"
+      },
+      "servings": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 20,
+      "cookMinutes": 20,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "canned-tuna",
+          "quantity": 240,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "egg",
+          "quantity": 4,
+          "unit": "piece",
+          "optional": false
+        },
+        {
+          "ingredientId": "potato",
+          "quantity": 500,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "green-beans",
+          "quantity": 280,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "tomato",
+          "quantity": 400,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "lettuce",
+          "quantity": 120,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-olives",
+          "quantity": 60,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "basil",
+          "quantity": 5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "olive-oil",
+          "quantity": 40,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "wine-vinegar",
+          "quantity": 15,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "mustard",
+          "quantity": 10,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 3,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Faites cuire les pommes de terre en gros morceaux 20 minutes à l’eau salée. Ajoutez les haricots verts après 10 minutes.",
+          "Dans une autre casserole, faites cuire les œufs 10 minutes à l’eau bouillante. Passez-les sous l’eau froide et écalez-les.",
+          "Passez les pommes de terre et les haricots verts sous l’eau froide, puis égouttez-les bien.",
+          "Mélangez l’huile, le vinaigre, la moutarde, le sel et le poivre dans un grand saladier.",
+          "Ajoutez la laitue, les pommes de terre, les haricots verts, les tomates en quartiers et le thon égoutté. Terminez par les œufs, les olives et le basilic."
+        ],
+        "en": [
+          "Boil the potatoes in large pieces in salted water for 20 minutes. Add the green beans after 10 minutes.",
+          "In another pan, cook the eggs in boiling water for 10 minutes. Cool them under cold water and peel them.",
+          "Cool the potatoes and the green beans under cold water, then drain them well.",
+          "Mix the oil, the vinegar, the mustard, the salt and the pepper in a large salad bowl.",
+          "Add the lettuce, the potatoes, the green beans, the tomatoes in wedges and the drained tuna. Finish with the eggs, the olives and the basil."
+        ]
+      },
+      "portable": true,
+      "equipment": [],
+      "mainIngredientId": "canned-tuna",
+      "seasons": [
+        "summer"
+      ],
+      "cost": 2,
+      "lowIn": [
+        "fructans",
+        "gos",
+        "lactose",
         "sorbitol",
         "mannitol"
       ]
@@ -12276,6 +13587,100 @@
       ]
     },
     {
+      "id": "pork-apples-thyme",
+      "title": {
+        "fr": "Porc poêlé aux pommes et au thym, riz",
+        "en": "Pan-fried pork with apples and thyme, with rice"
+      },
+      "servings": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 7,
+      "cookMinutes": 12,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "pork-loin",
+          "quantity": 240,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "apple",
+          "quantity": 300,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "white-rice",
+          "quantity": 130,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 20,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "mustard",
+          "quantity": 10,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "thyme",
+          "quantity": 2,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Faites cuire le riz à l’eau bouillante salée, le temps indiqué sur le paquet.",
+          "Pendant ce temps, coupez le porc en tranches de 1 cm et les pommes en fins quartiers, sans les éplucher.",
+          "Faites dorer le porc dans la moitié du beurre, 3 minutes de chaque côté. Il doit être cuit à cœur. Réservez-le.",
+          "Dans la même poêle, faites dorer les pommes 5 minutes avec le thym et le reste du beurre.",
+          "Ajoutez la moutarde et 5 cl d’eau, remettez le porc, salez, poivrez et réchauffez 1 minute. Servez avec le riz."
+        ],
+        "en": [
+          "Boil the rice in salted water for the time given on the packet.",
+          "Meanwhile, cut the pork into 1 cm slices and the apples into thin wedges, with their skin on.",
+          "Brown the pork in half of the butter, 3 minutes on each side. It must be cooked through. Set it aside.",
+          "In the same pan, brown the apples for 5 minutes with the thyme and the rest of the butter.",
+          "Add the mustard and 50 ml of water, put the pork back, season and warm for 1 minute. Serve with the rice."
+        ]
+      },
+      "portable": false,
+      "equipment": [],
+      "mainIngredientId": "pork-loin",
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "cost": 2,
+      "lowIn": [
+        "fructans",
+        "lactose",
+        "mannitol"
+      ]
+    },
+    {
       "id": "pork-pepper-stir-fry",
       "title": {
         "fr": "Porc sauté aux poivrons et pak-choï, riz complet",
@@ -12367,6 +13772,117 @@
       "seasons": [
         "spring",
         "summer",
+        "autumn",
+        "winter"
+      ],
+      "cost": 2,
+      "lowIn": [
+        "fructans",
+        "gos",
+        "lactose",
+        "fructose",
+        "sorbitol",
+        "mannitol"
+      ]
+    },
+    {
+      "id": "pot-au-feu",
+      "title": {
+        "fr": "Pot-au-feu à la moutarde",
+        "en": "Pot-au-feu with mustard"
+      },
+      "servings": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 25,
+      "cookMinutes": 180,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "braising-beef",
+          "quantity": 560,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "carrot",
+          "quantity": 400,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "turnip",
+          "quantity": 300,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "leek-greens",
+          "quantity": 150,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "potato",
+          "quantity": 600,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "thyme",
+          "quantity": 3,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "parsley",
+          "quantity": 10,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "mustard",
+          "quantity": 30,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 8,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 1,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Mettez le bœuf en gros morceaux dans une grande cocotte, couvrez de 2,5 litres d’eau froide et portez à ébullition. Retirez l’écume.",
+          "Ajoutez le thym, le persil et le sel. Couvrez à moitié et laissez frémir 2 heures à feu très doux.",
+          "Ajoutez les carottes et les navets en gros tronçons, et le vert de poireau ficelé en botte. Laissez cuire 30 minutes.",
+          "Ajoutez les pommes de terre entières, épluchées, et laissez cuire encore 30 minutes.",
+          "Poivrez. Servez la viande et les légumes avec un peu de bouillon et la moutarde à côté. Gardez le reste du bouillon pour une soupe."
+        ],
+        "en": [
+          "Put the beef in large pieces in a big casserole, cover with 2.5 litres of cold water and bring to the boil. Skim off the foam.",
+          "Add the thyme, the parsley and the salt. Half cover and simmer very gently for 2 hours.",
+          "Add the carrots and the turnips in large chunks, and the leek greens tied in a bundle. Cook for 30 minutes.",
+          "Add the whole peeled potatoes and cook for 30 more minutes.",
+          "Season with pepper. Serve the meat and the vegetables with a little broth and the mustard on the side. Keep the rest of the broth for a soup."
+        ]
+      },
+      "portable": false,
+      "equipment": [
+        "pressureCooker"
+      ],
+      "mainIngredientId": "braising-beef",
+      "seasons": [
         "autumn",
         "winter"
       ],
@@ -12563,6 +14079,246 @@
         "lactose",
         "fructose",
         "sorbitol",
+        "mannitol"
+      ]
+    },
+    {
+      "id": "quiche-lorraine",
+      "title": {
+        "fr": "Quiche lorraine et salade verte",
+        "en": "Quiche lorraine with green salad"
+      },
+      "servings": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 25,
+      "cookMinutes": 40,
+      "restMinutes": 30,
+      "lines": [
+        {
+          "ingredientId": "wheat-flour",
+          "quantity": 200,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 100,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "smoked-lardons",
+          "quantity": 150,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "egg",
+          "quantity": 3,
+          "unit": "piece",
+          "optional": false
+        },
+        {
+          "ingredientId": "cream",
+          "quantity": 200,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "cow-milk",
+          "quantity": 100,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "nutmeg",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "lettuce",
+          "quantity": 160,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "olive-oil",
+          "quantity": 20,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "wine-vinegar",
+          "quantity": 10,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 3,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Du bout des doigts, mélangez la farine, le beurre froid en dés et une pincée de sel. Ajoutez 5 cl d’eau froide, formez une boule et laissez reposer 30 minutes au frais.",
+          "Préchauffez le four à 190 °C. Faites dorer les lardons à la poêle, sans matière grasse, puis égouttez-les.",
+          "Étalez la pâte, garnissez-en un moule à tarte et piquez le fond à la fourchette. Répartissez les lardons.",
+          "Battez les œufs avec la crème, le lait, la muscade et le poivre. Versez sur les lardons ; ne salez pas, les lardons le sont déjà.",
+          "Enfournez 35 minutes, jusqu’à ce que la quiche soit dorée. Servez avec la laitue, l’huile, le vinaigre et le reste du sel."
+        ],
+        "en": [
+          "With your fingertips, mix the flour, the cold diced butter and a pinch of salt. Add 50 ml of cold water, shape into a ball and leave in the fridge for 30 minutes.",
+          "Heat the oven to 190 °C. Brown the lardons in a frying pan with no added fat, then drain them.",
+          "Roll out the pastry, line a tart tin with it and prick the base with a fork. Spread the lardons over it.",
+          "Beat the eggs with the cream, the milk, the nutmeg and the pepper. Pour over the lardons; add no salt, the lardons are salty enough.",
+          "Bake for 35 minutes, until the quiche is golden. Serve with the lettuce, the oil, the vinegar and the rest of the salt."
+        ]
+      },
+      "portable": true,
+      "equipment": [
+        "oven"
+      ],
+      "mainIngredientId": "egg",
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "cost": 2,
+      "lowIn": [
+        "gos",
+        "fructose",
+        "sorbitol",
+        "mannitol"
+      ]
+    },
+    {
+      "id": "ratatouille-brown-rice",
+      "title": {
+        "fr": "Ratatouille et riz complet",
+        "en": "Ratatouille with brown rice"
+      },
+      "servings": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 25,
+      "cookMinutes": 50,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "eggplant",
+          "quantity": 400,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "zucchini",
+          "quantity": 400,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "bell-pepper",
+          "quantity": 300,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "tomato",
+          "quantity": 500,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "onion",
+          "quantity": 120,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "garlic",
+          "quantity": 6,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "brown-rice",
+          "quantity": 240,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "olive-oil",
+          "quantity": 50,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "thyme",
+          "quantity": 3,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "basil",
+          "quantity": 5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Coupez tous les légumes en dés de 2 cm. Faites revenir les aubergines 8 minutes dans la moitié de l’huile, puis réservez-les.",
+          "Dans la même cocotte, faites revenir l’oignon et les poivrons 10 minutes dans le reste de l’huile.",
+          "Ajoutez l’ail écrasé, les courgettes, les tomates, les aubergines, le thym et le sel. Laissez mijoter 30 minutes à feu doux, à moitié couvert.",
+          "Pendant ce temps, faites cuire le riz complet à l’eau salée, le temps indiqué sur le paquet.",
+          "Poivrez, ajoutez le basilic ciselé et servez avec le riz. La ratatouille est aussi bonne froide."
+        ],
+        "en": [
+          "Cut all the vegetables into 2 cm dice. Fry the aubergines for 8 minutes in half of the oil, then set them aside.",
+          "In the same casserole, fry the onion and the peppers for 10 minutes in the rest of the oil.",
+          "Add the crushed garlic, the courgettes, the tomatoes, the aubergines, the thyme and the salt. Simmer for 30 minutes over a low heat, half covered.",
+          "Meanwhile, boil the brown rice in salted water for the time given on the packet.",
+          "Season with pepper, add the shredded basil and serve with the rice. Ratatouille is just as good cold."
+        ]
+      },
+      "portable": true,
+      "equipment": [],
+      "mainIngredientId": "eggplant",
+      "seasons": [
+        "summer",
+        "autumn"
+      ],
+      "cost": 2,
+      "lowIn": [
+        "lactose",
         "mannitol"
       ]
     },
@@ -13179,6 +14935,126 @@
       ]
     },
     {
+      "id": "spring-lamb-navarin",
+      "title": {
+        "fr": "Navarin d’agneau printanier",
+        "en": "Spring lamb navarin"
+      },
+      "servings": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 25,
+      "cookMinutes": 90,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "lamb-leg",
+          "quantity": 500,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "carrot",
+          "quantity": 400,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "turnip",
+          "quantity": 250,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "green-beans",
+          "quantity": 200,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "potato",
+          "quantity": 500,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "tomato",
+          "quantity": 100,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "wheat-flour",
+          "quantity": 15,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "olive-oil",
+          "quantity": 20,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "thyme",
+          "quantity": 3,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "parsley",
+          "quantity": 5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Coupez l’agneau en gros cubes et faites-le dorer dans l’huile, dans une cocotte.",
+          "Saupoudrez de farine et remuez 1 minute. Ajoutez la tomate en morceaux, le thym, le sel et 60 cl d’eau chaude.",
+          "Couvrez et laissez mijoter 45 minutes à feu doux.",
+          "Ajoutez les carottes, les navets et les pommes de terre en morceaux. Laissez cuire 20 minutes.",
+          "Ajoutez les haricots verts et laissez cuire encore 12 minutes. Poivrez, parsemez de persil et servez."
+        ],
+        "en": [
+          "Cut the lamb into large cubes and brown it in the oil, in a casserole.",
+          "Sprinkle with the flour and stir for 1 minute. Add the chopped tomato, the thyme, the salt and 600 ml of hot water.",
+          "Cover and simmer for 45 minutes over a low heat.",
+          "Add the carrots, the turnips and the potatoes in pieces. Cook for 20 minutes.",
+          "Add the green beans and cook for 12 more minutes. Season with pepper, scatter the parsley and serve."
+        ]
+      },
+      "portable": false,
+      "equipment": [],
+      "mainIngredientId": "lamb-leg",
+      "seasons": [
+        "spring"
+      ],
+      "cost": 3,
+      "lowIn": [
+        "fructans",
+        "gos",
+        "lactose",
+        "fructose",
+        "sorbitol",
+        "mannitol"
+      ]
+    },
+    {
       "id": "squash-carrot-soup",
       "title": {
         "fr": "Velouté de potimarron et carottes",
@@ -13361,6 +15237,104 @@
         "winter"
       ],
       "cost": 2,
+      "lowIn": [
+        "fructans",
+        "gos",
+        "lactose",
+        "fructose",
+        "sorbitol",
+        "mannitol"
+      ]
+    },
+    {
+      "id": "steak-mustard-sauce",
+      "title": {
+        "fr": "Steak sauce moutarde, pommes de terre et haricots verts",
+        "en": "Steak in mustard sauce, potatoes and green beans"
+      },
+      "servings": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 7,
+      "cookMinutes": 12,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "beef-steak",
+          "quantity": 240,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "potato",
+          "quantity": 350,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "green-beans",
+          "quantity": 160,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "cream",
+          "quantity": 50,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "mustard",
+          "quantity": 15,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "olive-oil",
+          "quantity": 10,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Faites bouillir de l’eau salée. Épluchez les pommes de terre et coupez-les en dés de 1 cm ; équeutez les haricots verts.",
+          "Plongez les pommes de terre et les haricots verts ensemble dans l’eau bouillante et laissez cuire 10 minutes.",
+          "Pendant ce temps, faites chauffer l’huile à feu vif et saisissez les steaks 2 minutes de chaque côté, plus si vous les aimez bien cuits. Réservez-les au chaud.",
+          "Hors du feu, mélangez la crème et la moutarde dans la poêle, puis réchauffez 1 minute à feu doux.",
+          "Égouttez les légumes. Nappez les steaks de sauce, poivrez et servez."
+        ],
+        "en": [
+          "Bring salted water to the boil. Peel the potatoes and cut them into 1 cm dice; trim the green beans.",
+          "Put the potatoes and the green beans together into the boiling water and cook for 10 minutes.",
+          "Meanwhile, heat the oil over a high heat and sear the steaks for 2 minutes on each side, longer if you like them well done. Keep them warm.",
+          "Off the heat, stir the cream and the mustard into the pan, then warm for 1 minute over a low heat.",
+          "Drain the vegetables. Coat the steaks with the sauce, season with pepper and serve."
+        ]
+      },
+      "portable": false,
+      "equipment": [],
+      "mainIngredientId": "beef-steak",
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "cost": 3,
       "lowIn": [
         "fructans",
         "gos",
@@ -13768,6 +15742,456 @@
       "lowIn": [
         "fructans",
         "gos",
+        "lactose",
+        "fructose",
+        "sorbitol",
+        "mannitol"
+      ]
+    },
+    {
+      "id": "trout-almonds-green-beans",
+      "title": {
+        "fr": "Truite aux amandes, haricots verts et riz",
+        "en": "Trout with almonds, green beans and rice"
+      },
+      "servings": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 6,
+      "cookMinutes": 12,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "trout",
+          "quantity": 240,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "almonds",
+          "quantity": 20,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "green-beans",
+          "quantity": 160,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "white-rice",
+          "quantity": 120,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 20,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "lemon",
+          "quantity": 30,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "wheat-flour",
+          "quantity": 10,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Demandez des filets de truite. Faites bouillir deux casseroles d’eau salée et équeutez les haricots verts.",
+          "Faites cuire le riz dans l’une, le temps indiqué sur le paquet, et les haricots verts 10 minutes dans l’autre.",
+          "Pendant ce temps, passez les filets dans la farine. Faites-les dorer dans la moitié du beurre, 3 minutes de chaque côté, puis réservez-les.",
+          "Faites blondir les amandes 2 minutes dans le reste du beurre. Ajoutez le jus de citron, le sel et le poivre.",
+          "Versez sur la truite et servez avec le riz et les haricots verts."
+        ],
+        "en": [
+          "Ask for trout fillets. Bring two pans of salted water to the boil and trim the green beans.",
+          "Cook the rice in one, for the time given on the packet, and the green beans in the other for 10 minutes.",
+          "Meanwhile, coat the fillets in the flour. Brown them in half of the butter, 3 minutes on each side, then set them aside.",
+          "Let the almonds turn golden in the rest of the butter for 2 minutes. Add the lemon juice, the salt and the pepper.",
+          "Pour over the trout and serve with the rice and the green beans."
+        ]
+      },
+      "portable": false,
+      "equipment": [],
+      "mainIngredientId": "trout",
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "cost": 3,
+      "lowIn": [
+        "fructans",
+        "gos",
+        "lactose",
+        "fructose",
+        "sorbitol",
+        "mannitol"
+      ]
+    },
+    {
+      "id": "turkey-mushroom-cream-pasta",
+      "title": {
+        "fr": "Dinde à la crème et aux champignons, pâtes",
+        "en": "Turkey in mushroom cream sauce with pasta"
+      },
+      "servings": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 6,
+      "cookMinutes": 12,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "turkey-escalope",
+          "quantity": 240,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "button-mushrooms",
+          "quantity": 200,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "wheat-pasta",
+          "quantity": 160,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "cream",
+          "quantity": 60,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 10,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "parsley",
+          "quantity": 5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "lemon",
+          "quantity": 10,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 2,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Faites bouillir de l’eau salée pour les pâtes. Coupez la dinde en lanières et les champignons en lamelles.",
+          "Faites cuire les pâtes, le temps indiqué sur le paquet.",
+          "Pendant ce temps, faites dorer la dinde 4 minutes dans le beurre, à feu vif. Ajoutez les champignons et laissez cuire 5 minutes.",
+          "Ajoutez la crème et le jus de citron, salez, poivrez et laissez épaissir 2 minutes. La dinde doit être cuite à cœur.",
+          "Mélangez avec les pâtes égouttées, parsemez de persil et servez."
+        ],
+        "en": [
+          "Bring salted water to the boil for the pasta. Cut the turkey into strips and slice the mushrooms.",
+          "Cook the pasta for the time given on the packet.",
+          "Meanwhile, brown the turkey in the butter for 4 minutes over a high heat. Add the mushrooms and cook for 5 minutes.",
+          "Add the cream and the lemon juice, season and let it thicken for 2 minutes. The turkey must be cooked through.",
+          "Mix with the drained pasta, scatter the parsley and serve."
+        ]
+      },
+      "portable": false,
+      "equipment": [],
+      "mainIngredientId": "turkey-escalope",
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "cost": 2,
+      "lowIn": [
+        "lactose",
+        "fructose",
+        "sorbitol"
+      ]
+    },
+    {
+      "id": "veal-blanquette",
+      "title": {
+        "fr": "Blanquette de veau et riz",
+        "en": "Veal blanquette with rice"
+      },
+      "servings": 4,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 25,
+      "cookMinutes": 110,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "veal-shoulder",
+          "quantity": 520,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "carrot",
+          "quantity": 400,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "button-mushrooms",
+          "quantity": 200,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "leek-greens",
+          "quantity": 80,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "white-rice",
+          "quantity": 240,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "cream",
+          "quantity": 100,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "butter",
+          "quantity": 30,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "wheat-flour",
+          "quantity": 30,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "egg",
+          "quantity": 1,
+          "unit": "piece",
+          "optional": false
+        },
+        {
+          "ingredientId": "lemon",
+          "quantity": 30,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "thyme",
+          "quantity": 3,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 6,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Coupez le veau en gros cubes, couvrez-les de 1,2 litre d’eau froide et portez à ébullition. Retirez l’écume.",
+          "Ajoutez les carottes en tronçons, le vert de poireau, le thym et le sel. Couvrez et laissez frémir 1 h 15.",
+          "Ajoutez les champignons en quartiers et laissez cuire 15 minutes. Pendant ce temps, faites cuire le riz à l’eau salée. Prélevez 50 cl de bouillon.",
+          "Faites fondre le beurre, ajoutez la farine et remuez 1 minute. Versez peu à peu le bouillon et fouettez 5 minutes sur feu doux, jusqu’à ce que la sauce nappe la cuillère.",
+          "Mélangez le jaune d’œuf, la crème et le jus de citron. Hors du feu, ajoutez-les à la sauce en fouettant, puis réchauffez sans faire bouillir.",
+          "Égouttez la viande et les légumes, nappez-les de sauce, poivrez et servez avec le riz."
+        ],
+        "en": [
+          "Cut the veal into large cubes, cover them with 1.2 litres of cold water and bring to the boil. Skim off the foam.",
+          "Add the carrots in chunks, the leek greens, the thyme and the salt. Cover and simmer for 1 hour 15 minutes.",
+          "Add the quartered mushrooms and cook for 15 minutes. Meanwhile, boil the rice in salted water. Take out 500 ml of the broth.",
+          "Melt the butter, add the flour and stir for 1 minute. Pour in the broth little by little and whisk for 5 minutes over a low heat, until the sauce coats the spoon.",
+          "Mix the egg yolk, the cream and the lemon juice. Off the heat, whisk them into the sauce, then warm it through without letting it boil.",
+          "Drain the meat and the vegetables, coat them with the sauce, season with pepper and serve with the rice."
+        ]
+      },
+      "portable": false,
+      "equipment": [],
+      "mainIngredientId": "veal-shoulder",
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "cost": 3,
+      "lowIn": [
+        "fructans",
+        "gos",
+        "lactose",
+        "fructose",
+        "sorbitol"
+      ]
+    },
+    {
+      "id": "warm-goat-cheese-toasts",
+      "title": {
+        "fr": "Tartines de chèvre chaud, salade et noix",
+        "en": "Warm goat’s cheese toasts with salad and walnuts"
+      },
+      "servings": 2,
+      "meals": [
+        "lunch",
+        "dinner"
+      ],
+      "prepMinutes": 8,
+      "cookMinutes": 8,
+      "restMinutes": null,
+      "lines": [
+        {
+          "ingredientId": "wheat-bread",
+          "quantity": 140,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "aged-goat-cheese",
+          "quantity": 100,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "lettuce",
+          "quantity": 160,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "radish",
+          "quantity": 100,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "walnuts",
+          "quantity": 30,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "olive-oil",
+          "quantity": 15,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "wine-vinegar",
+          "quantity": 8,
+          "unit": "ml",
+          "optional": false
+        },
+        {
+          "ingredientId": "mustard",
+          "quantity": 5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "thyme",
+          "quantity": 1,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "salt",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        },
+        {
+          "ingredientId": "black-pepper",
+          "quantity": 0.5,
+          "unit": "g",
+          "optional": false
+        }
+      ],
+      "steps": {
+        "fr": [
+          "Préchauffez le four à 220 °C. Coupez le chèvre en rondelles et posez-les sur les tranches de pain, avec le thym.",
+          "Enfournez 8 minutes, jusqu’à ce que le fromage soit fondant et le pain croustillant.",
+          "Pendant ce temps, mélangez l’huile, le vinaigre, la moutarde, le sel et le poivre dans un saladier. Ajoutez la laitue et les radis en rondelles.",
+          "Posez les tartines chaudes sur la salade, parsemez de noix et servez aussitôt."
+        ],
+        "en": [
+          "Heat the oven to 220 °C. Slice the goat’s cheese and lay it on the slices of bread, with the thyme.",
+          "Bake for 8 minutes, until the cheese is soft and the bread is crisp.",
+          "Meanwhile, mix the oil, the vinegar, the mustard, the salt and the pepper in a salad bowl. Add the lettuce and the sliced radishes.",
+          "Lay the warm toasts on the salad, scatter the walnuts and serve at once."
+        ]
+      },
+      "portable": false,
+      "equipment": [
+        "oven"
+      ],
+      "mainIngredientId": "aged-goat-cheese",
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "cost": 2,
+      "lowIn": [
         "lactose",
         "fructose",
         "sorbitol",

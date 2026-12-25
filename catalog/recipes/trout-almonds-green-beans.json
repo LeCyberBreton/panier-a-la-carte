@@ -1,0 +1,81 @@
+{
+  "id": "trout-almonds-green-beans",
+  "title": {
+    "fr": "Truite aux amandes, haricots verts et riz",
+    "en": "Trout with almonds, green beans and rice"
+  },
+  "servings": 2,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 6,
+  "cookMinutes": 12,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "trout",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "almonds",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "green-beans",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "white-rice",
+      "quantity": 120,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "wheat-flour",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 2,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Demandez des filets de truite. Faites bouillir deux casseroles d’eau salée et équeutez les haricots verts.",
+      "Faites cuire le riz dans l’une, le temps indiqué sur le paquet, et les haricots verts 10 minutes dans l’autre.",
+      "Pendant ce temps, passez les filets dans la farine. Faites-les dorer dans la moitié du beurre, 3 minutes de chaque côté, puis réservez-les.",
+      "Faites blondir les amandes 2 minutes dans le reste du beurre. Ajoutez le jus de citron, le sel et le poivre.",
+      "Versez sur la truite et servez avec le riz et les haricots verts."
+    ],
+    "en": [
+      "Ask for trout fillets. Bring two pans of salted water to the boil and trim the green beans.",
+      "Cook the rice in one, for the time given on the packet, and the green beans in the other for 10 minutes.",
+      "Meanwhile, coat the fillets in the flour. Brown them in half of the butter, 3 minutes on each side, then set them aside.",
+      "Let the almonds turn golden in the rest of the butter for 2 minutes. Add the lemon juice, the salt and the pepper.",
+      "Pour over the trout and serve with the rice and the green beans."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "trout",
+  "seasons": ["spring", "summer", "autumn"],
+  "cost": 3,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

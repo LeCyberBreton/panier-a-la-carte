@@ -1,0 +1,76 @@
+{
+  "id": "steak-mustard-sauce",
+  "title": {
+    "fr": "Steak sauce moutarde, pommes de terre et haricots verts",
+    "en": "Steak in mustard sauce, potatoes and green beans"
+  },
+  "servings": 2,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 7,
+  "cookMinutes": 12,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "beef-steak",
+      "quantity": 240,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 350,
+      "optional": false
+    },
+    {
+      "ingredient": "green-beans",
+      "quantity": 160,
+      "optional": false
+    },
+    {
+      "ingredient": "cream",
+      "quantity": 50,
+      "optional": false
+    },
+    {
+      "ingredient": "mustard",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 2,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites bouillir de l’eau salée. Épluchez les pommes de terre et coupez-les en dés de 1 cm ; équeutez les haricots verts.",
+      "Plongez les pommes de terre et les haricots verts ensemble dans l’eau bouillante et laissez cuire 10 minutes.",
+      "Pendant ce temps, faites chauffer l’huile à feu vif et saisissez les steaks 2 minutes de chaque côté, plus si vous les aimez bien cuits. Réservez-les au chaud.",
+      "Hors du feu, mélangez la crème et la moutarde dans la poêle, puis réchauffez 1 minute à feu doux.",
+      "Égouttez les légumes. Nappez les steaks de sauce, poivrez et servez."
+    ],
+    "en": [
+      "Bring salted water to the boil. Peel the potatoes and cut them into 1 cm dice; trim the green beans.",
+      "Put the potatoes and the green beans together into the boiling water and cook for 10 minutes.",
+      "Meanwhile, heat the oil over a high heat and sear the steaks for 2 minutes on each side, longer if you like them well done. Keep them warm.",
+      "Off the heat, stir the cream and the mustard into the pan, then warm for 1 minute over a low heat.",
+      "Drain the vegetables. Coat the steaks with the sauce, season with pepper and serve."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "beef-steak",
+  "seasons": ["spring", "summer", "autumn"],
+  "cost": 3,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

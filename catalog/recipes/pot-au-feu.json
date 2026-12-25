@@ -1,0 +1,86 @@
+{
+  "id": "pot-au-feu",
+  "title": {
+    "fr": "Pot-au-feu à la moutarde",
+    "en": "Pot-au-feu with mustard"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 25,
+  "cookMinutes": 180,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "braising-beef",
+      "quantity": 560,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "turnip",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "leek-greens",
+      "quantity": 150,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 600,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "parsley",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "mustard",
+      "quantity": 30,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 8,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Mettez le bœuf en gros morceaux dans une grande cocotte, couvrez de 2,5 litres d’eau froide et portez à ébullition. Retirez l’écume.",
+      "Ajoutez le thym, le persil et le sel. Couvrez à moitié et laissez frémir 2 heures à feu très doux.",
+      "Ajoutez les carottes et les navets en gros tronçons, et le vert de poireau ficelé en botte. Laissez cuire 30 minutes.",
+      "Ajoutez les pommes de terre entières, épluchées, et laissez cuire encore 30 minutes.",
+      "Poivrez. Servez la viande et les légumes avec un peu de bouillon et la moutarde à côté. Gardez le reste du bouillon pour une soupe."
+    ],
+    "en": [
+      "Put the beef in large pieces in a big casserole, cover with 2.5 litres of cold water and bring to the boil. Skim off the foam.",
+      "Add the thyme, the parsley and the salt. Half cover and simmer very gently for 2 hours.",
+      "Add the carrots and the turnips in large chunks, and the leek greens tied in a bundle. Cook for 30 minutes.",
+      "Add the whole peeled potatoes and cook for 30 more minutes.",
+      "Season with pepper. Serve the meat and the vegetables with a little broth and the mustard on the side. Keep the rest of the broth for a soup."
+    ]
+  },
+  "portable": false,
+  "equipment": ["pressureCooker"],
+  "main": "braising-beef",
+  "seasons": ["autumn", "winter"],
+  "cost": 2,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

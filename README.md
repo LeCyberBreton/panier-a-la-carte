@@ -37,7 +37,7 @@ se remplit. Un toucher de plus, et la liste de courses est faite. Il ne reste qu
 
 ## Ce qu’il y a dans le panier
 
-- 🍲 **54 recettes fournies**, plus les vôtres, avec les quantités pour chaque tablée.
+- 🍲 **74 recettes fournies**, plus les vôtres, avec les quantités pour chaque tablée.
 - 🏷️ **Vos prix à l’œil** : historique, alerte en cas de hausse, dépenses par semaine.
 - 🧾 **Le ticket vérifié** : signalez un article compté deux fois ou un autre prix,
   l’application calcule l’écart.
@@ -71,7 +71,7 @@ chargement. Elle est pensée d’abord pour les téléphones Android, avec Brave
 
 ## Sous le capot
 
-React, Vite et IndexedDB (Dexie), sans serveur applicatif. Un catalogue de 155 aliments, dont
+React, Vite et IndexedDB (Dexie), sans serveur applicatif. Un catalogue de 162 aliments, dont
 les sources sont citées dans l’application, est construit et vérifié par des scripts Python.
 
 Prérequis : Git, Node.js 26 (26.2 ou plus récent) et [uv](https://docs.astral.sh/uv/).

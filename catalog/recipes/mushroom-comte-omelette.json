@@ -1,0 +1,91 @@
+{
+  "id": "mushroom-comte-omelette",
+  "title": {
+    "fr": "Omelette aux champignons et au comté, salade verte",
+    "en": "Mushroom and comté omelette with green salad"
+  },
+  "servings": 2,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 8,
+  "cookMinutes": 10,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "egg",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "button-mushrooms",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "comte",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "butter",
+      "quantity": 15,
+      "optional": false
+    },
+    {
+      "ingredient": "parsley",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "lettuce",
+      "quantity": 80,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "wine-vinegar",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "mustard",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 1.5,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Coupez les champignons en lamelles et râpez le comté. Battez les œufs avec le sel et le poivre.",
+      "Faites dorer les champignons 5 minutes dans le beurre, à feu vif, jusqu’à ce que leur eau soit évaporée.",
+      "Versez les œufs, baissez le feu et laissez prendre 4 minutes en ramenant les bords vers le centre.",
+      "Parsemez de comté et de persil, puis pliez l’omelette en deux.",
+      "Mélangez l’huile, le vinaigre et la moutarde, assaisonnez la laitue et servez."
+    ],
+    "en": [
+      "Slice the mushrooms and grate the comté. Beat the eggs with the salt and the pepper.",
+      "Brown the mushrooms in the butter for 5 minutes over a high heat, until their water has gone.",
+      "Pour in the eggs, turn down the heat and let them set for 4 minutes, drawing the edges to the centre.",
+      "Scatter the comté and the parsley, then fold the omelette in two.",
+      "Mix the oil, the vinegar and the mustard, dress the lettuce and serve."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "egg",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 1,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol"]
+}

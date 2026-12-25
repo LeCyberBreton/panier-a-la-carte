@@ -1,0 +1,81 @@
+{
+  "id": "lemon-parsley-prawns",
+  "title": {
+    "fr": "Crevettes au citron et au persil, épinards et riz",
+    "en": "Prawns with lemon and parsley, spinach and rice"
+  },
+  "servings": 2,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 7,
+  "cookMinutes": 12,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "shrimp",
+      "quantity": 260,
+      "optional": false
+    },
+    {
+      "ingredient": "spinach",
+      "quantity": 300,
+      "optional": false
+    },
+    {
+      "ingredient": "white-rice",
+      "quantity": 130,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "lemon",
+      "quantity": 40,
+      "optional": false
+    },
+    {
+      "ingredient": "parsley",
+      "quantity": 10,
+      "optional": false
+    },
+    {
+      "ingredient": "chives",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 2,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 0.5,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Faites cuire le riz à l’eau bouillante salée, le temps indiqué sur le paquet.",
+      "Pendant ce temps, décortiquez les crevettes si besoin et essuyez-les. Ciselez le persil et la ciboulette.",
+      "Faites tomber les épinards 3 minutes dans une poêle avec la moitié de l’huile. Salez et réservez-les.",
+      "Dans la même poêle, faites cuire les crevettes 4 minutes dans le reste de l’huile, à feu vif, en les retournant : elles doivent être roses et opaques.",
+      "Ajoutez le jus de citron, le persil, la ciboulette et le poivre. Servez avec le riz et les épinards."
+    ],
+    "en": [
+      "Boil the rice in salted water for the time given on the packet.",
+      "Meanwhile, peel the prawns if needed and pat them dry. Finely chop the parsley and the chives.",
+      "Wilt the spinach for 3 minutes in a frying pan with half of the oil. Salt it and set it aside.",
+      "In the same pan, cook the prawns in the rest of the oil for 4 minutes over a high heat, turning them: they must be pink and opaque.",
+      "Add the lemon juice, the parsley, the chives and the pepper. Serve with the rice and the spinach."
+    ]
+  },
+  "portable": false,
+  "equipment": [],
+  "main": "shrimp",
+  "seasons": ["spring", "summer", "autumn", "winter"],
+  "cost": 3,
+  "lowIn": ["fructans", "gos", "lactose", "fructose", "sorbitol", "mannitol"]
+}

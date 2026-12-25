@@ -1,0 +1,96 @@
+{
+  "id": "beef-bourguignon",
+  "title": {
+    "fr": "Bœuf bourguignon",
+    "en": "Beef bourguignon"
+  },
+  "servings": 4,
+  "meals": ["lunch", "dinner"],
+  "prepMinutes": 25,
+  "cookMinutes": 165,
+  "restMinutes": null,
+  "lines": [
+    {
+      "ingredient": "braising-beef",
+      "quantity": 520,
+      "optional": false
+    },
+    {
+      "ingredient": "smoked-lardons",
+      "quantity": 80,
+      "optional": false
+    },
+    {
+      "ingredient": "red-wine",
+      "quantity": 500,
+      "optional": false
+    },
+    {
+      "ingredient": "carrot",
+      "quantity": 400,
+      "optional": false
+    },
+    {
+      "ingredient": "onion",
+      "quantity": 150,
+      "optional": false
+    },
+    {
+      "ingredient": "button-mushrooms",
+      "quantity": 200,
+      "optional": false
+    },
+    {
+      "ingredient": "potato",
+      "quantity": 600,
+      "optional": false
+    },
+    {
+      "ingredient": "wheat-flour",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "olive-oil",
+      "quantity": 20,
+      "optional": false
+    },
+    {
+      "ingredient": "thyme",
+      "quantity": 3,
+      "optional": false
+    },
+    {
+      "ingredient": "salt",
+      "quantity": 5,
+      "optional": false
+    },
+    {
+      "ingredient": "black-pepper",
+      "quantity": 1,
+      "optional": false
+    }
+  ],
+  "steps": {
+    "fr": [
+      "Coupez le bœuf en gros cubes. Faites-le dorer dans l’huile avec les lardons, dans une cocotte, puis ajoutez l’oignon émincé.",
+      "Saupoudrez de farine et remuez 1 minute. Versez le vin et 20 cl d’eau, portez à ébullition en grattant le fond.",
+      "Ajoutez les carottes en rondelles épaisses, le thym et le sel. Couvrez et laissez mijoter 2 heures à feu très doux.",
+      "Ajoutez les champignons en quartiers et laissez mijoter encore 30 minutes, sans couvercle si la sauce est trop claire.",
+      "Pendant ce temps, faites cuire les pommes de terre 25 minutes à l’eau salée. Poivrez la viande et servez."
+    ],
+    "en": [
+      "Cut the beef into large cubes. Brown it in the oil with the lardons, in a casserole, then add the sliced onion.",
+      "Sprinkle with the flour and stir for 1 minute. Pour in the wine and 200 ml of water, and bring to the boil, scraping the bottom.",
+      "Add the carrots in thick slices, the thyme and the salt. Cover and simmer very gently for 2 hours.",
+      "Add the quartered mushrooms and simmer for 30 more minutes, with the lid off if the sauce is too thin.",
+      "Meanwhile, boil the potatoes in salted water for 25 minutes. Season the meat with pepper and serve."
+    ]
+  },
+  "portable": false,
+  "equipment": ["pressureCooker"],
+  "main": "braising-beef",
+  "seasons": ["autumn", "winter"],
+  "cost": 3,
+  "lowIn": ["lactose", "sorbitol"]
+}
