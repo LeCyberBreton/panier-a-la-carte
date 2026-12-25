@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 
 import { Button } from "../../../ui/components/Button.jsx";
 import { IconAction } from "../../../ui/components/IconAction.jsx";
-import { FileText } from "../../../ui/icons/index.js";
+import { CircleHelp, FileText } from "../../../ui/icons/index.js";
 import { useModal } from "../../../ui/useModal.js";
 import styles from "./Codes.module.css";
 import { useScanner } from "./useScanner.js";
@@ -28,10 +28,11 @@ function Progress({ progress }) {
  * The camera, on the whole screen, to read the codes shown by another phone
  * (JSN-51). Nothing to tap: it ends by itself once the list is complete.
  * @param {{onList: (bytes: Uint8Array) => void, onRefused: () => void,
- *   onFile: () => void, onClose: () => void}} props What to do with the list,
- *   without a camera, to choose a file instead, and to leave.
+ *   onFile: () => void, onHelp: () => void, onClose: () => void}} props What to
+ *   do with the list, without a camera, to choose a file instead, to be shown
+ *   how it works, and to leave.
  */
-export function Scanner({ onList, onRefused, onFile, onClose }) {
+export function Scanner({ onList, onRefused, onFile, onHelp, onClose }) {
   const { t } = useTranslation();
   const ref = useModal();
   const headingId = useId();
@@ -57,6 +58,9 @@ export function Scanner({ onList, onRefused, onFile, onClose }) {
         <Progress progress={progress} />
         <Button wide icon={FileText} onClick={onFile}>
           {t("receive.file")}
+        </Button>
+        <Button wide icon={CircleHelp} onClick={onHelp}>
+          {t("tour.help")}
         </Button>
       </div>
     </dialog>

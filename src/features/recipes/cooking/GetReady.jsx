@@ -20,6 +20,7 @@ function ToTake({ recipe, entries, people }) {
     <ul
       className={partsStyles.list}
       aria-label={t("recipes.sheet.ingredients")}
+      data-tour="cooking-take"
     >
       {recipe.lines.map((line) => (
         <li key={line.ingredientId}>
@@ -57,7 +58,12 @@ export function GetReady({ recipe, entries, amount, onStart }) {
         <ToTake {...{ recipe, entries }} people={amount.portions} />
       </div>
       <div className={styles.dock}>
-        <Button variant="primary" className={styles.go} onClick={onStart}>
+        <Button
+          variant="primary"
+          className={styles.go}
+          onClick={onStart}
+          data-tour="cooking-begin"
+        >
           {t("recipes.cooking.begin")}
         </Button>
       </div>

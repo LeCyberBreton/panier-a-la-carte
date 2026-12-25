@@ -17,7 +17,11 @@ export function FoodTiles({ foods, ticked, onTick }) {
   const touch = (key, on) =>
     onTick(on ? ticked.filter((one) => one !== key) : [...ticked, key]);
   return (
-    <ul className={tiles.tiles} aria-label={t("fridge.foods")}>
+    <ul
+      className={tiles.tiles}
+      aria-label={t("fridge.foods")}
+      data-tour="fridge-foods"
+    >
       {foods.map(({ key, name, aisle }) => {
         const on = ticked.includes(key);
         return (

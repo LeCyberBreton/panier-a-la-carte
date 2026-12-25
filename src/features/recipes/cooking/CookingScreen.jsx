@@ -17,6 +17,7 @@ const DEFAULTS = { awake: true, aloud: false };
 
 /**
  * A recipe cooked one step at a time, on the whole screen, with its timers.
+ * Before the first step, `tourEntry` offers its guided tour.
  * @param {{recipes: object, ingredients: object, settings: object|null,
  *   recipeId: string, amount: object|null}} props The repositories, the
  *   recipe, and for how many: its servings when the address says none.
@@ -40,6 +41,7 @@ export function CookingScreen(props) {
     return (
       <Cooking
         key={language}
+        tourEntry={props.tourEntry}
         {...{ recipe, steps, entries, settings }}
         choices={value.choices}
         amount={amount ?? amountFor(recipe.servings)}

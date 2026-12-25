@@ -77,6 +77,9 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
   roquefort, bleu d'Auvergne, fromage blanc and apple compote. Their saturated
   fat comes from the Ciqual table (Anses, 2020); most of their FODMAP limits are not known, and
   the application says so.
+- "Help" on three more pages: "What I have left", "Receive a list" and the cooking mode. It is
+  also under the picture of the camera, which it closes to show the page. In the cooking mode, it
+  is there before the first step, so that no timer rings behind it.
 
 ### Changed
 

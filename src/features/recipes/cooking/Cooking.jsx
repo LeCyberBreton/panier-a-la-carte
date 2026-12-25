@@ -88,6 +88,8 @@ function useLeave({ back, cooking }) {
 /**
  * The cooking of a recipe, from what to take out to "Enjoy your meal!". A
  * timer that is over takes the whole screen, whatever was shown.
+ * The guided tour, `tourEntry`, is offered before the first step only, and
+ * not while a timer runs: it would ring behind the tour.
  * @param {{recipe: object, steps: string[], entries: object[],
  *   amount: object, back: string, choices: {awake: boolean, aloud: boolean},
  *   settings: object|null}} props The recipe, its steps, the ingredients that
@@ -109,6 +111,9 @@ export function Cooking({ recipe, steps, entries, amount, back, ...rest }) {
         onClose={leaving.ask}
         menu={<CookingMenu {...cooking} text={steps[shown - 1]} />}
       />
+      {shown === 0 && session.timers.length === 0 && (
+        <div className={styles.help}>{rest.tourEntry}</div>
+      )}
       <RunningTimers
         timers={session.timers.filter(({ step }) => step !== shown)}
         now={timers.now}

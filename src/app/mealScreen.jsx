@@ -11,6 +11,7 @@ import { TourEntry } from "../features/tours/TourEntry.jsx";
  */
 export function mealScreen({ route, storage, tours }) {
   if (route.recipes) {
+    const tour = route.recipes.cooking ? tours.cooking : tours.recipes;
     return (
       <RecipesPage
         recipes={storage.recipes}
@@ -18,7 +19,7 @@ export function mealScreen({ route, storage, tours }) {
         backup={storage.backup}
         settings={storage.settings}
         route={route.recipes}
-        tourEntry={<TourEntry {...tours.recipes.entryProps} />}
+        tourEntry={<TourEntry {...tour.entryProps} />}
         touring={tours.recipes.open}
       />
     );

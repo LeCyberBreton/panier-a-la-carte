@@ -297,6 +297,63 @@
         "body": "The other phone shows a code: aim at it and the list arrives, even without a network. The prices noted in store are under “More”, at the bottom right."
       }
     },
+    "fridge": {
+      "name": "the “What I have left” page",
+      "step1": {
+        "title": "Touch what you have left",
+        "body": "Each picture is a food. Touch those you have: a tick shows. Touch again to take it off."
+      },
+      "step2": {
+        "title": "A food is not there?",
+        "body": "“Other foods” shows all the pictures, and lets you search for a name."
+      },
+      "step3": {
+        "title": "See the dishes",
+        "body": "A red button comes at the bottom as soon as a food is touched. It shows the dishes to make, and what is missing for each."
+      },
+      "step4": {
+        "title": "Choose the dish",
+        "body": "Touch a dish, then “Cook tonight”: it becomes today’s dinner. If something is missing, add it to your shopping list."
+      }
+    },
+    "receive": {
+      "name": "receiving a list",
+      "step1": {
+        "title": "Aim at the code",
+        "body": "On the other phone, open the list and tap “Send the list”: a code shows. Here, tap “Scan a code” and aim at it. It is read by itself."
+      },
+      "step2": {
+        "title": "Without a camera",
+        "body": "Did the list come in a message? Save the file, then choose it here."
+      },
+      "step3": {
+        "title": "Or paste the text",
+        "body": "If the list came as text, copy it, paste it here, then tap “Check”."
+      },
+      "step4": {
+        "title": "Nothing is lost",
+        "body": "If you already have this list, its changes are shown before they are added. And you can always undo right after."
+      }
+    },
+    "cooking": {
+      "name": "the cooking mode",
+      "step1": {
+        "title": "Take everything out",
+        "body": "Here is all you need, with the quantities. Touch a line once the food is out."
+      },
+      "step2": {
+        "title": "One step at a time",
+        "body": "Tap “Start”: each step shows alone, in large print. The buttons at the bottom lead to the next one, or back."
+      },
+      "step3": {
+        "title": "The timers",
+        "body": "When a step has a duration, a button starts the timer. Keep this screen open to hear it ring."
+      },
+      "step4": {
+        "title": "Listen to the recipe",
+        "body": "If your phone can, “Listen” reads the step aloud. The button at the top right keeps the screen on."
+      }
+    },
     "home": {
       "name": "the home page",
       "step1": {

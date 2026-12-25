@@ -37,10 +37,18 @@ function useTicked({ foods, saved }, step) {
  * the foods ticked last time are kept.
  * @param {{repositories: object, shopping: object,
  *   route: {step: string, recipeId: string|null},
- *   onCooked: (cooked: object) => void}} props The repositories of the menus
- *   and of the shopping, the screen, and what to do once a dish is the dinner.
+ *   onCooked: (cooked: object) => void,
+ *   tourEntry?: import("react").ReactNode}} props The repositories of the menus
+ *   and of the shopping, the screen, what to do once a dish is the dinner, and
+ *   the entry of the tour of the foods.
  */
-export function FridgePage({ repositories, shopping, route, onCooked }) {
+export function FridgePage({
+  repositories,
+  shopping,
+  route,
+  onCooked,
+  tourEntry,
+}) {
   const { t } = useTranslation();
   const { step, recipeId } = route;
   const { settings, weeks } = repositories;
@@ -65,7 +73,7 @@ export function FridgePage({ repositories, shopping, route, onCooked }) {
   }
   return (
     <FoodsScreen
-      {...{ ticked, foods: fridge.foods, saved: fridge.saved }}
+      {...{ ticked, tourEntry, foods: fridge.foods, saved: fridge.saved }}
       onTick={tick}
       onNext={() => fridge.run(() => settings.setFridgeFoods(ticked))}
     />

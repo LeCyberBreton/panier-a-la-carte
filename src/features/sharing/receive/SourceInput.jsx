@@ -7,7 +7,7 @@ function FileField({ onFile }) {
   const { t } = useTranslation();
   const id = useId();
   return (
-    <p>
+    <p data-tour="receive-file">
       <label htmlFor={id}>{t("receive.file")}</label>
       <input
         id={id}
@@ -38,7 +38,7 @@ export function SourceInput({ onFile, onText }) {
   return (
     <div className={styles.section}>
       <FileField onFile={onFile} />
-      <p>
+      <p data-tour="receive-paste">
         <label htmlFor={id}>{t("receive.paste")}</label>
         <textarea
           id={id}

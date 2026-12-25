@@ -297,6 +297,63 @@
         "body": "L’autre téléphone montre un code : visez-le, et la liste arrive, même sans réseau. Les prix notés en magasin sont dans « Plus », en bas à droite."
       }
     },
+    "fridge": {
+      "name": "la page « Mes restes »",
+      "step1": {
+        "title": "Touchez ce qu’il vous reste",
+        "body": "Chaque image est un aliment. Touchez ceux que vous avez : une coche s’affiche. Touchez encore pour l’enlever."
+      },
+      "step2": {
+        "title": "Un aliment n’est pas là ?",
+        "body": "« Autres aliments » montre toutes les images, et permet de chercher un nom."
+      },
+      "step3": {
+        "title": "Voir les plats",
+        "body": "Un bouton rouge arrive en bas dès qu’un aliment est touché. Il montre les plats à faire, et ce qu’il manque pour chacun."
+      },
+      "step4": {
+        "title": "Choisir le plat",
+        "body": "Touchez un plat, puis « Cuisiner ce soir » : il devient le dîner d’aujourd’hui. S’il manque quelque chose, ajoutez-le à votre liste de courses."
+      }
+    },
+    "receive": {
+      "name": "recevoir une liste",
+      "step1": {
+        "title": "Visez le code",
+        "body": "Sur l’autre téléphone, ouvrez la liste et touchez « Envoyer la liste » : un code s’affiche. Ici, touchez « Scanner un code » et visez-le. La lecture se fait toute seule."
+      },
+      "step2": {
+        "title": "Sans appareil photo",
+        "body": "Vous avez reçu la liste dans un message ? Enregistrez le fichier, puis choisissez-le ici."
+      },
+      "step3": {
+        "title": "Ou collez le texte",
+        "body": "Si la liste est arrivée sous forme de texte, copiez-le, collez-le ici, puis touchez « Vérifier »."
+      },
+      "step4": {
+        "title": "Rien n’est perdu",
+        "body": "Si vous avez déjà cette liste, les changements sont montrés avant d’être ajoutés. Et vous pouvez toujours annuler juste après."
+      }
+    },
+    "cooking": {
+      "name": "le mode cuisine",
+      "step1": {
+        "title": "On sort tout",
+        "body": "Voici tout ce qu’il faut, avec les quantités. Touchez une ligne quand l’aliment est sorti."
+      },
+      "step2": {
+        "title": "Une étape à la fois",
+        "body": "Touchez « Commencer » : chaque étape s’affiche seule, en grand. Les boutons du bas mènent à la suivante, ou à celle d’avant."
+      },
+      "step3": {
+        "title": "Les minuteurs",
+        "body": "Quand une étape a une durée, un bouton lance le minuteur. Gardez cet écran ouvert pour l’entendre sonner."
+      },
+      "step4": {
+        "title": "Écouter la recette",
+        "body": "Si votre téléphone le permet, « Écouter » lit l’étape à voix haute. Le bouton en haut à droite garde l’écran allumé."
+      }
+    },
     "home": {
       "name": "l’accueil",
       "step1": {

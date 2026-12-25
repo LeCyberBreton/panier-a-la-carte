@@ -17,6 +17,12 @@
   padding: var(--space-3) var(--space-4) var(--space-1);
 }
 
+/* The button floats: its room is kept, so that nothing slides beside it. */
+.help {
+  display: flow-root;
+  padding: var(--space-1) var(--space-4) 0;
+}
+
 .title {
   flex: 1;
   min-width: 0;
