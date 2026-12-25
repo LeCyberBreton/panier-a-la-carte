@@ -180,3 +180,5 @@ ciqual-2020-19646,table,"Anses. 2020. Ciqual French food composition table, food
 ciqual-2020-12039,table,"Anses. 2020. Ciqual French food composition table, food 12039 (Munster).",CC BY 4.0,https://doi.org/10.5281/zenodo.4770202,2026-12-25
 ciqual-2020-12119,table,"Anses. 2020. Ciqual French food composition table, food 12119 (Ossau-Iraty).",CC BY 4.0,https://doi.org/10.5281/zenodo.4770202,2026-12-25
 ciqual-2020-12500,table,"Anses. 2020. Ciqual French food composition table, food 12500 (Roquefort).",CC BY 4.0,https://doi.org/10.5281/zenodo.4770202,2026-12-25
+usda-sr28,table,"US Department of Agriculture, Agricultural Research Service, Nutrient Data Laboratory. USDA National Nutrient Database for Standard Reference, Release 28 (2015), table of household weights.",CC0 1.0 (public domain),https://www.ars.usda.gov/nutrientdata,2026-12-25
+project-shop-units,estimate,"Choice of the project: usual size of what is sold in shops, for the foods whose piece has no suitable weight in the table of the USDA.",CC BY-NC-SA 4.0,,2026-12-25

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { hasChanges } from "../../domain/menus/listUpdate.js";
 import { useOnce } from "../../ui/useOnce.js";
 import { Quantity } from "../shopping/Quantity.jsx";
+import { asAsked, countHides } from "../shopping/shopUnits.js";
 import styles from "./Menus.module.css";
 import { useMenuTexts } from "./useMenuTexts.js";
 import { applyUpdate } from "./weekListActions.js";
@@ -37,6 +38,20 @@ function ByHand({ entry, confirmed, toggle }) {
   );
 }
 
+// What a quantity of the list becomes: in weights when the number of pieces
+// stays the same.
+function Change({ item, quantity }) {
+  const { t } = useMenuTexts();
+  const after = asAsked(item, quantity);
+  const weighed = countHides(item, after);
+  return (
+    <>
+      <Quantity item={item} weighed={weighed} /> {t("menus.listTo")}{" "}
+      <Quantity item={after} weighed={weighed} />
+    </>
+  );
+}
+
 function Changes({ plan, confirmed, toggle }) {
   const { t } = useMenuTexts();
   const key = (e) => (e.item ?? e).id ?? `${e.ingredientId}|${e.unit}`;
@@ -48,7 +63,7 @@ function Changes({ plan, confirmed, toggle }) {
       >
         {(e) => (
           <li key={key(e)}>
-            {e.label} <Quantity item={e} />{" "}
+            {e.label} <Quantity item={asAsked(e)} />{" "}
             {plan.complement.includes(e) && t("menus.listComplement")}
           </li>
         )}
@@ -64,8 +79,7 @@ function Changes({ plan, confirmed, toggle }) {
       <Part title={t("menus.listChange")} entries={plan.change}>
         {(e) => (
           <li key={key(e)}>
-            {e.item.label} <Quantity item={e.item} /> {t("menus.listTo")}{" "}
-            <Quantity item={{ ...e.item, quantity: e.quantity }} />
+            {e.item.label} <Change item={e.item} quantity={e.quantity} />
             <ByHand entry={e} confirmed={confirmed} toggle={toggle} />
           </li>
         )}

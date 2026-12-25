@@ -1,22 +1,30 @@
 import { choiceOf } from "../../../domain/sharing/planListMerge.js";
 import { resolveDuplicate } from "../../../domain/sharing/resolveDuplicate.js";
+import { countHides } from "../../shopping/shopUnits.js";
 import { isDuplicate, readChoice } from "./receiveFlow.js";
 
 const NOTHING = { mode: "add" };
 
-function writer(texts) {
-  return (item) =>
-    item.quantity === null ? "–" : texts.quantity(item.quantity, item.unit);
-}
+// Writes the quantity of an item: as in a shop, unless `weighed`.
+const writer = (texts, weighed) => (item) => {
+  if (item.quantity === null) {
+    return "–";
+  }
+  return weighed ? texts.quantity(item.quantity, item.unit) : texts.item(item);
+};
+
+// A change that the count of pieces would hide is written in weights.
+const writerOf = (texts, before, after) =>
+  writer(texts, countHides(before, after));
 
 const alone = (item, write) =>
   item.quantity === null ? null : { after: write(item) };
 
 // A duplicate: the line held before and after what is chosen (FUS-04).
-function duplicateAmounts(line, choice, write) {
+function duplicateAmounts(line, choice, texts) {
   const mode = readChoice(choice) ?? NOTHING;
   if (mode.mode === "keep") {
-    return alone(line.incoming, write);
+    return alone(line.incoming, writer(texts));
   }
   const { host, extra } = resolveDuplicate({
     line,
@@ -25,10 +33,12 @@ function duplicateAmounts(line, choice, write) {
     now: "",
     newId: () => "",
   });
-  const before = write(line.local);
-  return extra.length > 0
-    ? { before, added: write(extra[0]) }
-    : { before, after: write(host) };
+  if (extra.length > 0) {
+    const write = writer(texts);
+    return { before: write(line.local), added: write(extra[0]) };
+  }
+  const write = writerOf(texts, line.local, host);
+  return { before: write(line.local), after: write(host) };
 }
 
 /**
@@ -41,15 +51,15 @@ function duplicateAmounts(line, choice, write) {
  *   alone when nothing changes; null when there is none to show.
  */
 export function amountsOf(line, choices, texts) {
-  const write = writer(texts);
   const { local, incoming, merged, effect } = line;
   if (effect === "merged") {
     return null;
   }
   if (isDuplicate(line)) {
-    return duplicateAmounts(line, choiceOf(line, choices), write);
+    return duplicateAmounts(line, choiceOf(line, choices), texts);
   }
   const after = effect === "kept" ? incoming : (merged ?? incoming);
+  const write = local ? writerOf(texts, local, after) : writer(texts);
   if (!local || effect === "same" || write(local) === write(after)) {
     return alone(after, write);
   }

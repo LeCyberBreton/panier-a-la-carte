@@ -2,16 +2,17 @@
 
 import json
 
+from catalogue_files import FILES
 from catalogue_nutrition import nutrition_of
 from catalogue_reader import split_list
 from catalogue_recipes import build_recipes
 from catalogue_rules import (
-    FILES,
     NO_ALLERGEN,
     SEASONS,
     SUBGROUPS,
     UNKNOWN_ALLERGENS,
 )
+from catalogue_shop_units import shop_unit_of
 from catalogue_text import to_number
 from catalogue_values import thresholds_of, value_of
 
@@ -48,7 +49,7 @@ def course_of(row):
     }
 
 
-def ingredient_of(row, own, fat, sources, course=None):
+def ingredient_of(row, own, fat, sources, course=None, shop_unit=None):
     """Return one ingredient as the application reads it.
 
     `own` holds the threshold of each sub-group that has one.
@@ -69,6 +70,7 @@ def ingredient_of(row, own, fat, sources, course=None):
         "diets": split_list(row["diets"]),
         "foodGroup": row["food_group"],
         "course": course_of(course),
+        "shop": shop_unit_of(shop_unit),
         "saturatedFat": fat
         and value_of(fat, sources, gPer100g=to_number(fat["g_per_100g"])),
         "thresholds": {g: own[g] for g in SUBGROUPS if g in own},
@@ -93,6 +95,7 @@ def build_catalogue(data):
     sources = {row["id"]: row for row in data.sources}
     fat = {row["ingredient"]: row for row in data.saturated_fat}
     courses = {row["ingredient"]: row for row in data.courses}
+    shop_units = {row["ingredient"]: row for row in data.shop_units}
     explained = []
     ingredients = [
         ingredient_of(
@@ -101,6 +104,7 @@ def build_catalogue(data):
             fat.get(row["id"]),
             sources,
             courses.get(row["id"]),
+            shop_units.get(row["id"]),
         )
         for row in sorted(data.ingredients, key=lambda r: r["id"])
     ]

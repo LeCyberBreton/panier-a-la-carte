@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest import mock
 
 import check_catalogue
+from catalogue_files import FILES
 from catalogue_fixture import (
     FAT,
     GUESS,
@@ -17,7 +18,6 @@ from catalogue_fixture import (
     write_catalogue,
 )
 from catalogue_reader import read_catalogue
-from catalogue_rules import FILES
 
 
 def problems_of(**tables):

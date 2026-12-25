@@ -1,5 +1,6 @@
 import { splitByPurchase } from "../../domain/shopping/purchase.js";
 import { quickList } from "../../domain/shopping/quickList.js";
+import { asAsked } from "../shopping/shopUnits.js";
 import { createAddActions } from "../shopping/add/addActions.js";
 
 const isOpen = ({ state }) => state === "open";
@@ -41,7 +42,7 @@ async function targetList({ lists, items }, week, name) {
 export async function addMissing(shopping, week, contents, name) {
   const list = await targetList(shopping, week, name);
   const { undo } = await createAddActions(shopping, list.id, null).addAll(
-    contents,
+    contents.map((content) => asAsked(content)),
   );
   return { name: list.name, undo };
 }

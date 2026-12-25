@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "sources": [
     {
       "id": "afcd-r3-f000086",
@@ -2770,12 +2770,28 @@
       "retrieved": "2026-12-06"
     },
     {
+      "id": "project-shop-units",
+      "kind": "estimate",
+      "citation": "Choice of the project: usual size of what is sold in shops, for the foods whose piece has no suitable weight in the table of the USDA.",
+      "licence": "CC BY-NC-SA 4.0",
+      "link": "",
+      "retrieved": "2026-12-25"
+    },
+    {
       "id": "spf-2019",
       "kind": "publication",
       "citation": "Delamaire C, Escalon H, Noirot L. 2019. Recommandations relatives à l'alimentation, à l'activité physique et à la sédentarité pour les adultes. Saint-Maurice : Santé publique France.",
       "licence": "citation only",
       "link": "https://www.santepubliquefrance.fr/determinants-de-sante/nutrition-et-activite-physique/documents/rapport-synthese/recommandations-relatives-a-l-alimentation-a-l-activite-physique-et-a-la-sedentarite-pour-les-adultes",
       "retrieved": "2026-12-08"
+    },
+    {
+      "id": "usda-sr28",
+      "kind": "table",
+      "citation": "US Department of Agriculture, Agricultural Research Service, Nutrient Data Laboratory. USDA National Nutrient Database for Standard Reference, Release 28 (2015), table of household weights.",
+      "licence": "CC0 1.0 (public domain)",
+      "link": "https://www.ars.usda.gov/nutrientdata",
+      "retrieved": "2026-12-25"
     },
     {
       "id": "varney-2017",
@@ -2828,6 +2844,7 @@
           "winter"
         ]
       },
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 18,
         "source": "ciqual-2020-12803",
@@ -2862,6 +2879,7 @@
       "diets": [],
       "foodGroup": "nuts",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 4.11,
         "source": "ciqual-2020-15000",
@@ -2898,6 +2916,19 @@
           "autumn",
           "winter"
         ]
+      },
+      "shop": {
+        "weightG": 182,
+        "names": {
+          "fr": [
+            "pomme",
+            "pommes"
+          ],
+          "en": [
+            "apple",
+            "apples"
+          ]
+        }
       },
       "saturatedFat": {
         "gPer100g": 0.052,
@@ -2967,6 +2998,7 @@
           "winter"
         ]
       },
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.064,
         "source": "ciqual-2020-13151",
@@ -3008,6 +3040,19 @@
           "summer"
         ]
       },
+      "shop": {
+        "weightG": 35,
+        "names": {
+          "fr": [
+            "abricot",
+            "abricots"
+          ],
+          "en": [
+            "apricot",
+            "apricots"
+          ]
+        }
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -3040,6 +3085,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 128,
+        "names": {
+          "fr": [
+            "artichaut",
+            "artichauts"
+          ],
+          "en": [
+            "artichoke",
+            "artichokes"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.036,
         "source": "ciqual-2020-20052",
@@ -3068,6 +3126,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 136,
+        "names": {
+          "fr": [
+            "avocat",
+            "avocats"
+          ],
+          "en": [
+            "avocado",
+            "avocados"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 4.51,
         "source": "ciqual-2020-13004",
@@ -3111,6 +3182,19 @@
           "autumn",
           "winter"
         ]
+      },
+      "shop": {
+        "weightG": 118,
+        "names": {
+          "fr": [
+            "banane",
+            "bananes"
+          ],
+          "en": [
+            "banana",
+            "bananas"
+          ]
+        }
       },
       "saturatedFat": {
         "gPer100g": 0.01,
@@ -3157,6 +3241,19 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": {
+        "weightG": 30,
+        "names": {
+          "fr": [
+            "bouquet",
+            "bouquets"
+          ],
+          "en": [
+            "bunch",
+            "bunches"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.13,
         "source": "ciqual-2020-11033",
@@ -3216,6 +3313,7 @@
           "winter"
         ]
       },
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 19.2,
         "source": "ciqual-2020-12105",
@@ -3254,6 +3352,7 @@
       ],
       "foodGroup": "redMeat",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 6.75,
         "source": "ciqual-2020-6201",
@@ -3299,6 +3398,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 82,
+        "names": {
+          "fr": [
+            "betterave",
+            "betteraves"
+          ],
+          "en": [
+            "beetroot",
+            "beetroots"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.038,
         "source": "ciqual-2020-20091",
@@ -3345,6 +3457,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 100,
+        "names": {
+          "fr": [
+            "endive",
+            "endives"
+          ],
+          "en": [
+            "head",
+            "heads"
+          ]
+        }
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -3378,6 +3503,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 164,
+        "names": {
+          "fr": [
+            "poivron",
+            "poivrons"
+          ],
+          "en": [
+            "pepper",
+            "peppers"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.071,
         "source": "ciqual-2020-20041",
@@ -3418,6 +3556,7 @@
       "diets": [],
       "foodGroup": "other",
       "course": null,
+      "shop": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -3445,6 +3584,7 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 2.9,
         "source": "ciqual-2020-11015",
@@ -3494,6 +3634,7 @@
           "summer"
         ]
       },
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.14,
         "source": "ciqual-2020-13007",
@@ -3555,6 +3696,7 @@
           "winter"
         ]
       },
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 19,
         "source": "ciqual-2020-12521",
@@ -3593,6 +3735,7 @@
           "summer"
         ]
       },
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.028,
         "source": "ciqual-2020-13028",
@@ -3639,6 +3782,7 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.031,
         "source": "ciqual-2020-20167",
@@ -3676,6 +3820,7 @@
       ],
       "foodGroup": "redMeat",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 2.59,
         "source": "ciqual-2020-6270",
@@ -3722,6 +3867,7 @@
           "winter"
         ]
       },
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 16.3,
         "source": "ciqual-2020-12020",
@@ -3750,6 +3896,7 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.061,
         "source": "ciqual-2020-20057",
@@ -3793,6 +3940,7 @@
       "diets": [],
       "foodGroup": "wholegrain",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.61,
         "source": "ciqual-2020-9102",
@@ -3821,6 +3969,7 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.07,
         "source": "ciqual-2020-20058",
@@ -3867,6 +4016,7 @@
       "diets": [],
       "foodGroup": "wholegrain",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.74,
         "source": "ciqual-2020-9380",
@@ -3897,6 +4047,7 @@
       "diets": [],
       "foodGroup": "wholegrain",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.33,
         "source": "ciqual-2020-9540",
@@ -3929,6 +4080,7 @@
       ],
       "foodGroup": "otherFat",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 55.4,
         "source": "ciqual-2020-16400",
@@ -3968,6 +4120,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 1000,
+        "names": {
+          "fr": [
+            "courge butternut",
+            "courges butternut"
+          ],
+          "en": [
+            "butternut squash",
+            "butternut squashes"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.021,
         "source": "ciqual-2020-20138",
@@ -4015,6 +4180,7 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.067,
         "source": "ciqual-2020-20056",
@@ -4061,6 +4227,7 @@
       ],
       "foodGroup": "redMeat",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 1.31,
         "source": "ciqual-2020-40106",
@@ -4105,6 +4272,19 @@
           "winter"
         ]
       },
+      "shop": {
+        "weightG": 250,
+        "names": {
+          "fr": [
+            "camembert",
+            "camemberts"
+          ],
+          "en": [
+            "camembert",
+            "camemberts"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 15.8,
         "source": "ciqual-2020-12001",
@@ -4138,6 +4318,7 @@
       "diets": [],
       "foodGroup": "legumes",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.3,
         "source": "ciqual-2020-20532",
@@ -4170,6 +4351,7 @@
       "diets": [],
       "foodGroup": "legumes",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.11,
         "source": "ciqual-2020-20510",
@@ -4207,6 +4389,7 @@
       ],
       "foodGroup": "oilyFish",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 3.13,
         "source": "ciqual-2020-26040",
@@ -4258,6 +4441,7 @@
       ],
       "foodGroup": "leanFish",
       "course": null,
+      "shop": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -4299,6 +4483,7 @@
           "winter"
         ]
       },
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 24.2,
         "source": "ciqual-2020-12723",
@@ -4327,6 +4512,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 72,
+        "names": {
+          "fr": [
+            "carotte",
+            "carottes"
+          ],
+          "en": [
+            "carrot",
+            "carrots"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.01,
         "source": "ciqual-2020-20009",
@@ -4368,6 +4566,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 588,
+        "names": {
+          "fr": [
+            "chou-fleur",
+            "choux-fleurs"
+          ],
+          "en": [
+            "cauliflower",
+            "cauliflowers"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.24,
         "source": "ciqual-2020-20016",
@@ -4409,6 +4620,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 500,
+        "names": {
+          "fr": [
+            "céleri-rave",
+            "céleris-raves"
+          ],
+          "en": [
+            "celeriac",
+            "celeriacs"
+          ]
+        }
+      },
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -4436,6 +4660,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 40,
+        "names": {
+          "fr": [
+            "branche",
+            "branches"
+          ],
+          "en": [
+            "stick",
+            "sticks"
+          ]
+        }
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -4479,6 +4716,7 @@
           "summer"
         ]
       },
+      "shop": null,
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -4516,6 +4754,7 @@
       ],
       "foodGroup": "poultry",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.44,
         "source": "ciqual-2020-36017",
@@ -4551,6 +4790,7 @@
       ],
       "foodGroup": "poultry",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 1.46,
         "source": "ciqual-2020-40111",
@@ -4595,6 +4835,7 @@
       ],
       "foodGroup": "poultry",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 3.85,
         "source": "ciqual-2020-36002",
@@ -4623,6 +4864,19 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": {
+        "weightG": 25,
+        "names": {
+          "fr": [
+            "bouquet",
+            "bouquets"
+          ],
+          "en": [
+            "bunch",
+            "bunches"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.15,
         "source": "ciqual-2020-11003",
@@ -4655,6 +4909,7 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.44,
         "source": "ciqual-2020-11025",
@@ -4708,6 +4963,19 @@
           "winter"
         ]
       },
+      "shop": {
+        "weightG": 74,
+        "names": {
+          "fr": [
+            "clémentine",
+            "clémentines"
+          ],
+          "en": [
+            "clementine",
+            "clementines"
+          ]
+        }
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -4742,6 +5010,7 @@
       ],
       "foodGroup": "otherFat",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 16.5,
         "source": "ciqual-2020-18041",
@@ -4787,6 +5056,19 @@
           "winter"
         ]
       },
+      "shop": {
+        "weightG": 125,
+        "names": {
+          "fr": [
+            "pot",
+            "pots"
+          ],
+          "en": [
+            "pot",
+            "pots"
+          ]
+        }
+      },
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -4819,6 +5101,7 @@
       ],
       "foodGroup": "leanFish",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.1,
         "source": "ciqual-2020-26043",
@@ -4874,6 +5157,7 @@
           "winter"
         ]
       },
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 22.5,
         "source": "ciqual-2020-12110",
@@ -4912,6 +5196,7 @@
       ],
       "foodGroup": "processedMeat",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 1.58,
         "source": "ciqual-2020-28900",
@@ -4945,6 +5230,7 @@
       "diets": [],
       "foodGroup": "other",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.009,
         "source": "ciqual-2020-9510",
@@ -4994,6 +5280,7 @@
       ],
       "foodGroup": "milk",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 2.4,
         "source": "ciqual-2020-19023",
@@ -5039,6 +5326,7 @@
       ],
       "foodGroup": "otherFat",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 20.8,
         "source": "ciqual-2020-19410",
@@ -5074,6 +5362,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 301,
+        "names": {
+          "fr": [
+            "concombre",
+            "concombres"
+          ],
+          "en": [
+            "cucumber",
+            "cucumbers"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.035,
         "source": "ciqual-2020-20019",
@@ -5121,6 +5422,7 @@
       "diets": [],
       "foodGroup": "other",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 1.5,
         "source": "ciqual-2020-11045",
@@ -5167,6 +5469,7 @@
       "diets": [],
       "foodGroup": "legumes",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.55,
         "source": "ciqual-2020-20516",
@@ -5208,6 +5511,7 @@
       "diets": [],
       "foodGroup": "legumes",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.24,
         "source": "ciqual-2020-20585",
@@ -5247,6 +5551,7 @@
       "diets": [],
       "foodGroup": "legumes",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.15,
         "source": "ciqual-2020-20525",
@@ -5282,6 +5587,7 @@
       "diets": [],
       "foodGroup": "legumes",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.22,
         "source": "ciqual-2020-20501",
@@ -5317,6 +5623,7 @@
       ],
       "foodGroup": "poultry",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 8.95,
         "source": "ciqual-2020-36206",
@@ -5353,6 +5660,7 @@
       ],
       "foodGroup": "eggs",
       "course": null,
+      "shop": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -5378,6 +5686,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 300,
+        "names": {
+          "fr": [
+            "aubergine",
+            "aubergines"
+          ],
+          "en": [
+            "aubergine",
+            "aubergines"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.034,
         "source": "ciqual-2020-20053",
@@ -5413,6 +5734,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 234,
+        "names": {
+          "fr": [
+            "fenouil",
+            "fenouils"
+          ],
+          "en": [
+            "fennel bulb",
+            "fennel bulbs"
+          ]
+        }
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -5449,6 +5783,7 @@
       ],
       "foodGroup": "cheese",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 16.8,
         "source": "ciqual-2020-12066",
@@ -5483,6 +5818,7 @@
       "diets": [],
       "foodGroup": "plantProtein",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 1.35,
         "source": "ciqual-2020-20904",
@@ -5527,6 +5863,7 @@
       ],
       "foodGroup": "oilyFish",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 2.4,
         "source": "ciqual-2020-26065",
@@ -5585,6 +5922,7 @@
           "winter"
         ]
       },
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 2.12,
         "source": "ciqual-2020-19646",
@@ -5624,6 +5962,19 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": {
+        "weightG": 30,
+        "names": {
+          "fr": [
+            "tête",
+            "têtes"
+          ],
+          "en": [
+            "head",
+            "heads"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.01,
         "source": "ciqual-2020-11000",
@@ -5663,6 +6014,19 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": {
+        "weightG": 50,
+        "names": {
+          "fr": [
+            "morceau",
+            "morceaux"
+          ],
+          "en": [
+            "piece",
+            "pieces"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.09,
         "source": "ciqual-2020-11074",
@@ -5705,6 +6069,7 @@
       ],
       "foodGroup": "starch",
       "course": null,
+      "shop": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -5732,6 +6097,7 @@
       "diets": [],
       "foodGroup": "starch",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.24,
         "source": "ciqual-2020-9874",
@@ -5766,6 +6132,7 @@
       ],
       "foodGroup": "milk",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 1.8,
         "source": "ciqual-2020-19200",
@@ -5812,6 +6179,19 @@
           "spring"
         ]
       },
+      "shop": {
+        "weightG": 256,
+        "names": {
+          "fr": [
+            "pamplemousse",
+            "pamplemousses"
+          ],
+          "en": [
+            "grapefruit",
+            "grapefruits"
+          ]
+        }
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -5854,6 +6234,7 @@
           "autumn"
         ]
       },
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.054,
         "source": "ciqual-2020-13112",
@@ -5897,6 +6278,7 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.06,
         "source": "ciqual-2020-20061",
@@ -5942,6 +6324,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 908,
+        "names": {
+          "fr": [
+            "chou",
+            "choux"
+          ],
+          "en": [
+            "cabbage",
+            "cabbages"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.054,
         "source": "ciqual-2020-20069",
@@ -5986,6 +6381,7 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.1,
         "source": "ciqual-2020-20072",
@@ -6031,6 +6427,7 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 1.54,
         "source": "ciqual-2020-11042",
@@ -6066,6 +6463,7 @@
       ],
       "foodGroup": "leanFish",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.22,
         "source": "ciqual-2020-26044",
@@ -6112,6 +6510,7 @@
       ],
       "foodGroup": "cheese",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 19.7,
         "source": "ciqual-2020-12115",
@@ -6149,6 +6548,7 @@
       ],
       "foodGroup": "oilyFish",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 2.82,
         "source": "ciqual-2020-26011",
@@ -6192,6 +6592,7 @@
       ],
       "foodGroup": "sweet",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0,
         "source": "ciqual-2020-31008",
@@ -6237,6 +6638,19 @@
           "spring"
         ]
       },
+      "shop": {
+        "weightG": 69,
+        "names": {
+          "fr": [
+            "kiwi",
+            "kiwis"
+          ],
+          "en": [
+            "kiwi",
+            "kiwis"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.13,
         "source": "ciqual-2020-13021",
@@ -6281,6 +6695,7 @@
       ],
       "foodGroup": "milk",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.86,
         "source": "ciqual-2020-19060",
@@ -6323,6 +6738,7 @@
       ],
       "foodGroup": "redMeat",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 1.97,
         "source": "ciqual-2020-21502",
@@ -6364,6 +6780,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 89,
+        "names": {
+          "fr": [
+            "poireau",
+            "poireaux"
+          ],
+          "en": [
+            "leek",
+            "leeks"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.05,
         "source": "ciqual-2020-20039",
@@ -6415,6 +6844,7 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -6442,6 +6872,19 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": {
+        "weightG": 48,
+        "names": {
+          "fr": [
+            "citron",
+            "citrons"
+          ],
+          "en": [
+            "lemon",
+            "lemons"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.01,
         "source": "ciqual-2020-13009",
@@ -6483,6 +6926,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 360,
+        "names": {
+          "fr": [
+            "salade",
+            "salades"
+          ],
+          "en": [
+            "lettuce",
+            "lettuces"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.021,
         "source": "ciqual-2020-20031",
@@ -6524,6 +6980,19 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": {
+        "weightG": 67,
+        "names": {
+          "fr": [
+            "citron vert",
+            "citrons verts"
+          ],
+          "en": [
+            "lime",
+            "limes"
+          ]
+        }
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -6563,6 +7032,7 @@
       ],
       "foodGroup": "oilyFish",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 3.22,
         "source": "ciqual-2020-26051",
@@ -6613,6 +7083,19 @@
           "winter"
         ]
       },
+      "shop": {
+        "weightG": 336,
+        "names": {
+          "fr": [
+            "mangue",
+            "mangues"
+          ],
+          "en": [
+            "mango",
+            "mangoes"
+          ]
+        }
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -6643,6 +7126,7 @@
       "diets": [],
       "foodGroup": "sweet",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.007,
         "source": "ciqual-2020-31034",
@@ -6695,6 +7179,19 @@
           "summer"
         ]
       },
+      "shop": {
+        "weightG": 552,
+        "names": {
+          "fr": [
+            "melon",
+            "melons"
+          ],
+          "en": [
+            "melon",
+            "melons"
+          ]
+        }
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -6734,6 +7231,7 @@
       ],
       "foodGroup": "redMeat",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 5.71,
         "source": "ciqual-2020-6254",
@@ -6783,6 +7281,19 @@
       ],
       "foodGroup": "cheese",
       "course": null,
+      "shop": {
+        "weightG": 125,
+        "names": {
+          "fr": [
+            "boule",
+            "boules"
+          ],
+          "en": [
+            "ball",
+            "balls"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 11.7,
         "source": "ciqual-2020-19590",
@@ -6838,6 +7349,7 @@
           "winter"
         ]
       },
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 18.8,
         "source": "ciqual-2020-12039",
@@ -6875,6 +7387,7 @@
       ],
       "foodGroup": "leanFish",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.45,
         "source": "ciqual-2020-10014",
@@ -6924,6 +7437,7 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -6954,6 +7468,19 @@
         "seasons": [
           "summer"
         ]
+      },
+      "shop": {
+        "weightG": 142,
+        "names": {
+          "fr": [
+            "nectarine",
+            "nectarines"
+          ],
+          "en": [
+            "nectarine",
+            "nectarines"
+          ]
+        }
       },
       "saturatedFat": {
         "gPer100g": 0.025,
@@ -6998,6 +7525,7 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 25.9,
         "source": "ciqual-2020-11048",
@@ -7033,6 +7561,7 @@
       "diets": [],
       "foodGroup": "plantOil",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 15.2,
         "source": "ciqual-2020-17270",
@@ -7074,6 +7603,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 110,
+        "names": {
+          "fr": [
+            "oignon",
+            "oignons"
+          ],
+          "en": [
+            "onion",
+            "onions"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.2,
         "source": "ciqual-2020-20034",
@@ -7121,6 +7663,19 @@
           "winter",
           "spring"
         ]
+      },
+      "shop": {
+        "weightG": 131,
+        "names": {
+          "fr": [
+            "orange",
+            "oranges"
+          ],
+          "en": [
+            "orange",
+            "oranges"
+          ]
+        }
       },
       "saturatedFat": {
         "gPer100g": 0.01,
@@ -7184,6 +7739,7 @@
           "winter"
         ]
       },
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 24.4,
         "source": "ciqual-2020-12119",
@@ -7220,6 +7776,7 @@
       ],
       "foodGroup": "cheese",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 20.6,
         "source": "ciqual-2020-12120",
@@ -7254,6 +7811,19 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": {
+        "weightG": 50,
+        "names": {
+          "fr": [
+            "bouquet",
+            "bouquets"
+          ],
+          "en": [
+            "bunch",
+            "bunches"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.1,
         "source": "ciqual-2020-11014",
@@ -7295,6 +7865,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 120,
+        "names": {
+          "fr": [
+            "panais",
+            "panais"
+          ],
+          "en": [
+            "parsnip",
+            "parsnips"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.063,
         "source": "ciqual-2020-20181",
@@ -7328,6 +7911,19 @@
         "seasons": [
           "summer"
         ]
+      },
+      "shop": {
+        "weightG": 150,
+        "names": {
+          "fr": [
+            "pêche",
+            "pêches"
+          ],
+          "en": [
+            "peach",
+            "peaches"
+          ]
+        }
       },
       "saturatedFat": {
         "gPer100g": 0.027,
@@ -7378,6 +7974,7 @@
       "diets": [],
       "foodGroup": "nuts",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 8.4,
         "source": "ciqual-2020-15001",
@@ -7412,6 +8009,19 @@
           "autumn",
           "winter"
         ]
+      },
+      "shop": {
+        "weightG": 178,
+        "names": {
+          "fr": [
+            "poire",
+            "poires"
+          ],
+          "en": [
+            "pear",
+            "pears"
+          ]
+        }
       },
       "saturatedFat": {
         "gPer100g": 0.067,
@@ -7460,6 +8070,7 @@
       "diets": [],
       "foodGroup": "starch",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.24,
         "source": "ciqual-2020-9321",
@@ -7499,6 +8110,19 @@
           "winter"
         ]
       },
+      "shop": {
+        "weightG": 168,
+        "names": {
+          "fr": [
+            "kaki",
+            "kakis"
+          ],
+          "en": [
+            "persimmon",
+            "persimmons"
+          ]
+        }
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -7537,6 +8161,19 @@
           "autumn",
           "winter"
         ]
+      },
+      "shop": {
+        "weightG": 905,
+        "names": {
+          "fr": [
+            "ananas",
+            "ananas"
+          ],
+          "en": [
+            "pineapple",
+            "pineapples"
+          ]
+        }
       },
       "saturatedFat": null,
       "thresholds": {
@@ -7586,6 +8223,19 @@
           "winter"
         ]
       },
+      "shop": {
+        "weightG": 125,
+        "names": {
+          "fr": [
+            "pot",
+            "pots"
+          ],
+          "en": [
+            "pot",
+            "pots"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 1,
         "source": "ciqual-2020-19593",
@@ -7625,6 +8275,19 @@
       "diets": [],
       "foodGroup": "starch",
       "course": null,
+      "shop": {
+        "weightG": 179,
+        "names": {
+          "fr": [
+            "banane plantain",
+            "bananes plantains"
+          ],
+          "en": [
+            "plantain",
+            "plantains"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.14,
         "source": "ciqual-2020-53100",
@@ -7664,6 +8327,19 @@
           "summer",
           "autumn"
         ]
+      },
+      "shop": {
+        "weightG": 66,
+        "names": {
+          "fr": [
+            "prune",
+            "prunes"
+          ],
+          "en": [
+            "plum",
+            "plums"
+          ]
+        }
       },
       "saturatedFat": {
         "gPer100g": 0.038,
@@ -7711,6 +8387,7 @@
       "diets": [],
       "foodGroup": "starch",
       "course": null,
+      "shop": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -7744,6 +8421,7 @@
       ],
       "foodGroup": "leanFish",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.15,
         "source": "ciqual-2020-26134",
@@ -7776,6 +8454,7 @@
       ],
       "foodGroup": "redMeat",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 3.75,
         "source": "ciqual-2020-28100",
@@ -7823,6 +8502,7 @@
       ],
       "foodGroup": "redMeat",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 1.66,
         "source": "ciqual-2020-40119",
@@ -7859,6 +8539,7 @@
       ],
       "foodGroup": "redMeat",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 3.51,
         "source": "ciqual-2020-28003",
@@ -7906,6 +8587,7 @@
       ],
       "foodGroup": "redMeat",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 4.41,
         "source": "ciqual-2020-28001",
@@ -7951,6 +8633,7 @@
       "diets": [],
       "foodGroup": "starch",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.038,
         "source": "ciqual-2020-4008",
@@ -7992,6 +8675,7 @@
       "diets": [],
       "foodGroup": "wholegrain",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.71,
         "source": "ciqual-2020-9340",
@@ -8024,6 +8708,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 250,
+        "names": {
+          "fr": [
+            "botte",
+            "bottes"
+          ],
+          "en": [
+            "bunch",
+            "bunches"
+          ]
+        }
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -8056,6 +8753,7 @@
       "diets": [],
       "foodGroup": "plantOil",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 7.26,
         "source": "ciqual-2020-17130",
@@ -8108,6 +8806,7 @@
           "autumn"
         ]
       },
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.13,
         "source": "ciqual-2020-13015",
@@ -8143,6 +8842,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 839,
+        "names": {
+          "fr": [
+            "chou rouge",
+            "choux rouges"
+          ],
+          "en": [
+            "red cabbage",
+            "red cabbages"
+          ]
+        }
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -8177,6 +8889,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 1000,
+        "names": {
+          "fr": [
+            "potimarron",
+            "potimarrons"
+          ],
+          "en": [
+            "red kuri squash",
+            "red kuri squashes"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.027,
         "source": "ciqual-2020-20132",
@@ -8220,6 +8945,7 @@
       ],
       "foodGroup": "drink",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0,
         "source": "ciqual-2020-5214",
@@ -8258,6 +8984,7 @@
           "summer"
         ]
       },
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.21,
         "source": "ciqual-2020-13019",
@@ -8297,6 +9024,7 @@
       "diets": [],
       "foodGroup": "starch",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.3,
         "source": "ciqual-2020-9900",
@@ -8329,6 +9057,7 @@
       "diets": [],
       "foodGroup": "starch",
       "course": null,
+      "shop": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -8359,6 +9088,7 @@
       "diets": [],
       "foodGroup": "wholegrain",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 1.13,
         "source": "ciqual-2020-9311",
@@ -8424,6 +9154,7 @@
           "winter"
         ]
       },
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 24.9,
         "source": "ciqual-2020-12500",
@@ -8461,6 +9192,7 @@
       ],
       "foodGroup": "oilyFish",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 2.15,
         "source": "ciqual-2020-26036",
@@ -8495,6 +9227,7 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0,
         "source": "ciqual-2020-11017",
@@ -8523,6 +9256,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 25,
+        "names": {
+          "fr": [
+            "échalote",
+            "échalotes"
+          ],
+          "en": [
+            "shallot",
+            "shallots"
+          ]
+        }
+      },
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -8559,6 +9305,7 @@
       ],
       "foodGroup": "milk",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 4.8,
         "source": "ciqual-2020-19250",
@@ -8605,6 +9352,7 @@
       ],
       "foodGroup": "leanFish",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.19,
         "source": "ciqual-2020-10021",
@@ -8646,6 +9394,7 @@
       ],
       "foodGroup": "processedMeat",
       "course": null,
+      "shop": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -8674,6 +9423,7 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.0085,
         "source": "ciqual-2020-11104",
@@ -8711,6 +9461,7 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.064,
         "source": "ciqual-2020-20059",
@@ -8756,6 +9507,7 @@
       "diets": [],
       "foodGroup": "legumes",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.23,
         "source": "ciqual-2020-20515",
@@ -8789,6 +9541,19 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": {
+        "weightG": 100,
+        "names": {
+          "fr": [
+            "botte",
+            "bottes"
+          ],
+          "en": [
+            "bunch",
+            "bunches"
+          ]
+        }
+      },
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -8823,6 +9588,7 @@
       ],
       "foodGroup": "leanFish",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.28,
         "source": "ciqual-2020-10001",
@@ -8875,6 +9641,7 @@
           "summer"
         ]
       },
+      "shop": null,
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -8907,6 +9674,7 @@
       "diets": [],
       "foodGroup": "other",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 6.23,
         "source": "ciqual-2020-15011",
@@ -8935,6 +9703,19 @@
       "diets": [],
       "foodGroup": "starch",
       "course": null,
+      "shop": {
+        "weightG": 130,
+        "names": {
+          "fr": [
+            "patate douce",
+            "patates douces"
+          ],
+          "en": [
+            "sweet potato",
+            "sweet potatoes"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.064,
         "source": "ciqual-2020-4101",
@@ -8980,6 +9761,19 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": {
+        "weightG": 20,
+        "names": {
+          "fr": [
+            "bouquet",
+            "bouquets"
+          ],
+          "en": [
+            "bunch",
+            "bunches"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.47,
         "source": "ciqual-2020-11070",
@@ -9008,6 +9802,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 123,
+        "names": {
+          "fr": [
+            "tomate",
+            "tomates"
+          ],
+          "en": [
+            "tomato",
+            "tomatoes"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.056,
         "source": "ciqual-2020-20047",
@@ -9064,6 +9871,7 @@
       ],
       "foodGroup": "leanFish",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 1.15,
         "source": "ciqual-2020-27009",
@@ -9114,6 +9922,7 @@
       ],
       "foodGroup": "leanFish",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 1.19,
         "source": "ciqual-2020-26053",
@@ -9162,6 +9971,7 @@
       ],
       "foodGroup": "poultry",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.29,
         "source": "ciqual-2020-36304",
@@ -9207,6 +10017,7 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 1.84,
         "source": "ciqual-2020-11089",
@@ -9248,6 +10059,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 122,
+        "names": {
+          "fr": [
+            "navet",
+            "navets"
+          ],
+          "en": [
+            "turnip",
+            "turnips"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.011,
         "source": "ciqual-2020-20064",
@@ -9285,6 +10109,7 @@
       ],
       "foodGroup": "redMeat",
       "course": null,
+      "shop": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -9314,6 +10139,7 @@
       "diets": [],
       "foodGroup": "nuts",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 6.45,
         "source": "ciqual-2020-15005",
@@ -9355,6 +10181,7 @@
           "summer"
         ]
       },
+      "shop": null,
       "saturatedFat": null,
       "thresholds": {
         "fructose": {
@@ -9393,6 +10220,7 @@
       "diets": [],
       "foodGroup": "starch",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.37,
         "source": "ciqual-2020-7000",
@@ -9441,6 +10269,7 @@
       "diets": [],
       "foodGroup": "starch",
       "course": null,
+      "shop": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -9472,6 +10301,7 @@
       "diets": [],
       "foodGroup": "starch",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.37,
         "source": "ciqual-2020-9810",
@@ -9509,6 +10339,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 908,
+        "names": {
+          "fr": [
+            "chou blanc",
+            "choux blancs"
+          ],
+          "en": [
+            "white cabbage",
+            "white cabbages"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.27,
         "source": "ciqual-2020-20116",
@@ -9548,6 +10391,7 @@
       "diets": [],
       "foodGroup": "starch",
       "course": null,
+      "shop": null,
       "saturatedFat": {
         "gPer100g": 0.2,
         "source": "ciqual-2020-9100",
@@ -9591,6 +10435,7 @@
       ],
       "foodGroup": "drink",
       "course": null,
+      "shop": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -9620,6 +10465,7 @@
       "diets": [],
       "foodGroup": "seasoning",
       "course": null,
+      "shop": null,
       "saturatedFat": null,
       "thresholds": {},
       "confidence": "unevaluated"
@@ -9645,6 +10491,19 @@
       "diets": [],
       "foodGroup": "vegetables",
       "course": null,
+      "shop": {
+        "weightG": 196,
+        "names": {
+          "fr": [
+            "courgette",
+            "courgettes"
+          ],
+          "en": [
+            "zucchini",
+            "zucchini"
+          ]
+        }
+      },
       "saturatedFat": {
         "gPer100g": 0.061,
         "source": "ciqual-2020-20020",

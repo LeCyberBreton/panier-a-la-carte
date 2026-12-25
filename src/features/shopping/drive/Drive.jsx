@@ -44,7 +44,7 @@ function Order({ items, mark }) {
     mark(item, item.status === "inCart" ? "todo" : "inCart");
   return (
     <>
-      <CopyList text={listText(waiting, texts.quantity)} />
+      <CopyList text={listText(waiting, texts.item)} />
       <OrderItems items={waiting} onToggle={toggle} />
     </>
   );

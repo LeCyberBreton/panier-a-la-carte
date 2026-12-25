@@ -7,6 +7,12 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ### Added
 
+- The shopping list counts as in a shop: "1 onion", "1 lemon" or "1 bunch" instead of 75 g, 25 g
+  or 5 g, for 56 foods that the menus or a recipe ask for (CRS-17). The weight stays behind the
+  count: it is in the details of the item, and the prices, the updates and the exchanges between
+  phones still use it. Above 10 pieces, without a usual weight, or typed by hand, a weight stays
+  a weight. Catalogue 0.7.0: the usual weights come from the USDA table (Release 28, public
+  domain), or are choices of the project. No change of the database nor of the shared lists.
 - Several meals of a week can be deleted at once: "Delete meals", behind "More actions" on the
   menus, ticks them one by one, by day or for the whole week. The meals are listed and confirmed
   before they are deleted, and the deletion can be undone. The people, the times and the picnics

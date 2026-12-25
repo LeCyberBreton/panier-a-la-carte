@@ -3,8 +3,9 @@
 import csv
 from types import SimpleNamespace
 
+from catalogue_files import FILES
 from catalogue_recipes import read_recipes
-from catalogue_rules import CATALOG_DIR, FILES, LIST_SEPARATOR
+from catalogue_rules import CATALOG_DIR, LIST_SEPARATOR
 
 
 def split_list(cell):
