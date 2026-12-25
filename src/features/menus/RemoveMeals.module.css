@@ -1,0 +1,44 @@
+/* The ticks of the meals to delete: the whole line is the target (ACC-01). */
+.group {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: var(--target-min);
+  font-weight: 600;
+}
+
+.group input,
+.tick {
+  flex: none;
+}
+
+/* The title, and the way back to the week. */
+.head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.head h1 {
+  min-width: 0;
+}
+
+/* The days scroll behind the action, which needs a ground of its own. */
+button.ground,
+button.ground:disabled {
+  background: var(--color-surface);
+}
+
+/* Enlarged text on a phone: the title takes the whole width (ACC-04). */
+@media (max-width: 16em) {
+  .head {
+    flex-direction: column-reverse;
+    gap: 0;
+    align-items: stretch;
+  }
+
+  .head button {
+    align-self: flex-end;
+  }
+}
