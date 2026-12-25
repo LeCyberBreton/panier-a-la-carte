@@ -1,6 +1,7 @@
 import { mergeRecord } from "../backup/mergeRecord.js";
 import { PURCHASE_GROUPS } from "../backup/tableRules.js";
 import { findDuplicate } from "./duplicates.js";
+import { asVersionOf, findLinked, ownPart } from "./linkedLines.js";
 
 const GROUP = PURCHASE_GROUPS.shoppingItem;
 
@@ -49,34 +50,46 @@ function describe(local, incoming) {
  */
 export const isInert = ({ effect }) => effect === "same" || effect === "merged";
 
+const duplicateLine = (incoming, { host, ...found }) => ({
+  ...{ id: incoming.id, incoming, local: host, host, merged: null },
+  ...found,
+});
+
+// A line unknown here that already counts one held (FUS-42, FUS-43).
+function linkedLine(host, incoming) {
+  const own = ownPart(host, incoming);
+  if (own) {
+    const found = { effect: "duplicate", checked: true, compatible: true };
+    return duplicateLine(own, { host, ...found });
+  }
+  const version = asVersionOf(host, incoming);
+  const line = describe(host, version);
+  return line && { id: incoming.id, incoming: version, local: host, ...line };
+}
+
 /**
  * Compares the received items with those held, line by line.
  * @param {object[]} localItems Every item held, removed ones too.
  * @param {object[]} incomingItems The items received.
- * @param {object[]} [candidates] The items of the list that receives, where a
- *   received line may be a duplicate (FUS-10 to FUS-17).
+ * @param {object[]} [candidates] The items of the list that receives,
+ *   removed ones too, where a received line may be a duplicate (FUS-10 to FUS-17).
  * @returns {{id: string, effect: string, checked: boolean, incoming: object,
  *   local: object|null, merged: object|null}[]} One line for each item that
  *   matters, with what is checked at first (3.5).
  */
 export function compareLines(localItems, incomingItems, candidates = []) {
   const byId = new Map(localItems.map((item) => [item.id, item]));
+  const present = candidates.filter((item) => !item.deletedAt);
   return incomingItems.flatMap((incoming) => {
     const local = byId.get(incoming.id) ?? null;
-    if (!local && !incoming.deletedAt) {
-      const duplicate = findDuplicate(incoming, candidates);
-      if (duplicate) {
-        const { host } = duplicate;
-        return [
-          {
-            id: incoming.id,
-            incoming,
-            local: host,
-            merged: null,
-            ...duplicate,
-          },
-        ];
-      }
+    const linked = !local && findLinked(incoming, candidates);
+    if (linked) {
+      return linkedLine(linked, incoming) ?? [];
+    }
+    const duplicate =
+      !local && !incoming.deletedAt && findDuplicate(incoming, present);
+    if (duplicate) {
+      return [duplicateLine(incoming, duplicate)];
     }
     const line = describe(local ?? undefined, incoming);
     return line ? [{ id: incoming.id, incoming, local, ...line }] : [];

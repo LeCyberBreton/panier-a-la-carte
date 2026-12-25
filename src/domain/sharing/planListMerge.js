@@ -66,7 +66,11 @@ function writeLine(line, context, written) {
   }
   if (!choice) {
     const item = itemToWrite(line, target.id);
-    return item ? [{ item, counted: line.effect }] : [];
+    if (!item) {
+      return [];
+    }
+    written.set(item.id, item);
+    return [{ item, counted: line.effect }];
   }
   const host = written.get(line.host.id) ?? line.host;
   const out = resolveDuplicate({ line, choice, host, now, newId });
@@ -97,7 +101,12 @@ export function planListMerge(input) {
   const counts = {};
   const written = new Map();
   const items = new Map();
-  for (const line of lines.filter(({ id }) => checked.has(id))) {
+  const isDuplicate = ({ effect }) => DUPLICATES.includes(effect);
+  // The duplicates last: they add to a line once it is up to date.
+  const chosen = lines
+    .filter(({ id }) => checked.has(id))
+    .sort((a, b) => isDuplicate(a) - isDuplicate(b));
+  for (const line of chosen) {
     for (const { item, counted } of writeLine(line, context, written)) {
       items.set(item.id, item);
       if (counted) {
