@@ -5,6 +5,8 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-25
+
 ### Added
 
 - "Cook what I have left" is on the home page from the first day, before anyone is in the
