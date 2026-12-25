@@ -1824,6 +1824,8 @@
     "removeWeek": "Toute la semaine",
     "removeDay": "Toute la journée",
     "removeDayOf": "Toute la journée : {{day}}",
+    "pastTicked_one": "{{count}} repas coché",
+    "pastTicked_other": "{{count}} repas cochés",
     "removeTicked": "Supprimer les repas cochés",
     "removeCount_one": "Supprimer {{count}} repas",
     "removeCount_other": "Supprimer {{count}} repas",

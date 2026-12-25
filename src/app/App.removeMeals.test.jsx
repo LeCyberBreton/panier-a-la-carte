@@ -77,6 +77,17 @@ describe("deleting several meals of a week", () => {
     expect(button("Delete the ticked meals")).toBeDisabled();
   });
 
+  it("folds the days past, and says how many of their meals are ticked", async () => {
+    await open();
+    const monday = box(/^Dinner on Monday, December 7/);
+    expect(monday).not.toBeVisible();
+    expect(box(/^Lunch on Tuesday, December 8/)).toBeVisible();
+    fireEvent.click(box("The whole week"));
+    expect(screen.getByText("1 meal ticked")).toBeVisible();
+    fireEvent.click(screen.getByRole("heading", { name: "Past days (1)" }));
+    expect(monday).toBeVisible();
+  });
+
   it("deletes nothing before the confirmation", async () => {
     await open();
     fireEvent.click(box("The whole week"));

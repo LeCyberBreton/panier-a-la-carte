@@ -1824,6 +1824,8 @@
     "removeWeek": "The whole week",
     "removeDay": "The whole day",
     "removeDayOf": "The whole day: {{day}}",
+    "pastTicked_one": "{{count}} meal ticked",
+    "pastTicked_other": "{{count}} meals ticked",
     "removeTicked": "Delete the ticked meals",
     "removeCount_one": "Delete {{count}} meal",
     "removeCount_other": "Delete {{count}} meals",

@@ -95,6 +95,14 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 - The same item added on two phones no longer grows each time the list is passed from one to
   the other: each quantity is counted once. From then on the two lines are one: the latest
   change wins, and ticking it on a phone ticks it on the other (FUS-42, FUS-43).
+- "Dish ideas" puts the dishes that take more than an hour and a half after the others, unless
+  they use a food to finish first (DIS-03).
+- "Delete meals" folds the days past, so that today comes first; it still says how many of
+  their meals are ticked.
+- At the end of a trip with items left, "Replaced" is under the name of the item, which is no
+  longer cut. The form of an ingredient of one's own names its units in full.
+- Oranges, pears and more cheeses have a drawing of their own, instead of a lemon, an apple or
+  the drawing of the aisle.
 
 ## [0.10.0] - 2026-12-24
 

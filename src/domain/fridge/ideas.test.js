@@ -95,6 +95,34 @@ describe("the dishes made with what is left", () => {
   });
 });
 
+describe("a dish too long for tonight", () => {
+  const stew = recipe("stew", [["rice", 100]], {
+    prepMinutes: 20,
+    cookMinutes: 150,
+  });
+  const quick = recipe("quick", [
+    ["bean", 100],
+    ["pork", 100],
+    ["rice", 100],
+  ]);
+
+  it("comes after the others, even with fewer missing", () => {
+    expect(titles(ideas([stew, quick], [food("rice")]))).toEqual([
+      "quick",
+      "stew",
+    ]);
+  });
+
+  it("still comes first when it uses what is to finish", () => {
+    const foods = [food("rice"), food("bean")];
+    const bean = recipe("bean", [["bean", 100]]);
+    expect(titles(ideas([bean, stew], foods, { first: ["rice"] }))).toEqual([
+      "stew",
+      "bean",
+    ]);
+  });
+});
+
 describe("the lines of a dish", () => {
   it("tells apart what is there, missing, in stock and optional", () => {
     const dish = recipe("dish", [

@@ -126,7 +126,12 @@
   {
     "picture": "apple",
     "aisle": "vegetables",
-    "words": ["pomme", "poire", "apple", "pear"]
+    "words": ["pomme", "apple"]
+  },
+  {
+    "picture": "pear",
+    "aisle": "vegetables",
+    "words": ["poire", "pear"]
   },
   {
     "picture": "banana",
@@ -151,7 +156,12 @@
   {
     "picture": "lemon",
     "aisle": "vegetables",
-    "words": ["citron", "orange", "clementine", "lemon"]
+    "words": ["citron", "lemon", "lime"]
+  },
+  {
+    "picture": "orange",
+    "aisle": "vegetables",
+    "words": ["orange", "clementine", "mandarine", "tangerine"]
   },
   {
     "picture": "bread",
@@ -179,7 +189,19 @@
       "mozzarella",
       "parmesan",
       "chevre",
-      "cheese"
+      "cheese",
+      "beaufort",
+      "brie",
+      "camembert",
+      "cantal",
+      "feta",
+      "gouda",
+      "munster",
+      "ossau-iraty",
+      "raclette",
+      "reblochon",
+      "roquefort",
+      "bleu d auvergne"
     ]
   },
   {
