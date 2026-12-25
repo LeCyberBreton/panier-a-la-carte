@@ -20,6 +20,7 @@ from catalogue_recipe_fodmap import check_low_in
 from catalogue_recipe_mix import check_mix
 from catalogue_recipe_week import check_week
 from catalogue_rules import OUTPUT, REBUILD_HINT
+from catalogue_shop_units import check_shop_units
 from catalogue_substitution_checks import check_substitutions
 from catalogue_value_checks import check_fodmap, check_saturated_fat
 
@@ -53,6 +54,7 @@ def check_catalogue(data, with_output=True):
         + check_cutoffs(data)
         + check_saturated_fat(data)
         + check_courses(data)
+        + check_shop_units(data)
         + check_substitutions(data)
         + check_recipes(data)
         + check_mix(data)

@@ -3,7 +3,9 @@ import {
   startQuantity,
   stepQuantity,
 } from "../../../domain/shopping/quantity.js";
+import { weightOfCount } from "../../../domain/shopping/shopCount.js";
 import { createItemActions } from "../itemActions.js";
+import { countOf, shopUnitOf } from "../shopUnits.js";
 
 /**
  * The item still to buy that a drawing stands for (L3).
@@ -16,10 +18,18 @@ export const listedAs = (items, label) =>
     (item) => item.status === "todo" && itemKey(item.label) === itemKey(label),
   );
 
-// One step more of an item already on the list.
-async function oneMore(items, listed) {
+// One step more of an item: one more piece of what is counted (CRS-17).
+function stepOf(listed) {
+  const count = countOf(listed);
+  if (count !== null) {
+    return weightOfCount(count + 1, shopUnitOf(listed));
+  }
   const { quantity, unit } = startQuantity(listed);
-  const more = { quantity: stepQuantity(quantity, unit, 1), unit };
+  return { quantity: stepQuantity(quantity, unit, 1), unit };
+}
+
+async function oneMore(items, listed) {
+  const more = stepOf(listed);
   await items.update(listed.id, more);
   const before = { quantity: listed.quantity, unit: listed.unit };
   return {

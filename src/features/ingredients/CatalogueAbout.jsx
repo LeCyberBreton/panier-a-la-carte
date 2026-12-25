@@ -21,6 +21,7 @@ export function CatalogueAbout() {
         {from("varney-") && <p>{t("ingredients.sources.varney")}</p>}
         {from("ferjancic-") && <p>{t("ingredients.sources.ferjancic")}</p>}
         {from("afcd-") && <p>{t("ingredients.sources.afcd")}</p>}
+        {from("usda-") && <p>{t("ingredients.sources.usda")}</p>}
         {from("spf-") && <p>{t("ingredients.sources.spf")}</p>}
       </Fold>
     </>

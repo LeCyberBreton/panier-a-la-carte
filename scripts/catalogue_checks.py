@@ -1,12 +1,12 @@
 """Checks of the catalogue files that describe ingredients and sources."""
 
+from catalogue_files import FILES
 from catalogue_nutrition import FOOD_GROUPS
 from catalogue_reader import split_list
 from catalogue_rules import (
     AISLES,
     ALLERGENS,
     DIETS,
-    FILES,
     NO_ALLERGEN,
     SOURCE_KINDS,
     UNITS,

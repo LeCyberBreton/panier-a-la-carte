@@ -5,6 +5,7 @@ import { BottomSheet } from "../../ui/BottomSheet.jsx";
 import { Button } from "../../ui/components/Button.jsx";
 import { Icon } from "../../ui/Icon.jsx";
 import { ChevronRight, House, Plus } from "../../ui/icons/index.js";
+import { asAsked } from "./shopUnits.js";
 import styles from "./AtHome.module.css";
 import { ItemImage } from "./ItemImage.jsx";
 import { Quantity } from "./Quantity.jsx";
@@ -18,7 +19,7 @@ function Food({ food, onAdd }) {
     <li className={styles.food}>
       <ItemImage item={food} />
       <span className={styles.name}>
-        <strong>{food.label}</strong> <Quantity item={food} />
+        <strong>{food.label}</strong> <Quantity item={asAsked(food)} />
       </span>
       <Button
         compact

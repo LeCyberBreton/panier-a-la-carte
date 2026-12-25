@@ -10,6 +10,7 @@ import { ItemImage } from "./ItemImage.jsx";
 import { MealsNote } from "./MealsNote.jsx";
 import { Quantity } from "./Quantity.jsx";
 import { RecurringStar } from "./RecurringStar.jsx";
+import { ShopWeight } from "./ShopWeight.jsx";
 import { StatusNote } from "./StatusNote.jsx";
 import { WatchNote } from "./WatchNote.jsx";
 import styles from "./ItemRow.module.css";
@@ -23,6 +24,7 @@ function ItemSheet(props) {
     <BottomSheet closable title={item.label} onClose={props.onClose}>
       <div className={styles.details}>
         <MealsNote meals={item.meals} />
+        <ShopWeight item={item} />
         <CheapestNote item={item} stores={stores} known={known} />
       </div>
       <ItemForm

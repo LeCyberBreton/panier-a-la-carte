@@ -592,6 +592,7 @@
     "recurringNamed": "Souvent acheté : {{name}}",
     "recurringTitle": "Souvent achetés",
     "addRecurring": "Ajouter {{name}}",
+    "shopWeight": "Il en faut environ {{weight}}",
     "forMeals": "Pour : {{meals}}",
     "watch": "à surveiller ({{names}})",
     "lead": "Touchez une liste pour l’ouvrir.",
@@ -1140,6 +1141,7 @@
     "tryPortion": "Essayer dans une portion",
     "sources": {
       "ciqual": "Les graisses saturées et les teneurs en sucres (fructose, glucose, lactose) viennent de la table de composition nutritionnelle Ciqual (Anses, 2020), licence CC BY 4.0, https://doi.org/10.5281/zenodo.4770202. Pour les graisses saturées, une valeur écrite « < x » dans la table est gardée à x, ce qui ne la sous-estime jamais.",
+      "usda": "Le nombre de pièces, de bouquets ou de pots de la liste de courses est calculé avec des poids moyens : ceux de la table du ministère de l’Agriculture des États-Unis (USDA National Nutrient Database for Standard Reference, version 28, 2015, domaine public), ou des choix du projet quand cette table n’en donne pas d’adapté. Le poids réel d’une pièce varie.",
       "varney": "Les limites FODMAP sont estimées : le seuil par portion de Varney et collaborateurs (J Gastroenterol Hepatol 2017 ; 32 (S1) : 53-61, https://doi.org/10.1111/jgh.13698) est divisé par la teneur pour 100 g de l’ingrédient, mesurée dans le même état (cru, cuit…) ou dans un état que la source ne précise pas. Quand plusieurs teneurs sont connues, la plus haute est retenue. Une teneur donnée seulement par « < x » ne peut pas servir : la limite reste inconnue.",
       "ferjancic": "Les teneurs en fructanes viennent de Ferjančič et collaborateurs (Frontiers in Nutrition 2024 ; 11 : 1446771, https://doi.org/10.3389/fnut.2024.1446771, licence CC BY 4.0), pour 100 g de poids frais. L’article ne précise pas quels aliments étaient crus ou cuits.",
       "afcd": "Certaines teneurs viennent de la base australienne de composition des aliments (Australian Food Composition Database, version 3, 2025, https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd), de Food Standards Australia New Zealand, licence CC BY 4.0. Food Standards Australia New Zealand n’approuve pas cette application.",

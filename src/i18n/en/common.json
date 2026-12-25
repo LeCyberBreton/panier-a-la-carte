@@ -592,6 +592,7 @@
     "recurringNamed": "Often bought: {{name}}",
     "recurringTitle": "Often bought",
     "addRecurring": "Add {{name}}",
+    "shopWeight": "About {{weight}} is needed",
     "forMeals": "For: {{meals}}",
     "watch": "to watch ({{names}})",
     "lead": "Tap a list to open it.",
@@ -1140,6 +1141,7 @@
     "tryPortion": "Try it in a portion",
     "sources": {
       "ciqual": "Saturated fats and sugar contents (fructose, glucose, lactose) come from the Ciqual French food composition table (Anses, 2020), licence CC BY 4.0, https://doi.org/10.5281/zenodo.4770202. For saturated fats, a value written “< x” in the table is kept at x, which never understates it.",
+      "usda": "The number of pieces, bunches or pots on the shopping list is worked out from usual weights: those of the table of the US Department of Agriculture (USDA National Nutrient Database for Standard Reference, Release 28, 2015, public domain), or choices of the project when that table has no suitable one. The real weight of a piece varies.",
       "varney": "The FODMAP limits are estimates: the per-serve cutoff of Varney and colleagues (J Gastroenterol Hepatol 2017; 32 (S1): 53-61, https://doi.org/10.1111/jgh.13698) divided by the content per 100 g of the ingredient, measured in the same state (raw, cooked…) or in a state the source does not give. When several contents are known, the highest is kept. A content given only as “< x” cannot be used: the limit stays unknown.",
       "ferjancic": "Fructan contents come from Ferjančič and colleagues (Frontiers in Nutrition 2024; 11: 1446771, https://doi.org/10.3389/fnut.2024.1446771, licence CC BY 4.0), per 100 g fresh weight. The paper does not say which foods were raw or cooked.",
       "afcd": "Some contents come from the Australian Food Composition Database (Release 3, 2025, https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd), from Food Standards Australia New Zealand, licence CC BY 4.0. Food Standards Australia New Zealand does not endorse this application.",

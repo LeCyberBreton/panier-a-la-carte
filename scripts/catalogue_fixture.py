@@ -4,7 +4,7 @@ import csv
 import json
 from pathlib import Path
 
-from catalogue_rules import FILES
+from catalogue_files import FILES
 
 INGREDIENT = {
     "id": "test-leaf",
@@ -106,6 +106,7 @@ def write_catalogue(
     fat=(),
     substitutions=(),
     courses=(),
+    shop_units=(),
     retired="",
 ):
     """Write a whole catalogue folder; each table can be replaced."""
@@ -124,5 +125,6 @@ def write_catalogue(
     write_table(directory, "saturated_fat", fat)
     write_table(directory, "substitutions", substitutions)
     write_table(directory, "courses", courses)
+    write_table(directory, "shop_units", shop_units)
     (directory / "VERSION").write_text("1.2.3\n", encoding="utf-8")
     (directory / "retired-ids.txt").write_text(retired, encoding="utf-8")

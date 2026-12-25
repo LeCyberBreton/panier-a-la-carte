@@ -1,13 +1,13 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { readItemDraft } from "../../domain/shopping/itemDraft.js";
 import { INPUT_UNIT_NAMES } from "../../domain/shopping/quantity.js";
 import { Button } from "../../ui/components/Button.jsx";
 import { Field } from "./Field.jsx";
-import { draftOf } from "./itemDraftOf.js";
+import { draftOf, readDraft, SHOP_UNIT } from "./itemDraftOf.js";
 import { NameInput } from "./NameInput.jsx";
 import { PlaceFields } from "./PlaceFields.jsx";
+import { manyName } from "./shopUnits.js";
 import styles from "./Shopping.module.css";
 import suggestions from "./Suggestions.module.css";
 
@@ -32,7 +32,7 @@ function Name({ draft, set, entries, onPicked }) {
   );
 }
 
-function Fields({ draft, set, entries }) {
+function Fields({ draft, set, entries, shopName }) {
   const quantityRef = useRef(null);
   const { t } = useTranslation();
   const common = (name) => ({
@@ -59,6 +59,7 @@ function Fields({ draft, set, entries }) {
       <Field name="unit" className={styles.narrow}>
         {(id) => (
           <select id={id} {...common("unit")}>
+            {shopName && <option value={SHOP_UNIT}>{shopName}</option>}
             {INPUT_UNIT_NAMES.map((unit) => (
               <option key={unit} value={unit}>
                 {t(`unitNames.${unit}`)}
@@ -88,7 +89,7 @@ export function ItemForm(props) {
 
   const submit = (event) => {
     event.preventDefault();
-    const read = readItemDraft(draft);
+    const read = readDraft(draft, item, start());
     setError(read.ok ? null : read.error);
     if (read.ok) {
       const aisle = draft.aisle || null;
@@ -99,7 +100,12 @@ export function ItemForm(props) {
 
   return (
     <form className={styles.form} onSubmit={submit}>
-      <Fields draft={draft} set={setDraft} entries={props.entries} />
+      <Fields
+        draft={draft}
+        set={setDraft}
+        entries={props.entries}
+        shopName={manyName(item, i18n.resolvedLanguage)}
+      />
       <PlaceFields draft={draft} set={setDraft} stores={stores} />
       <Button type="submit" variant="primary" wide>
         {action}
