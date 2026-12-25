@@ -5,27 +5,33 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-25
+
 ### Added
 
 - The shopping list counts as in a shop: "1 onion", "1 lemon" or "1 bunch" instead of 75 g, 25 g
   or 5 g, for 56 foods that the menus or a recipe ask for (CRS-17). The weight stays behind the
   count: it is in the details of the item, and the prices, the updates and the exchanges between
   phones still use it. Above 10 pieces, without a usual weight, or typed by hand, a weight stays
-  a weight. Catalogue 0.7.0: the usual weights come from the USDA table (Release 28, public
-  domain), or are choices of the project. No change of the database nor of the shared lists.
+  a weight. The usual weights come from the USDA table (Release 28, public domain), or are
+  choices of the project. No change of the database nor of the shared lists.
 - Several meals of a week can be deleted at once: "Delete meals", behind "More actions" on the
-  menus, ticks them one by one, by day or for the whole week. The meals are listed and confirmed
-  before they are deleted, and the deletion can be undone. The people, the times and the picnics
-  of these meals stay; a meal that was to eat the leftovers of a deleted dish cooks it itself.
-  No database change.
+  menus, ticks them one by one, by day or for the whole week. The days past are folded, with the
+  number of their meals that are ticked. The meals are listed and confirmed before they are
+  deleted, and the deletion can be undone. The people, the times and the picnics of these meals
+  stay; a meal that was to eat the leftovers of a deleted dish cooks it itself. No database
+  change.
 - 20 recipes, which makes 74. Ten French classics: pot-au-feu, beef bourguignon, veal
   blanquette, Basque chicken, spring lamb navarin, quiche lorraine, ratatouille, onion soup,
   Niçoise-style salad and green lentils with lardons. Ten quick dishes, prepared and cooked in
   under 20 minutes with fresh food and everyday condiments, such as steak in mustard sauce,
   trout with almonds or warm goat's cheese toasts.
-- 7 foods in the catalogue (0.5.0): mustard, wheat flour, white wine, veal, smoked lardons,
-  tinned tuna and black olives. Lists also draw veal, lamb, trout, mackerel, lardons and
-  tinned tuna.
+- 16 foods, which makes 171 in the catalogue, now in version 0.7.0. For the recipes: mustard,
+  wheat flour, white wine, veal, smoked lardons, tinned tuna and black olives. For the cheeses and
+  desserts: brie, munster, cantal, beaufort, ossau-iraty, roquefort, bleu d'Auvergne, fromage
+  blanc and apple compote; the saturated fat of these nine comes from the Ciqual table (Anses,
+  2020), most of their FODMAP limits are not known, and the application says so. Lists also draw
+  veal, lamb, trout, mackerel, lardons and tinned tuna.
 - A list goes from one phone to another with a code on the screen, without a network, a server
   or an account, prices included. "Send the list" shows the code at once; a long list takes
   several, shown in turn. The other ways are under "Send another way" (JSN-50).
@@ -45,13 +51,13 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
   18: the ticks of the trip and the last 8 trips of each store stay on the device, out of the
   backups and of the shared lists.
 - "Cook what I have left", from the home page when nothing is planned tonight, and from the
-  recipes: touch the drawings of the foods left at home, and the dishes that use them come,
-  the most complete first, each with what is missing (DIS-01 to DIS-05). Foods to finish
-  first can be told. Allergies, diets, seasons and suspended recipes are respected, and a
-  dish left out says why. What is missing goes to a list in one tap; "Cook tonight" makes the
-  dish the dinner of today, and the list of the week does not buy it. Both can be undone. No
-  quantity is tracked; the foods ticked last time are in the backups, and older backups still
-  open. No database change.
+  recipes: touch the drawings of the foods left at home, and the dishes that use them come, the
+  most complete first, each with what is missing (DIS-01 to DIS-05). Foods to finish first can be
+  told; a dish that takes more than an hour and a half comes after the others, unless it uses one
+  of them. Allergies, diets, seasons and suspended recipes are respected, and a dish left out says
+  why. What is missing goes to a list in one tap; "Cook tonight" makes the dish the dinner of
+  today, and the list of the week does not buy it. Both can be undone. No quantity is tracked; the
+  foods ticked last time are in the backups, and older backups still open. No database change.
 - Drawings for more foods, on the lists too: courgette, pepper, squash, parsnip, cabbage,
   pak choi, spinach, chicory, radish, sweet potato, green beans, chicken, ham, pulses and
   tins.
@@ -63,20 +69,16 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
   again if the phone closes the page. The phone may hold the bell back while the screen is off
   or another application is open: the screen then says since when the timer is over. The two
   choices of the mode are in the backups; older backups still open. No database change.
-- A cheese and a dessert, a fruit, a yoghurt or a compote, with the dish of every lunch and
-  dinner (MEN-34), also when the dish is chosen by hand. They follow the season and the needs
-  of each guest, and a week uses few different ones. The week names them, the shopping list
-  buys them, and each can be changed or taken out in "More choices". Weeks already filled
-  only change when their meals are proposed again.
+- A cheese and a dessert, a fruit, a yoghurt or a compote, with the dish of every lunch and dinner
+  (MEN-34), also when the dish is chosen by hand on the menus, but not with "Cook tonight". They
+  follow the season and the needs of each guest, and a week uses few different ones. The week
+  names them, the shopping list buys them, and each can be changed or taken out in "More choices".
+  Weeks already filled only change when their meals are proposed again.
 - "Settings" chooses the cheeses: soft, hard or blue; cow, goat or sheep, each to untick
   (MEN-35), or no cheese at all (MEN-36). An ingredient of one's own has a category, cheese,
   yoghurt, fruit or other dessert, so that the menus can propose it (CAT-08). All this is in
   the backups; older backups still open, but an older version of the application refuses a
   backup whose menus hold a cheese or a dessert. No database change.
-- Nine foods in the catalogue, version 0.6.0: brie, munster, cantal, beaufort, ossau-iraty,
-  roquefort, bleu d'Auvergne, fromage blanc and apple compote. Their saturated
-  fat comes from the Ciqual table (Anses, 2020); most of their FODMAP limits are not known, and
-  the application says so.
 - "Help" on three more pages: "What I have left", "Receive a list" and the cooking mode. It is
   also under the picture of the camera, which it closes to show the page. In the cooking mode, it
   is there before the first step, so that no timer rings behind it.
@@ -98,10 +100,7 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 - The same item added on two phones no longer grows each time the list is passed from one to
   the other: each quantity is counted once. From then on the two lines are one: the latest
   change wins, and ticking it on a phone ticks it on the other (FUS-42, FUS-43).
-- "Dish ideas" puts the dishes that take more than an hour and a half after the others, unless
-  they use a food to finish first (DIS-03).
-- "Delete meals" folds the days past, so that today comes first; it still says how many of
-  their meals are ticked.
+- A meal whose dish was taken out no longer puts what went with it on the shopping list.
 - At the end of a trip with items left, "Replaced" is under the name of the item, which is no
   longer cut. The form of an ingredient of one's own names its units in full.
 - Oranges, pears and more cheeses have a drawing of their own, instead of a lemon, an apple or
