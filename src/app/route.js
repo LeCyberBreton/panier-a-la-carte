@@ -1,3 +1,5 @@
+import { readAmount } from "../domain/recipes/recipeAddress.js";
+
 /**
  * Reads the screen to show from the address (ARC-04). Anything unknown leads
  * to the home page.
@@ -10,18 +12,18 @@
  *   productId: string|null}|null, ingredients: {ingredientId: string|null}|null,
  *   trial: {ingredientId: string|null}|null, recipes: {creating: boolean,
  *   assisting: boolean, backingUp: boolean, recipeId: string|null, editing: boolean,
- *   cooking: boolean, people: number|null}|null,
+ *   cooking: boolean, amount: object|null}|null,
  *   household: {personId: string|null, section: string|null}|null,
  *   menus: {times: boolean, monday: string|null, slot: number|null,
  *   pick: string|null, date: string|null, list: boolean}|null,
  *   journal: {creating: boolean, landmarks: boolean,
  *     entryId: string|null}|null,
  *   fridge: {step: "foods"|"ideas"|"dish", recipeId: string|null}|null}}
- *   The screen, whether the list is added to or used in a store, and in which one. The
- *   prices and the ingredient catalogue are parts of the shopping page.
+ *   The screen. The prices and the catalogue are parts of the shopping page.
  */
 export function parseRoute(hash) {
-  const [page, id, mode, store] = hash.replace(/^#\/?/, "").split("/");
+  const [page, id, mode, ...rest] = hash.replace(/^#\/?/, "").split("/");
+  const store = rest[0];
   const listId = (page === "shopping" && id) || null;
   const inStore = Boolean(listId) && mode === "store";
   const adding = Boolean(listId) && mode === "add";
@@ -42,7 +44,7 @@ export function parseRoute(hash) {
     prices: page === "prices" ? pricesRoute(id, mode) : null,
     ingredients: page === "ingredients" ? { ingredientId: id || null } : null,
     trial: page === "trial" ? { ingredientId: id || null } : null,
-    recipes: page === "recipes" ? recipesRoute(id, mode, store) : null,
+    recipes: page === "recipes" ? recipesRoute(id, mode, rest) : null,
     household: page === "household" ? householdRoute(id) : null,
     menus: page === "menus" ? menusRoute(id, mode, store) : null,
     journal: page === "journal" ? journalRoute(id) : null,
@@ -126,10 +128,9 @@ const menusRoute = (id, mode, pick) => ({
   list: Boolean(id) && id !== "times" && mode === "list",
 });
 
-// A new recipe, one recipe, its form, or its cooking, for how many people. "import" named a screen now
-// gone: its address finds no recipe.
+// A new recipe, one recipe, its form, or its cooking, for how many people.
 const SPECIAL = ["new", "assistant", "backup"];
-const recipesRoute = (id, mode, people) => {
+const recipesRoute = (id, mode, rest) => {
   const recipeId = id && !SPECIAL.includes(id) ? id : null;
   return {
     creating: id === "new",
@@ -138,8 +139,7 @@ const recipesRoute = (id, mode, people) => {
     recipeId,
     editing: Boolean(recipeId) && mode === "edit",
     cooking: Boolean(recipeId) && mode === "cook",
-    people:
-      mode === "cook" && /^\d+$/.test(people ?? "") ? Number(people) : null,
+    amount: ["for", "cook"].includes(mode) ? readAmount(rest) : null,
   };
 };
 

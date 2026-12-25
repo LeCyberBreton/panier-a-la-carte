@@ -2,6 +2,8 @@ import { useTranslation } from "react-i18next";
 
 import { dishNeeds } from "../../domain/fridge/needs.js";
 import { splitLines } from "../../domain/fridge/ideas.js";
+import { mealAmount } from "../../domain/menus/mealAmount.js";
+import { recipeAddress } from "../../domain/recipes/recipeAddress.js";
 import { BackLink } from "../../ui/components/BackLink.jsx";
 import { Button, ButtonLink } from "../../ui/components/Button.jsx";
 import { Card } from "../../ui/components/Card.jsx";
@@ -56,8 +58,10 @@ function AtHome({ parts, complete, needsOf, nameOf }) {
 }
 
 // "Cook tonight"; only the way to the recipe when no dinner is planned.
-function Cook({ recipe, dinner, onCook }) {
+function Cook({ recipe, fridge, onCook }) {
   const { t } = useTranslation();
+  const { dinner, context } = fridge;
+  const amount = mealAmount([dinner], 0, [...context.people.values()]);
   return (
     <Dock>
       {dinner.planned ? (
@@ -68,7 +72,7 @@ function Cook({ recipe, dinner, onCook }) {
         <ButtonLink
           variant="primary"
           icon={BookOpen}
-          href={`#/recipes/${recipe.id}`}
+          href={recipeAddress(recipe.id, amount)}
         >
           {t("fridge.seeRecipe")}
         </ButtonLink>
@@ -121,7 +125,7 @@ export function DishScreen({ fridge, foods, recipe, ...rest }) {
       {dinner.planned && dinner.dish && (
         <p>{t("fridge.replaces", { title: dinner.dish })}</p>
       )}
-      <Cook recipe={recipe} dinner={dinner} onCook={actions.cook} />
+      <Cook recipe={recipe} fridge={fridge} onCook={actions.cook} />
     </>
   );
 }

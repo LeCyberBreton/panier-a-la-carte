@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { Button } from "../../../ui/components/Button.jsx";
+import { ForMeals } from "../ForMeals.jsx";
 import { LineQuantity } from "../LineQuantity.jsx";
 import { useRecipeTexts } from "../useRecipeTexts.js";
 import styles from "./Cooking.module.css";
@@ -41,18 +42,19 @@ function ToTake({ recipe, entries, people }) {
 /**
  * What to take out before the first step, for the people chosen. Ticking
  * helps to keep track; nothing asks for it, and nothing is saved.
- * @param {{recipe: object, entries: object[], people: number,
+ * @param {{recipe: object, entries: object[], amount: object,
  *   onStart: () => void}} props The recipe, the ingredients that name its
  *   lines, for how many it is made, and what goes to the first step.
  */
-export function GetReady({ recipe, entries, people, onStart }) {
+export function GetReady({ recipe, entries, amount, onStart }) {
   const { t } = useRecipeTexts();
   return (
     <>
       <div className={partsStyles.ready}>
         <h2 className={styles.big}>{t("recipes.cooking.ready")}</h2>
-        <p>{t("recipes.cooking.forPeople", { count: people })}</p>
-        <ToTake {...{ recipe, entries, people }} />
+        <p>{t("recipes.cooking.forPeople", { count: amount.people })}</p>
+        <ForMeals meals={amount.meals} />
+        <ToTake {...{ recipe, entries }} people={amount.portions} />
       </div>
       <div className={styles.dock}>
         <Button variant="primary" className={styles.go} onClick={onStart}>

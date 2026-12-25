@@ -39,15 +39,16 @@ function Facts({ recipe, entries }) {
 }
 
 /**
- * What a recipe says: servings, times, ingredients, steps and the rest (2.7).
- * @param {{recipe: object, entries: object[], people: number,
- *   onPeople: (people: number) => void}} props The recipe, the ingredients
- *   that name its lines, for how many it is made, and how to change it.
+ * What a recipe says: times, for how many, ingredients, steps and the rest (2.7).
+ * @param {{recipe: object, entries: object[], amount: object,
+ *   onPeople: (people: number) => void,
+ *   children?: import("react").ReactNode}} props The recipe, the ingredients
+ *   that name its lines, for how many it is made, how to change it, and what
+ *   comes after the steps.
  */
-export function RecipeDetails({ recipe, entries, people, onPeople }) {
+export function RecipeDetails({ recipe, entries, amount, onPeople, children }) {
   const { t } = useRecipeTexts();
   const summary = [
-    t("recipes.sheet.servings", { count: recipe.servings }),
     t("recipes.sheet.times", {
       prep: recipe.prepMinutes,
       cook: recipe.cookMinutes,
@@ -58,13 +59,14 @@ export function RecipeDetails({ recipe, entries, people, onPeople }) {
   return (
     <>
       <p className={cards.summary}>{summary.filter(Boolean).join(SEPARATOR)}</p>
-      <Portions {...{ recipe, entries, people, onPeople }} />
+      <Portions {...{ recipe, entries, amount, onPeople }} />
       {recipe.steps && (
         <Card as="section" className={cards.block}>
           <h2>{t("recipes.sheet.steps")}</h2>
           <p className={styles.steps}>{recipe.steps}</p>
         </Card>
       )}
+      {children}
       <Card as="section" className={cards.block}>
         <h2>{t("recipes.sheet.more")}</h2>
         <Facts recipe={recipe} entries={entries} />

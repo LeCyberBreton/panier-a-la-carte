@@ -1,5 +1,7 @@
 import { servedRecipeId } from "../../domain/menus/leftovers.js";
+import { mealAmount } from "../../domain/menus/mealAmount.js";
 import { isClear, manualCheck } from "../../domain/menus/manualCheck.js";
+import { recipeAddress } from "../../domain/recipes/recipeAddress.js";
 import { Button, ButtonLink } from "../../ui/components/Button.jsx";
 import { Card } from "../../ui/components/Card.jsx";
 import { BookOpen, Trash2 } from "../../ui/icons/index.js";
@@ -64,6 +66,7 @@ export function SlotDish({ planning, index, set }) {
   const recipe = freeText ? undefined : recipeOf(servedRecipeId(slots, index));
   const missing = leftovers ? "menus.leftoversNoRecipe" : "menus.recipeGone";
   const cooked = !freeText && !leftovers;
+  const amount = mealAmount(slots, index, value.everyone);
   return (
     <Card as="section" className={styles.card}>
       <h2 className={styles.dish}>{freeText || recipe?.title || t(missing)}</h2>
@@ -73,7 +76,7 @@ export function SlotDish({ planning, index, set }) {
       {cooked && <Recheck {...{ recipe, index, context }} week={value.week} />}
       <div className={styles.actions}>
         {recipe && (
-          <ButtonLink icon={BookOpen} href={`#/recipes/${recipe.id}`}>
+          <ButtonLink icon={BookOpen} href={recipeAddress(recipe.id, amount)}>
             {t("menus.recipe")}
           </ButtonLink>
         )}

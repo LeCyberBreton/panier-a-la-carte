@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 
+import { recipeAddress } from "../../domain/recipes/recipeAddress.js";
 import { AssistantScreen } from "./assistant/AssistantScreen.jsx";
 import { CookingScreen } from "./cooking/CookingScreen.jsx";
 import { RecipeBackupScreen } from "./backup/RecipeBackupScreen.jsx";
@@ -15,7 +16,7 @@ function taskScreen({ recipes, ingredients, backup, settings, route }) {
       <CookingScreen
         key={recipeId}
         {...{ recipes, ingredients, settings, recipeId }}
-        people={route.people}
+        amount={route.amount}
       />
     );
   }
@@ -43,7 +44,7 @@ function taskScreen({ recipes, ingredients, backup, settings, route }) {
  *   backup: object|null, settings: object|null,
  *   route: {creating: boolean, assisting: boolean,
  *   recipeId: string|null, editing: boolean, cooking: boolean,
- *   people: number|null}, tourEntry?: object,
+ *   amount: object|null}, tourEntry?: object,
  *   touring?: boolean}} props The repositories, null without storage, the
  *   screen to show, the entry of the tour of the list, and whether it runs.
  */
@@ -61,8 +62,9 @@ export function RecipesPage(props) {
   const { recipeId } = route;
   return recipeId ? (
     <RecipeScreen
-      key={recipeId}
+      key={recipeAddress(recipeId, route.amount)}
       {...{ recipes, ingredients, settings, recipeId }}
+      amount={route.amount}
     />
   ) : (
     <RecipesScreen

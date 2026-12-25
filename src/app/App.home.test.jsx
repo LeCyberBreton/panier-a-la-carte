@@ -97,11 +97,33 @@ describe("the home page (A13)", () => {
     expect(screen.getByText("After the list")).toBeVisible();
     expect(await link(/^Tonight/)).toHaveAttribute(
       "href",
-      "#/recipes/herb-omelette",
+      "#/recipes/herb-omelette/for/1",
     );
     await click("Make the shopping list");
     await waitFor(() => expect(window.location.hash).toMatch(/^#\/shopping\//));
     expect(await storage.shopping.lists.ofWeek(week.id)).not.toBeNull();
+  });
+
+  it("opens tonight's recipe for those who eat, leftovers included", async () => {
+    const kim = await storage.people.create({ name: "Kim", ageBand: "child" });
+    const week = await storage.weeks.create("2026-12-07", [alex.id, kim.id]);
+    await storage.weeks.setSlot(week.id, DINNER, { recipeId: "herb-omelette" });
+    await storage.weeks.setSlot(week.id, DINNER + 2, {
+      state: "leftovers",
+      leftovers: { from: DINNER },
+    });
+    mount();
+    const address = "#/recipes/herb-omelette/for/2/3.2/2";
+    expect(await link(/^Tonight/)).toHaveAttribute("href", address);
+    window.location.hash = address;
+    expect(await screen.findByText("2 people")).toBeVisible();
+    expect(
+      screen.getByText("For 2 meals: the leftovers are counted."),
+    ).toBeVisible();
+    expect(await link("Cook")).toHaveAttribute(
+      "href",
+      "#/recipes/herb-omelette/cook/2/3.2/2",
+    );
   });
 
   it("then leads to the store, even when the list was changed", async () => {

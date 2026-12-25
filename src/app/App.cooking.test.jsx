@@ -98,6 +98,18 @@ describe("cooking a recipe", () => {
     expect(screen.queryByRole("navigation")).toBeNull();
   });
 
+  it("comes back to the sheet for the same people", async () => {
+    mount(`#/recipes/${recipe.id}/cook/2/1.6`);
+    expect(await screen.findByText("For 2 people")).toBeVisible();
+    // Written for 4: 300 g becomes 120 g for one adult and one child.
+    expect(screen.getByText("120 g")).toBeVisible();
+    click("Close the cooking mode");
+    expect(window.location.hash).toBe(`#/recipes/${recipe.id}/for/2/1.6`);
+    expect(await screen.findByText("2 people")).toBeVisible();
+    fireEvent.click(button("One person more"));
+    expect(screen.getByText("180 g")).toBeVisible();
+  });
+
   it("shows one step at a time, then the end", async () => {
     mount();
     await start();

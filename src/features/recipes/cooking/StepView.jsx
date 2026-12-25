@@ -67,7 +67,7 @@ function StepNav({ step, count, goTo }) {
  * One step, in letters read from a distance: its times to count, the voice
  * and the ingredients, then the way to the next one.
  * @param {{recipe: object, steps: string[], step: number, entries: object[],
- *   people: number, timers: object, running: object[], voice: object,
+ *   amount: object, timers: object, running: object[], voice: object,
  *   goTo: (step: number) => void}} props The recipe, its steps and the one on
  *   show, from 1; the timers, and those of this step.
  */

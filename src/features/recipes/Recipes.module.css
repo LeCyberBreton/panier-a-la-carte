@@ -116,6 +116,12 @@
   font-weight: 600;
 }
 
+/* Alone under the title of a sheet, as wide as its words. */
+.allergens {
+  width: fit-content;
+  margin: var(--space-3) 0;
+}
+
 /* Read aloud, not shown: what an arrow stands for. */
 .spoken {
   position: absolute;

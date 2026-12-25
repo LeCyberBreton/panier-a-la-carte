@@ -97,9 +97,30 @@ describe("the recipes of the project (2.7)", () => {
     expect(within(list).getByText("Vegetarian")).toBeVisible();
     expect(within(list).getByText("No pork")).toBeVisible();
     expect(within(list).getByText("No alcohol")).toBeVisible();
-    expect(within(list).getByText("Contains: Milk")).toBeVisible();
+    expect(screen.getByText("Contains: Milk")).toBeVisible();
     expect(within(list).getByText("FODMAP ↓")).toBeVisible();
     expect(screen.getByText(/not checked for your household/)).toBeVisible();
+  });
+
+  it("show the allergens first, then the ingredients, then the rest", async () => {
+    mount("#/recipes/potato-gratin");
+    const allergens = await screen.findByText("Contains: Milk");
+    const order = [
+      screen.getByRole("heading", { name: "Cheesy potato gratin" }),
+      allergens,
+      screen.getByRole("list", { name: "Ingredients" }),
+      screen.getByRole("heading", { name: "Steps" }),
+      await markers(),
+      screen.getByText(/Project recipe, read only/),
+    ];
+    order
+      .slice(1)
+      .forEach((element, place) =>
+        expect(
+          order[place].compareDocumentPosition(element) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy(),
+      );
   });
 
   it("name the FODMAP groups they are low in, when not all", async () => {

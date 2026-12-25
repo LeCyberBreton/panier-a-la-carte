@@ -41,8 +41,30 @@ function allergenText(t, allergens) {
 }
 
 /**
+ * The allergens of a recipe, worked out from its ingredients. They stay at the
+ * top of its sheet, before anything else: they matter most.
+ * @param {{recipe: object, entries: object[]}} props The recipe, and every
+ *   ingredient.
+ */
+export function RecipeAllergens({ recipe, entries }) {
+  const { t, byId } = useRecipeTexts(entries);
+  const labels = recipeLabels(recipe, byId);
+  return (
+    <p
+      className={
+        labels.known ? `${styles.label} ${styles.allergens}` : styles.detail
+      }
+    >
+      {labels.known
+        ? allergenText(t, labels.allergens)
+        : t("recipes.labels.unknown")}
+    </p>
+  );
+}
+
+/**
  * What a recipe holds for those who avoid something: vegetarian, vegan,
- * pork, alcohol, industrial products and allergens, worked out from its
+ * pork, alcohol and industrial products, worked out from its
  * ingredients; and, for a recipe of the project designed so, "low FODMAP"
  * or the sub-groups it is low in, which is no verdict.
  * @param {{recipe: object, entries: object[]}} props The recipe, and every
@@ -52,7 +74,7 @@ export function RecipeLabels({ recipe, entries }) {
   const { t, byId } = useRecipeTexts(entries);
   const labels = recipeLabels(recipe, byId);
   if (!labels.known) {
-    return <p className={styles.detail}>{t("recipes.labels.unknown")}</p>;
+    return null;
   }
   return (
     <>
@@ -62,7 +84,6 @@ export function RecipeLabels({ recipe, entries }) {
             <Label text={t(`recipes.labels.${key}`)} t={t} />
           </li>
         ))}
-        <li className={styles.label}>{allergenText(t, labels.allergens)}</li>
       </ul>
       {lowFodmapLabels(recipe.lowIn).length > 0 && (
         <p className={styles.detail}>{t("recipes.labels.lowFodmapNote")}</p>

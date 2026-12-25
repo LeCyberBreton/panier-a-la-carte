@@ -63,7 +63,7 @@ describe("the screen of a meal (A15)", () => {
     ).toBeVisible();
     expect(screen.getByRole("link", { name: "Recipe" })).toHaveAttribute(
       "href",
-      "#/recipes/herb-omelette",
+      "#/recipes/herb-omelette/for/1",
     );
     await click("Take out");
     expect(

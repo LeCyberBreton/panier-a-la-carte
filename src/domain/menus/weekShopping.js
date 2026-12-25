@@ -2,9 +2,14 @@ import { dependents, servedRecipeId } from "./leftovers.js";
 
 const eaten = (slot) => slot.state !== "noMeal" && !slot.freeText;
 
-// The portions of a meal: the coefficient of each guest still in the
-// household (REC-30).
-const portions = (guests, people) =>
+/**
+ * The portions of a meal: the coefficient of each guest still in the
+ * household (REC-30).
+ * @param {string[]} guests Who eats.
+ * @param {Map<string, object>} people The people of the household.
+ * @returns {number} The portions.
+ */
+export const portions = (guests, people) =>
   guests.reduce((sum, id) => sum + (people.get(id)?.coefficient ?? 0), 0);
 
 function adder(needs) {
