@@ -1,27 +1,23 @@
 import { recipeBrings } from "../recipes/nutrition.js";
-import { recipeLabels } from "../recipes/recipeLabels.js";
-import { guestBlocks } from "./guestBlocks.js";
+import { proposeCourses } from "./courses.js";
+import { portionOf, suitsGuests } from "./extraPortions.js";
 import { servedRecipeId } from "./leftovers.js";
 
-const ALL = ["breakfast", "lunch", "snack", "dinner"];
-
-// The complements of the balance (M2, R11): what each brings, the food
-// groups that make it, the meals it goes with, in the order they are tried.
+// What goes with a dish: the cheese and the dessert of the lunches and
+// dinners (MEN-34), then the complements of the balance (M2, R11), each with
+// the guideline it brings and the food groups that make it.
 export const COMPLEMENTS = {
-  fruit: { brings: "fruitVegetables", groups: { fruit: ALL } },
-  dairy: {
-    brings: "dairy",
-    groups: {
-      yoghurt: ALL,
-      milk: ["breakfast", "snack"],
-      cheese: ["lunch", "dinner"],
-    },
-  },
-  nuts: { brings: "nuts", groups: { nuts: ["breakfast", "snack"] } },
+  cheese: null,
+  dessert: null,
+  fruit: { brings: "fruitVegetables", groups: ["fruit"] },
+  dairy: { brings: "dairy", groups: ["yoghurt", "milk"] },
+  nuts: { brings: "nuts", groups: ["nuts"] },
 };
+// The meals of each complement, in the order they are tried. The lunches and
+// dinners already have their dessert.
 const ORDER = {
-  fruit: ["lunch", "dinner", "snack", "breakfast"],
-  dairy: ["dinner", "breakfast", "lunch", "snack"],
+  fruit: ["snack", "breakfast"],
+  dairy: ["breakfast", "snack"],
   nuts: ["snack", "breakfast"],
 };
 
@@ -39,46 +35,23 @@ function weekTotals(slots, context) {
       Object.entries(brings).forEach(([id, amount]) => add(id, amount));
     }
     for (const extra of eaten(slot) ? (slot.extras ?? []) : []) {
+      const { foodGroup } = context.byId.get(extra.ingredientId) ?? {};
+      const counts = context.nutrition.groups[foodGroup]?.counts ?? [];
       if (!extra.off) {
-        add(COMPLEMENTS[extra.kind].brings, 1);
+        counts.forEach((id) => add(id, 1));
       }
     }
   });
   return totals;
 }
 
-// A portion of a complement, as a recipe of one serving, to check guests.
-function portion(entry, context) {
-  const group = context.nutrition.groups[entry.foodGroup];
-  const made = {
-    id: `extra:${entry.id}`,
-    servings: 1,
-    lines: [
-      { ingredientId: entry.id, quantity: group.portionG, optional: false },
-    ],
-  };
-  return { ...made, labels: recipeLabels(made, context.byId) };
-}
-
-// The foods of a complement that go with a slot and suit all its guests.
-function choices(kind, slot, context) {
-  const { groups } = COMPLEMENTS[kind];
-  return context.entries.filter((entry) => {
-    const sized = context.nutrition.groups[entry.foodGroup]?.portionG;
-    if (!sized || !groups[entry.foodGroup]?.includes(slot.meal)) {
-      return false;
-    }
-    const made = portion(entry, context);
-    return slot.guests
-      .map((id) => context.people.get(id))
-      .filter(Boolean)
-      .every(
-        (person) =>
-          guestBlocks(made, person, { ...context, labels: made.labels })
-            .length === 0,
-      );
-  });
-}
+// The foods of a complement that suit all the guests of a slot.
+const choices = (kind, slot, context) =>
+  context.entries.filter(
+    (entry) =>
+      COMPLEMENTS[kind].groups.includes(entry.foodGroup) &&
+      suitsGuests(entry, slot, context),
+  );
 
 // The slots that can take a complement, meal after meal, day after day.
 const places = (kind, slots, open) =>
@@ -98,7 +71,7 @@ function addKind(kind, slots, missing, context) {
     const pool = other.length > 0 ? other : found;
     if (pool.length > 0) {
       const entry = pool[Math.floor(context.random() * pool.length)];
-      const quantity = portion(entry, context).lines[0].quantity;
+      const quantity = portionOf(entry, context.nutrition);
       const extras = [...(slots[index].extras ?? [])];
       extras.push({ kind, ingredientId: entry.id, quantity, off: false });
       slots[index] = { ...slots[index], extras };
@@ -109,19 +82,21 @@ function addKind(kind, slots, missing, context) {
 }
 
 /**
- * Proposes complements of the balance to the meals of a week (M2, R11):
- * fruit, a dairy product, nuts, as many portions as the week still lacks
+ * Proposes what goes with the dishes of a week: a cheese and a dessert at
+ * lunch and dinner (MEN-34), then complements of the balance at breakfast and
+ * at snack time (M2, R11): fruit, a dairy product, nuts, as many portions as the week still lacks
  * for an adult, one of each kind a meal at most, each suited to every
  * guest. They can be unticked.
  * @param {object[]} slots The 28 slots, filled.
- * @param {object} context byId, nutrition, people, byRecipe, random, and
- *   open: whether a slot can take complements.
+ * @param {object} context byId, nutrition, people, byRecipe, random,
+ *   cheese (MEN-35, MEN-36), and open: whether a slot can take complements.
  * @returns {object[]} The slots, with their complements.
  */
 export function proposeComplements(slots, context) {
-  const result = slots.map((slot, index) =>
+  const cleared = slots.map((slot, index) =>
     context.open(index) ? { ...slot, extras: [] } : slot,
   );
+  const result = proposeCourses(cleared, context);
   const open = (index) =>
     context.open(index) &&
     eaten(result[index]) &&
@@ -131,7 +106,7 @@ export function proposeComplements(slots, context) {
     .sort((a, b) => a.id.localeCompare(b.id));
   const full = { ...context, open, entries };
   const totals = weekTotals(result, full);
-  for (const kind of Object.keys(COMPLEMENTS)) {
+  for (const kind of Object.keys(ORDER)) {
     const guideline = context.nutrition.guidelines.find(
       (g) => g.id === COMPLEMENTS[kind].brings,
     );

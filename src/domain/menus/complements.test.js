@@ -12,6 +12,7 @@ const food = (id, foodGroup, more = {}) => ({
   diets: [],
   allergens: [],
   thresholds: BY_ID.get("rice").thresholds,
+  course: null,
   ...more,
 });
 const dairy = { diets: ["animal"], allergens: ["milk"] };
@@ -60,11 +61,11 @@ describe("the complements of the balance (M2)", () => {
   it("fill what the week lacks, one of a kind a meal, at the meals they suit", () => {
     const found = extras(generate());
     const fruit = found.filter((e) => e.kind === "fruit");
-    expect(fruit.map((e) => e.index)).toEqual([1, 5, 9]);
+    expect(fruit.map((e) => e.index)).toEqual([2, 6, 10]);
     expect(new Set(fruit.map((e) => e.ingredientId)).size).toBe(2);
     const milk = found.filter((e) => e.kind === "dairy");
-    expect(milk.map((e) => e.index)).toEqual([3, 7]);
-    expect(milk.map((e) => e.ingredientId).sort()).toEqual(["curd", "tomme"]);
+    expect(milk.map((e) => e.index)).toEqual([0, 4]);
+    expect(milk.map((e) => e.ingredientId)).toEqual(["curd", "curd"]);
     expect(found.filter((e) => e.kind === "nuts")).toMatchObject([
       { index: 2, ingredientId: "hazelnut", quantity: 15, off: false },
     ]);
@@ -103,12 +104,13 @@ describe("the complements of the balance (M2)", () => {
     base.slots.forEach((slot, index) => {
       base.slots[index] = { ...slot, state: "noMeal" };
     });
-    base.slots[1] = { ...base.slots[1], state: "toFill" };
+    base.slots[2] = { ...base.slots[2], state: "toFill" };
     const slots = generate({}, base);
-    expect(slots[1].recipeId).toBeTruthy();
+    expect(slots[2].recipeId).toBeTruthy();
     expect(extras(slots).map((e) => `${e.index}:${e.kind}`)).toEqual([
-      "1:fruit",
-      "1:dairy",
+      "2:fruit",
+      "2:dairy",
+      "2:nuts",
     ]);
   });
 });

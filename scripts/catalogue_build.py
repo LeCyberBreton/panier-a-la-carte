@@ -8,6 +8,7 @@ from catalogue_recipes import build_recipes
 from catalogue_rules import (
     FILES,
     NO_ALLERGEN,
+    SEASONS,
     SUBGROUPS,
     UNKNOWN_ALLERGENS,
 )
@@ -35,7 +36,19 @@ def confidence_of(limits, sources_by_id):
     return "estimated" if "estimated" in kinds else "sourced"
 
 
-def ingredient_of(row, own, fat, sources):
+def course_of(row):
+    """Return how an ingredient is served after the dish, or None.
+
+    A food without a season is offered all year.
+    """
+    return row and {
+        "kind": row["course"],
+        "types": split_list(row["cheese_types"]),
+        "seasons": split_list(row["seasons"]) or list(SEASONS),
+    }
+
+
+def ingredient_of(row, own, fat, sources, course=None):
     """Return one ingredient as the application reads it.
 
     `own` holds the threshold of each sub-group that has one.
@@ -55,6 +68,7 @@ def ingredient_of(row, own, fat, sources):
         "allergens": allergens_of(row["allergens"]),
         "diets": split_list(row["diets"]),
         "foodGroup": row["food_group"],
+        "course": course_of(course),
         "saturatedFat": fat
         and value_of(fat, sources, gPer100g=to_number(fat["g_per_100g"])),
         "thresholds": {g: own[g] for g in SUBGROUPS if g in own},
@@ -78,6 +92,7 @@ def build_catalogue(data):
     """Return the catalogue as a dict, ordered so that it never changes."""
     sources = {row["id"]: row for row in data.sources}
     fat = {row["ingredient"]: row for row in data.saturated_fat}
+    courses = {row["ingredient"]: row for row in data.courses}
     explained = []
     ingredients = [
         ingredient_of(
@@ -85,6 +100,7 @@ def build_catalogue(data):
             thresholds_of(row, data, sources, explained),
             fat.get(row["id"]),
             sources,
+            courses.get(row["id"]),
         )
         for row in sorted(data.ingredients, key=lambda r: r["id"])
     ]

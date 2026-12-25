@@ -75,6 +75,7 @@ export function useMenuPlanning(props) {
             dayLimits: value.limits,
             nutrition: catalogue.nutrition,
             budget: value.budget,
+            cheese: value.cheese,
           }
         : null,
     [value, loaded, labelled],

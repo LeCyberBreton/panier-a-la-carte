@@ -69,7 +69,7 @@ for Android phones, with Brave or Firefox.
 
 ## Under the hood
 
-React, Vite and IndexedDB (Dexie), with no application server. A catalogue of 162 foods, whose
+React, Vite and IndexedDB (Dexie), with no application server. A catalogue of 171 foods, whose
 sources are cited in the app, is built and checked by Python scripts.
 
 Requirements: Git, Node.js 26 (26.2 or later) and [uv](https://docs.astral.sh/uv/).

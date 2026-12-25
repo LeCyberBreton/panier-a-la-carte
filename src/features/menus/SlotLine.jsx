@@ -35,7 +35,8 @@ function Notes({ notes, toCheck }) {
 export function SlotLine({ slot, index, week, planning }) {
   const { t, day, meal, mealShort } = useMenuTexts();
   const id = useId();
-  const { dish, none, notes, toCheck } = useSlotLine({ slot, week, planning });
+  const line = useSlotLine({ slot, week, planning });
+  const { dish, courses, none, notes, toCheck } = line;
   const tone = [styles.dish, !dish && styles.empty, none && styles.none];
   return (
     <li>
@@ -54,6 +55,7 @@ export function SlotLine({ slot, index, week, planning }) {
         </span>
         <span id={id} className={tone.filter(Boolean).join(" ")}>
           <span>{dish ?? t("menus.chooseDish")}</span>
+          {courses && <span className={styles.notes}>{courses}</span>}
           <Notes notes={notes} toCheck={toCheck} />
         </span>
         <Icon glyph={dish ? ChevronRight : Plus} />

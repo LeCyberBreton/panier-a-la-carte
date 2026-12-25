@@ -1,6 +1,7 @@
 import { BACKDROP_LEVELS, DEFAULT_BACKDROP } from "../appearance/backdrop.js";
 import { DEFAULT_THRESHOLD } from "../prices/alerts.js";
 import { DEFAULT_TOLERANCE } from "../prices/checkout.js";
+import { CHEESE_TYPES } from "../ingredients/courses.js";
 import { isSkippedMeals } from "../menus/plannedMeals.js";
 import { isDayLimits } from "./weekRules.js";
 
@@ -24,6 +25,9 @@ export const SETTINGS_RULES = {
   householdBudget: orNull(isOneOf([1, 2, 3])),
   dayLimits: isDayLimits,
   skippedMeals: isSkippedMeals,
+  cheeseInMenus: isFlag,
+  skippedCheeses: (value) =>
+    Array.isArray(value) && value.every(isOneOf(CHEESE_TYPES)),
   pantry: orNull(isTextList),
   backdrop: isOneOf(BACKDROP_LEVELS),
   checkoutTolerance: isCents,
@@ -44,6 +48,8 @@ export const SETTINGS_DEFAULTS = {
   householdBudget: null,
   dayLimits: null,
   skippedMeals: [],
+  cheeseInMenus: true,
+  skippedCheeses: [],
   pantry: null,
   backdrop: DEFAULT_BACKDROP,
   checkoutTolerance: DEFAULT_TOLERANCE,

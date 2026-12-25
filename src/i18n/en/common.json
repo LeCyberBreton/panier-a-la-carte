@@ -532,6 +532,12 @@
         "title": "Privacy",
         "lead": "What you save stays on your device. The publisher has no access to it."
       }
+    },
+    "cheese": {
+      "label": "Propose cheese at lunch and dinner",
+      "note": "Applies to the next meals proposed. Meals already chosen keep their cheese.",
+      "paste": "Kinds proposed",
+      "milk": "Milks proposed"
     }
   },
   "shopping": {
@@ -1145,7 +1151,27 @@
       "cooked": "Weight once cooked and drained",
       "canned": "Drained weight, out of the can"
     },
-    "lead": "What each food contains, and where the information comes from."
+    "lead": "What each food contains, and where the information comes from.",
+    "cheese": {
+      "soft": "Soft",
+      "hard": "Hard",
+      "blue": "Blue",
+      "cow": "Cow",
+      "goat": "Goat",
+      "sheep": "Sheep"
+    },
+    "category": {
+      "label": "Category",
+      "none": "None",
+      "cheese": "Cheese",
+      "yoghurt": "Yoghurt",
+      "fruit": "Fruit",
+      "dessert": "Other dessert",
+      "paste": "Kind",
+      "milk": "Milk",
+      "unknown": "I do not know",
+      "note": "The menus can propose it after the dish, except to a person with an allergy, a diet or FODMAPs to limit: its allergens and limits are not all known."
+    }
   },
   "trial": {
     "title": "Portion trial",
@@ -1783,8 +1809,14 @@
     "chooseShort": "Choose",
     "mealBack": "Put this meal back",
     "moreChoices": "More choices",
-    "moreChoicesSummary": "Times, picnic, another dish",
+    "moreChoicesSummary": "Cheese, dessert, times, another dish",
     "dayTimes": "Times of this day",
+    "course": {
+      "cheese": "Cheese",
+      "dessert": "Dessert",
+      "none": "None",
+      "settings": "Choose the cheeses proposed"
+    },
     "removeMeals": "Delete meals",
     "removeHelp": "Tick the meals to delete.",
     "removeWeek": "The whole week",
