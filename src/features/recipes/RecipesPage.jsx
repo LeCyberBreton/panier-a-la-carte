@@ -9,11 +9,19 @@ import { RecipeScreen } from "./RecipeScreen.jsx";
 import { RecipesScreen } from "./RecipesScreen.jsx";
 
 // The screens that work on one task: backup, assistant, cooking or form.
-function taskScreen({ recipes, ingredients, backup, settings, route }) {
+function taskScreen({
+  recipes,
+  ingredients,
+  backup,
+  settings,
+  route,
+  tourEntry,
+}) {
   const { creating, assisting, backingUp, recipeId, editing } = route;
   if (route.cooking) {
     return (
       <CookingScreen
+        tourEntry={tourEntry}
         key={recipeId}
         {...{ recipes, ingredients, settings, recipeId }}
         amount={route.amount}
@@ -46,7 +54,7 @@ function taskScreen({ recipes, ingredients, backup, settings, route }) {
  *   recipeId: string|null, editing: boolean, cooking: boolean,
  *   amount: object|null}, tourEntry?: object,
  *   touring?: boolean}} props The repositories, null without storage, the
- *   screen to show, the entry of the tour of the list, and whether it runs.
+ *   screen to show, the entry of its tour, and whether that of the list runs.
  */
 export function RecipesPage(props) {
   const { recipes, ingredients, settings, route } = props;

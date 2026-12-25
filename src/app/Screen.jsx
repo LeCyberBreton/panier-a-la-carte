@@ -19,7 +19,7 @@ export function Screen({ route, storage, restore, tours, trip }) {
   const found =
     catalogueScreen(options) ??
     homeScreen({ ...options, trip }) ??
-    fridgeScreen({ route, storage, trip }) ??
+    fridgeScreen({ ...options, trip }) ??
     mealScreen(options) ??
     journalScreen(route, storage, tours);
   if (found) {
@@ -50,6 +50,7 @@ export function Screen({ route, storage, restore, tours, trip }) {
       onFinished={trip.setDone}
       tourEntryProps={tours.shopping.entryProps}
       listsTourEntryProps={tours.lists.entryProps}
+      receiveTourEntryProps={tours.receive.entryProps}
     />
   );
 }

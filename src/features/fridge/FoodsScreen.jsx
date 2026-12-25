@@ -26,6 +26,16 @@ function Search({ text, onText }) {
   );
 }
 
+// The way to all the foods.
+function Others({ onOpen }) {
+  const { t } = useTranslation();
+  return (
+    <Button wide icon={ChevronDown} onClick={onOpen} data-tour="fridge-others">
+      {t("fridge.others")}
+    </Button>
+  );
+}
+
 // The most common foods and those ticked, or all of them that match.
 function shownFoods({ foods, ticked, all, text }) {
   return all
@@ -38,11 +48,19 @@ function shownFoods({ foods, ticked, all, text }) {
 /**
  * What is left at home, ticked by touching drawings (DIS-01).
  * @param {{foods: object[], ticked: string[], saved: string[],
- *   onTick: (keys: string[]) => void, onNext: () => void}} props The foods,
- *   the keys of those ticked and of those of last time, and what a change and
- *   the way to the dishes do.
+ *   onTick: (keys: string[]) => void, onNext: () => void,
+ *   tourEntry?: import("react").ReactNode}} props The foods, the keys of those
+ *   ticked and of those of last time, what a change and the way to the dishes
+ *   do, and the entry of the guided tour.
  */
-export function FoodsScreen({ foods, ticked, saved, onTick, onNext }) {
+export function FoodsScreen({
+  foods,
+  ticked,
+  saved,
+  onTick,
+  onNext,
+  tourEntry,
+}) {
   const { t } = useTranslation();
   const [all, setAll] = useState(false);
   const [text, setText] = useState("");
@@ -50,6 +68,7 @@ export function FoodsScreen({ foods, ticked, saved, onTick, onNext }) {
   const last = saved.filter((key) => foods.some((food) => food.key === key));
   return (
     <>
+      {tourEntry}
       <BackLink href="#/home">{t("nav.home")}</BackLink>
       <h1>{t("fridge.title")}</h1>
       <Lead>{t("fridge.lead")}</Lead>
@@ -62,9 +81,7 @@ export function FoodsScreen({ foods, ticked, saved, onTick, onNext }) {
       <FoodTiles foods={shown} ticked={ticked} onTick={onTick} />
       {shown.length === 0 && <p role="status">{t("fridge.noFood")}</p>}
       {!all && foods.length > FIRST_FOODS && (
-        <Button wide icon={ChevronDown} onClick={() => setAll(true)}>
-          {t("fridge.others")}
-        </Button>
+        <Others onOpen={() => setAll(true)} />
       )}
       {ticked.length > 0 && (
         <Dock>

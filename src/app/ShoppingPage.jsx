@@ -69,7 +69,7 @@ function listScreen(shopping, route, onFinished) {
  *   receiptId: string|null, prices: object|null},
  *   onFinished: (done: object) => void}} props The repositories, null without
  *   storage, the screen in the address, what to do once a trip ends, and the
- *   entries of the tours of a list and of the lists.
+ *   entries of the tours of a list, of the lists and of receiving one.
  */
 export function ShoppingPage({
   shopping,
@@ -77,6 +77,7 @@ export function ShoppingPage({
   onFinished,
   tourEntryProps,
   listsTourEntryProps,
+  receiveTourEntryProps,
 }) {
   const { t } = useTranslation();
   const { listId, receive, prices } = route;
@@ -90,6 +91,8 @@ export function ShoppingPage({
     return (
       <ReceiveScreen
         backup={shopping.backup}
+        tourEntry={<TourEntry {...receiveTourEntryProps} />}
+        onTour={receiveTourEntryProps.onStart}
         openList={(props) => <ListScreen {...props} shopping={shopping} />}
       />
     );
