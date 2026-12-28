@@ -70,6 +70,14 @@ describe("the legal notice and the privacy page (DRO-001, DRO-002)", () => {
     ).toHaveAttribute("href", "mailto:contact@example.com");
   });
 
+  it.each([
+    ["fr", /signaler les connexions au site qui échouent/],
+    ["en", /report to it the connections to the site that fail/],
+  ])("tell in %s about the network error reports of the host", (lng, text) => {
+    mount("#/household/privacy", lng);
+    expect(screen.getByText(text)).toBeVisible();
+  });
+
   it("say that the contact address is missing rather than show nothing", () => {
     vi.stubEnv("VITE_CONTACT_EMAIL", "");
     mount("#/household/legal");

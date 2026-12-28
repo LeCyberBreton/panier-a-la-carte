@@ -2187,6 +2187,7 @@
         "title": "Technical data processed by the host",
         "text": [
           "To show the site and look for its updates, your browser connects to the servers of Cloudflare, Inc. Cloudflare then processes technical data, such as your IP address and information about the connection, to deliver the pages and protect its network. This processing is based on the legitimate interest in providing an available and secure site.",
+          "Cloudflare also asks your browser to report to it the connections to the site that fail; this instruction stays valid for 7 days after your last visit. Some browsers, such as Chrome and Edge, send these reports, others do not. A report gives, among other things, the address requested and the type of error, never what you note in the site. Cloudflare states that it works out your country, your area and your network operator from your IP address, without keeping that address.",
           "Cloudflare sets how long this data is kept according to its purpose and its legal obligations. The data may be transferred to the United States. For this, Cloudflare relies on the EU–US Data Privacy Framework and, failing that, on the standard contractual clauses."
         ],
         "link": "Cloudflare privacy policy"
@@ -2213,7 +2214,7 @@
       },
       "updated": {
         "title": "Last update",
-        "text": ["Page updated on 24 December 2026."]
+        "text": ["Page updated on 29 December 2026."]
       }
     }
   }
