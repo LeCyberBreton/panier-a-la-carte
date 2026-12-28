@@ -5,6 +5,8 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-29
+
 ### Changed
 
 - The "Privacy" page says that Cloudflare, the host, asks the browser to report the connections to
