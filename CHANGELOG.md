@@ -5,6 +5,11 @@ MAJOR.MINOR.PATCH, and each one is a tag `vMAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+### Changed
+
+- The "Privacy" page says that Cloudflare, the host, asks the browser to report the connections to
+  the site that fail, what such a report holds and for how long the browser is asked to.
+
 ## [0.11.1] - 2026-12-25
 
 ### Added

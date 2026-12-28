@@ -2189,6 +2189,7 @@
         "title": "Données techniques traitées par l’hébergeur",
         "text": [
           "Pour afficher le site et chercher ses mises à jour, votre navigateur se connecte aux serveurs de Cloudflare, Inc. Cloudflare traite alors des données techniques, comme votre adresse IP et des informations sur la connexion, afin de livrer les pages et de protéger son réseau. Ce traitement repose sur l’intérêt légitime à fournir un site disponible et sûr.",
+          "Cloudflare demande aussi à votre navigateur de lui signaler les connexions au site qui échouent ; cette consigne reste valable 7 jours après votre dernière visite. Certains navigateurs, comme Chrome et Edge, envoient ces rapports, d’autres non. Un rapport indique notamment l’adresse demandée et le type d’erreur, jamais ce que vous notez dans le site. Cloudflare déclare tirer de votre adresse IP votre pays, votre zone géographique et votre opérateur, sans conserver cette adresse.",
           "Cloudflare fixe la durée de conservation de ces données selon leur finalité et ses obligations légales. Elles peuvent être transférées aux États-Unis. Cloudflare s’appuie pour cela sur le cadre de protection des données UE–États-Unis et, à défaut, sur les clauses contractuelles types."
         ],
         "link": "Politique de confidentialité de Cloudflare (en anglais)"
@@ -2215,7 +2216,7 @@
       },
       "updated": {
         "title": "Mise à jour",
-        "text": ["Page mise à jour le 24 décembre 2026."]
+        "text": ["Page mise à jour le 29 décembre 2026."]
       }
     }
   }
